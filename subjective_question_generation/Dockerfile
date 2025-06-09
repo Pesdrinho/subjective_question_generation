@@ -15,4 +15,4 @@ ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/app
 
 # Comando para executar a aplicação
-CMD ["python", "-m", "oral_question_generation.main"] 
+CMD ["python", "-m", "subjective_question_generation.main"] 

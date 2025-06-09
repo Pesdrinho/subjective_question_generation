@@ -24,7 +24,7 @@ def main():
     """
     try:
         # Importar o sistema refatorado
-        from oral_question_generation.main_refatorado import main as sistema_refatorado
+        from subjective_question_generation.main_refatorado import main as sistema_refatorado
         
         print("=== SISTEMA DE GERAÇÃO DE QUESTÕES JURÍDICAS ===")
         print("Versão Refatorada - Arquitetura Modular")
@@ -53,7 +53,7 @@ def executar_teste_rapido():
     Executa um teste rápido do sistema com configurações padrão.
     """
     try:
-        from oral_question_generation.main_refatorado import executar_sistema
+        from subjective_question_generation.main_refatorado import executar_sistema
         
         print("🧪 Executando teste rápido do sistema...")
         
@@ -85,8 +85,8 @@ def executar_batch_completo():
     Executa o sistema em modo batch para todas as disciplinas.
     """
     try:
-        from oral_question_generation.main_refatorado import executar_modo_batch
-        from oral_question_generation.constants import MATERIAS_OPCOES
+        from subjective_question_generation.main_refatorado import executar_modo_batch
+        from subjective_question_generation.constants import MATERIAS_OPCOES
         
         print("🔄 Executando processamento em lote...")
         
@@ -196,7 +196,7 @@ if __name__ == "__main__":
             # Tratar como disciplina específica
             disciplina = " ".join(sys.argv[1:])
             try:
-                from oral_question_generation.main_refatorado import executar_sistema, exibir_resultado
+                from subjective_question_generation.main_refatorado import executar_sistema, exibir_resultado
                 resultado = executar_sistema(disciplina)
                 exibir_resultado(resultado)
             except Exception as e:
