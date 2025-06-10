@@ -1,5 +1,5 @@
 [project]
-name = "oral_question_generation"
+name = "subjective_question_generation"
 version = "0.1.0"
 description = "Gerador de questões jurídicas para concursos públicos"
 authors = [{ name = "Your Name", email = "you@example.com" }]
@@ -15,9 +15,9 @@ dependencies = [
 ]
 
 [project.scripts]
-kickoff = "oral_question_generation.main:kickoff"
-run_crew = "oral_question_generation.main:kickoff"
-plot = "oral_question_generation.main:plot"
+kickoff = "subjective_question_generation.main:kickoff"
+run_crew = "subjective_question_generation.main:kickoff"
+plot = "subjective_question_generation.main:plot"
 
 [build-system]
 requires = ["hatchling"]
