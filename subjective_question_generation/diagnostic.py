@@ -111,14 +111,14 @@ def check_file_structure():
     print("\n📁 Verificando estrutura de arquivos...")
     
     important_files = [
-        "src/oral_question_generation/__init__.py",
-        "src/oral_question_generation/models/__init__.py",
-        "src/oral_question_generation/tools/__init__.py",
-        "src/oral_question_generation/crews/__init__.py",
-        "src/oral_question_generation/flow/__init__.py",
-        "src/oral_question_generation/logging/__init__.py",
-        "src/oral_question_generation/llms.py",
-        "src/oral_question_generation/constants.py",
+        "src/subjective_question_generation/__init__.py",
+        "src/subjective_question_generation/models/__init__.py",
+        "src/subjective_question_generation/tools/__init__.py",
+        "src/subjective_question_generation/crews/__init__.py",
+        "src/subjective_question_generation/flow/__init__.py",
+        "src/subjective_question_generation/logging/__init__.py",
+        "src/subjective_question_generation/llms.py",
+        "src/subjective_question_generation/constants.py",
         "requirements.txt"
     ]
     
@@ -141,10 +141,10 @@ def check_specific_imports():
     specific_tests = [
         ("crewai.tools.BaseTool", "from crewai.tools import BaseTool"),
         ("crewai.flow", "from crewai.flow import Flow, listen, start"),
-        ("QdrantVectorTool", "from oral_question_generation.tools.qdrant_vector_tool import QdrantVectorTool"),
-        ("WebSearchTool", "from oral_question_generation.tools.web_search_tool import WebSearchTool"),
-        ("FlowLogger", "from oral_question_generation.logging import FlowLogger"),
-        ("QuestionCrew", "from oral_question_generation.crews.question_crew.question_crew import QuestionCrew")
+        ("QdrantVectorTool", "from subjective_question_generation.tools.qdrant_vector_tool import QdrantVectorTool"),
+        ("WebSearchTool", "from subjective_question_generation.tools.web_search_tool import WebSearchTool"),
+        ("FlowLogger", "from subjective_question_generation.logging import FlowLogger"),
+        ("QuestionCrew", "from subjective_question_generation.crews.question_crew.question_crew import QuestionCrew")
     ]
     
     failed_imports = []
@@ -164,12 +164,12 @@ def check_yaml_configs():
     print("\n📄 Verificando arquivos YAML das crews...")
     
     yaml_files = [
-        "src/oral_question_generation/crews/question_crew/config/agents.yaml",
-        "src/oral_question_generation/crews/question_crew/config/tasks.yaml",
-        "src/oral_question_generation/crews/answer_crew/config/agents.yaml",
-        "src/oral_question_generation/crews/answer_crew/config/tasks.yaml",
-        "src/oral_question_generation/crews/formatter_crew/config/agents.yaml",
-        "src/oral_question_generation/crews/formatter_crew/config/tasks.yaml"
+        "src/subjective_question_generation/crews/question_crew/config/agents.yaml",
+        "src/subjective_question_generation/crews/question_crew/config/tasks.yaml",
+        "src/subjective_question_generation/crews/answer_crew/config/agents.yaml",
+        "src/subjective_question_generation/crews/answer_crew/config/tasks.yaml",
+        "src/subjective_question_generation/crews/formatter_crew/config/agents.yaml",
+        "src/subjective_question_generation/crews/formatter_crew/config/tasks.yaml"
     ]
     
     yaml_issues = []
