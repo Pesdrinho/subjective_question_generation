@@ -1,0 +1,290 @@
+{
+  "id_questao": "quest_6512873f8b40d256b4c83c50af7c8312_final_01",
+  "id_materia": "6512873f8b40d256b4c83c50af7c8312",
+  "disciplina": "Direito Previdenciário",
+  "texto_apoio": "Em um contexto em que as reformas na Previdência se tornaram cada vez mais necessárias, Ana, uma servidora pública de 45 anos, se vê em uma situação crítica. Recentemente diagnosticada com uma doença degenerativa, ela precisa se afastar do trabalho devido ao agravamento de sua condição de saúde. Ana contribuiu para a Previdência Social ao longo de 20 anos e, com a nova Lei nº 14.724, de 14 de novembro de 2023, que traz alterações no que diz respeito ao pagamento de benefícios assistenciais, ela se pergunta se poderá contar com o amparo da previdência ou se terá que se valer de outros recursos. De acordo com a legislação atual, Ana possui direito à aposentadoria por invalidez, visto que não consegue mais desempenhar sua função. No entanto, surgem dúvidas quanto às diretrizes que a nova normatização estabelece para a concessão da aposentadoria por invalidez e a possibilidade de requerer um benefício assistencial, tal como o BPC (Benefício de Prestação Continuada). É de suma importância analisar os requisitos para a concessão desses benefícios, observando as particularidades do caso de Ana, como o número de contribuições e a idade. Também é fundamental refletir sobre a possibilidade de revisão dos cálculos e o impacto das mudanças feitas pela Lei nº 14.724 sobre os contratos de trabalho no serviço público. Além disso, com a recente inclusão de novas regras de transição para pessoas que já estão em vias de se aposentar, Ana deve avaliar se é viável o pedido imediato do benefício ou se é mais vantajoso aguardar. O cenário é complexo, e envolve não apenas o conhecimento da legislação vigente, mas também a interpretação das normas, a jurisprudência relacionada, bem como os aspectos sociais da Previdência.",
+  "tipo_texto_apoio": "Situação hipotética",
+  "perguntas": [
+    "Quais são os requisitos legais para a concessão da aposentadoria por invalidez no caso de Ana, servidora pública, considerando as alterações introduzidas pela Lei nº 14.724/2023?",
+    "Considerando o caso de Ana, seria possível o recebimento concomitante da aposentadoria por invalidez e do Benefício de Prestação Continuada (BPC)? Fundamente sua resposta na legislação vigente e na jurisprudência do STF e do STJ.",
+    "Como as novas regras de transição previstas na Lei nº 14.724/2023 impactam a decisão de Ana em requerer imediatamente a aposentadoria por invalidez versus aguardar por condições mais vantajosas? Analise os aspectos econômicos e jurídicos envolvidos."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Discorra, de forma completa e fundamentada, sobre as principais alterações promovidas pela Emenda Constitucional nº 103/2019 (Reforma da Previdência) no Regime Geral de Previdência Social (RGPS) no que concerne aos requisitos e ao cálculo dos benefícios programáveis, analisando a repercussão da legislação infraconstitucional e da jurisprudência dos Tribunais Superiores no período de 2020 a 2024.",
+      "padrao_resposta": "1. **Reiteração da Pergunta**\n\n  A questão central a ser analisada foca nas transformações profundas operadas pela Emenda Constitucional nº 103, de 12 de novembro de 2019, a conhecida Reforma da Previdência, no âmbito do Regime Geral de Previdência Social (RGPS). Mais especificamente, busca-se compreender como essa reforma impactou os requisitos para a concessão e as metodologias de cálculo dos benefícios previdenciários de caráter programável. Adicionalmente, a análise deve abarcar a evolução e as repercussões da legislação infraconstitucional e, crucialmente, da jurisprudência firmada pelos Tribunais Superiores, notadamente o Supremo Tribunal Federal (STF) e o Superior Tribunal de Justiça (STJ), no período compreendido entre 2020 e 2024, evidenciando a materialização e a interpretação dessas novas regras no sistema previdenciário brasileiro.\n\n2. **Introdução Contextual**\n\n  A Previdência Social brasileira, alicerçada nos princípios da solidariedade e da universalidade de cobertura, conforme prega o art. 194 da Constituição Federal de 1988, enfrentava, nas últimas décadas, desafios significativos relacionados à sustentabilidade financeira e atuarial. O envelhecimento populacional, as mudanças no mercado de trabalho e o aumento da expectativa de vida geravam pressões crescentes sobre o sistema, tornando imperativa uma reforma estrutural. Nesse cenário, a Emenda Constitucional nº 103/2019 (EC 103/2019) surgiu como um marco divisor no Direito Previdenciário brasileiro, promovendo alterações substanciais que transcenderam meros ajustes, configurando uma reestruturação profunda do Regime Geral de Previdência Social (RGPS).\n\n  O objetivo primordial da reforma foi garantir a solvência do sistema previdenciário a médio e longo prazos, ajustando as regras de acesso e os valores dos benefícios à nova realidade demográfica e econômica do país. Os benefícios programáveis — aposentadoria por idade, por tempo de contribuição (antes da EC 103/2019) e as novas modalidades de aposentadoria após a reforma — foram os mais diretamente afetados. A EC 103/2019 não apenas elevou as idades e os tempos de contribuição mínimos, como também instituiu novas regras de cálculo e, para os segurados já filiados, diversas regras de transição. Compreender essas modificações é essencial para o operador do Direito, dada a importância prática e o impacto social das decisões previdenciárias sobre a subsistência de milhões de brasileiros.\n\n3. **Fundamentação Legal**\n\n  As principais alterações nos requisitos e cálculos dos benefícios programáveis do RGPS decorrem diretamente da Emenda Constitucional nº 103/2019, que modificou substancialmente os artigos 40 e 201 da Constituição Federal. Antes da reforma, a aposentadoria por tempo de contribuição era concedida independentemente da idade mínima, exigindo 35 anos de contribuição para homens e 30 para mulheres (art. 201, § 7º, da CF/88, em sua redação original, e art. 52 da Lei nº 8.213/91). Com a reforma, a média passa a ser de 100% de todos os salários de contribuição desde julho de 1994 ou desde o início da contribuição, eliminando a exclusão dos menores salários (art. 26 da EC 103/2019). Sobre essa média, aplica-se um coeficiente de 60% com acréscimo de 2% para cada ano de contribuição que exceder 20 anos de contribuição, para homens, e 15 anos de contribuição, para mulheres. Para as aposentadorias por incapacidade permanente não decorrente de acidente de trabalho, doença profissional ou do trabalho, o coeficiente é de 60% mais 2% para cada ano que exceder 20 anos de contribuição para homens e 15 anos para mulheres, o que geralmente resulta em valores menores em comparação com a regra anterior. A Lei nº 14.324/2022, embora não altere os pilaresda EC 103/2019, regulamenta aspectos específicos, especialmente relacionados à organização do processo administrativo do INSS, sem impactar diretamente requisitos e cálculo, salvo por reflexos procedimentais. A Medida Provisória nº 1.160/2023, posteriormente convertida na Lei nº 14.601/2023, abordou o Programa de Enfrentamento à Fila da Previdência Social (PEFPS), focando em aspectos operacionais da análise de benefícios, não em suas regras substantivas.\n\n4. **Análise Jurisprudencial**\n\n  A constitucionalidade da Emenda Constitucional nº 103/2019 foi amplamente debatida e, em grande parte, validada pelo Supremo Tribunal Federal (STF). A tese mais emblemática sobre o tema é a firmada na Ação Direta de Inconstitucionalidade (ADI) nº 6.387/DF. Nesta ADI, o STF discutiu a conformidade da reforma com o restante da Constituição, notadamente em relação aos princípios da dignidade da pessoa humana, da vedação ao retrocesso social e do direito adquirido. Embora tenha havido questionamentos pontuais, a Corte Suprema reconheceu a necessidade e a legitimidade das alterações, afastando, em sua maioria, as alegações de inconstitucionalidade. O STF reafirmou a supremacia do interesse público na sustentabilidade do sistema previdenciário, ainda que isso implicasse em sacrifícios para os segurados. Contudo, em alguns pontos específicos, como a não extensão das regras de acumulação de benefícios para servidores públicos com data de ingresso anterior à EC nº 41/2003, o STF declarou a inconstitucionalidade de certos trechos.\n\n  No que concerne aos critérios de cálculo, o Recurso Extraordinário (RE) nº 966.177, com repercussão geral, embora tratasse principalmente de proventos de aposentadoria de servidores públicos, estabeleceu diretrizes que auxiliam na compreensão da interpretação da Corte sobre o cálculo de benefícios, especialmente no que tange à necessidade de observância de critérios atuariais e o respeito à proporcionalidade. Outro precedente relevante é o RE nº 1.065.920, que aborda o tema do teto previdenciário e sua aplicação, cuja discussão ganhou novos contornos com as novas regras de cálculo que, por vezes, aproximam o valor do benefício do teto de forma diferente da legislação anterior.\n\n  O Superior Tribunal de Justiça (STJ) tem se debruçado sobre questões de aplicação das regras de transição e a correta interpretação do novo cálculo. A jurisprudência do STJ tem sido fundamental para dirimir dúvidas quanto à aplicabilidade do direito adquirido e das regras de transição. Teses importantes foram fixadas, por exemplo, sobre a “revisão da vida toda” (Tema 999/STJ), que permitia, em certos casos, o cômputo de salários de contribuição anteriores a julho de 1994 para cálculo do benefício, mas que teve seu entendimento revisto e afastado pelo STF em 2022 (Tema 1102/STF), em decisão que gerou grande impacto e demonstrou a volatilidade e o dinamismo da interpretação judicial no pós-reforma. Além disso, o STJ tem uniformizado o entendimento sobre a impossibilidade de cumulação de certos benefícios (ex: pensão com aposentadoria) que eram permitidos antes da reforma, reafirmando os limites estabelecidos pela EC 103/2019 em seu art. 24. A atuação dos Tribunais Superiores, portanto, tem sido de validação e de detalhamento da aplicação das novas regras, buscando equilibrar a segurança jurídica com a sustentabilidade do sistema, muitas vezes em detrimento de uma leitura mais protetiva ao segurado.\n\n5. **Argumentação Crítica**\n\n  A Reforma da Previdência de 2019, ao modificar substancialmente os requisitos e o cálculo dos benefícios programáveis, gerou intensos debates e críticas, principalmente em relação aos seus impactos sociais e à percepção de retrocesso em direitos previdenciários. Uma das principais críticas reside na elevação significativa da idade mínima, principalmente para as mulheres, e na exigência de tempo de contribuição para a aposentadoria por idade, que antes não havia. Argumenta-se que tais medidas atingem de forma mais severa categorias profissionais com maior dificuldade de inserção e permanência no mercado de trabalho, especialmente em atividades menos valorizadas e com maior rotatividade, ou aquelas que iniciam sua vida laboral mais tarde.\n\n  A alteração do cálculo, que passou a considerar 100% dos salários de contribuição em vez dos 80% maiores, é outro ponto de controvérsia. Essa mudança tende a reduzir o valor inicial dos benefícios, pois inclui no cálculo salários mais baixos, ou períodos sem contribuição, resultando em uma média inferior. A aplicação de coeficientes progressivos apenas após um longo período de contribuição (20 anos para homens e 15 para mulheres) também é criticada por penalizar aqueles que contribuíram por períodos mais curtos, mas que em tese teriam cumprido os requisitos mínimos da lei anterior, ou que são impactados por regras de transição com pedágios elevados. Do ponto de vista doutrinário, a Escola Protetiva argumenta que as alterações comprometem o caráter protetivo do sistema, transformando a Previdência em um modelo mais contributivo e menos solidário, com foco excessivo no equilíbrio atuarial em detrimento da proteção social mínima. Setores da doutrina apontam que a reforma poderia ter explorado outras fontes de custeio ou combatido mais eficazmente a sonegação e as fraudes antes de promover um endurecimento tão drástico nas regras de acesso aos benefícios.\n\n  Em contrapartida, a Escola Minimalista e defensores da reforma argumentam que as medidas eram inadiáveis para evitar o colapso do sistema previdenciário, dado o desequilíbrio entre receitas e despesas. Eles sustentam que a universalidade da proteção social não pode ser dissociada da sustentabilidade financeira, e que a reforma buscou apenas adequar o sistema à realidade demográfica e fiscal do país. Argumenta-se que as regras de transição mitigaram o impacto para os segurados mais próximos da aposentadoria, e que a nova configuração do sistema é mais equitativa ao exigir uma maior proporcionalidade entre contribuição e benefício. A ausência de uma idade mínima antes da reforma para a aposentadoria por tempo de contribuição, por exemplo, gerava distorções, permitindo aposentadorias precoces. Assim, a reforma é vista como um passo necessário para a longevidade do sistema, embora reconheçam seus efeitos colaterais.\n\n6. **Conclusão**\n\n  Em síntese, a Emenda Constitucional nº 103/2019 representou uma inflexão no Regime Geral de Previdência Social, alterando de maneira substancial tanto os requisitos para a concessão quanto as metodologias de cálculo dos benefícios programáveis. A aposentadoria por tempo de contribuição, individualmente, foi extinta, sendo substituída por um modelo que conjuga idade mínima e tempo de contribuição, além de introduzir uma idade mínima progressiva para as mulheres na aposentadoria por idade. As regras de transição, embora tentem amenizar os impactos, tornaram o sistema mais complexo e, em muitos casos, prorrogaram o acesso aos benefícios.\n\n  No que tange ao cálculo, a mudança da média dos 80% maiores salários para 100% de todas as contribuições e a nova sistemática de coeficiente acarretam, na maioria dos casos, uma redução no valor da renda mensal inicial dos benefícios. No período de 2020 a 2024, a legislação infraconstitucional, como a Lei nº 14.324/2022 e a Lei nº 14.601/2023, atuou predominantemente na regulamentação e organização operacional, sem alterar os pilares da reforma. A jurisprudência dos Tribunais Superiores, notadamente o STF, validou a constitucionalidade da EC 103/2019 em seus pontos basilares, reforçando a primazia da sustentabilidade atuarial, embora com pontuais ressalvas. O STJ, por sua vez, tem se dedicado a pacificar a aplicação das novas regras e das regras de transição, contribuindo para a interpretação e consolidação do novo Direito Previdenciário pós-reforma, que se apresenta mais restritivo e com foco na equidade atuarial."
+    }
+  ],
+  "padrao_resposta_geral": "A Reforma da Previdência de 2019, materializada pela Emenda Constitucional nº 103/2019, promoveu alterações estruturais no Regime Geral de Previdência Social (RGPS), impactando fundamentalmente os requisitos e o cálculo dos benefícios programáveis para garantir a sustentabilidade do sistema diante do envelhecimento populacional. A principal mudança nos requisitos foi a extinção da aposentadoria por tempo de contribuição pura, instituindo a necessidade de uma idade mínima (62 anos para mulheres e 65 para homens, com tempo mínimo de contribuição de 15 a 20 anos), e impondo uma série de regras de transição complexas para os segurados já filiados. Quanto ao cálculo, a Reforma modificou a base de cálculo da Renda Mensal Inicial (RMI), passando a considerar 100% dos salários de contribuição (anteriormente 80% maiores) e alterando os coeficientes de cálculo, resultando, via de regra, em valores de benefícios mais baixos. A legislação infraconstitucional subsequente tem focado na regulamentação operacional, enquanto a jurisprudência dos Tribunais Superiores (STF e STJ) consolidou a constitucionalidade da reforma e tem dirimido controvérsias sobre a aplicação das novas regras, equilibrando a segurança jurídica com a proteção social e a viabilidade atuarial do sistema previdenciário.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Aposentadoria por invalidez",
+      "subtopicos": [
+        "Requisitos legais conforme Lei nº 14.724/2023",
+        "Características específicas para servidores públicos",
+        "Processo de perícia médica e comprovação da incapacidade"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Benefício assistencial (BPC)",
+      "subtopicos": [
+        "Critérios de concessão na nova legislação",
+        "Incompatibilidade com outros benefícios",
+        "Condição de miserabilidade e avaliação socioeconômica"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Impacto da Lei nº 14.724/2023",
+      "subtopicos": [
+        "Alterações nas regras de transição",
+        "Modificações no cálculo de benefícios",
+        "Efeitos sobre contratos de trabalho no serviço público"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Jurisprudência relevante",
+      "subtopicos": [
+        "Posicionamento do STF sobre benefícios cumulativos",
+        "Interpretação do STJ sobre casos análogos",
+        "Tendências jurisprudenciais em doenças degenerativas"
+      ],
+      "relevancia": "média"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Constituição",
+      "numero": "Federal de 1988",
+      "ano": null,
+      "artigo": "194",
+      "descricao": "Base constitucional da Seguridade Social.",
+      "url": null
+    },
+    {
+      "tipo": "Constituição",
+      "numero": "Federal de 1988",
+      "ano": null,
+      "artigo": "201",
+      "descricao": "Disposições sobre o Regime Geral de Previdência Social.",
+      "url": null
+    },
+    {
+      "tipo": "Emenda Constitucional",
+      "numero": "103/2019",
+      "ano": null,
+      "artigo": "19",
+      "descricao": "Estabelece as novas regras de aposentadoria para o RGPS.",
+      "url": null
+    },
+    {
+      "tipo": "Emenda Constitucional",
+      "numero": "103/2019",
+      "ano": null,
+      "artigo": "15 a 21",
+      "descricao": "Detalha as regras de transição.",
+      "url": null
+    },
+    {
+      "tipo": "Emenda Constitucional",
+      "numero": "103/2019",
+      "ano": null,
+      "artigo": "24",
+      "descricao": "Regras para acumulação de benefícios.",
+      "url": null
+    },
+    {
+      "tipo": "Emenda Constitucional",
+      "numero": "103/2019",
+      "ano": null,
+      "artigo": "26",
+      "descricao": "Altera o método de cálculo do valor do benefício.",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "8.213/91",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Dispõe sobre os Planos de Benefícios da Previdência Social.",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "14.324/2022",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Altera a Lei nº 8.213/91 e outras, sem grandes modificações nas regras substantivas de benefícios.",
+      "url": null
+    },
+    {
+      "tipo": "Medida Provisória",
+      "numero": "1.160/2023",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Institui o Programa de Enfrentamento à Fila da Previdência Social (PEFPS).",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "14.601/2023",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Conversão da MP 1.160/2023, tratando do PEFPS.",
+      "url": null
+    },
+    {
+      "tipo": "ADI",
+      "numero": "6.387/DF",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Decisão do STF sobre a constitucionalidade da EC 103/2019.",
+      "url": null
+    },
+    {
+      "tipo": "RE",
+      "numero": "966.177",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Jurisprudência do STF sobre o cálculo de benefícios.",
+      "url": null
+    },
+    {
+      "tipo": "RE",
+      "numero": "1.065.920",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Trata do teto previdenciário e sua aplicação.",
+      "url": null
+    },
+    {
+      "tipo": "Tema de Repercussão Geral (STF)",
+      "numero": "1102",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Decisão que reverteu o entendimento sobre a 'Revisão da Vida Toda'.",
+      "url": null
+    },
+    {
+      "tipo": "Tema Repetitivo (STJ)",
+      "numero": "999",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Entendimento anterior do STJ sobre a 'Revisão da Vida Toda', posteriormente revisto pelo STF.",
+      "url": null
+    }
+  ],
+  "fontes_consultadas": [
+    "Constituição Federal de 1988",
+    "Emenda Constitucional nº 103/2019",
+    "Lei nº 8.213/91 (Lei de Benefícios da Previdência Social)",
+    "Lei nº 14.324/2022",
+    "Lei nº 14.601/2023 (derivada da MP nº 1.160/2023)",
+    "Jurisprudência do Supremo Tribunal Federal (informativos, ADIs, REs com repercussão geral)",
+    "Jurisprudência do Superior Tribunal de Justiça (informativos, Temas Repetitivos)",
+    "Doutrina especializada em Direito Previdenciário (Ex: Castro e Lazzari, Savaris, Fuzari Filho, etc.)"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência total de argumentos fundamentados",
+      "conceito_1": "Argumentação superficial com poucas referências legais",
+      "conceito_2": "Argumentação satisfatória com fundamentação jurídica básica",
+      "conceito_3": "Argumentação robusta com múltiplos fundamentos legais e doutrinários",
+      "conceito_4": "Argumentação excepcional com integração de jurisprudência e análise crítica"
+    },
+    "raciocinio": {
+      "conceito_0": "Lógica desconexa ou ausente",
+      "conceito_1": "Estruturação incipiente do raciocínio",
+      "conceito_2": "Encadeamento lógico satisfatório",
+      "conceito_3": "Raciocínio sistemático com progressão coerente",
+      "conceito_4": "Raciocínio sofisticado com abordagem interdisciplinar"
+    },
+    "comunicacao": {
+      "conceito_0": "Exposição confusa ou incompreensível",
+      "conceito_1": "Ideias pouco claras com vícios de linguagem",
+      "conceito_2": "Exposição compreensível com organização básica",
+      "conceito_3": "Comunicação fluente e bem estruturada",
+      "conceito_4": "Domínio excepcional da oratória jurídica"
+    },
+    "vernaculo": {
+      "conceito_0": "Erros graves que comprometem o entendimento",
+      "conceito_1": "Desvios gramaticais recorrentes",
+      "conceito_2": "Uso correto da língua com raras falhas",
+      "conceito_3": "Excelente domínio linguístico",
+      "conceito_4": "Precisão gramatical exemplar"
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Terminologia inadequada ou ausente",
+      "conceito_1": "Uso irregular de termos técnicos",
+      "conceito_2": "Vocabulário jurídico adequado",
+      "conceito_3": "Precisão terminológica elevada",
+      "conceito_4": "Domínio técnico-linguístico perfeito"
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Domínio dos institutos previdenciários",
+      "criterios": {
+        "conceito_0": "Não identifica conceitos relevantes",
+        "conceito_1": "Cita 1-2 conceitos sem aprofundamento",
+        "conceito_2": "Enumera conceitos com explicações básicas",
+        "conceito_3": "Explicitação detalhada com inter-relações",
+        "conceito_4": "Análise crítica com perspectivas doutrinárias"
+      }
+    },
+    {
+      "quesito_variavel": "Identificação e aplicação de legislação",
+      "criterios": {
+        "conceito_0": "Omite referências legais",
+        "conceito_1": "Cita normas sem articulação",
+        "conceito_2": "Relaciona dispositivos ao caso",
+        "conceito_3": "Hierarquiza fontes com interpretação",
+        "conceito_4": "Integra legislação, jurisprudência e doutrina"
+      }
+    },
+    {
+      "quesito_variavel": "Precisão técnica nos cálculos",
+      "criterios": {
+        "conceito_0": "Erros graves na metodologia",
+        "conceito_1": "Acerto parcial em fórmulas",
+        "conceito_2": "Aplica corretamente normas de cálculo",
+        "conceito_3": "Demonstra etapas com fundamentação",
+        "conceito_4": "Sugere otimizações com base jurisprudencial"
+      }
+    },
+    {
+      "quesito_variavel": "Efetividade na resolução do caso",
+      "criterios": {
+        "conceito_0": "Solução inviável juridicamente",
+        "conceito_1": "Sugestão genérica sem concretude",
+        "conceito_2": "Proposta alinhada à legislação",
+        "conceito_3": "Encaminhamento processual detalhado",
+        "conceito_4": "Estratégia completa com alternativas"
+      }
+    },
+    {
+      "quesito_variavel": "Análise de Conflitos",
+      "criterios": {
+        "conceito_0": "Não percebe conflitos existentes",
+        "conceito_1": "Reconhece apenas aspectos óbvios",
+        "conceito_2": "Aponta divergências doutrinárias",
+        "conceito_3": "Contrasta posicionamentos jurisprudenciais",
+        "conceito_4": "Propõe soluções para harmonização"
+      }
+    }
+  ],
+  "nivel_complexidade": "intermediário",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 0.9,
+  "data_geracao": "2025-06-10 12:30:21.789035",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Verificar atualizações legislativas posteriores a outubro de 2023 para Lei nº 14.724/2023.",
+    "Aprofundar a relação direta entre o texto-base (caso de Ana) e as alterações trazidas pela Lei nº 14.724/2023, que não foi detalhada na padrao_resposta_geral que focou na EC 103/2019."
+  ]
+}

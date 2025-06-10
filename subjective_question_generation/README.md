@@ -24,8 +24,8 @@ Um sistema de IA baseado em CrewAI para geração automática de questões jurí
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/oral_question_generation.git
-cd oral_question_generation
+git clone https://github.com/seu-usuario/subjective_question_generation.git
+cd subjective_question_generation
 ```
 
 2. Configure o ambiente virtual e instale as dependências:
@@ -49,13 +49,13 @@ cp .env.example .env
 ### Modo interativo via linha de comando
 
 ```bash
-python -m oral_question_generation.run interativo
+python -m subjective_question_generation.run interativo
 ```
 
 ### API REST
 
 ```bash
-python -m oral_question_generation.run api
+python -m subjective_question_generation.run api
 ```
 
 A API estará disponível em http://localhost:8000.
@@ -63,7 +63,7 @@ A API estará disponível em http://localhost:8000.
 ### Como módulo Python
 
 ```python
-from oral_question_generation import FlowInput, run_flow
+from subjective_question_generation import FlowInput, run_flow
 
 # Criar objeto de entrada
 input_data = FlowInput(disciplina="Direito Constitucional")
@@ -86,7 +86,7 @@ O diretório `examples/` contém scripts de exemplo para usar o sistema:
 ## Estrutura do Projeto
 
 ```
-oral_question_generation/
+subjective_question_generation/
 ├── Dockerfile
 ├── LICENSE
 ├── README.md
@@ -95,7 +95,7 @@ oral_question_generation/
 ├── pyproject.toml
 ├── setup.py
 └── src/
-    └── oral_question_generation/
+    └── subjective_question_generation/
         ├── __init__.py
         ├── api.py
         ├── constants.py

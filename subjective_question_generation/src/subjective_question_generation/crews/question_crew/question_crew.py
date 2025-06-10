@@ -8,8 +8,8 @@ from ...tools import WebSearchTool
 from typing import Dict, Any
 
 # TODO: Definir os caminhos corretos para os PDFs ou tornar configurável
-# pdf_search_jurisprudencias_tool = PDFSearchTool(pdf='src/oral_question_generation/utils/sources/jurisprudencia_selecionada.pdf')
-# pdf_search_questoes_tool = PDFSearchTool(pdf='src/oral_question_generation/utils/sources/questoes_cespe.pdf')
+# pdf_search_jurisprudencias_tool = PDFSearchTool(pdf='src/subjective_question_generation/utils/sources/jurisprudencia_selecionada.pdf')
+# pdf_search_questoes_tool = PDFSearchTool(pdf='src/subjective_question_generation/utils/sources/questoes_cespe.pdf')
 
 @CrewBase
 class QuestionCrew:

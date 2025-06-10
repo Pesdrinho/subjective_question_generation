@@ -157,7 +157,7 @@ async def verificar_status_tarefa(tarefa_id: str):
 def iniciar_api():
     """Função para iniciar a API usando uvicorn."""
     import uvicorn
-    uvicorn.run("oral_question_generation.api:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("subjective_question_generation.api:app", host="0.0.0.0", port=8000, reload=True)
 
 
 if __name__ == "__main__":

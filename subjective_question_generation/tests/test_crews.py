@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 from pathlib import Path
 
 # Importar módulos a serem testados
-from oral_question_generation.src.oral_question_generation.models import (
+from subjective_question_generation.src.subjective_question_generation.models import (
     QuestionCrewOutput, AnswerCrewOutput, FormatterCrewOutput
 )
 

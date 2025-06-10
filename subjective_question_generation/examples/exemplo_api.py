@@ -6,7 +6,7 @@ Este exemplo mostra como utilizar a API para gerar questões
 e verificar o status da geração.
 
 Primeiro, execute no terminal:
-python -m oral_question_generation.run api
+python -m subjective_question_generation.run api
 
 Em seguida, execute este script em outro terminal.
 """
@@ -104,7 +104,7 @@ def main():
     except requests.exceptions.ConnectionError:
         print(f"Erro: Não foi possível conectar à API em {BASE_URL}")
         print("Certifique-se de que a API está em execução com:")
-        print("python -m oral_question_generation.run api")
+        print("python -m subjective_question_generation.run api")
         sys.exit(1)
     
     # Obter matérias disponíveis
