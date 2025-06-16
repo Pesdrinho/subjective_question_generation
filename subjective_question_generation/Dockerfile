@@ -1,18 +1,19 @@
+# 1. Imagem base
 FROM python:3.11-slim
 
+# 2. Define o diretório de trabalho PRINCIPAL
 WORKDIR /app
 
-# Copiar arquivos necessários
-COPY pyproject.toml ./
-COPY README.md ./
-COPY src ./src
+# 3. Copia e instala as dependências
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Instalar dependências
-RUN pip install --no-cache-dir -e .
+# 4. Copia TODO o resto do seu projeto para /app
+COPY . .
 
-# Variáveis de ambiente
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONPATH=/app
+# 5. Adiciona a pasta 'src' ao caminho do Python ***
+ENV PYTHONPATH=/app/src
 
-# Comando para executar a aplicação
-CMD ["python", "-m", "subjective_question_generation.main"] 
+# 6. Expõe a porta e executa o comando da aplicação
+EXPOSE 8000
+CMD ["uvicorn", "subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8000"]
