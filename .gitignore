@@ -171,3 +171,8 @@ logs/
 
 # Tasks
 TASKS.md
+
+# Git aliases
+.gitconfig-aliases
+
+.git/

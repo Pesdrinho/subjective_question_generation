@@ -1,19 +1,25 @@
 # 1. Imagem base
 FROM python:3.11-slim
 
-# 2. Define o diretório de trabalho PRINCIPAL
+# 2. Define o diretório de trabalho
 WORKDIR /app
 
-# 3. Copia e instala as dependências
-COPY requirements.txt .
+# 3. Copia e instala as dependências primeiro (otimização de cache)
+COPY subjective_question_generation/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 4. Copia TODO o resto do seu projeto para /app
-COPY . .
+# 4. Copia apenas o código fonte para o local correto
+COPY subjective_question_generation/src/ /app/
 
-# 5. Adiciona a pasta 'src' ao caminho do Python ***
-ENV PYTHONPATH=/app/src
+# 5. Instala o pacote em modo desenvolvimento
+RUN pip install -e .
 
-# 6. Expõe a porta e executa o comando da aplicação
+# 7. Definir variáveis de ambiente
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+
+# 8. Expor porta
 EXPOSE 8000
-CMD ["uvicorn", "subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# 9. Comando para iniciar a aplicação
+CMD ["python", "-m", "uvicorn", "subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8000"]
