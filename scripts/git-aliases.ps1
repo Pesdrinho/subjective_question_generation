@@ -33,7 +33,7 @@ function gbrD { git branch -D $args }
 function gbrc { git checkout -b $args }
 function gbrm { git branch -m $args }
 
-# === PULL E PUSH ===
+# === PULL E PUSH (SEM CONFLITOS) ===
 function gpl { git pull $args }
 function gpush { git push $args }
 function gpusho { git push origin $args }
@@ -212,16 +212,16 @@ gbrD         - git branch -D
 gbrc         - git checkout -b
 gbrm         - git branch -m
 
-=== PULL E PUSH ===
+=== PULL E PUSH (SEM CONFLITOS) ===
 gpl          - git pull
-gps          - git push
-gpso         - git push origin
-gpsom        - git push origin main
-gpsod        - git push origin develop
-gpom         - git pull origin main
-gpod         - git pull origin develop
-gpf          - git push --force-with-lease
-gpff         - git push --force
+gpush        - git push
+gpusho       - git push origin
+gpushom      - git push origin main
+gpushod      - git push origin develop
+gpullom      - git pull origin main
+gpullod      - git pull origin develop
+gforce       - git push --force-with-lease
+gforcef      - git push --force
 
 === RESET E DESFAZER ===
 gunstage     - git reset HEAD --
