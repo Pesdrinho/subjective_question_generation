@@ -22,4 +22,4 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 
 # 9. Comando para iniciar a aplicação
-CMD ["python", "-m", "uvicorn", "subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8080"]

@@ -26,9 +26,9 @@ logging.basicConfig(
 api_logger = logging.getLogger("api")
 
 app = FastAPI(
-    title="API de Geração de Questões Jurídicas",
-    description="API otimizada para geração de questões jurídicas para concursos públicos",
-    version="2.0.0"
+    title="API de Geração de Questões Subjetivas para Concursos Públicos",
+    description="API otimizada para geração de questões subjetivas para concursos públicos",
+    version="1.0.1"
 )
 
 # Armazenamento de tarefas em background
@@ -65,7 +65,7 @@ async def root():
     """Rota raiz da API."""
     api_logger.info("Acessando rota raiz da API")
     return {
-        "mensagem": "API de Geração de Questões Jurídicas v2.0",
+        "mensagem": "API de Geração de Questões Subjetivas para Concursos Públicos v1.0.1",
         "status": "online",
         "timestamp": datetime.now().isoformat()
     }
