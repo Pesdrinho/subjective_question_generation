@@ -19,7 +19,7 @@ ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
 
 # 8. Expor porta
-EXPOSE 8000
+EXPOSE 8080
 
 # 9. Comando para iniciar a aplicação
 CMD ["python", "-m", "uvicorn", "subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8080"]
