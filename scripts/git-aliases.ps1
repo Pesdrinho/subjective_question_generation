@@ -35,14 +35,14 @@ function gbrm { git branch -m $args }
 
 # === PULL E PUSH ===
 function gpl { git pull $args }
-function gps { git push $args }
-function gpso { git push origin $args }
-function gpsom { git push origin main $args }
-function gpsod { git push origin develop $args }
-function gpom { git pull origin main $args }
-function gpod { git pull origin develop $args }
-function gpf { git push --force-with-lease $args }
-function gpff { git push --force $args }
+function gpush { git push $args }
+function gpusho { git push origin $args }
+function gpushom { git push origin main $args }
+function gpushod { git push origin develop $args }
+function gpullom { git pull origin main $args }
+function gpullod { git pull origin develop $args }
+function gforce { git push --force-with-lease $args }
+function gforcef { git push --force $args }
 
 # === RESET E DESFAZER ===
 function gunstage { git reset HEAD -- $args }

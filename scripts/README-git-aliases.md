@@ -81,7 +81,7 @@ Este sistema funciona através de **funções PowerShell** que são carregadas a
 | Alias | Comando Git | Descrição |
 |-------|-------------|-----------|
 | `gpl` | `git pull` | Pull básico |
-| `gps` | `git push` | Push básico |
+| `gpush` | `git push` | Push básico |
 | `gpso` | `git push origin` | Push para origin |
 | `gpsom` | `git push origin main` | Push para main |
 | `gpsod` | `git push origin develop` | Push para develop |
