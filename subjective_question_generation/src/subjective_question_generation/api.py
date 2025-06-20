@@ -15,7 +15,7 @@ import logging
 from datetime import datetime
 
 from .models import FlowInput, FlowOutput
-from .main import executar_sistema_otimizado
+from .main import executar_fluxo_principal
 from .constants import MATERIAS, MATERIAS_OPCOES
 
 # Configurar logging específico para API
@@ -35,8 +35,8 @@ app = FastAPI(
 tarefas_em_andamento = {}
 
 
-class PayloadSimplificado(BaseModel):
-    """Modelo simplificado de entrada para a API - apenas disciplina necessária."""
+class PayloadEntrada(BaseModel):
+    """Modelo de entrada para a API - apenas disciplina necessária."""
     disciplina: str = Field(
         description="Disciplina jurídica para geração da questão",
         example="Direito Constitucional"
@@ -82,7 +82,7 @@ async def listar_materias():
     )
 
 
-async def gerar_questao_background_otimizada(tarefa_id: str, payload: PayloadSimplificado):
+async def gerar_questao_background(tarefa_id: str, payload: PayloadEntrada):
     """Executa a geração de questão em background com logs detalhados."""
     task_logger = logging.getLogger(f"task-{tarefa_id[:8]}")
     
@@ -120,7 +120,7 @@ async def gerar_questao_background_otimizada(tarefa_id: str, payload: PayloadSim
             ]
         })
         
-        resultado = executar_sistema_otimizado(flow_input)
+        resultado = await executar_fluxo_principal(flow_input)
         
         execution_time = (datetime.now() - start_time).total_seconds()
         
@@ -178,7 +178,7 @@ async def gerar_questao_background_otimizada(tarefa_id: str, payload: PayloadSim
 
 
 @app.post("/gerar-questao", response_model=APIResponse)
-async def iniciar_geracao_questao_otimizada(background_tasks: BackgroundTasks, payload: PayloadSimplificado):
+async def iniciar_geracao_questao(background_tasks: BackgroundTasks, payload: PayloadEntrada):
     """Inicia o processo otimizado de geração de uma questão jurídica."""
     api_logger.info(f"📥 NOVA REQUISIÇÃO: {payload.disciplina}")
     
@@ -207,7 +207,7 @@ async def iniciar_geracao_questao_otimizada(background_tasks: BackgroundTasks, p
         }
         
         # Iniciar a tarefa em background
-        background_tasks.add_task(gerar_questao_background_otimizada, tarefa_id, payload)
+        background_tasks.add_task(gerar_questao_background, tarefa_id, payload)
         
         api_logger.info(f"🚀 Tarefa {tarefa_id[:8]}... iniciada em background")
         
@@ -277,17 +277,18 @@ if __name__ == "__main__":
     import asyncio
     from pprint import pprint
     
-    print("Exemplo de uso da função executar_sistema diretamente:")
+    print("Exemplo de uso da função executar_fluxo_principal diretamente:")
     
-    # Criar o payload simplificado
-    payload_exemplo = PayloadSimplificado(disciplina="Direito Constitucional")
+    # Criar o payload de entrada
+    payload_exemplo = PayloadEntrada(disciplina="Direito Constitucional")
     
     # Converter para FlowInput
     flow_input = FlowInput(disciplina=payload_exemplo.disciplina)
     
     # Executar o fluxo
     print(f"Gerando questão para {payload_exemplo.disciplina}...")
-    resultado = executar_sistema_otimizado(flow_input)
+    import asyncio
+    resultado = asyncio.run(executar_fluxo_principal(flow_input))
     
     # Mostrar o resultado
     print(f"Status: {resultado.status}")

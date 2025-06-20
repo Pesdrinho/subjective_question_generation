@@ -20,9 +20,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-def executar_sistema_otimizado(flow_input: FlowInput) -> FlowOutput:
+async def executar_fluxo_principal(flow_input: FlowInput) -> FlowOutput:
     """
-    Executa o sistema de geração de questões jurídicas de forma otimizada.
+    Executa o fluxo principal de geração de questões jurídicas.
     
     Args:
         flow_input: Dados de entrada com disciplina e configurações fixas
@@ -52,7 +52,7 @@ def executar_sistema_otimizado(flow_input: FlowInput) -> FlowOutput:
         
         # Executar fluxo
         logger.info(f"⚡ Executando fluxo de geração...")
-        resultado = flow_manager.executar_fluxo(flow_input)
+        resultado = await flow_manager.executar_fluxo(flow_input)
         
         # Log do resultado
         execution_time = (datetime.now() - start_time).total_seconds()
@@ -75,39 +75,7 @@ def executar_sistema_otimizado(flow_input: FlowInput) -> FlowOutput:
         logger.error(f"❌ ERRO DURANTE EXECUÇÃO (após {execution_time:.2f}s): {str(e)}")
         raise
 
-def executar_sistema(disciplina: str = None, 
-                    nivel_complexidade: str = "intermediário",
-                    numero_perguntas: int = 2,
-                    ambiente: str = "prod") -> FlowOutput:
-    """
-    Versão legacy da função executar_sistema para compatibilidade.
-    Converte parâmetros individuais para FlowInput e chama a versão otimizada.
-    
-    Args:
-        disciplina: Disciplina jurídica (se None, será solicitada interativamente)
-        nivel_complexidade: Nível de complexidade da questão
-        numero_perguntas: Número de perguntas a gerar
-        ambiente: Ambiente de execução (dev, test, prod)
-        
-    Returns:
-        Resultado da execução com questão gerada
-    """
-    logger.info(f"🔄 Convertendo chamada legacy para formato otimizado...")
-    
-    # Configurar disciplina se não fornecida
-    if not disciplina:
-        disciplina = solicitar_disciplina()
-    
-    # Criar FlowInput otimizado
-    flow_input = FlowInput(
-        disciplina=disciplina,
-        numero_perguntas=numero_perguntas,
-        nivel_complexidade=nivel_complexidade,
-        environment=ambiente
-    )
-    
-    # Chamar versão otimizada
-    return executar_sistema_otimizado(flow_input)
+
 
 def solicitar_disciplina() -> str:
     """
@@ -210,12 +178,14 @@ def executar_modo_interativo():
         print(f"   Complexidade: {nivel_complexidade}")
         print(f"   Perguntas: {numero_perguntas}")
         
-        # Executar sistema
-        resultado = executar_sistema(
+        # Criar FlowInput e executar fluxo
+        flow_input = FlowInput(
             disciplina=disciplina,
-            nivel_complexidade=nivel_complexidade,
-            numero_perguntas=numero_perguntas
+            numero_perguntas=numero_perguntas,
+            nivel_complexidade=nivel_complexidade
         )
+        import asyncio
+        resultado = asyncio.run(executar_fluxo_principal(flow_input))
         
         # Exibir resultado
         exibir_resultado(resultado)
@@ -243,7 +213,8 @@ def executar_modo_batch(disciplinas: list,
         print(f"\n[{i}/{len(disciplinas)}] Processando: {disciplina}")
         
         try:
-            resultado = flow_manager.executar_fluxo_simplificado(disciplina)
+            import asyncio
+            resultado = asyncio.run(flow_manager.executar_fluxo_simplificado(disciplina))
             resultados.append(resultado)
             
             status_icon = "✅" if resultado.status == "success" else "❌"
@@ -278,12 +249,16 @@ def main():
             executar_modo_batch(MATERIAS_OPCOES)
         elif comando == "test":
             # Modo de teste rápido
-            resultado = executar_sistema("Direito Constitucional")
+            flow_input = FlowInput(disciplina="Direito Constitucional")
+            import asyncio
+            resultado = asyncio.run(executar_fluxo_principal(flow_input))
             exibir_resultado(resultado)
         else:
             # Tentar usar como disciplina
             disciplina = " ".join(sys.argv[1:])
-            resultado = executar_sistema(disciplina)
+            flow_input = FlowInput(disciplina=disciplina)
+            import asyncio
+            resultado = asyncio.run(executar_fluxo_principal(flow_input))
             exibir_resultado(resultado)
     else:
         # Modo interativo

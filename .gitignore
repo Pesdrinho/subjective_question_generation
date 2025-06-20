@@ -176,3 +176,6 @@ TASKS.md
 .gitconfig-aliases
 
 .git/
+
+debug_logs/
+subjective_question_generation/debug_logs/

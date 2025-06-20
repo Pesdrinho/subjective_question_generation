@@ -236,15 +236,16 @@ class FlowInput(BaseModel):
     """
     Modelo simplificado para entrada de dados no fluxo de geração de questões.
     
-    Define apenas os parâmetros essenciais para produção.
+    Mantém apenas a disciplina como campo obrigatório, com outros parâmetros 
+    fixados para otimizar a experiência de produção.
     """
     disciplina: str = Field(
         description="A disciplina jurídica para a qual gerar a questão"
     )
     
-    # Campos automáticos fixos para produção
+    # Campos fixos otimizados para produção
     numero_perguntas: int = Field(
-        description="Número fixo de perguntas (sempre 2 para produção)",
+        description="Número fixo de perguntas para produção",
         default=2
     )
     nivel_complexidade: str = Field(
@@ -256,17 +257,17 @@ class FlowInput(BaseModel):
         default="prod"
     )
     
-    # Campos opcionais mantidos para compatibilidade
+    # Campos internos gerados automaticamente
     id_materia: Optional[str] = Field(
-        description="ID da matéria, será preenchido automaticamente",
+        description="ID da matéria, preenchido automaticamente",
         default=None
     )
     custom_instructions: Optional[str] = Field(
-        description="Instruções customizadas para a geração da questão",
+        description="Instruções customizadas",
         default=None
     )
     incluir_jurisprudencia: bool = Field(
-        description="Se deve incluir referências jurisprudenciais",
+        description="Incluir referências jurisprudenciais",
         default=False
     )
     request_id: Optional[str] = Field(

@@ -53,7 +53,7 @@ class FlowManager:
             "average_duration": 0.0
         }
     
-    def executar_fluxo(self, input_data: FlowInput) -> FlowOutput:
+    async def executar_fluxo(self, input_data: FlowInput) -> FlowOutput:
         """
         Executa o fluxo principal de geração de questões.
         
@@ -83,7 +83,7 @@ class FlowManager:
                 "custom_instructions": flow_state.custom_instructions
             }
             
-            result = flow.kickoff(inputs=flow_inputs)
+            result = await flow.kickoff_async(inputs=flow_inputs)
             
             # Obter o estado final do flow após execução
             final_state = flow.state
@@ -142,7 +142,7 @@ class FlowManager:
                 mensagem=error_msg
             )
     
-    def executar_fluxo_simplificado(self, 
+    async def executar_fluxo_simplificado(self, 
                                    disciplina: str,
                                    nivel_complexidade: str = "intermediário",
                                    numero_perguntas: int = 2) -> FlowOutput:
@@ -163,7 +163,7 @@ class FlowManager:
             numero_perguntas=numero_perguntas
         )
         
-        return self.executar_fluxo(input_data)
+        return await self.executar_fluxo(input_data)
     
     def obter_estatisticas(self) -> Dict[str, Any]:
         """
