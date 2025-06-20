@@ -28,7 +28,7 @@ api_logger = logging.getLogger("api")
 app = FastAPI(
     title="API de Geração de Questões Subjetivas para Concursos Públicos",
     description="API otimizada para geração de questões subjetivas para concursos públicos",
-    version="1.0.1"
+    version="1.1.0"
 )
 
 # Armazenamento de tarefas em background
