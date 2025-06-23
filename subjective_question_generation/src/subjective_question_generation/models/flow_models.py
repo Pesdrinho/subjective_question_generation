@@ -12,6 +12,7 @@ from enum import Enum
 import uuid
 
 from .crew_outputs import QuestionCrewOutput, AnswerCrewOutput, FormatterCrewOutput
+from .base import TipoQuestao, TipoPeca
 
 class ExecutionStatus(str, Enum):
     """Status de execução das etapas do fluxo."""
@@ -158,6 +159,8 @@ class FlowState(BaseModel):
     # Inputs iniciais
     id_materia: str = Field(description="ID da matéria", default="")
     disciplina: str = Field(description="Disciplina jurídica", default="")
+    tipo_questao: TipoQuestao = Field(description="Tipo de questão a ser gerada", default=TipoQuestao.PADRAO)
+    tipo_peca: Optional[TipoPeca] = Field(description="Tipo de peça, se aplicável", default=None)
     custom_instructions: Optional[str] = Field(
         description="Instruções customizadas",
         default=None
@@ -241,6 +244,14 @@ class FlowInput(BaseModel):
     """
     disciplina: str = Field(
         description="A disciplina jurídica para a qual gerar a questão"
+    )
+    tipo_questao: TipoQuestao = Field(
+        description="Tipo de questão a ser gerada.",
+        default=TipoQuestao.PADRAO
+    )
+    tipo_peca: Optional[TipoPeca] = Field(
+        description="Tipo específico de peça processual, obrigatório se tipo_questao for 'PECA'.",
+        default=None
     )
     
     # Campos fixos otimizados para produção

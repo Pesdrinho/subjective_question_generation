@@ -80,6 +80,8 @@ class FlowManager:
                 "id": flow_state.state_id,  # ID para identificar o estado
                 "disciplina": flow_state.disciplina,
                 "id_materia": flow_state.id_materia,
+                "tipo_questao": flow_state.tipo_questao,
+                "tipo_peca": flow_state.tipo_peca,
                 "custom_instructions": flow_state.custom_instructions
             }
             
@@ -254,6 +256,8 @@ class FlowManager:
             metadata=metadata,
             disciplina=input_data.disciplina,
             id_materia=input_data.id_materia or "",
+            tipo_questao=input_data.tipo_questao,
+            tipo_peca=input_data.tipo_peca,
             custom_instructions=input_data.custom_instructions
         )
         

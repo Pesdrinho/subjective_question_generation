@@ -17,6 +17,7 @@ from datetime import datetime
 from .models import FlowInput, FlowOutput
 from .main import executar_fluxo_principal
 from .constants import MATERIAS, MATERIAS_OPCOES
+from .models.base import TipoQuestao, TipoPeca
 
 # Configurar logging específico para API
 logging.basicConfig(
@@ -40,6 +41,16 @@ class PayloadEntrada(BaseModel):
     disciplina: str = Field(
         description="Disciplina jurídica para geração da questão",
         example="Direito Constitucional"
+    )
+    tipo_questao: TipoQuestao = Field(
+        description="Tipo de questão a ser gerada",
+        default=TipoQuestao.PADRAO,
+        example="padrao"
+    )
+    tipo_peca: Optional[TipoPeca] = Field(
+        description="Tipo específico de peça processual (obrigatório se tipo_questao for 'peca')",
+        default=None,
+        example="contestacao"
     )
 
 
@@ -99,7 +110,11 @@ async def gerar_questao_background(tarefa_id: str, payload: PayloadEntrada):
         
         # Converter payload para FlowInput
         task_logger.info("🔄 Convertendo payload para FlowInput...")
-        flow_input = FlowInput(disciplina=payload.disciplina)
+        flow_input = FlowInput(
+            disciplina=payload.disciplina,
+            tipo_questao=payload.tipo_questao,
+            tipo_peca=payload.tipo_peca
+        )
         
         tarefas_em_andamento[tarefa_id].update({
             "status": "processando",

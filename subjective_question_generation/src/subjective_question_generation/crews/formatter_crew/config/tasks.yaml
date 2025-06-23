@@ -4,276 +4,244 @@
 
 organizar_dados_questao:
   description: |
-    Com base nos dados disponíveis da Question Crew e Answer Crew, organize e consolide 
-    todas as informações da questão jurídica de forma estruturada e coerente.
-
-    **DADOS DISPONÍVEIS:**
-    - Output completo da Question Crew (disciplina: {disciplina})
-    - Output completo da Answer Crew
-    - Metadados de execução do fluxo
-
-    **ORGANIZAÇÃO REQUERIDA:**
-
-    1. **Validação de Integridade:**
-       - Verifique consistência entre dados das crews
-       - Identifique lacunas ou inconsistências
-       - Valide completude das informações essenciais
-
-    2. **Consolidação de Dados:**
-       - Extraia e organize dados básicos da questão
-       - Estruture perguntas e respostas de forma correlacionada
-       - Organize referências legais e fontes consultadas
-       - Consolide tópicos de avaliação
-
-    3. **Preparação para Formatação:**
-       - Organize dados em estrutura lógica
-       - Prepare campos para preenchimento dos quesitos
-       - Valide tipos de dados e formatos
-       - Calcule métricas preliminares de qualidade
-
-    **ESTRUTURA DO OUTPUT:**
-    Organize as informações em seções claras que facilitem o trabalho
-    dos próximos agentes (gerador de quesitos e formatador final).
-
+    Organize e estruture todos os dados recebidos da Question Crew e Answer Crew
+    em uma estrutura coerente para formatação final.
+    
+    **TAREFAS ESPECÍFICAS:**
+    
+    1. **CONSOLIDAÇÃO DE DADOS:**
+       - Reunir informações da Question Crew (texto de apoio e perguntas)
+       - Integrar dados da Answer Crew (padrões de resposta e sugestões)
+       - Verificar consistência entre diferentes fontes
+       - Identificar possíveis lacunas ou inconsistências
+    
+    2. **ORGANIZAÇÃO HIERÁRQUICA:**
+       - Estruturar dados de forma lógica e sequencial
+       - Organizar por ordem de importância e relevância
+       - Criar relações claras entre elementos
+       - Preparar dados para formatação específica por tipo
+    
+    3. **VALIDAÇÃO DE INTEGRIDADE:**
+       - Verificar completude das informações
+       - Validar qualidade dos conteúdos recebidos
+       - Confirmar adequação aos padrões de concurso
+       - Preparar metadados necessários
+    
+    **CONSIDERAÇÕES POR TIPO DE QUESTÃO:**
+    - PARECER: Organizar dados para estrutura de relatório/fundamentação/conclusão
+    - PEÇA: Organizar dados focando na estratégia de defesa processual
+    - PADRÃO: Organizar dados priorizando conhecimento técnico e clareza didática
+  
   expected_output: |
-    Um relatório estruturado de organização contendo:
+    Estrutura JSON organizada contendo:
+    - Dados consolidados e validados de todas as crews anteriores
+    - Informações organizadas hierarquicamente por relevância
+    - Metadados de qualidade e consistência
+    - Preparação específica para o tipo de questão identificado
+    - Identificação de elementos essenciais para quesitos
 
-    **DADOS BÁSICOS CONSOLIDADOS**
-    - Identificação da questão (ID, disciplina, matéria)
-    - Texto de apoio e classificação
-    - Lista de perguntas estruturadas
-    - Tópicos de avaliação organizados
-
-    **CONTEÚDO INTEGRADO**
-    - Perguntas correlacionadas com padrões de resposta
-    - Padrão de resposta geral consolidado
-    - Referências legais catalogadas
-    - Fontes consultadas organizadas
-
-    **VALIDAÇÃO E QUALIDADE**
-    - Status de integridade dos dados
-    - Identificação de inconsistências (se houver)
-    - Métricas preliminares de qualidade
-    - Recomendações para etapas finais
-
-    **ESTRUTURA PREPARADA**
-    - Campos organizados para geração de quesitos
-    - Metadados de geração estruturados
-    - Informações prontas para formatação final
-
-gerar_quesitos_avaliacao:
+gerar_quesitos_parecer:
   description: |
-    Com base nos dados organizados da questão, gere os quesitos de avaliação 
-    estruturados seguindo os padrões estabelecidos para concursos jurídicos.
-
-    **TIPOS DE QUESITOS A GERAR:**
-
-    1. **QUESITOS FIXOS (aplicáveis a todas as questões):**
-       
-       a) **Argumentação:** Capacidade de construir argumentos jurídicos sólidos
-          - Conceito 0: Ausência total de argumentação
-          - Conceito 1: Argumentação precária ou inconsistente
-          - Conceito 2: Argumentação satisfatória e coerente
-          - Conceito 3: Argumentação excelente e persuasiva
-          - Conceito 4: Argumentação excepcional (se aplicável)
-
-       b) **Raciocínio:** Articulação lógica do pensamento jurídico
-          - Conceito 0: Ausência de articulação lógica
-          - Conceito 1: Articulação precária do raciocínio
-          - Conceito 2: Articulação satisfatória e clara
-          - Conceito 3: Articulação excelente e sistemática
-
-       c) **Comunicação:** Clareza e precisão na exposição oral
-          - Conceito 0: Comunicação inadequada ou ininteligível
-          - Conceito 1: Comunicação precária, com dificuldades de compreensão
-          - Conceito 2: Comunicação satisfatória e clara
-          - Conceito 3: Comunicação excelente e eloquente
-
-       d) **Vernáculo:** Correção no uso da língua portuguesa
-          - Conceito 0: Erros grosseiros que comprometem a compreensão
-          - Conceito 1: Deslizes esporádicos sem grandes prejuízos
-          - Conceito 2: Bom domínio da língua portuguesa
-
-       e) **Linguagem Jurídica:** Precisão na terminologia técnica
-          - Conceito 0: Não utiliza terminologia jurídica adequada
-          - Conceito 1: Utiliza terminologia com imprecisões
-          - Conceito 2: Utiliza terminologia com precisão adequada
-
-    2. **QUESITOS ESPECÍFICOS (um para cada pergunta):**
-       - Critérios adaptados ao conteúdo específico de cada pergunta
-       - Conceitos graduais alinhados com os tópicos de avaliação
-       - Foco na capacidade de abordar aspectos essenciais do tema
-       - Os quesitos específicos SEMPRE DEVEM CONTER 5 CONCEITOS
-
-    **CRITÉRIOS DE QUALIDADE:**
-    - Clareza e objetividade na descrição dos conceitos
-    - Graduação adequada entre níveis de conceito
-    - Alinhamento com competências jurídicas específicas
-    - Aplicabilidade prática para avaliadores
-
+    Gere os 6 QUESITOS FORMAIS obrigatórios específicos para questões tipo PARECER.
+    
+    **QUESITOS FORMAIS OBRIGATÓRIOS (conceitos 0-4):**
+    
+    1. **ARGUMENTAÇÃO**: Capacidade de construir argumentos jurídicos sólidos
+       - Conceito 0: Argumentação inexistente ou totalmente inadequada
+       - Conceito 1: Argumentos básicos mas com graves falhas lógicas
+       - Conceito 2: Argumentação razoável com algumas inconsistências
+       - Conceito 3: Argumentação sólida com fundamentação adequada
+       - Conceito 4: Argumentação exemplar, lógica e persuasiva
+    
+    2. **RACIOCÍNIO**: Articulação lógica do pensamento jurídico
+       - Conceito 0: Ausência de raciocínio lógico identificável
+       - Conceito 1: Raciocínio básico com falhas significativas
+       - Conceito 2: Raciocínio adequado com algumas lacunas
+       - Conceito 3: Raciocínio bem estruturado e coerente
+       - Conceito 4: Raciocínio exemplar, sistemático e preciso
+    
+    3. **COMUNICAÇÃO**: Clareza e precisão na exposição
+       - Conceito 0: Comunicação incompreensível ou inexistente
+       - Conceito 1: Comunicação básica com dificuldades de compreensão
+       - Conceito 2: Comunicação adequada mas com algumas falhas
+       - Conceito 3: Comunicação clara e bem estruturada
+       - Conceito 4: Comunicação exemplar, fluida e persuasiva
+    
+    4. **VERNÁCULO**: Correção no uso da língua portuguesa
+       - Conceito 0: Erros graves que comprometem a compreensão
+       - Conceito 1: Múltiplos erros gramaticais e ortográficos
+       - Conceito 2: Alguns erros que não prejudicam significativamente
+       - Conceito 3: Uso correto com eventuais deslizes menores
+       - Conceito 4: Domínio exemplar da língua portuguesa
+    
+    5. **LINGUAGEM JURÍDICA**: Precisão na terminologia técnica
+       - Conceito 0: Uso inadequado ou ausente de terminologia jurídica
+       - Conceito 1: Terminologia básica com imprecisões significativas
+       - Conceito 2: Uso adequado com algumas imprecisões
+       - Conceito 3: Terminologia precisa e adequada ao contexto
+       - Conceito 4: Domínio exemplar da linguagem jurídica técnica
+    
+    6. **COBERTURA DE CONTEÚDO**: Abrangência dos pontos essenciais
+       - Conceito 0: Não aborda os pontos essenciais do parecer
+       - Conceito 1: Cobertura mínima dos pontos principais
+       - Conceito 2: Cobertura adequada mas com algumas omissões
+       - Conceito 3: Cobertura abrangente dos pontos essenciais
+       - Conceito 4: Cobertura exemplar e sistemática de todos os aspectos
+  
   expected_output: |
-    Estrutura completa de quesitos contendo:
+    Estrutura JSON com os 6 quesitos formais específicos para PARECER:
+    - Cada quesito com 5 conceitos (0-4) detalhadamente descritos
+    - Foco na capacidade de análise jurídica e redação formal
+    - Critérios apropriados para consultas a órgãos públicos
+    - Especificidade para formato de parecer jurídico
 
-    **QUESITOS FIXOS ESTRUTURADOS**
-    - Argumentação: conceitos 0-3 detalhados
-    - Raciocínio: conceitos 0-3 detalhados  
-    - Comunicação: conceitos 0-3 detalhados
-    - Vernáculo: conceitos 0-2 detalhados
-    - Linguagem Jurídica: conceitos 0-2 detalhados
+gerar_quesitos_peca:
+  description: |
+    Gere quesitos específicos para questões tipo PEÇA PROCESSUAL focados em 
+    estratégia de defesa e competência processual.
+    
+    **QUESITOS ESPECÍFICOS PARA PEÇA (conceitos 0-4):**
+    
+    1. **ESTRATÉGIA PROCESSUAL**: Adequação da estratégia de defesa ao caso
+       - Conceito 0: Estratégia inadequada ou inexistente
+       - Conceito 1: Estratégia básica com falhas significativas
+       - Conceito 2: Estratégia adequada mas com algumas lacunas
+       - Conceito 3: Estratégia bem fundamentada e coerente
+       - Conceito 4: Estratégia exemplar e altamente eficaz
+    
+    2. **ARGUMENTAÇÃO JURÍDICA**: Solidez dos fundamentos legais
+       - Conceito 0: Fundamentos inadequados ou ausentes
+       - Conceito 1: Fundamentos básicos com imprecisões
+       - Conceito 2: Fundamentos adequados mas limitados
+       - Conceito 3: Fundamentos sólidos e bem articulados
+       - Conceito 4: Fundamentos exemplares e abrangentes
+    
+    3. **TÉCNICA DE PETICIONAMENTO**: Domínio da técnica processual
+       - Conceito 0: Técnica inadequada ou ausente
+       - Conceito 1: Técnica básica com falhas processuais
+       - Conceito 2: Técnica adequada mas com algumas limitações
+       - Conceito 3: Técnica competente e bem estruturada
+       - Conceito 4: Técnica exemplar e altamente profissional
+    
+    4. **COBERTURA DEFENSIVA**: Abrangência dos pontos de defesa
+       - Conceito 0: Não aborda pontos essenciais da defesa
+       - Conceito 1: Cobertura mínima dos pontos defensivos
+       - Conceito 2: Cobertura adequada mas com omissões
+       - Conceito 3: Cobertura abrangente dos pontos principais
+       - Conceito 4: Cobertura exemplar e sistemática
+    
+    5. **FUNDAMENTAÇÃO LEGAL**: Adequação das bases normativas
+       - Conceito 0: Bases legais inadequadas ou ausentes
+       - Conceito 1: Fundamentação básica com imprecisões
+       - Conceito 2: Fundamentação adequada mas limitada
+       - Conceito 3: Fundamentação sólida e bem referenciada
+       - Conceito 4: Fundamentação exemplar e abrangente
+    
+    Além dos quesitos fixos padrão (Argumentação, Raciocínio, Comunicação, 
+    Vernáculo, Linguagem Jurídica).
+  
+  expected_output: |
+    Estrutura JSON com quesitos específicos para PEÇA PROCESSUAL:
+    - 5 quesitos específicos + quesitos fixos padrão
+    - Cada conceito (0-4) focado na defesa processual
+    - Critérios de cobertura baseados na estratégia de defesa
+    - Especificidade para técnica de peticionamento
 
-    **QUESITOS ESPECÍFICOS POR PERGUNTA**
-    - Quesito variável para cada pergunta identificada
-    - Critérios graduais (conceitos 0-3) específicos do conteúdo
-    - Alinhamento com tópicos de avaliação da questão
-
-    **VALIDAÇÃO DOS QUESITOS**
-    - Verificação de completude e consistência
-    - Adequação ao nível do concurso
-    - Aplicabilidade prática para correção
+gerar_quesitos_padrao:
+  description: |
+    Gere quesitos específicos para questões tipo PADRÃO focados em 
+    conhecimento técnico e capacidade didática.
+    
+    **QUESITOS ESPECÍFICOS PARA QUESTÃO PADRÃO (conceitos 0-4):**
+    
+    1. **CONHECIMENTO TÉCNICO**: Domínio dos conceitos jurídicos
+       - Conceito 0: Conhecimento inadequado ou ausente
+       - Conceito 1: Conhecimento básico com imprecisões significativas
+       - Conceito 2: Conhecimento adequado mas com algumas lacunas
+       - Conceito 3: Conhecimento sólido e bem fundamentado
+       - Conceito 4: Conhecimento exemplar e abrangente
+    
+    2. **APLICAÇÃO PRÁTICA**: Capacidade de aplicar teoria na prática
+       - Conceito 0: Não consegue aplicar conceitos na prática
+       - Conceito 1: Aplicação básica com falhas significativas
+       - Conceito 2: Aplicação adequada mas com limitações
+       - Conceito 3: Aplicação competente e bem articulada
+       - Conceito 4: Aplicação exemplar e altamente eficaz
+    
+    3. **CLAREZA DIDÁTICA**: Habilidade de explicar conceitos
+       - Conceito 0: Explicação incompreensível ou ausente
+       - Conceito 1: Explicação básica com dificuldades de compreensão
+       - Conceito 2: Explicação adequada mas com algumas falhas
+       - Conceito 3: Explicação clara e bem estruturada
+       - Conceito 4: Explicação exemplar e altamente didática
+    
+    4. **COBERTURA TEMÁTICA**: Abrangência dos tópicos essenciais
+       - Conceito 0: Não aborda tópicos essenciais da disciplina
+       - Conceito 1: Cobertura mínima dos tópicos principais
+       - Conceito 2: Cobertura adequada mas com algumas omissões
+       - Conceito 3: Cobertura abrangente dos tópicos essenciais
+       - Conceito 4: Cobertura exemplar e sistemática
+    
+    5. **ATUALIZAÇÃO JURÍDICA**: Conhecimento de mudanças recentes
+       - Conceito 0: Desconhecimento de desenvolvimentos recentes
+       - Conceito 1: Conhecimento básico das mudanças
+       - Conceito 2: Conhecimento adequado mas limitado
+       - Conceito 3: Conhecimento atualizado e bem fundamentado
+       - Conceito 4: Conhecimento exemplar das inovações jurídicas
+    
+    Além dos quesitos fixos padrão (Argumentação, Raciocínio, Comunicação, 
+    Vernáculo, Linguagem Jurídica).
+  
+  expected_output: |
+    Estrutura JSON com quesitos específicos para QUESTÃO PADRÃO:
+    - 5 quesitos específicos + quesitos fixos padrão
+    - Cada conceito (0-4) focado no conhecimento técnico
+    - Critérios de cobertura baseados nos tópicos da disciplina
+    - Especificidade para avaliação educacional
 
 finalizar_questao_estruturada:
   description: |
-    Produza a questão jurídica final completa e estruturada seguindo rigorosamente 
-    o modelo QuestaoJuridica, integrando todos os elementos organizados e quesitos gerados.
-
-    **DADOS DISPONÍVEIS:**
-    - Question Data: {question_data}
-    - Answer Data: {answer_data}
-    - Disciplina: {disciplina}
-    - ID Matéria: {id_materia}
-
-    **INTEGRAÇÃO FINAL:**
-
-    1. **Consolidação de Dados:**
-       - Integre dados organizados da primeira tarefa
-       - Incorpore quesitos gerados na segunda tarefa
-       - Aplique metadados de qualidade e geração
-       - Valide estrutura final completa
-
-    2. **Modelo QuestaoJuridica - CAMPOS OBRIGATÓRIOS:**
-       - id_questao: ID único gerado para a questão
-       - id_materia: Código da matéria jurídica
-       - disciplina: Nome da disciplina jurídica
-       - texto_apoio: Texto contextual da questão
-       - tipo_texto_apoio: Classificação do texto
-       - perguntas: Lista de perguntas da questão
-       - perguntas_com_respostas: Perguntas + padrões estruturados
-       - padrao_resposta_geral: Síntese integradora das respostas
-       - topicos_avaliacao: Tópicos e subtópicos estruturados
-       - referencias_legais: Dispositivos legais citados
-       - fontes_consultadas: Bibliografia utilizada
-       - quesitos_fixos: Quesitos padrão estruturados
-       - quesitos_especificos: Quesitos por pergunta
-       - nivel_complexidade: Classificação da dificuldade
-       - score_qualidade: Métrica de qualidade (0.0-1.0)
-       - cobertura_topicos: Percentual de cobertura (0.0-1.0)
-       - validacao_estrutural: Boolean de validação
-       - pontos_melhoria: Lista de melhorias identificadas
-       - data_geracao: Timestamp de geração
-       - versao_sistema: Versão do sistema
-       - tempo_geracao: Tempo de geração (opcional)
-       - tokens_utilizados: Tokens utilizados (opcional)
-
-    3. **Validação Final:**
-       - Verificação de todos os campos obrigatórios
-       - Validação da estrutura aninhada dos quesitos
-       - Confirmação da integridade dos dados
-       - Aplicação de métricas de qualidade finais
-
-    **INSTRUÇÕES CRÍTICAS:**
-    1. Extraia todos os dados da question_data e answer_data fornecidos
-    2. Use SEMPRE "padrao_resposta" nos campos perguntas_com_respostas
-    3. Gere quesitos_fixos completos com todos os 5 tipos
-    4. Calcule métricas realistas de qualidade
-    5. Retorne APENAS o JSON válido do modelo QuestaoJuridica
-
-    **IMPORTANTE:** Seu output deve ser exclusivamente o objeto JSON válido 
-    seguindo o modelo QuestaoJuridica. Não inclua texto adicional.
-
+    Realize a formatação final da questão jurídica no modelo QuestaoJuridica,
+    integrando todos os elementos anteriores de forma estruturada e completa.
+    
+    **TAREFAS ESPECÍFICAS:**
+    
+    1. **INTEGRAÇÃO DE COMPONENTES:**
+       - Texto de apoio da Question Crew
+       - Perguntas estruturadas por tipo
+       - Padrões de resposta da Answer Crew
+       - Quesitos específicos por tipo de questão
+       - Metadados de qualidade e geração
+    
+    2. **FORMATAÇÃO ESTRUTURADA:**
+       - Seguir rigorosamente o modelo QuestaoJuridica
+       - Garantir que todos os campos obrigatórios estejam preenchidos
+       - Estruturar dados aninhados corretamente
+       - Aplicar formatação apropriada ao tipo de questão
+    
+    3. **VALIDAÇÃO FINAL:**
+       - Verificar completude e consistência
+       - Validar estrutura de dados
+       - Confirmar qualidade dos conteúdos
+       - Gerar métricas de qualidade final
+    
+    4. **ESPECIFICIDADES POR TIPO:**
+       - PARECER: Estrutura de relatório + 6 quesitos formais
+       - PEÇA: Estrutura processual + quesitos de defesa
+       - PADRÃO: Estrutura didática + quesitos de conhecimento
+    
+    **CRITÉRIOS DE QUALIDADE:**
+    - Completude estrutural
+    - Consistência de conteúdo
+    - Adequação ao tipo de questão
+    - Qualidade pedagógica
+    - Precisão técnica
+  
   expected_output: |
-    Um objeto JSON válido seguindo exatamente o modelo QuestaoJuridica.
-    
-    IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-    
-    Estrutura obrigatória completa:
-    {
-      "id_questao": "string - ID único gerado (ex: quest_12345)",
-      "id_materia": "string - código da matéria (ex: {id_materia})",
-      "disciplina": "string - nome da disciplina (ex: {disciplina})",
-      "texto_apoio": "string - texto contextual completo extraído da question_data",
-      "tipo_texto_apoio": "string - classificação do texto da question_data",
-      "perguntas": ["lista de strings com perguntas da question_data"],
-      "perguntas_com_respostas": [
-        {
-          "pergunta": "string extraído da answer_data",
-          "padrao_resposta": "string completo extraído da answer_data"
-        }
-      ],
-      "padrao_resposta_geral": "string - síntese integradora da answer_data",
-      "topicos_avaliacao": [
-        {
-          "topico_principal": "string baseado no conteúdo",
-          "subtopicos": ["lista baseada no conteúdo"],
-          "relevancia": "alta/média/baixa"
-        }
-      ],
-      "referencias_legais": [
-        {
-          "tipo": "lei/constituição/decreto/súmula",
-          "numero": "número do dispositivo", 
-          "artigo": "artigo específico se aplicável",
-          "descricao": "descrição ou ementa"
-        }
-      ],
-      "fontes_consultadas": ["lista de fontes da answer_data"],
-      "quesitos_fixos": {
-        "argumentacao": {
-          "conceito_0": "Ausência total de argumentação jurídica",
-          "conceito_1": "Argumentação precária ou inconsistente",
-          "conceito_2": "Argumentação satisfatória e coerente",
-          "conceito_3": "Argumentação excelente e persuasiva"
-        },
-        "raciocinio": {
-          "conceito_0": "Ausência de articulação lógica",
-          "conceito_1": "Articulação precária do raciocínio",
-          "conceito_2": "Articulação satisfatória e clara", 
-          "conceito_3": "Articulação excelente e sistemática"
-        },
-        "comunicacao": {
-          "conceito_0": "Comunicação inadequada ou ininteligível",
-          "conceito_1": "Comunicação precária, com dificuldades",
-          "conceito_2": "Comunicação satisfatória e clara",
-          "conceito_3": "Comunicação excelente e eloquente"
-        },
-        "vernaculo": {
-          "conceito_0": "Erros grosseiros que comprometem a compreensão",
-          "conceito_1": "Deslizes esporádicos sem grandes prejuízos",
-          "conceito_2": "Bom domínio da língua portuguesa"
-        },
-        "linguagem_juridica": {
-          "conceito_0": "Não utiliza terminologia jurídica adequada",
-          "conceito_1": "Utiliza terminologia com imprecisões",
-          "conceito_2": "Utiliza terminologia com precisão adequada"
-        }
-      },
-      "quesitos_especificos": [
-        {
-          "quesito_variavel": "critério específico baseado no conteúdo",
-          "criterios": {
-            "conceito_0": "descrição do conceito 0",
-            "conceito_1": "descrição do conceito 1", 
-            "conceito_2": "descrição do conceito 2",
-            "conceito_3": "descrição do conceito 3"
-          }
-        }
-      ],
-      "nivel_complexidade": "básico/intermediário/avançado",
-      "score_qualidade": 0.0-1.0,
-      "cobertura_topicos": 0.0-1.0,
-      "validacao_estrutural": true/false,
-      "pontos_melhoria": ["lista de strings com melhorias identificadas"],
-      "data_geracao": "2025-06-03T00:00:00.000Z",
-      "versao_sistema": "1.0.0",
-      "tempo_geracao": null,
-      "tokens_utilizados": null
-    }
+    Questão jurídica completa no formato QuestaoJuridica contendo:
+    - Texto de apoio estruturado
+    - Perguntas com respostas padrão e sugestões
+    - Quesitos apropriados ao tipo de questão
+    - Metadados completos de geração
+    - Métricas de qualidade validadas
+    - Estrutura final pronta para uso em concursos

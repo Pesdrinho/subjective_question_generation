@@ -4,41 +4,42 @@
 
 gerar_texto_apoio:
   description: |
-    Com base na disciplina de '{disciplina}', você deve gerar um texto de apoio envolvente e contextualizado 
-    para uma questão de concurso oral jurídico.
+    Com base na disciplina de '{disciplina}', tipo de questão '{tipo_questao}' e tipo de peça '{tipo_peca}' (se aplicável), 
+    você deve gerar o conteúdo base apropriado para uma questão de concurso oral jurídico.
 
-    **INSTRUÇÕES ESPECÍFICAS:**
+    **INSTRUÇÕES ESPECÍFICAS POR TIPO DE QUESTÃO:**
     
-    1. **Tipo de Texto:** Escolha um dos seguintes tipos:
-       - Situação hipotética (caso prático fictício)
-       - Caso concreto (baseado em situação real)
-       - Evento contextualizador (fato histórico ou atual relevante)
+    **SE TIPO_QUESTAO = 'PARECER':**
+    - Gere um parecer jurídico completo (narrativa de situação com dúvida jurídica)
+    - Estrutura: Relatório + Fundamentação + Conclusão
+    - Máximo de 120 linhas
+    - Deve conter múltiplos questionamentos jurídicos complexos
+    - Simule um órgão público/empresa consultando sobre questões jurídicas específicas da disciplina
     
-    2. **Características do Texto:**
-       - Entre 200-400 palavras
-       - Linguagem técnica apropriada ao nível do concurso
-       - Contexto que permita explorar múltiplos aspectos da disciplina
-       - Situação que demande análise jurídica aprofundada
+    **SE TIPO_QUESTAO = 'PECA':**
+    - Gere uma situação fática que resultará em um processo judicial
+    - O tipo específico de peça é: {tipo_peca}
+    - Apresente o contexto processual onde o candidato atuará como procurador
+    - Inclua todos os elementos factuais necessários para a defesa
+    - Foque nos aspectos que permitam argumentação jurídica robusta
     
-    3. **Utilize suas ferramentas de pesquisa** para garantir:
-       - Atualidade da legislação mencionada
-       - Precisão de referências jurisprudenciais
-       - Relevância dos temas abordados
+    **SE TIPO_QUESTAO = 'PADRAO':**
+    - Gere um texto de apoio contextualizado (situação hipotética, caso concreto ou evento)
+    - Entre 200-400 palavras
+    - Situação que permita múltiplas perguntas diretas sobre a disciplina
     
-    4. **Foco na Disciplina:** O texto deve estar diretamente relacionado aos principais 
-       tópicos e institutos de {disciplina}.
-
-    **IMPORTANTE:** Este texto será usado como base para formular perguntas específicas, 
-    então certifique-se de que contenha elementos suficientes para explorar diferentes 
-    aspectos da matéria.
+    **CARACTERÍSTICAS GERAIS:**
+    - Linguagem técnica apropriada ao nível do concurso
+    - Utilize suas ferramentas de pesquisa para garantir atualidade
+    - Precisão de referências jurisprudenciais e legislativas
+    - Relevância dos temas abordados para {disciplina}
 
   expected_output: |
-    Um texto de apoio estruturado no seguinte formato:
+    **CONTEÚDO BASE GERADO**
+    [Texto do parecer/situação fática/texto de apoio aqui - No máximo 120 linhas]
 
-    **TEXTO DE APOIO**
-    [Texto narrativo contextualizado aqui - entre 200-400 palavras]
-
-    **TIPO:** [Situação hipotética/Caso concreto/Evento contextualizador]
+    **TIPO DE QUESTÃO:** {tipo_questao}
+    **TIPO DE PEÇA:** {tipo_peca} (se aplicável)
 
     **ELEMENTOS JURÍDICOS PRESENTES:**
     - [Instituto jurídico 1]
@@ -47,76 +48,59 @@ gerar_texto_apoio:
 
 gerar_perguntas_estruturadas:
   description: |
-    Com base no texto de apoio fornecido pelo contexto da tarefa anterior, você deve elaborar 
-    uma estrutura completa de questão seguindo rigorosamente o modelo QuestionCrewOutput.
+    Com base no conteúdo base fornecido pela tarefa anterior e o tipo de questão '{tipo_questao}', 
+    você deve elaborar a estrutura completa seguindo rigorosamente o modelo QuestionCrewOutput.
 
-    **INSTRUÇÕES DETALHADAS:**
+    **INSTRUÇÕES POR TIPO DE QUESTÃO:**
 
-    1. **Análise do Contexto:**
-       - Analise cuidadosamente o texto de apoio gerado
-       - Identifique os principais institutos jurídicos presentes
-       - Determine os tópicos e subtópicos que podem ser explorados
+    **SE TIPO_QUESTAO = 'PARECER':**
+    - Elabore exatamente 3 perguntas sobre o parecer gerado
+    - As perguntas devem abordar os questionamentos apresentados no parecer
+    - Foque em: interpretação jurídica, aplicação de normas, e conclusões fundamentadas
+    - Campo "perguntas": lista com as 3 perguntas sobre o parecer
+    
+    **SE TIPO_QUESTAO = 'PECA':**
+    - Elabore 1 comando de interpretação/defesa da peça processual
+    - O comando deve orientar a atuação como procurador na defesa do caso
+    - Exemplo: "Elabore a defesa mais completa possível para o caso apresentado"
+    - Campo "perguntas": lista com 1 comando de defesa/interpretação
+    
+    **SE TIPO_QUESTAO = 'PADRAO':**
+    - Elabore 3 perguntas diretas sobre conhecimentos específicos da disciplina
+    - Graduação de dificuldade (básico → intermediário → avançado)
+    - Perguntas que explorem diferentes aspectos do texto de apoio
+    - Campo "perguntas": lista com as 3 perguntas graduadas
 
-    2. **Elaboração das Perguntas (3 perguntas):**
-       - Perguntas claras, específicas e tecnicamente precisas
-       - Graduação de dificuldade (do mais básico ao mais complexo)
-       - Explorem diferentes aspectos do texto de apoio
-       - Permitam respostas elaboradas e argumentativas
+    **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
+    ```json
+    {
+      "id_materia": "string - código identificador da matéria",
+      "disciplina": "{disciplina}",
+      "texto_apoio": "string - conteúdo completo da tarefa anterior",
+      "tipo_texto_apoio": "string - 'Parecer', 'Peça Processual' ou tipo original",
+      "perguntas": ["lista conforme o tipo de questão"],
+      "topicos_avaliacao": [
+        {
+          "topico_principal": "string",
+          "subtopicos": ["lista de strings"],
+          "relevancia": "alta/média/baixa"
+        }
+      ]
+    }
+    ```
 
-    3. **Tópicos de Avaliação:**
-       - Estruture os tópicos de forma hierárquica
-       - Cada tópico principal deve ter subtópicos específicos
-       - Indique o nível de relevância (alta/média/baixa)
-
-    4. **Modelo de Saída OBRIGATÓRIO:**
-       Seu output DEVE seguir exatamente a estrutura QuestionCrewOutput:
-       ```json
-       {
-         "id_materia": "string - código identificador da matéria",
-         "disciplina": "string - disciplina jurídica exata",
-         "texto_apoio": "string - texto completo da tarefa anterior",
-         "tipo_texto_apoio": "string - tipo do texto",
-         "perguntas": ["lista de strings com as perguntas"],
-         "topicos_avaliacao": [
-           {
-             "topico_principal": "string",
-             "subtopicos": ["lista de strings"],
-             "relevancia": "alta/média/baixa"
-           }
-         ]
-       }
-       ```
-
-    **CRITÉRIOS DE QUALIDADE:**
-    - Coerência entre texto de apoio e perguntas
-    - Exploração adequada da disciplina jurídica
-    - Clareza e precisão técnica das perguntas
-    - Estruturação lógica dos tópicos de avaliação
+    **TÓPICOS DE AVALIAÇÃO:**
+    - Para PARECER: Foque em capacidade de análise, fundamentação e conclusão
+    - Para PEÇA: Foque em estratégia processual, argumentação e técnica jurídica
+    - Para PADRÃO: Foque nos conhecimentos técnicos específicos da disciplina
 
   expected_output: |
     Um objeto JSON válido seguindo exatamente o modelo QuestionCrewOutput.
     
     IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
     
-    Exemplo de estrutura (adapte o conteúdo à disciplina específica):
-    {
-      "id_materia": "{id_materia}",
-      "disciplina": "{disciplina}",
-      "texto_apoio": "Texto completo gerado na tarefa anterior...",
-      "tipo_texto_apoio": "Situação hipotética",
-      "perguntas": [
-        "Pergunta 1 explorando conceito fundamental...",
-        "Pergunta 2 sobre aplicação prática...",
-        "Pergunta 3 sobre aspectos controvertidos..."
-      ],
-      "topicos_avaliacao": [
-        {
-          "topico_principal": "Conceitos Fundamentais",
-          "subtopicos": ["Definições", "Elementos", "Características"],
-          "relevancia": "alta"
-        }
-      ]
-    }
+    O JSON deve refletir o tipo de questão solicitado e conter o número correto de perguntas/comandos
+    conforme especificado para cada tipo.
 
 # revisar_questao:
 #   description: >

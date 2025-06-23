@@ -59,11 +59,17 @@ class QuestaoFlow(Flow):
             disciplina_validada = self._validar_disciplina(disciplina)
             id_materia_validado = MATERIAS.get(disciplina_validada, id_materia)
             
+            # Obter tipo_questao e tipo_peca do estado
+            tipo_questao = self._get_state_value("tipo_questao", "padrao")
+            tipo_peca = self._get_state_value("tipo_peca", None)
+            
             # Atualizar estado de forma compatível
             if hasattr(self.state, 'get'):
                 # Estado como dicionário
                 self.state["disciplina"] = disciplina_validada
                 self.state["id_materia"] = id_materia_validado
+                self.state["tipo_questao"] = tipo_questao
+                self.state["tipo_peca"] = tipo_peca
                 self.state["question_output"] = None
                 self.state["answer_output"] = None
                 self.state["formatter_output"] = None
@@ -71,6 +77,8 @@ class QuestaoFlow(Flow):
                 # Estado como objeto
                 setattr(self.state, "disciplina", disciplina_validada)
                 setattr(self.state, "id_materia", id_materia_validado)
+                setattr(self.state, "tipo_questao", tipo_questao)
+                setattr(self.state, "tipo_peca", tipo_peca)
                 setattr(self.state, "question_output", None)
                 setattr(self.state, "answer_output", None)
                 setattr(self.state, "formatter_output", None)
@@ -95,6 +103,8 @@ class QuestaoFlow(Flow):
         # Obter valores do estado
         disciplina_state = self._get_state_value("disciplina", disciplina)
         id_materia_state = self._get_state_value("id_materia", "")
+        tipo_questao_state = self._get_state_value("tipo_questao", "padrao")
+        tipo_peca_state = self._get_state_value("tipo_peca", None)
         
         try:
             # Instanciar e executar Question Crew
@@ -102,7 +112,9 @@ class QuestaoFlow(Flow):
             
             crew_inputs = {
                 "disciplina": disciplina_state,
-                "id_materia": id_materia_state
+                "id_materia": id_materia_state,
+                "tipo_questao": tipo_questao_state,
+                "tipo_peca": tipo_peca_state
             }
             
             self.logger.info(f"Executando Question Crew com inputs: {crew_inputs}")
@@ -157,7 +169,9 @@ class QuestaoFlow(Flow):
             crew_inputs = {
                 "question_data": question_data,
                 "disciplina": self._get_state_value("disciplina", "Direito Civil"),
-                "id_materia": self._get_state_value("id_materia", "")
+                "id_materia": self._get_state_value("id_materia", ""),
+                "tipo_questao": self._get_state_value("tipo_questao", "padrao"),
+                "tipo_peca": self._get_state_value("tipo_peca", None)
             }
             
             self.logger.info("Executando Answer Crew")
@@ -213,8 +227,13 @@ class QuestaoFlow(Flow):
                 "question_data": question_data,
                 "answer_data": answer_data,
                 "disciplina": self._get_state_value("disciplina", "Direito Civil"),
-                "id_materia": self._get_state_value("id_materia", "")
+                "id_materia": self._get_state_value("id_materia", ""),
+                "tipo_questao": self._get_state_value("tipo_questao", "padrao"),
+                "tipo_peca": self._get_state_value("tipo_peca", None)
             }
+            
+            # Configurar crew_inputs para as funções de condição
+            formatter_crew.crew_inputs = crew_inputs
             
             self.logger.info("Executando Formatter Crew")
             result = formatter_crew.crew().kickoff(inputs=crew_inputs)

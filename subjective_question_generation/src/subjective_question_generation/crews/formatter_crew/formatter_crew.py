@@ -1,5 +1,7 @@
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
+from crewai.tasks.conditional_task import ConditionalTask
+from crewai.tasks.task_output import TaskOutput
 import os
 import json
 import yaml
@@ -15,8 +17,10 @@ class FormatterCrew:
     """
     Crew responsável pela formatação final e estruturação completa da questão jurídica.
     
-    Integra todos os outputs anteriores e produz a questão jurídica final
-    estruturada conforme o modelo QuestaoJuridica.
+    Utiliza Conditional Tasks para aplicar critérios de avaliação específicos por tipo:
+    - PARECER: 6 quesitos formais + critérios de cobertura específicos
+    - PECA: Critérios de defesa processual + estratégia jurídica
+    - PADRAO: Critérios didáticos + conhecimento técnico
     """
     
     # Configurações dos agentes e tarefas via YAML
@@ -53,6 +57,63 @@ class FormatterCrew:
             return {}
     
     # ===================================================================================================== #
+    #                                    FUNÇÕES DE CONDIÇÃO                                              #
+    # ===================================================================================================== #
+    
+    def _is_parecer(self, output: TaskOutput) -> bool:
+        """Verifica se o tipo de questão é PARECER."""
+        try:
+            # Verificar através dos inputs do crew
+            if hasattr(self, 'crew_inputs') and 'tipo_questao' in self.crew_inputs:
+                return self.crew_inputs['tipo_questao'].lower() == 'parecer'
+            
+            # Verificar através do contexto
+            if hasattr(output, 'raw') and isinstance(output.raw, dict):
+                if 'tipo_questao' in output.raw:
+                    return output.raw['tipo_questao'].lower() == 'parecer'
+                question_data = output.raw.get('question_data', {})
+                return question_data.get('tipo_questao', '').lower() == 'parecer'
+            
+            return False
+        except Exception:
+            return False
+    
+    def _is_peca(self, output: TaskOutput) -> bool:
+        """Verifica se o tipo de questão é PEÇA."""
+        try:
+            if hasattr(self, 'crew_inputs') and 'tipo_questao' in self.crew_inputs:
+                return self.crew_inputs['tipo_questao'].lower() == 'peca'
+            
+            if hasattr(output, 'raw') and isinstance(output.raw, dict):
+                if 'tipo_questao' in output.raw:
+                    return output.raw['tipo_questao'].lower() == 'peca'
+                question_data = output.raw.get('question_data', {})
+                return question_data.get('tipo_questao', '').lower() == 'peca'
+            
+            return False
+        except Exception:
+            return False
+    
+    def _is_padrao(self, output: TaskOutput) -> bool:
+        """Verifica se o tipo de questão é PADRÃO."""
+        try:
+            if hasattr(self, 'crew_inputs') and 'tipo_questao' in self.crew_inputs:
+                tipo = self.crew_inputs['tipo_questao'].lower()
+                return tipo == 'padrao' or tipo == ''
+            
+            if hasattr(output, 'raw') and isinstance(output.raw, dict):
+                if 'tipo_questao' in output.raw:
+                    tipo = output.raw['tipo_questao'].lower()
+                    return tipo == 'padrao' or tipo == ''
+                question_data = output.raw.get('question_data', {})
+                tipo = question_data.get('tipo_questao', '').lower()
+                return tipo == 'padrao' or tipo == ''
+            
+            return True  # Default para PADRAO
+        except Exception:
+            return True
+
+    # ===================================================================================================== #
     #                                         DEFINIÇÃO DOS AGENTES                                        #
     # ===================================================================================================== #
     
@@ -81,25 +142,66 @@ class FormatterCrew:
         )
     
     @agent
-    def gerador_quesitos(self) -> Agent:
-        """
-        Agente responsável por gerar quesitos e critérios de avaliação.
-        Especialista em critérios de avaliação para provas orais.
-        """
-        # Configuração do agente
-        if self.agents_config and 'gerador_quesitos' in self.agents_config:
-            config_source = self.agents_config['gerador_quesitos']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'role': 'Gerador de Quesitos',
-                'goal': 'Gerar quesitos e critérios de avaliação para provas orais.',
-                'backstory': 'Você é um especialista em critérios de avaliação jurídica.'
-            }
-        
+    def especialista_quesitos_parecer(self) -> Agent:
+        """Agente especializado em quesitos para PARECERES."""
         return Agent(
-            config=config_source,
+            role="Especialista em Quesitos para Pareceres",
+            goal="Gerar os 6 quesitos formais específicos para questões tipo PARECER.",
+            backstory="""Você é um especialista em avaliação de pareceres jurídicos com vasta experiência 
+            em bancas examinadoras. Domina os 6 quesitos formais obrigatórios para pareceres:
+            
+            1. **Argumentação**: Capacidade de construir argumentos jurídicos sólidos e coerentes
+            2. **Raciocínio**: Articulação lógica do pensamento jurídico
+            3. **Comunicação**: Clareza e precisão na exposição oral/escrita
+            4. **Vernáculo**: Correção no uso da língua portuguesa
+            5. **Linguagem Jurídica**: Precisão na terminologia técnica
+            6. **Cobertura de Conteúdo**: Abrangência dos pontos essenciais do parecer
+            
+            Seus critérios focam na capacidade de análise jurídica, fundamentação sólida 
+            e apresentação formal adequada para órgãos consultantes.""",
             llm=deepseek_chat,
+            verbose=True,
+            allow_delegation=False,
+        )
+    
+    @agent
+    def especialista_quesitos_peca(self) -> Agent:
+        """Agente especializado em quesitos para PEÇAS PROCESSUAIS."""
+        return Agent(
+            role="Especialista em Quesitos para Peças Processuais",
+            goal="Gerar quesitos específicos focados em estratégia e defesa processual.",
+            backstory="""Você é um especialista em avaliação de peças processuais com ampla experiência 
+            em defesa jurídica. Seus quesitos focam na:
+            
+            - **Estratégia Processual**: Adequação da estratégia de defesa ao caso
+            - **Argumentação Jurídica**: Solidez dos fundamentos processuais e materiais
+            - **Técnica de Peticionamento**: Domínio da técnica de elaboração de peças
+            - **Cobertura Defensiva**: Abrangência dos pontos essenciais para a defesa
+            - **Fundamentação Legal**: Adequação das bases legais à estratégia
+            
+            Seus critérios medem a eficácia da defesa e a competência processual do candidato.""",
+            llm=gemini_pro,
+            verbose=True,
+            allow_delegation=False,
+        )
+    
+    @agent
+    def especialista_quesitos_padrao(self) -> Agent:
+        """Agente especializado em quesitos para QUESTÕES PADRÃO."""
+        return Agent(
+            role="Especialista em Quesitos Didáticos",
+            goal="Gerar quesitos focados em conhecimento técnico e capacidade didática.",
+            backstory="""Você é um especialista em avaliação educacional jurídica com profundo 
+            conhecimento pedagógico. Seus quesitos focam na:
+            
+            - **Conhecimento Técnico**: Domínio dos conceitos e institutos jurídicos
+            - **Aplicação Prática**: Capacidade de aplicar teoria na prática
+            - **Clareza Didática**: Habilidade de explicar conceitos de forma clara
+            - **Cobertura Temática**: Abrangência dos tópicos essenciais da disciplina
+            - **Atualização Jurídica**: Conhecimento de mudanças recentes na área
+            
+            Seus critérios medem tanto o conhecimento quanto a capacidade de transmiti-lo.""",
+            llm=gemini_flash,
             verbose=True,
             allow_delegation=False,
         )
@@ -152,24 +254,126 @@ class FormatterCrew:
             agent=self.organizador_estrutural()
         )
     
-    @task
-    def gerar_quesitos_avaliacao(self) -> Task:
-        """
-        Tarefa de geração de quesitos e critérios de avaliação.
-        """
-        # Configuração da tarefa
-        if self.tasks_config and 'gerar_quesitos_avaliacao' in self.tasks_config:
-            config_source = self.tasks_config['gerar_quesitos_avaliacao']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'description': 'Gerar quesitos e critérios de avaliação.',
-                'expected_output': 'Quesitos e critérios estruturados para avaliação.'
-            }
-        
-        return Task(
-            config=config_source,
-            agent=self.gerador_quesitos(),
+    def gerar_quesitos_parecer(self) -> ConditionalTask:
+        """Task condicional para geração de quesitos específicos para PARECER."""
+        return ConditionalTask(
+            description="""
+            Gere os 6 QUESITOS FORMAIS obrigatórios para questões tipo PARECER.
+            
+            **QUESITOS FORMAIS OBRIGATÓRIOS (conceitos 0-4):**
+            
+            1. **ARGUMENTAÇÃO**: Capacidade de construir argumentos jurídicos sólidos
+               - Conceito 0: Argumentação inexistente ou totalmente inadequada
+               - Conceito 1: Argumentos básicos mas com graves falhas lógicas
+               - Conceito 2: Argumentação razoável com algumas inconsistências
+               - Conceito 3: Argumentação sólida com fundamentação adequada
+               - Conceito 4: Argumentação exemplar, lógica e persuasiva
+            
+            2. **RACIOCÍNIO**: Articulação lógica do pensamento jurídico
+               - Conceito 0: Ausência de raciocínio lógico identificável
+               - Conceito 1: Raciocínio básico com falhas significativas
+               - Conceito 2: Raciocínio adequado com algumas lacunas
+               - Conceito 3: Raciocínio bem estruturado e coerente
+               - Conceito 4: Raciocínio exemplar, sistemático e preciso
+            
+            3. **COMUNICAÇÃO**: Clareza e precisão na exposição
+               - Conceito 0: Comunicação incompreensível ou inexistente
+               - Conceito 1: Comunicação básica com dificuldades de compreensão
+               - Conceito 2: Comunicação adequada mas com algumas falhas
+               - Conceito 3: Comunicação clara e bem estruturada
+               - Conceito 4: Comunicação exemplar, fluida e persuasiva
+            
+            4. **VERNÁCULO**: Correção no uso da língua portuguesa
+               - Conceito 0: Erros graves que comprometem a compreensão
+               - Conceito 1: Múltiplos erros gramaticais e ortográficos
+               - Conceito 2: Alguns erros que não prejudicam significativamente
+               - Conceito 3: Uso correto com eventuais deslizes menores
+               - Conceito 4: Domínio exemplar da língua portuguesa
+            
+            5. **LINGUAGEM JURÍDICA**: Precisão na terminologia técnica
+               - Conceito 0: Uso inadequado ou ausente de terminologia jurídica
+               - Conceito 1: Terminologia básica com imprecisões significativas
+               - Conceito 2: Uso adequado com algumas imprecisões
+               - Conceito 3: Terminologia precisa e adequada ao contexto
+               - Conceito 4: Domínio exemplar da linguagem jurídica técnica
+            
+            6. **COBERTURA DE CONTEÚDO**: Abrangência dos pontos essenciais
+               - Conceito 0: Não aborda os pontos essenciais do parecer
+               - Conceito 1: Cobertura mínima dos pontos principais
+               - Conceito 2: Cobertura adequada mas com algumas omissões
+               - Conceito 3: Cobertura abrangente dos pontos essenciais
+               - Conceito 4: Cobertura exemplar e sistemática de todos os aspectos
+            """,
+            expected_output="""
+            Estrutura JSON com os 6 quesitos formais para PARECER:
+            - Cada quesito com 5 conceitos (0-4) detalhadamente descritos
+            - Foco na capacidade de análise jurídica e redação formal
+            - Critérios apropriados para consultas a órgãos públicos
+            """,
+            condition=self._is_parecer,
+            agent=self.especialista_quesitos_parecer(),
+            context=[self.organizar_dados_questao()]
+        )
+    
+    def gerar_quesitos_peca(self) -> ConditionalTask:
+        """Task condicional para geração de quesitos específicos para PEÇA."""
+        return ConditionalTask(
+            description="""
+            Gere quesitos específicos para questões tipo PEÇA PROCESSUAL focados em 
+            estratégia de defesa e competência processual.
+            
+            **QUESITOS ESPECÍFICOS PARA PEÇA (conceitos 0-4):**
+            
+            1. **ESTRATÉGIA PROCESSUAL**: Adequação da estratégia ao caso
+            2. **ARGUMENTAÇÃO JURÍDICA**: Solidez dos fundamentos legais
+            3. **TÉCNICA DE PETICIONAMENTO**: Domínio da técnica processual
+            4. **COBERTURA DEFENSIVA**: Abrangência dos pontos de defesa
+            5. **FUNDAMENTAÇÃO LEGAL**: Adequação das bases normativas
+            
+            Além dos quesitos fixos padrão (Argumentação, Raciocínio, Comunicação, 
+            Vernáculo, Linguagem Jurídica).
+            
+            **FOCO**: Eficácia da defesa processual e competência técnica.
+            """,
+            expected_output="""
+            Estrutura JSON com quesitos específicos para PEÇA:
+            - 5 quesitos específicos + quesitos fixos padrão
+            - Cada conceito (0-4) focado na defesa processual
+            - Critérios de cobertura baseados na estratégia de defesa
+            """,
+            condition=self._is_peca,
+            agent=self.especialista_quesitos_peca(),
+            context=[self.organizar_dados_questao()]
+        )
+    
+    def gerar_quesitos_padrao(self) -> ConditionalTask:
+        """Task condicional para geração de quesitos específicos para QUESTÃO PADRÃO."""
+        return ConditionalTask(
+            description="""
+            Gere quesitos específicos para questões tipo PADRÃO focados em 
+            conhecimento técnico e capacidade didática.
+            
+            **QUESITOS ESPECÍFICOS PARA QUESTÃO PADRÃO (conceitos 0-4):**
+            
+            1. **CONHECIMENTO TÉCNICO**: Domínio dos conceitos jurídicos
+            2. **APLICAÇÃO PRÁTICA**: Capacidade de aplicar teoria na prática
+            3. **CLAREZA DIDÁTICA**: Habilidade de explicar conceitos
+            4. **COBERTURA TEMÁTICA**: Abrangência dos tópicos essenciais
+            5. **ATUALIZAÇÃO JURÍDICA**: Conhecimento de mudanças recentes
+            
+            Além dos quesitos fixos padrão (Argumentação, Raciocínio, Comunicação, 
+            Vernáculo, Linguagem Jurídica).
+            
+            **FOCO**: Conhecimento jurídico e capacidade de transmissão.
+            """,
+            expected_output="""
+            Estrutura JSON com quesitos específicos para QUESTÃO PADRÃO:
+            - 5 quesitos específicos + quesitos fixos padrão
+            - Cada conceito (0-4) focado no conhecimento técnico
+            - Critérios de cobertura baseados nos tópicos da disciplina
+            """,
+            condition=self._is_padrao,
+            agent=self.especialista_quesitos_padrao(),
             context=[self.organizar_dados_questao()]
         )
     
@@ -191,7 +395,12 @@ class FormatterCrew:
         return Task(
             config=config_source,
             agent=self.formatador_final(),
-            context=[self.organizar_dados_questao(), self.gerar_quesitos_avaliacao()],
+            context=[
+                self.organizar_dados_questao(),
+                self.gerar_quesitos_parecer(),
+                self.gerar_quesitos_peca(),
+                self.gerar_quesitos_padrao()
+            ],
             output_pydantic=QuestaoJuridica
         )
     
@@ -205,16 +414,22 @@ class FormatterCrew:
         Cria e retorna a crew para formatação da questão jurídica.
         """
         # Obter agentes e tarefas
-        agents_list = self.agents
-        tasks_list = self.tasks
+        agents_list = [
+            self.organizador_estrutural(),
+            self.especialista_quesitos_parecer(),
+            self.especialista_quesitos_peca(),
+            self.especialista_quesitos_padrao(),
+            self.formatador_final()
+        ]
         
-        # Verificar se os agentes foram criados corretamente
-        if not agents_list or any(agent is None for agent in agents_list):
-            raise ValueError("Um ou mais agentes não foram inicializados corretamente")
-        
-        # Verificar se as tarefas foram criadas corretamente
-        if not tasks_list or any(task is None for task in tasks_list):
-            raise ValueError("Uma ou mais tarefas não foram inicializadas corretamente")
+        # Lista de tasks (uma base + três condicionais + uma final)
+        tasks_list = [
+            self.organizar_dados_questao(),         # Sempre executada
+            self.gerar_quesitos_parecer(),          # Só se tipo_questao == "parecer"
+            self.gerar_quesitos_peca(),             # Só se tipo_questao == "peca" 
+            self.gerar_quesitos_padrao(),           # Só se tipo_questao == "padrao" (default)
+            self.finalizar_questao_estruturada()   # Sempre executada (final)
+        ]
         
         return Crew(
             agents=agents_list,
