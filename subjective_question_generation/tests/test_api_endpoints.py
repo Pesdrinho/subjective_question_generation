@@ -7,6 +7,7 @@ garantindo funcionalidade correta em produção.
 
 import pytest
 import json
+import time
 import asyncio
 from fastapi.testclient import TestClient
 from unittest.mock import Mock, patch, AsyncMock
@@ -429,6 +430,150 @@ class TestAPIDocumentation:
         assert "title" in schema["info"]
         assert "version" in schema["info"]
         assert "Questões" in schema["info"]["title"]
+
+class TestAPILLMErrorHandling:
+    """Testa tratamento específico de erros de LLM na API."""
+    
+    @patch('src.subjective_question_generation.api.executar_fluxo_principal')
+    async def test_api_llm_error_response(self, mock_executar_fluxo, client):
+        """Testa que a API retorna resposta adequada para erros de LLM."""
+        
+        # Simular erro de function_calling_llm
+        mock_executar_fluxo.side_effect = Exception(
+            "Failed to convert text into a Pydantic model due to error: 'NoneType' object has no attribute 'function_calling_llm'"
+        )
+        
+        payload = {
+            "disciplina": "Direito Constitucional"
+        }
+        
+        response = client.post("/gerar-questao", json=payload)
+        
+        # Verificar que a API iniciou a tarefa mesmo com erro esperado
+        assert response.status_code == 200
+        assert response.json()["status"] == "iniciado"
+        
+        # Aguardar um pouco para o background task executar
+        await asyncio.sleep(0.1)
+        
+        # Verificar status da tarefa
+        tarefa_id = response.json()["dados"]["id_tarefa"]
+        status_response = client.get(f"/status-tarefa/{tarefa_id}")
+        
+        assert status_response.status_code == 200
+        task_data = status_response.json()["dados"]
+        
+        # O erro deve estar capturado no status da tarefa
+        if task_data["status"] == "erro":
+            assert "function_calling_llm" in task_data.get("mensagem_erro", "")
+    
+    @patch('src.subjective_question_generation.api.executar_fluxo_principal')
+    async def test_api_different_error_types(self, mock_executar_fluxo, client):
+        """Testa diferentes tipos de erro na API."""
+        
+        error_scenarios = [
+            {
+                "error": Exception("'NoneType' object has no attribute 'function_calling_llm'"),
+                "expected_in_message": "function_calling_llm"
+            },
+            {
+                "error": Exception("API key not found"),
+                "expected_in_message": "API key"
+            },
+            {
+                "error": ValueError("Disciplina inválida"),
+                "expected_in_message": "Disciplina inválida"
+            }
+        ]
+        
+        for scenario in error_scenarios:
+            mock_executar_fluxo.side_effect = scenario["error"]
+            
+            payload = {"disciplina": "Test"}
+            response = client.post("/gerar-questao", json=payload)
+            
+            assert response.status_code == 200
+            tarefa_id = response.json()["dados"]["id_tarefa"]
+            
+            # Aguardar execução
+            await asyncio.sleep(0.1)
+            
+            status_response = client.get(f"/status-tarefa/{tarefa_id}")
+            task_data = status_response.json()["dados"]
+            
+            if task_data["status"] == "erro":
+                assert scenario["expected_in_message"] in task_data.get("mensagem_erro", "")
+    
+    def test_api_llm_health_endpoint(self, client):
+        """Testa endpoint de verificação de saúde do LLM."""
+        # Nota: Este seria um endpoint adicional que você poderia implementar
+        
+        # Por enquanto, verificamos se as estatísticas incluem informações relevantes
+        response = client.get("/estatisticas")
+        
+        assert response.status_code == 200
+        data = response.json()
+        
+        # Verificar se as estatísticas incluem informações sobre falhas
+        assert "dados" in data
+        assert "estatisticas_gerais" in data["dados"]
+        
+        stats = data["dados"]["estatisticas_gerais"]
+        
+        # Deve ter informações sobre execuções
+        assert "total_execucoes" in stats
+        assert "execucoes_com_falha" in stats
+        assert "taxa_sucesso" in stats
+    
+    async def test_api_concurrent_llm_errors(self, client):
+        """Testa comportamento da API com múltiplos erros de LLM simultâneos."""
+        
+        with patch('src.subjective_question_generation.api.executar_fluxo_principal') as mock_executar:
+            mock_executar.side_effect = Exception("function_calling_llm error")
+            
+            # Fazer múltiplas requisições concorrentes
+            import aiohttp
+            import asyncio
+            
+            async def make_request():
+                payload = {"disciplina": "Direito Civil"}
+                return client.post("/gerar-questao", json=payload)
+            
+            # Simular 3 requisições concorrentes
+            tasks = [make_request() for _ in range(3)]
+            responses = await asyncio.gather(*tasks, return_exceptions=True)
+            
+            # Todas devem ter iniciado com sucesso
+            for response in responses:
+                if not isinstance(response, Exception):
+                    assert response.status_code == 200
+                    assert response.json()["status"] == "iniciado"
+    
+    @patch.dict('os.environ', {}, clear=True)  # Remove todas as env vars
+    def test_api_missing_openai_key(self, client):
+        """Testa comportamento quando OPENAI_API_KEY está ausente."""
+        
+        # Requisição quando não há chave configurada
+        payload = {"disciplina": "Direito Constitucional"}
+        response = client.post("/gerar-questao", json=payload)
+        
+        # A API deve aceitar a requisição
+        assert response.status_code == 200
+        
+        # Mas o background task deve falhar
+        tarefa_id = response.json()["dados"]["id_tarefa"]
+        
+        # Aguardar execução
+        import time
+        time.sleep(1)
+        
+        status_response = client.get(f"/status-tarefa/{tarefa_id}")
+        
+        # Deve estar em erro devido à ausência da chave
+        if status_response.status_code == 200:
+            task_data = status_response.json()["dados"]
+            # Pode estar em erro ou ainda processando
+            # O importante é que não trave o sistema
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"]) 

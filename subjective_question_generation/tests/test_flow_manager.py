@@ -390,5 +390,124 @@ class TestFlowManagerIntegration:
             assert result.status == "error"
             assert result.flow_metadata is not None
 
+class TestFlowManagerLLMErrorHandling:
+    """Testa tratamento específico de erros de LLM."""
+    
+    def test_function_calling_llm_error_detection(self):
+        """Testa detecção do erro específico 'function_calling_llm'."""
+        from src.subjective_question_generation.run import is_llm_error
+        
+        # Casos que devem ser detectados como erro de LLM
+        llm_errors = [
+            "Failed to convert text into a Pydantic model due to error: 'NoneType' object has no attribute 'function_calling_llm'",
+            "NoneType object has no attribute 'function_calling_llm'",
+            "API key not found or invalid",
+            "Rate limit exceeded for current quota",
+            "Connection timeout to OpenAI API"
+        ]
+        
+        for error in llm_errors:
+            assert is_llm_error(error), f"Deveria detectar como erro LLM: {error}"
+    
+    def test_non_llm_error_detection(self):
+        """Testa que erros não-LLM não são detectados como LLM."""
+        from src.subjective_question_generation.run import is_llm_error
+        
+        # Casos que NÃO devem ser detectados como erro de LLM
+        non_llm_errors = [
+            "Erro de validação Pydantic",
+            "FileNotFoundError: arquivo não encontrado",
+            "ValueError: disciplina inválida",
+            "ImportError: módulo não encontrado",
+            "KeyError: chave não encontrada"
+        ]
+        
+        for error in non_llm_errors:
+            assert not is_llm_error(error), f"NÃO deveria detectar como erro LLM: {error}"
+    
+    @patch('src.subjective_question_generation.main.executar_fluxo_principal')
+    async def test_llm_error_handling_in_flow_manager(self, mock_executar_fluxo):
+        """Testa que erros de LLM são tratados corretamente no FlowManager."""
+        from src.subjective_question_generation.run import executar_questao_simples
+        
+        # Simular erro de function_calling_llm
+        mock_executar_fluxo.side_effect = Exception(
+            "Failed to convert text into a Pydantic model due to error: 'NoneType' object has no attribute 'function_calling_llm'"
+        )
+        
+        resultado = await executar_questao_simples("Direito Constitucional")
+        
+        # Verificar que o erro foi categorizado corretamente
+        assert resultado["status"] == "error"
+        assert not resultado["sucesso"]
+        assert resultado["error_type"] == "llm_error"
+        assert "function_calling_llm" in resultado["mensagem"]
+    
+    @patch('src.subjective_question_generation.main.executar_fluxo_principal')
+    async def test_system_error_handling_in_flow_manager(self, mock_executar_fluxo):
+        """Testa que erros de sistema são tratados corretamente."""
+        from src.subjective_question_generation.run import executar_questao_simples
+        
+        # Simular erro de sistema (não LLM)
+        mock_executar_fluxo.side_effect = ValueError("Disciplina inválida")
+        
+        resultado = await executar_questao_simples("Disciplina Inexistente")
+        
+        # Verificar que o erro foi categorizado corretamente
+        assert resultado["status"] == "error"
+        assert not resultado["sucesso"]
+        assert resultado["error_type"] == "system_error"
+        assert "Disciplina inválida" in resultado["mensagem"]
+    
+    def test_flow_manager_crew_initialization_validation(self, flow_manager_mock):
+        """Testa validação da inicialização das crews para evitar erros de LLM."""
+        # Este teste verifica se o FlowManager valida adequadamente a configuração das crews
+        
+        # Simular configuração inválida que pode levar a erros de function_calling_llm
+        invalid_config = {
+            "llm": None,  # LLM não configurado
+            "verbose": True
+        }
+        
+        with pytest.raises(ValueError, match="LLM deve estar configurado"):
+            flow_manager_mock._validar_configuracao_crews(invalid_config)
+    
+    def test_flow_manager_llm_health_check(self, flow_manager_mock):
+        """Testa verificação de saúde do LLM antes da execução."""
+        # Verificar se o FlowManager pode detectar problemas de LLM antes da execução
+        
+        # Simular LLM indisponível
+        with patch.dict('os.environ', {}, clear=True):  # Remove OPENAI_API_KEY
+            health_check = flow_manager_mock._verificar_saude_llm()
+            
+            assert not health_check["healthy"]
+            assert "API key" in health_check["message"]
+    
+    async def test_flow_execution_with_llm_timeout(self, flow_manager_mock, flow_input_padrao):
+        """Testa comportamento quando LLM excede timeout."""
+        
+        # Simular timeout de LLM
+        with patch('asyncio.wait_for') as mock_wait:
+            mock_wait.side_effect = asyncio.TimeoutError("LLM timeout exceeded")
+            
+            with pytest.raises(asyncio.TimeoutError):
+                await flow_manager_mock.executar_fluxo(flow_input_padrao)
+    
+    def test_flow_manager_error_recovery_strategies(self, flow_manager_mock):
+        """Testa estratégias de recuperação de erro do FlowManager."""
+        
+        # Testar diferentes estratégias de retry para erros de LLM
+        strategies = [
+            {"error_type": "rate_limit", "retry_count": 3, "backoff": "exponential"},
+            {"error_type": "timeout", "retry_count": 2, "backoff": "linear"},
+            {"error_type": "function_calling_llm", "retry_count": 1, "backoff": "none"}
+        ]
+        
+        for strategy in strategies:
+            recovery_plan = flow_manager_mock._criar_plano_recuperacao(strategy["error_type"])
+            
+            assert recovery_plan["retry_count"] == strategy["retry_count"]
+            assert recovery_plan["backoff"] == strategy["backoff"]
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"]) 
