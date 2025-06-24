@@ -259,10 +259,6 @@ class FlowInput(BaseModel):
         description="Número fixo de perguntas para produção",
         default=2
     )
-    nivel_complexidade: str = Field(
-        description="Nível fixo de complexidade para produção",
-        default="intermediário"
-    )
     environment: str = Field(
         description="Ambiente fixo para produção",
         default="prod"

@@ -321,7 +321,6 @@ class TestFlowManagerExecution:
             result = await flow_manager_mock.executar_fluxo_simplificado(
                 disciplina="Direito Constitucional",
                 tipo_questao=TipoQuestao.PARECER,
-                nivel_complexidade="avançado",
                 numero_perguntas=3
             )
             
@@ -330,7 +329,6 @@ class TestFlowManagerExecution:
             call_args = mock_executar.call_args[0][0]  # Primeiro argumento
             assert call_args.disciplina == "Direito Constitucional"
             assert call_args.tipo_questao == TipoQuestao.PARECER
-            assert call_args.nivel_complexidade == "avançado"
             assert call_args.numero_perguntas == 3
 
 class TestFlowManagerIntegration:

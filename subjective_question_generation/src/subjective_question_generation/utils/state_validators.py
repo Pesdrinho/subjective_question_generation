@@ -57,11 +57,6 @@ class FlowStateValidator:
         # Validar número de perguntas
         if flow_input.numero_perguntas < 1 or flow_input.numero_perguntas > 10:
             raise ValueError("numero_perguntas deve estar entre 1 e 10")
-        
-        # Validar nível de complexidade
-        niveis_validos = ['básico', 'intermediário', 'avançado']
-        if flow_input.nivel_complexidade not in niveis_validos:
-            raise ValueError(f"nivel_complexidade deve ser um de: {niveis_validos}")
     
     @staticmethod
     def validate_flow_state(flow_state: FlowState) -> None:

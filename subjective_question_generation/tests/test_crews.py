@@ -1,18 +1,18 @@
 """
-Testes unitários para as crews individuais.
+Testes unitários para validação dos outputs das crews.
 
-Este módulo testa cada crew isoladamente para garantir que
-produzam outputs corretos conforme especificado.
+Este módulo testa se os outputs das crews estão sendo
+validados corretamente pelos modelos Pydantic.
 """
 
 import pytest
 import json
-from unittest.mock import Mock, patch
-from pathlib import Path
+from datetime import datetime
 
-# Importar módulos a serem testados
-from subjective_question_generation.src.subjective_question_generation.models import (
-    QuestionCrewOutput, AnswerCrewOutput, FormatterCrewOutput
+from src.subjective_question_generation.models.crew_outputs import (
+    QuestionCrewOutput,
+    AnswerCrewOutput, 
+    FormatterCrewOutput
 )
 
 class TestQuestionCrew:
@@ -22,19 +22,17 @@ class TestQuestionCrew:
     def mock_question_crew_output(self):
         """Output mock da Question Crew."""
         return {
-            "id_materia": "constitutional_001",
+            "id_materia": "DIR_CONST_001",
             "disciplina": "Direito Constitucional",
-            "texto_apoio": "O Estado brasileiro adota o sistema federativo...",
+            "texto_apoio": "A Constituição Federal de 1988...",
             "tipo_texto_apoio": "situação hipotética",
             "perguntas": [
-                "Explique o conceito de federalismo no Brasil",
-                "Quais são as competências exclusivas da União?",
-                "Como se dá a repartição de competências tributárias?"
+                "Analise a situação apresentada sob a ótica dos direitos fundamentais"
             ],
             "topicos_avaliacao": [
                 {
-                    "topico_principal": "Federalismo",
-                    "subtopicos": ["competências", "autonomia", "cooperação"],
+                    "topico_principal": "Direitos Fundamentais",
+                    "subtopicos": ["Direitos individuais", "Garantias constitucionais"],
                     "relevancia": "alta"
                 }
             ]
@@ -44,13 +42,13 @@ class TestQuestionCrew:
         """Testa se o output da Question Crew é válido."""
         output = QuestionCrewOutput.model_validate(mock_question_crew_output)
         
-        assert output.id_materia == "constitutional_001"
         assert output.disciplina == "Direito Constitucional"
-        assert len(output.perguntas) == 3
+        assert len(output.perguntas) == 1
         assert len(output.topicos_avaliacao) == 1
     
     def test_question_crew_required_fields(self):
-        """Testa campos obrigatórios da Question Crew."""
+        """Testa se campos obrigatórios são validados."""
+        # Teste sem campos obrigatórios deve falhar
         with pytest.raises(ValueError):
             QuestionCrewOutput.model_validate({})
     
@@ -84,24 +82,7 @@ class TestAnswerCrew:
         """Output mock da Answer Crew."""
         return {
             "question_crew_id": "test_question_123",
-            "perguntas_com_respostas": [
-                {
-                    "pergunta": "Explique o conceito de federalismo no Brasil",
-                    "padrao_resposta": "O federalismo brasileiro é caracterizado..."
-                }
-            ],
-            "padrao_resposta_geral": "O candidato deve demonstrar conhecimento...",
-            "referencias_legais": [
-                {
-                    "tipo": "constituição",
-                    "numero": "1988",
-                    "artigo": "18",
-                    "descricao": "Organização político-administrativa"
-                }
-            ],
-            "fontes_consultadas": ["CF/88", "Doutrina Alexandre de Moraes"],
-            "nivel_complexidade": "intermediário",
-            "cobertura_topicos": 0.85
+            "padrao_resposta": "O candidato deve demonstrar conhecimento dos direitos fundamentais, explicando sua aplicação na situação apresentada..."
         }
     
     def test_answer_crew_output_validation(self, mock_answer_crew_output):
@@ -109,30 +90,26 @@ class TestAnswerCrew:
         output = AnswerCrewOutput.model_validate(mock_answer_crew_output)
         
         assert output.question_crew_id == "test_question_123"
-        assert len(output.perguntas_com_respostas) == 1
-        assert output.cobertura_topicos == 0.85
-        assert len(output.referencias_legais) == 1
+        assert output.padrao_resposta is not None
+        assert len(output.padrao_resposta) > 0
     
-    def test_answer_crew_coverage_range(self, mock_answer_crew_output):
-        """Testa se a cobertura de tópicos está no range válido."""
-        # Teste com valor válido
-        mock_answer_crew_output["cobertura_topicos"] = 0.75
-        output = AnswerCrewOutput.model_validate(mock_answer_crew_output)
-        assert 0.0 <= output.cobertura_topicos <= 1.0
-        
-        # Teste com valor inválido (deve ser aceito mas logicamente incorreto)
-        mock_answer_crew_output["cobertura_topicos"] = 1.5
-        output = AnswerCrewOutput.model_validate(mock_answer_crew_output)
-        # Note: Pydantic não valida range automaticamente, seria necessário validador customizado
+    def test_answer_crew_required_fields(self):
+        """Testa se campos obrigatórios são validados."""
+        # Teste sem campos obrigatórios deve falhar
+        with pytest.raises(ValueError):
+            AnswerCrewOutput.model_validate({})
     
-    def test_answer_crew_legal_references(self, mock_answer_crew_output):
-        """Testa estrutura das referências legais."""
+    def test_answer_crew_padrao_resposta_content(self, mock_answer_crew_output):
+        """Testa se o padrão de resposta tem conteúdo significativo."""
+        # Teste com resposta válida
         output = AnswerCrewOutput.model_validate(mock_answer_crew_output)
+        assert isinstance(output.padrao_resposta, str)
+        assert len(output.padrao_resposta) > 10  # Deve ter conteúdo mínimo
         
-        ref = output.referencias_legais[0]
-        assert ref.tipo == "constituição"
-        assert ref.numero == "1988"
-        assert ref.artigo == "18"
+        # Teste com resposta vazia
+        mock_answer_crew_output["padrao_resposta"] = ""
+        output = AnswerCrewOutput.model_validate(mock_answer_crew_output)
+        assert output.padrao_resposta == ""
 
 class TestFormatterCrew:
     """Testes para a Formatter Crew."""
@@ -146,8 +123,6 @@ class TestFormatterCrew:
             "formatacao_concluida": True,
             "quesitos_gerados": True,
             "validacao_estrutural": True,
-            "score_qualidade": 0.87,
-            "pontos_melhoria": ["Detalhar mais a jurisprudência"],
             "tempo_processamento": 45.2
         }
     
@@ -156,8 +131,8 @@ class TestFormatterCrew:
         output = FormatterCrewOutput.model_validate(mock_formatter_crew_output)
         
         assert output.formatacao_concluida is True
-        assert output.score_qualidade == 0.87
-        assert len(output.pontos_melhoria) == 1
+        assert output.quesitos_gerados is True
+        assert output.validacao_estrutural is True
     
     def test_formatter_crew_boolean_flags(self, mock_formatter_crew_output):
         """Testa flags booleanas da Formatter Crew."""
@@ -166,22 +141,6 @@ class TestFormatterCrew:
         assert isinstance(output.formatacao_concluida, bool)
         assert isinstance(output.quesitos_gerados, bool) 
         assert isinstance(output.validacao_estrutural, bool)
-    
-    def test_formatter_crew_quality_score(self, mock_formatter_crew_output):
-        """Testa score de qualidade."""
-        # Score válido
-        output = FormatterCrewOutput.model_validate(mock_formatter_crew_output)
-        assert 0.0 <= output.score_qualidade <= 1.0
-        
-        # Score zero
-        mock_formatter_crew_output["score_qualidade"] = 0.0
-        output = FormatterCrewOutput.model_validate(mock_formatter_crew_output)
-        assert output.score_qualidade == 0.0
-        
-        # Score máximo
-        mock_formatter_crew_output["score_qualidade"] = 1.0
-        output = FormatterCrewOutput.model_validate(mock_formatter_crew_output)
-        assert output.score_qualidade == 1.0
 
 class TestCrewIntegration:
     """Testes de integração entre crews."""
@@ -203,15 +162,8 @@ class TestCrewIntegration:
         # Answer Crew deve poder usar dados da Question Crew
         answer_data = {
             "question_crew_id": str(question_output.timestamp),
-            "perguntas_com_respostas": [
-                {
-                    "pergunta": question_output.perguntas[0],
-                    "padrao_resposta": "Resposta teste"
-                }
-            ],
-            "padrao_resposta_geral": "Padrão geral",
-            "referencias_legais": [],
-            "fontes_consultadas": []
+            "padrao_resposta": "Resposta teste",
+            "cobertura_topicos": 0.8
         }
         
         answer_output = AnswerCrewOutput.model_validate(answer_data)
@@ -232,7 +184,7 @@ class TestCrewIntegration:
         assert formatter_output.answer_crew_id == str(answer_output.timestamp)
 
 # Função para executar testes específicos de uma crew
-def test_specific_crew(crew_name: str):
+def run_specific_crew_tests(crew_name: str):
     """
     Executa testes específicos para uma crew.
     

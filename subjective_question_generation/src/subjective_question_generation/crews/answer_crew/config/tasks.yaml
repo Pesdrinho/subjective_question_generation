@@ -178,31 +178,12 @@ elaborar_respostas_estruturadas:
     ```json
     {
       "question_crew_id": "string - ID da questão original",
-      "perguntas_com_respostas": [
-        {
-          "pergunta": "string - texto da pergunta exata",
-          "padrao_resposta": "string - resposta estruturada completa seguindo as 6 seções"
-        }
-      ],
-      "padrao_resposta_geral": "string - síntese integradora de todas as respostas",
-      "referencias_legais": [
-        {
-          "tipo": "string - lei/constituição/decreto/súmula",
-          "numero": "string - número do dispositivo",
-          "artigo": "string - artigo específico se aplicável",
-          "descricao": "string - descrição ou ementa"
-        }
-      ],
-      "fontes_consultadas": [
-        "string - lista de fontes utilizadas"
-      ],
-      "nivel_complexidade": "intermediário",
-      "cobertura_topicos": 0.85
+      "padrao_resposta": "string - padrão de resposta unificado que integra todas as análises (1500-2000 palavras)"
     }
     ```
 
     **REGRAS CRÍTICAS:**
-    1. Use SEMPRE "padrao_resposta" (nunca "resposta")
+    1. Use SEMPRE "padrao_resposta" (campo único e unificado)
     2. Retorne APENAS o JSON válido
     3. Não inclua markdown, comentários ou texto extra
     4. Escape adequadamente caracteres especiais no JSON
@@ -213,9 +194,9 @@ elaborar_respostas_estruturadas:
     
     CRÍTICO: 
     - Retorne APENAS o JSON, sem formatação markdown ou texto adicional
-    - Use "padrao_resposta" como nome do campo (NUNCA "resposta")
-    - Cada padrão de resposta deve seguir a estrutura de 6 seções
-    - Ter entre 1000-1500 palavras por pergunta
+    - Use "padrao_resposta" como campo único e unificado
+    - O padrão de resposta deve seguir a estrutura de 6 seções
+    - Ter entre 1500-2000 palavras integrando todas as perguntas
     - Incluir fundamentação legal precisa
     - Apresentar jurisprudência relevante
     - Oferecer análise crítica equilibrada

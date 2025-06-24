@@ -381,12 +381,7 @@ class QuestaoFlow(Flow):
                 # Garantir campos obrigatórios
                 default_data = {
                     "question_crew_id": "quest_" + str(hash(str(json_data)) % 10000),
-                    "perguntas_com_respostas": json_data.get("perguntas_com_respostas", [
-                        {"pergunta": "Pergunta exemplo", "padrao_resposta": "Resposta exemplo"}
-                    ]),
-                    "padrao_resposta_geral": json_data.get("padrao_resposta_geral", "Padrão de resposta geral"),
-                    "referencias_legais": json_data.get("referencias_legais", []),
-                    "fontes_consultadas": json_data.get("fontes_consultadas", [])
+                    "padrao_resposta": json_data.get("padrao_resposta", "Padrão de resposta geral")
                 }
                 
                 return AnswerCrewOutput.model_validate(default_data)
@@ -395,11 +390,7 @@ class QuestaoFlow(Flow):
                 # Retornar instância padrão
                 return AnswerCrewOutput(
                     question_crew_id="quest_default",
-                    perguntas_com_respostas=[{
-                        "pergunta": "Pergunta não disponível", 
-                        "padrao_resposta": "Resposta não disponível"
-                    }],
-                    padrao_resposta_geral="Padrão de resposta não disponível"
+                    padrao_resposta="Padrão de resposta não disponível"
                 )
                 
         except Exception as e:
@@ -407,11 +398,7 @@ class QuestaoFlow(Flow):
             # Retornar instância padrão em caso de erro
             return AnswerCrewOutput(
                 question_crew_id="quest_error",
-                perguntas_com_respostas=[{
-                    "pergunta": "Erro na geração da pergunta", 
-                    "padrao_resposta": "Erro na geração da resposta"
-                }],
-                padrao_resposta_geral="Erro na geração do padrão de resposta"
+                padrao_resposta="Erro na geração do padrão de resposta"
             )
     
     def _processar_resultado_formatter_crew(self, result):
@@ -427,7 +414,7 @@ class QuestaoFlow(Flow):
         try:
             # Importar o modelo correto - FormatterCrew deve retornar QuestaoJuridica
             from ..models.final_output import QuestaoJuridica
-            from ..models.base import QuesitosFixos, QuesitoPergunta, ReferenciaLegal, TopicoAvaliacao
+            from ..models.base import QuesitosFixos, QuesitoPergunta, ReferenciaLegal, TopicoAvaliacao, TipoQuestao
             
             # A FormatterCrew está configurada com output_pydantic=QuestaoJuridica
             # então deve retornar diretamente uma instância do modelo
@@ -444,8 +431,6 @@ class QuestaoFlow(Flow):
             json_data = self._extrair_json_de_texto(raw_text)
             
             if json_data:
-                # Garantir todos os campos obrigatórios para QuestaoJuridica
-                
                 # Obter dados das crews anteriores do estado
                 question_output = self._get_state_value("question_output", None)
                 answer_output = self._get_state_value("answer_output", None)
@@ -469,18 +454,12 @@ class QuestaoFlow(Flow):
                         question_output.perguntas if question_output and hasattr(question_output, 'perguntas')
                         else ["Pergunta não disponível"]),
                     
-                    "perguntas_com_respostas": json_data.get("perguntas_com_respostas",
-                        answer_output.perguntas_com_respostas if answer_output and hasattr(answer_output, 'perguntas_com_respostas')
-                        else [{"pergunta": "Pergunta não disponível", "padrao_resposta": "Resposta não disponível"}]),
-                    
-                    "padrao_resposta_geral": json_data.get("padrao_resposta_geral",
-                        answer_output.padrao_resposta_geral if answer_output and hasattr(answer_output, 'padrao_resposta_geral')
+                    "padrao_resposta": json_data.get("padrao_resposta",
+                        answer_output.padrao_resposta if answer_output and hasattr(answer_output, 'padrao_resposta')
                         else "Padrão de resposta não disponível"),
                     
                     # Avaliação e tópicos
                     "topicos_avaliacao": json_data.get("topicos_avaliacao", []),
-                    "referencias_legais": json_data.get("referencias_legais", []),
-                    "fontes_consultadas": json_data.get("fontes_consultadas", []),
                     
                     # Quesitos obrigatórios
                     "quesitos_fixos": json_data.get("quesitos_fixos", {
@@ -493,18 +472,12 @@ class QuestaoFlow(Flow):
                     
                     "quesitos_especificos": json_data.get("quesitos_especificos", []),
                     
-                    # Metadados de qualidade
-                    "nivel_complexidade": json_data.get("nivel_complexidade", "intermediário"),
-                    "score_qualidade": json_data.get("score_qualidade", 0.8),
-                    "cobertura_topicos": json_data.get("cobertura_topicos", 0.8),
-                    "validacao_estrutural": json_data.get("validacao_estrutural", True),
-                    "pontos_melhoria": json_data.get("pontos_melhoria", []),
-                    
                     # Metadados de geração
                     "data_geracao": json_data.get("data_geracao", "2025-06-03T00:00:00"),
                     "versao_sistema": json_data.get("versao_sistema", "1.0.0"),
                     "tempo_geracao": json_data.get("tempo_geracao", None),
-                    "tokens_utilizados": json_data.get("tokens_utilizados", None)
+                    "tokens_utilizados": json_data.get("tokens_utilizados", None),
+                    "validacao_estrutural": json_data.get("validacao_estrutural", True)
                 }
                 
                 return QuestaoJuridica.model_validate(default_data)
@@ -521,6 +494,7 @@ class QuestaoFlow(Flow):
     def _create_questao_juridica_fallback(self):
         """Cria uma instância fallback de QuestaoJuridica usando dados disponíveis."""
         from ..models.final_output import QuestaoJuridica
+        from ..models.base import TipoQuestao
         
         # Obter dados das crews anteriores
         question_output = self._get_state_value("question_output", None)
@@ -530,17 +504,15 @@ class QuestaoFlow(Flow):
             id_questao="quest_fallback",
             id_materia=self._get_state_value("id_materia", "GERAL"),
             disciplina=self._get_state_value("disciplina", "Direito Civil"),
+            tipo_questao=TipoQuestao.PADRAO,
             
             texto_apoio=question_output.texto_apoio if question_output and hasattr(question_output, 'texto_apoio') else "Texto de apoio não disponível",
             tipo_texto_apoio=question_output.tipo_texto_apoio if question_output and hasattr(question_output, 'tipo_texto_apoio') else "situação hipotética",
             perguntas=question_output.perguntas if question_output and hasattr(question_output, 'perguntas') else ["Pergunta não disponível"],
             
-            perguntas_com_respostas=answer_output.perguntas_com_respostas if answer_output and hasattr(answer_output, 'perguntas_com_respostas') else [{"pergunta": "Pergunta fallback", "padrao_resposta": "Resposta fallback"}],
-            padrao_resposta_geral=answer_output.padrao_resposta_geral if answer_output and hasattr(answer_output, 'padrao_resposta_geral') else "Padrão de resposta fallback",
+            padrao_resposta=answer_output.padrao_resposta if answer_output and hasattr(answer_output, 'padrao_resposta') else "Padrão de resposta fallback",
             
             topicos_avaliacao=[],
-            referencias_legais=[],
-            fontes_consultadas=[],
             
             quesitos_fixos={
                 "argumentacao": {"conceito_0": "Ausência total de argumentação", "conceito_1": "Argumentação precária", "conceito_2": "Argumentação satisfatória", "conceito_3": "Argumentação excelente"},
@@ -551,11 +523,7 @@ class QuestaoFlow(Flow):
             },
             quesitos_especificos=[],
             
-            nivel_complexidade="intermediário",
-            score_qualidade=0.5,
-            cobertura_topicos=0.5,
-            validacao_estrutural=False,
-            pontos_melhoria=["Questão gerada em modo fallback"]
+            validacao_estrutural=False
         )
     
     def _extrair_json_de_texto(self, texto: str):
@@ -621,15 +589,11 @@ class QuestaoFlow(Flow):
         """Cria um output dummy para Answer Crew quando não disponível."""
         class DummyAnswerOutput:
             def __init__(self):
-                self.perguntas_com_respostas = [{"pergunta": "Exemplo", "padrao_resposta": "Resposta exemplo"}]
-                self.padrao_resposta_geral = "Padrão de resposta não disponível"
-                self.referencias_legais = ["Referência exemplo"]
+                self.padrao_resposta = "Padrão de resposta não disponível"
                 
             def model_dump(self):
                 return {
-                    "perguntas_com_respostas": self.perguntas_com_respostas,
-                    "padrao_resposta_geral": self.padrao_resposta_geral,
-                    "referencias_legais": self.referencias_legais
+                    "padrao_resposta": self.padrao_resposta
                 }
         
         return DummyAnswerOutput()

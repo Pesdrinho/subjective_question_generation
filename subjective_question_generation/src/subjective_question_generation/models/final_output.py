@@ -8,14 +8,48 @@ do sistema: uma questão jurídica completa e estruturada.
 from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 from datetime import datetime
+import hashlib
 
 from .base import (
     QuesitosFixos, 
     QuesitoPergunta, 
-    ReferenciaLegal, 
     TopicoAvaliacao,
-    PerguntaComResposta
+    TipoQuestao,
+    TipoPeca
 )
+
+def gerar_id_questao_deterministico(disciplina: str, tipo_questao: str, timestamp: str = None) -> str:
+    """
+    Gera um ID determinístico para a questão baseado na disciplina e tipo.
+    
+    Args:
+        disciplina: Nome da disciplina jurídica
+        tipo_questao: Tipo da questão (padrao, parecer, peca)
+        timestamp: Timestamp opcional para unicidade
+        
+    Returns:
+        ID determinístico no formato Q-{hash8}-{tipo}-{ano}
+    """
+    if timestamp is None:
+        timestamp = datetime.now().strftime("%Y%m%d%H%M")
+    
+    # Criar string base para hash
+    base_string = f"{disciplina.lower().strip()}_{tipo_questao}_{timestamp}"
+    
+    # Gerar hash MD5 e pegar primeiros 8 caracteres
+    hash_object = hashlib.md5(base_string.encode())
+    hash_hex = hash_object.hexdigest()[:8].upper()
+    
+    # Formato: Q-{hash8}-{tipo_abrev}-{ano}
+    tipo_abrev = {
+        "padrao": "PAD",
+        "parecer": "PAR", 
+        "peca": "PEC"
+    }.get(tipo_questao.lower(), "PAD")
+    
+    ano = datetime.now().year
+    
+    return f"Q-{hash_hex}-{tipo_abrev}-{ano}"
 
 class QuestaoJuridica(BaseModel):
     """
@@ -26,13 +60,20 @@ class QuestaoJuridica(BaseModel):
     """
     # Identificação e contexto
     id_questao: str = Field(
-        description="ID único da questão gerada"
+        description="ID único da questão gerada (formato determinístico)"
     )
     id_materia: str = Field(
         description="ID da matéria jurídica abordada na questão"
     )
     disciplina: str = Field(
         description="A disciplina jurídica abordada na questão"
+    )
+    tipo_questao: TipoQuestao = Field(
+        description="Tipo de questão (PADRAO, PARECER ou PECA)"
+    )
+    tipo_peca: Optional[TipoPeca] = Field(
+        description="Tipo específico de peça processual, se aplicável",
+        default=None
     )
     
     # Conteúdo principal
@@ -45,28 +86,15 @@ class QuestaoJuridica(BaseModel):
     perguntas: List[str] = Field(
         description="Lista de perguntas que compõem o núcleo da questão"
     )
-    perguntas_com_respostas: List[PerguntaComResposta] = Field(
-        description="Lista detalhada de perguntas com seus respectivos padrões de resposta"
-    )
     
-    # Padrão de resposta integrado
-    padrao_resposta_geral: str = Field(
-        description="Texto explicativo com o padrão de resposta esperado que integra todas as perguntas"
+    # Padrão de resposta único e integrado
+    padrao_resposta: str = Field(
+        description="Padrão de resposta completo que integra todas as perguntas da questão"
     )
     
     # Avaliação e tópicos
     topicos_avaliacao: List[TopicoAvaliacao] = Field(
         description="Tópicos e subtópicos abordados na questão de forma estruturada",
-        default_factory=list
-    )
-    
-    # Referências e fontes
-    referencias_legais: List[ReferenciaLegal] = Field(
-        description="Referências a dispositivos legais citados no padrão de resposta",
-        default_factory=list
-    )
-    fontes_consultadas: List[str] = Field(
-        description="Lista de fontes consultadas durante a geração",
         default_factory=list
     )
     
@@ -77,20 +105,6 @@ class QuestaoJuridica(BaseModel):
     quesitos_especificos: List[QuesitoPergunta] = Field(
         description="Quesitos específicos para cada pergunta da questão",
         default_factory=list
-    )
-    
-    # Metadados de qualidade
-    nivel_complexidade: str = Field(
-        description="Nível de complexidade da questão (básico, intermediário, avançado)",
-        default="intermediário"
-    )
-    score_qualidade: float = Field(
-        description="Score de qualidade da questão (0.0 a 1.0)",
-        default=0.0
-    )
-    cobertura_topicos: float = Field(
-        description="Percentual de cobertura dos tópicos de avaliação (0.0 a 1.0)",
-        default=0.0
     )
     
     # Metadados de geração
@@ -111,14 +125,10 @@ class QuestaoJuridica(BaseModel):
         default=None
     )
     
-    # Validação e conformidade
+    # Validação estrutural simplificada
     validacao_estrutural: bool = Field(
         description="Indica se a questão passou na validação estrutural",
         default=False
-    )
-    pontos_melhoria: List[str] = Field(
-        description="Lista de pontos que podem ser melhorados na questão",
-        default_factory=list
     )
     
     class Config:
@@ -126,6 +136,36 @@ class QuestaoJuridica(BaseModel):
         json_encoders = {
             datetime: lambda v: v.isoformat()
         }
+    
+    @classmethod
+    def criar_com_id_deterministico(
+        cls, 
+        disciplina: str, 
+        tipo_questao: TipoQuestao,
+        **kwargs
+    ) -> "QuestaoJuridica":
+        """
+        Factory method para criar questão com ID determinístico.
+        
+        Args:
+            disciplina: Nome da disciplina
+            tipo_questao: Tipo da questão
+            **kwargs: Outros parâmetros do modelo
+            
+        Returns:
+            Instância de QuestaoJuridica com ID determinístico
+        """
+        id_questao = gerar_id_questao_deterministico(
+            disciplina=disciplina,
+            tipo_questao=tipo_questao.value
+        )
+        
+        return cls(
+            id_questao=id_questao,
+            disciplina=disciplina,
+            tipo_questao=tipo_questao,
+            **kwargs
+        )
         
     def to_dict_for_export(self) -> Dict:
         """
@@ -138,29 +178,26 @@ class QuestaoJuridica(BaseModel):
                 "id_questao": self.id_questao,
                 "disciplina": self.disciplina,
                 "id_materia": self.id_materia,
-                "data_geracao": self.data_geracao.isoformat(),
-                "nivel_complexidade": self.nivel_complexidade
+                "tipo_questao": self.tipo_questao.value,
+                "tipo_peca": self.tipo_peca.value if self.tipo_peca else None,
+                "data_geracao": self.data_geracao.isoformat()
             },
             "conteudo": {
                 "texto_apoio": self.texto_apoio,
                 "tipo_texto_apoio": self.tipo_texto_apoio,
                 "perguntas": self.perguntas,
-                "padrao_resposta_geral": self.padrao_resposta_geral
+                "padrao_resposta": self.padrao_resposta
             },
             "avaliacao": {
                 "topicos_avaliacao": [t.model_dump() for t in self.topicos_avaliacao],
                 "quesitos_fixos": self.quesitos_fixos.model_dump(),
                 "quesitos_especificos": [q.model_dump() for q in self.quesitos_especificos]
             },
-            "referencias": {
-                "referencias_legais": [r.model_dump() for r in self.referencias_legais],
-                "fontes_consultadas": self.fontes_consultadas
-            },
-            "qualidade": {
-                "score_qualidade": self.score_qualidade,
-                "cobertura_topicos": self.cobertura_topicos,
+            "metadados": {
                 "validacao_estrutural": self.validacao_estrutural,
-                "pontos_melhoria": self.pontos_melhoria
+                "tempo_geracao": self.tempo_geracao,
+                "tokens_utilizados": self.tokens_utilizados,
+                "versao_sistema": self.versao_sistema
             }
         }
     
@@ -170,8 +207,7 @@ class QuestaoJuridica(BaseModel):
         """
         return f"""
 Questão {self.id_questao} - {self.disciplina}
-Nível: {self.nivel_complexidade}
+Tipo: {self.tipo_questao.value}
 Perguntas: {len(self.perguntas)}
-Score de Qualidade: {self.score_qualidade:.2f}
 Validação: {'✓' if self.validacao_estrutural else '✗'}
         """.strip() 

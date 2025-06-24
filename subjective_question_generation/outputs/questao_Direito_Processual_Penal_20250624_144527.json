@@ -1,0 +1,236 @@
+{
+  "id_questao": "QTJ-20231023-PARECER-001",
+  "id_materia": "DIR-PROCESSUAL-PENAL",
+  "disciplina": "Direito Processual Penal",
+  "texto_apoio": "O presente caso hipotético envolve um réu acusado de um crime que, durante a fase de instrução processual, alega que provas cruciais foram obtidas por meios ilícitos, violando direitos fundamentais como a inviolabilidade de domicílio e o sigilo de comunicações. A defesa argumenta que a utilização de tais provas compromete a presunção de inocência e o devido processo legal. A acusação, por sua vez, defende a validade das provas sob o argumento de que a ilicitude seria mitigada pela gravidade do delito ou por uma suposta boa-fé dos agentes, invocando a teoria da fonte independente ou da descoberta inevitável. Além disso, a defesa sustenta que a interpretação da jurisprudência recente, especialmente dos Tribunais Superiores, vem reforçando a inadmissibilidade de provas obtidas por meios que maculem direitos e garantias individuais, mesmo que se trate de crimes de alta repercussão. Diante do exposto, os operadores do direito envolvidos necessitam de um parecer jurídico detalhado que aborde o procedimento adequado para a defesa, a interpretação jurisprudencial do princípio da proporcionalidade e as consequências jurídicas da ausência de prova suficiente.",
+  "tipo_texto_apoio": "Caso Hipotético para Parecer",
+  "perguntas": [
+    "Qual o procedimento adequado para a defesa do réu em relação à alegação de violação de direitos fundamentais?",
+    "Como a jurisprudência recente interpreta a aplicação do princípio da proporcionalidade nesse contexto?",
+    "Quais são as possíveis consequências jurídicas diante da ausência de prova suficiente?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Qual o procedimento adequado para a defesa do réu em relação à alegação de violação de direitos fundamentais?",
+      "padrao_resposta": "O procedimento adequado para a defesa deve iniciar com a arguição de nulidade da prova ilícita, nos termos do art. 157 do Código de Processo Penal, em sede de alegações finais ou em recurso, conforme o momento em que a prova foi introduzida e a nulidade foi conhecida. Deve-se demonstrar o nexo de causalidade entre a ilicitude da obtenção e a prova produzida, bem como a ausência de mitigadores como a teoria da fonte independente ou descoberta inevitável. É fundamental que a defesa seja célere na apresentação da irresignação.",
+      "sugestao_resposta": "Incluir referências específicas às normas do Código de Processo Penal (art. 157, 564, IV, e 573) e destacar a importância da arguição em momento oportuno, sob pena de preclusão. Mencionar a necessidade de comprovar o prejuízo à defesa."
+    },
+    {
+      "pergunta": "Como a jurisprudência recente interpreta a aplicação do princípio da proporcionalidade nesse contexto?",
+      "padrao_resposta": "A jurisprudência recente, especialmente do Supremo Tribunal Federal e do Superior Tribunal de Justiça, tem adotado uma interpretação restritiva da aplicação do princípio da proporcionalidade em relação à validação de provas ilícitas. Prioriza-se a proteção dos direitos fundamentais em detrimento da busca pela verdade real a todo custo. Embora a gravidade do delito possa ser considerada, ela raramente justifica a mitigação da ilicitude de provas obtidas com violação de garantias constitucionais, exceto em casos excepcionais e sob critérios rigorosos (ex: proporcionalidade 'em sentido estrito' e inexistência de outro meio probatório legítimo, o que é raríssimo quando se trata de vícios de origem de prova).",
+      "sugestao_resposta": "Destacar precedentes judiciais relevantes, como decisões do STF sobre a teoria dos frutos da árvore envenenada e a inadmissibilidade de provas ilícitas por derivação, e a inflexibilidade da Corte na proteção da intimidade e do sigilo. Mencionar a superação de teses que flexibilizavam a regra em face da gravidade do crime (ex: 'boa-fé' dos agentes)."
+    },
+    {
+      "pergunta": "Quais são as possíveis consequências jurídicas diante da ausência de prova suficiente?",
+      "padrao_resposta": "A ausência de prova suficiente para embasar uma condenação, decorrente inclusive da exclusão de provas ilícitas ou da insuficiência das demais provas lícitas, implica a absolvição do réu. Conforme o princípio do 'in dubio pro reo' e a exigência de certeza para uma condenação penal, a dúvida razoável deve sempre beneficiar o acusado. Isso pode levar à desclassificação do crime, à absolvição por insuficiência de provas ou, em casos mais graves, à total improcedência da pretensão punitiva do Estado.",
+      "sugestao_resposta": "Abordar os artigos 386, VII, e 395, III, do CPP, que fundamentam a absolvição por insuficiência de provas ou a rejeição da denúncia por falta de justa causa. Sugerir a estratégia de defesa pautada na fragilidade probatória, caso a defesa não seja capaz de demonstrar a ilicitude integral das provas."
+    }
+  ],
+  "padrao_resposta_geral": "Resposta clara e objetiva baseada na legislação aplicável (como CPP e Constituição Federal) e na jurisprudência consolidada, utilizando exemplos práticos e citações doutrinárias relevantes na estrutura de um parecer jurídico (introdução, desenvolvimento, e conclusão).",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Procedimento de Defesa",
+      "subtopicos": [
+        "Conhecimento sobre arguição de nulidades de provas ilícitas (Art. 157 CPP)",
+        "Diferenciação entre nulidade absoluta e relativa",
+        "Prazos e momentos processuais para arguição"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Princípio da Proporcionalidade e Prova Ilícita",
+      "subtopicos": [
+        "Interpretação jurisprudencial recente (STF, STJ)",
+        "Teoria dos frutos da árvore envenenada e suas exceções",
+        "Ponderação entre direitos fundamentais e interesse punitivo do Estado"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Consequências da Ausência/Insuficiência de Provas",
+      "subtopicos": [
+        "Princípio do in dubio pro reo",
+        "Causas de absolvição (Art. 386 CPP)",
+        "Rejeição da denúncia ou improcedência da ação penal"
+      ],
+      "relevancia": "Média"
+    },
+    {
+      "topico_principal": "Estrutura do Parecer Jurídico",
+      "subtopicos": [
+        "Introdução: Contextualização e quesitação",
+        "Desenvolvimento: Análise jurídica fundamentada",
+        "Conclusão: Resposta ao quesito e recomendação"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Linguagem e Argumentação Jurídica",
+      "subtopicos": [
+        "Clareza na exposição",
+        "Coerência e coesão textual",
+        "Domínio da terminologia jurídica"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "3689",
+      "ano": "1941",
+      "artigo": "157",
+      "descricao": "Código de Processo Penal - Provas Ilícitas",
+      "url": "http://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "3689",
+      "ano": "1941",
+      "artigo": "386",
+      "descricao": "Código de Processo Penal - Absolvição do Acusado",
+      "url": "http://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "3689",
+      "ano": "1941",
+      "artigo": "564, IV",
+      "descricao": "Código de Processo Penal - Nulidades",
+      "url": "http://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "3689",
+      "ano": "1941",
+      "artigo": "573",
+      "descricao": "Código de Processo Penal - Preclusão das Nulidades",
+      "url": "http://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"
+    },
+    {
+      "tipo": "Constituição",
+      "numero": "Constituição Federal",
+      "ano": "1988",
+      "artigo": "V, LVI",
+      "descricao": "Garantia da inadmissibilidade de provas obtidas por meios ilícitos",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    }
+  ],
+  "fontes_consultadas": [
+    "Doutrina de Processo Penal (ex: Nucci, Pacelli)",
+    "Jurisprudência do Supremo Tribunal Federal (STF - Informativos e Pesquisa de Jurisprudência)",
+    "Jurisprudência do Superior Tribunal de Justiça (STJ - Informativos e Pesquisa de Jurisprudência)",
+    "Livros e artigos especializados sobre Teoria da Prova no Processo Penal"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de sustentar o ponto de vista com base em fundamentos jurídicos sólidos.",
+      "conceito_1": "Habilidade de desenvolver raciocínios lógicos e dedutivos.",
+      "conceito_2": "Uso adequado de princípios, regras e exceções para fundamentar as respostas.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Habilidade de analisar a situação-problema e identificar os pontos jurídicos relevantes.",
+      "conceito_1": "Capacidade de aplicar o direito ao caso concreto de forma coerente.",
+      "conceito_2": "Estruturação clara do pensamento, do problema à solução.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Clareza e objetividade na exposição das ideias.",
+      "conceito_1": "Coerência e coesão textual, garantindo a fluidez da leitura.",
+      "conceito_2": "Adaptação da linguagem ao gênero textual (Parecer).",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Correção gramatical (ortografia, acentuação, concordância, regência).",
+      "conceito_1": "Pontuação adequada.",
+      "conceito_2": "Ausência de vícios de linguagem e pleonasmos.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Domínio da terminologia jurídica específica do Direito Processual Penal.",
+      "conceito_1": "Uso preciso de conceitos e institutos jurídicos.",
+      "conceito_2": "Adequação do vocabulário ao contexto jurídico e técnico.",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Identificação do Problema Jurídico Central",
+      "criterios": {
+        "conceito_0": "Totalmente identifica o cerne da controvérsia (ilicitude das provas e seus impactos).",
+        "conceito_1": "Identifica parcialmente, focando em um dos aspectos (ex: apenas a ilicitude, não as consequências).",
+        "conceito_2": "Não identifica ou confunde o problema principal com questões secundárias.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação Jurídica da Alegação de Nulidade",
+      "criterios": {
+        "conceito_0": "Apresenta fundamentação completa e precisa sobre a arguição de nulidade da prova ilícita.",
+        "conceito_1": "Fundamenta a nulidade de forma genérica, sem detalhar os artigos ou procedimentos.",
+        "conceito_2": "Não fundamenta ou utiliza bases legais equivocadas.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Análise da Jurisprudência sobre Proporcionalidade",
+      "criterios": {
+        "conceito_0": "Demonstra conhecimento aprofundado da jurisprudência recente (STF/STJ) sobre proporcionalidade e provas ilícitas.",
+        "conceito_1": "Menciona a jurisprudência, mas sem aprofundar na sua evolução ou nuances.",
+        "conceito_2": "Não aborda a jurisprudência ou a aplica de forma equivocada.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Consequências da Ilicitude/Insuficiência Probatória",
+      "criterios": {
+        "conceito_0": "Detalhamento preciso das consequências jurídicas (absolvição, in dubio pro reo, etc.).",
+        "conceito_1": "Aborda de forma superficial as consequências, sem explorar os desdobramentos processuais.",
+        "conceito_2": "Não trata das consequências ou as interpreta de forma errada.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Estrutura e Coerência do Parecer",
+      "criterios": {
+        "conceito_0": "Parecer estruturado de forma exemplar (introdução, desenvolvimento, conclusão clara e objetiva).",
+        "conceito_1": "Estrutura do parecer presente, mas com falhas na clareza ou organização das ideias.",
+        "conceito_2": "Não segue a estrutura de um parecer ou é desorganizado.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Qualidade da Recomendação/Conclusão",
+      "criterios": {
+        "conceito_0": "Conclusão clara, objetiva e plenamente fundamentada, respondendo ao quesito.",
+        "conceito_1": "Conclusão presente, mas vaga ou pouco específica.",
+        "conceito_2": "Não há conclusão ou ela é inconsistente com o desenvolvimento.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2023-10-26 10:30:00+00:00",
+  "versao_sistema": "FormatadorJuridicoV1.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Revisar atualizações jurisprudenciais recentes para garantir a mais nova interpretação sobre a ponderação da prova ilícita.",
+    "Adicionar um sub-quesito específico sobre a Teoria da Fonte Independente e Descoberta Inevitável dentro da análise da proporcionalidade, se relevante para a complexidade da questão."
+  ]
+}

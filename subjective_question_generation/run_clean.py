@@ -27,7 +27,6 @@ class Config:
     
     DEFAULT_SETTINGS = {
         "numero_perguntas": 2,
-        "nivel_complexidade": "intermediário", 
         "environment": "prod"
     }
     
@@ -89,7 +88,6 @@ async def executar_questao(disciplina: str, **kwargs) -> Dict[str, Any]:
             tipo_questao=kwargs.get("tipo_questao", TipoQuestao.PADRAO),
             tipo_peca=kwargs.get("tipo_peca"),
             numero_perguntas=kwargs.get("numero_perguntas", Config.DEFAULT_SETTINGS["numero_perguntas"]),
-            nivel_complexidade=kwargs.get("nivel_complexidade", Config.DEFAULT_SETTINGS["nivel_complexidade"]),
             environment=kwargs.get("environment", Config.DEFAULT_SETTINGS["environment"])
         )
         

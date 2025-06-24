@@ -245,7 +245,6 @@ async def iniciar_geracao_questao(background_tasks: BackgroundTasks, payload: Pa
                 "disciplina": payload.disciplina,
                 "configuracao": {
                     "numero_perguntas": 2,
-                    "nivel_complexidade": "intermediário",
                     "ambiente": "prod"
                 }
             }

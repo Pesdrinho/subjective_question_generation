@@ -7,7 +7,7 @@ import json
 import yaml
 from ...llms import gemini_flash_thinking, gemini_flash, gemini_flash, gpt4_1_nano
 from ...models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
-from ...models.base import PerguntaComResposta
+
 from ...tools import WebSearchTool, QdrantVectorTool
 from typing import Dict, Any, List, Optional
 
@@ -347,9 +347,8 @@ class AnswerCrew:
             """,
             expected_output="""
             JSON seguindo o modelo AnswerCrewOutput com foco em PARECER:
-            - perguntas_com_respostas: cada item com padrao_resposta (explicativo) e sugestao_resposta (formal)
-            - padrao_resposta_geral: síntese integradora focada na análise de pareceres
-            - Referencias legais específicas para o tipo de consulta
+            - padrao_resposta: padrão unificado que integra análise explicativa e orientações formais
+            - question_crew_id: referência ao output da Question Crew
             """,
             condition=self._is_parecer,
             agent=self.especialista_parecer(),
@@ -381,9 +380,8 @@ class AnswerCrew:
             """,
             expected_output="""
             JSON seguindo o modelo AnswerCrewOutput com foco em PEÇA:
-            - perguntas_com_respostas: cada item com padrao_resposta (estratégico) e sugestao_resposta (processual)
-            - padrao_resposta_geral: síntese integradora focada na defesa processual
-            - Referencias legais específicas para a estratégia de defesa
+            - padrao_resposta: padrão unificado que integra estratégia processual e técnica de defesa
+            - question_crew_id: referência ao output da Question Crew
             """,
             condition=self._is_peca,
             agent=self.especialista_peca(),
@@ -415,9 +413,8 @@ class AnswerCrew:
             """,
             expected_output="""
             JSON seguindo o modelo AnswerCrewOutput com foco em QUESTÃO PADRÃO:
-            - perguntas_com_respostas: cada item com padrao_resposta (didático) e sugestao_resposta (educativa)
-            - padrao_resposta_geral: síntese integradora focada no aprendizado
-            - Referencias legais específicas para o conteúdo técnico
+            - padrao_resposta: padrão unificado que integra conhecimento técnico e aplicação didática
+            - question_crew_id: referência ao output da Question Crew
             """,
             condition=self._is_padrao,
             agent=self.especialista_padrao(),

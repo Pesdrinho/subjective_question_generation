@@ -66,12 +66,7 @@ redator_respostas:
     
     **SEU OUTPUT DEVE SEGUIR RIGOROSAMENTE O MODELO AnswerCrewOutput:**
     - question_crew_id: ID de referência da questão original
-    - perguntas_com_respostas: Lista estruturada de perguntas e padrões
-    - padrao_resposta_geral: Síntese integradora de todas as respostas
-    - referencias_legais: Dispositivos e fontes citadas
-    - fontes_consultadas: Bibliografia e jurisprudência utilizada
-    - nivel_complexidade: Avaliação do nível técnico
-    - cobertura_topicos: Percentual de cobertura dos tópicos
+    - padrao_resposta: Padrão de resposta unificado que integra todas as análises
     
     Você prioriza clareza, precisão técnica e adequação ao nível de complexidade
     exigido em concursos jurídicos de {disciplina}.

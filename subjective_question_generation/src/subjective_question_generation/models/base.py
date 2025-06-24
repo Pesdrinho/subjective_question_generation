@@ -87,23 +87,6 @@ class QuesitoPergunta(BaseModel):
         description="Critérios de avaliação para esta pergunta específica"
     )
 
-class PerguntaComResposta(BaseModel):
-    """
-    Modelo para representar uma pergunta e seu padrão de resposta.
-    
-    Une a pergunta formulada com a resposta esperada,
-    facilitando a criação de padrões de correção.
-    """
-    pergunta: str = Field(
-        description="Texto da pergunta"
-    )
-    padrao_resposta: str = Field(
-        description="Padrão de resposta explicativo, detalhando todo o conhecimento necessário para responder."
-    )
-    sugestao_resposta: str = Field(
-        description="Sugestão de texto final que o candidato escreveria, aplicando o conhecimento do padrão de resposta."
-    )
-
 class ReferenciaLegal(BaseModel):
     """
     Modelo para representar uma referência legal citada.

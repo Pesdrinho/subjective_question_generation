@@ -97,16 +97,7 @@ class TestFlowInputValidation:
         with pytest.raises(ValueError, match="deve estar entre 1 e 10"):
             validate_input(invalid_input_alto)
     
-    def test_invalid_flow_input_bad_nivel_complexidade(self):
-        """Testa que nível de complexidade inválido falha na validação."""
-        invalid_input = FlowInput(
-            disciplina="Direito Civil",
-            tipo_questao=TipoQuestao.PADRAO,
-            nivel_complexidade="ultraavançado"  # Não é válido
-        )
-        
-        with pytest.raises(ValueError, match="deve ser um de"):
-            validate_input(invalid_input)
+
 
 class TestFlowMetadataValidation:
     """Testa validação de metadados do fluxo."""

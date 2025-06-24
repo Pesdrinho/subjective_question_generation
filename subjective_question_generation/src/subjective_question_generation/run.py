@@ -33,7 +33,6 @@ class SystemConfig:
     
     DEFAULT_SETTINGS = {
         "numero_perguntas": 2,
-        "nivel_complexidade": "intermediário", 
         "environment": "prod",
         "timeout_seconds": 300
     }
@@ -141,14 +140,12 @@ async def executar_questao_simples(disciplina: str, **kwargs) -> Dict[str, Any]:
             tipo_peca=kwargs.get("tipo_peca"),
             numero_perguntas=kwargs.get("numero_perguntas", 
                                       SystemConfig.DEFAULT_SETTINGS["numero_perguntas"]),
-            nivel_complexidade=kwargs.get("nivel_complexidade", 
-                                        SystemConfig.DEFAULT_SETTINGS["nivel_complexidade"]),
             environment=kwargs.get("environment", 
                                  SystemConfig.DEFAULT_SETTINGS["environment"])
         )
         
         logger.info(f"📋 Configuração: {flow_input.tipo_questao.value}, "
-                   f"{flow_input.numero_perguntas} perguntas, {flow_input.nivel_complexidade}")
+                   f"{flow_input.numero_perguntas} perguntas")
         
         # Executar fluxo principal
         start_time = datetime.now()

@@ -179,7 +179,6 @@ class FlowManager:
                                    disciplina: str,
                                    tipo_questao: TipoQuestao = TipoQuestao.PADRAO,
                                    tipo_peca: Optional[TipoPeca] = None,
-                                   nivel_complexidade: str = "intermediário",
                                    numero_perguntas: int = 2) -> FlowOutput:
         """
         Executa o fluxo com parâmetros simplificados.
@@ -188,7 +187,6 @@ class FlowManager:
             disciplina: Disciplina jurídica
             tipo_questao: Tipo de questão (PARECER, PECA, PADRAO)
             tipo_peca: Tipo específico de peça (se tipo_questao for PECA)
-            nivel_complexidade: Nível de complexidade
             numero_perguntas: Número de perguntas
             
         Returns:
@@ -198,7 +196,6 @@ class FlowManager:
             disciplina=disciplina,
             tipo_questao=tipo_questao,
             tipo_peca=tipo_peca,
-            nivel_complexidade=nivel_complexidade,
             numero_perguntas=numero_perguntas
         )
         
@@ -291,8 +288,8 @@ class FlowManager:
         if not questao.texto_apoio or len(questao.texto_apoio) < 50:
             raise ValueError("Texto de apoio muito curto ou ausente")
         
-        if not questao.perguntas_com_respostas:
-            raise ValueError("Deve haver pelo menos uma pergunta com resposta")
+        if not questao.padrao_resposta:
+            raise ValueError("Deve haver padrão de resposta")
 
     def _criar_output_erro(self, mensagem: str) -> FlowOutput:
         """Cria um output de erro padrão."""
@@ -355,8 +352,8 @@ class FlowManager:
                         "arquivo": arquivo.name,
                         "id_questao": data.get("id_questao"),
                         "disciplina": data.get("disciplina"),
-                        "data_geracao": data.get("data_geracao"),
-                        "score_qualidade": data.get("score_qualidade", 0)
+                        "tipo_questao": data.get("tipo_questao"),
+                        "data_geracao": data.get("data_geracao")
                     })
             except Exception as e:
                 self.logger.warning(f"Erro ao ler arquivo {arquivo}: {e}")
@@ -489,38 +486,27 @@ class FlowManager:
         
         # Criar uma questão básica como fallback
         from datetime import datetime
-        import uuid
+        from ..models.final_output import gerar_id_questao_deterministico
         
         questao = QuestaoJuridica(
-            id_questao=str(uuid.uuid4())[:8],
+            id_questao=gerar_id_questao_deterministico(
+                disciplina=flow_state.disciplina or "Direito Civil",
+                tipo_questao=flow_state.tipo_questao.value if flow_state.tipo_questao else "padrao"
+            ),
             id_materia=flow_state.id_materia or "GERAL",
             disciplina=flow_state.disciplina or "Direito Civil",
+            tipo_questao=flow_state.tipo_questao or TipoQuestao.PADRAO,
             texto_apoio="Texto de apoio gerado automaticamente",
             tipo_texto_apoio="Contextualização",
             perguntas=["Pergunta exemplo gerada automaticamente"],
-            perguntas_com_respostas=[{
-                "pergunta": "Pergunta exemplo", 
-                "padrao_resposta": "Resposta exemplo"
-            }],
-            padrao_resposta_geral="Padrão de resposta geral exemplo",
+            padrao_resposta="Padrão de resposta exemplo",
             topicos_avaliacao=[{
                 "topico_principal": "Tópico exemplo",
                 "subtopicos": ["Subtópico exemplo"],
                 "relevancia": "Baixa"
             }],
-            referencias_legais=[{
-                "tipo": "Lei",
-                "numero": "10406",
-                "ano": "2002",
-                "artigo": "Art. 1º",
-                "descricao": "Código Civil"
-            }],
-            fontes_consultadas=["Fontes exemplo"],
             quesitos_fixos={},
             quesitos_especificos=[],
-            nivel_complexidade="Básico",
-            score_qualidade=0.5,
-            cobertura_topicos=0.5,
             tempo_geracao=getattr(flow_state.metadata, 'total_duration', 0),
             tokens_utilizados=getattr(flow_state.metadata, 'total_tokens_used', 0),
             validacao_estrutural=False,

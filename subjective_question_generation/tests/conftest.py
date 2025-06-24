@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from src.subjective_question_generation.models.base import (
     TipoQuestao, TipoPeca, QuesitoCriterio, QuesitosFixos, 
-    PerguntaComResposta, ReferenciaLegal
+    ReferenciaLegal
 )
 from src.subjective_question_generation.models.flow_models import (
     FlowInput, FlowState, FlowOutput, FlowMetadata, ExecutionStep, ExecutionStatus, CrewType
@@ -98,15 +98,6 @@ def quesitos_fixos_sample(quesito_criterio_sample):
     )
 
 @pytest.fixture
-def pergunta_com_resposta_sample():
-    """Pergunta com resposta de exemplo."""
-    return PerguntaComResposta(
-        pergunta="Explique o princípio da legalidade no direito administrativo.",
-        padrao_resposta="O princípio da legalidade determina que a administração pública só pode atuar conforme previsto em lei, limitando o poder discricionário e garantindo segurança jurídica aos administrados.",
-        sugestao_resposta="A resposta deve abordar: conceito de legalidade, aplicação prática, limitações ao poder administrativo e exemplos jurisprudenciais."
-    )
-
-@pytest.fixture
 def referencia_legal_sample():
     """Referência legal de exemplo."""
     return ReferenciaLegal(
@@ -128,8 +119,7 @@ def flow_input_padrao():
     return FlowInput(
         disciplina="Direito Constitucional",
         tipo_questao=TipoQuestao.PADRAO,
-        numero_perguntas=2,
-        nivel_complexidade="intermediário"
+        numero_perguntas=2
     )
 
 @pytest.fixture
@@ -138,8 +128,7 @@ def flow_input_parecer():
     return FlowInput(
         disciplina="Direito Administrativo",
         tipo_questao=TipoQuestao.PARECER,
-        numero_perguntas=3,
-        nivel_complexidade="avançado"
+        numero_perguntas=3
     )
 
 @pytest.fixture
@@ -149,8 +138,7 @@ def flow_input_peca():
         disciplina="Direito Processual Civil",
         tipo_questao=TipoQuestao.PECA,
         tipo_peca=TipoPeca.CONTESTACAO,
-        numero_perguntas=1,
-        nivel_complexidade="intermediário"
+        numero_perguntas=1
     )
 
 @pytest.fixture
@@ -231,46 +219,39 @@ def flow_state_completed(flow_state_initial, execution_step_sample):
 # ===================================================================================================== #
 
 @pytest.fixture
-def question_crew_output_sample(pergunta_com_resposta_sample):
+def question_crew_output_sample():
     """Exemplo de output da Question Crew."""
     return QuestionCrewOutput(
+        id_materia="MAT-001",
+        disciplina="Direito Constitucional",
         texto_apoio="Texto de apoio sobre direito constitucional para a questão de teste...",
-        perguntas=[pergunta_com_resposta_sample],
-        topicos_avaliacao=["Princípios constitucionais", "Direitos fundamentais"],
-        referencias_legais=[],
-        metadata_geracao={
-            "timestamp": datetime.now().isoformat(),
-            "crew": "question_crew",
-            "tipo_questao": "padrao"
-        }
+        tipo_texto_apoio="situação hipotética",
+        perguntas=["Explique o princípio da legalidade no direito administrativo."],
+        topicos_avaliacao=[{
+            "topico_principal": "Princípios constitucionais",
+            "subtopicos": ["Legalidade", "Direitos fundamentais"],
+            "relevancia": "alta"
+        }]
     )
 
 @pytest.fixture
-def answer_crew_output_sample(pergunta_com_resposta_sample, referencia_legal_sample):
+def answer_crew_output_sample(referencia_legal_sample):
     """Exemplo de output da Answer Crew."""
     return AnswerCrewOutput(
-        perguntas_com_respostas=[pergunta_com_resposta_sample],
-        padrao_resposta_geral="Análise geral sobre os aspectos constitucionais relevantes...",
-        referencias_legais=[referencia_legal_sample],
-        metadata_resposta={
-            "timestamp": datetime.now().isoformat(),
-            "crew": "answer_crew",
-            "total_referencias": 1
-        }
+        question_crew_id="test_question_123",
+        padrao_resposta="O princípio da legalidade determina que a administração pública só pode atuar conforme previsto em lei, limitando o poder discricionário e garantindo segurança jurídica aos administrados."
     )
 
 @pytest.fixture
-def formatter_crew_output_sample(quesitos_fixos_sample):
+def formatter_crew_output_sample():
     """Exemplo de output da Formatter Crew."""
     return FormatterCrewOutput(
-        quesitos_fixos=quesitos_fixos_sample,
-        quesitos_especificos=[],
-        criterios_avaliacao=["Conhecimento técnico", "Capacidade de análise"],
-        metadata_formatacao={
-            "timestamp": datetime.now().isoformat(),
-            "crew": "formatter_crew",
-            "total_quesitos": 5
-        }
+        question_crew_id="test_question_123",
+        answer_crew_id="test_answer_456",
+        formatacao_concluida=True,
+        quesitos_gerados=True,
+        validacao_estrutural=True,
+        tempo_processamento=45.2
     )
 
 # ===================================================================================================== #
@@ -278,115 +259,94 @@ def formatter_crew_output_sample(quesitos_fixos_sample):
 # ===================================================================================================== #
 
 @pytest.fixture
-def questao_juridica_padrao(pergunta_com_resposta_sample, quesitos_fixos_sample, referencia_legal_sample):
+def questao_juridica_padrao(quesitos_fixos_sample, referencia_legal_sample):
     """Questão jurídica completa tipo PADRÃO."""
     return QuestaoJuridica(
         id_questao="quest-test-12345",
         id_materia="MAT-001",
         disciplina="Direito Constitucional",
+        tipo_questao=TipoQuestao.PADRAO,
         texto_apoio="A Constituição Federal de 1988 estabelece os princípios fundamentais que devem nortear a administração pública brasileira. Estes princípios encontram-se expressos no artigo 37, caput, e constituem diretrizes obrigatórias para toda a atividade administrativa, seja ela desenvolvida pela administração direta ou indireta. O respeito a esses princípios é essencial para garantir a legitimidade e a eficácia da atuação estatal.",
         tipo_texto_apoio="texto doutrinário",
         perguntas=["Explique o princípio da legalidade no direito administrativo."],
-        perguntas_com_respostas=[pergunta_com_resposta_sample],
-        padrao_resposta_geral="O princípio da legalidade no direito administrativo determina que a administração pública só pode atuar quando houver previsão legal específica, diferentemente dos particulares que podem fazer tudo que não está proibido. Este princípio garante segurança jurídica e limita o poder discricionário da administração.",
-        topicos_avaliacao=[],
-        referencias_legais=[referencia_legal_sample],
-        fontes_consultadas=["Doutrina de Direito Administrativo", "Jurisprudência do STF"],
+        padrao_resposta="O princípio da legalidade no direito administrativo determina que a administração pública só pode atuar quando houver previsão legal específica, diferentemente dos particulares que podem fazer tudo que não está proibido. Este princípio garante segurança jurídica e limita o poder discricionário da administração.",
+        topicos_avaliacao=[{
+            "topico_principal": "Princípios administrativos",
+            "subtopicos": ["Legalidade", "Discricionariedade"],
+            "relevancia": "alta"
+        }],
         quesitos_fixos=quesitos_fixos_sample,
         quesitos_especificos=[],
-        nivel_complexidade="intermediário",
-        score_qualidade=0.85,
-        cobertura_topicos=0.90,
-        data_geracao=datetime.now(),
+        data_geracao=datetime.now().isoformat(),
         versao_sistema="1.0.0",
         tempo_geracao=45.2,
         tokens_utilizados=1250,
-        validacao_estrutural=True,
-        pontos_melhoria=[]
+        validacao_estrutural=True
     )
 
 @pytest.fixture
-def questao_juridica_parecer(pergunta_com_resposta_sample, quesitos_fixos_sample, referencia_legal_sample):
+def questao_juridica_parecer(quesitos_fixos_sample, referencia_legal_sample):
     """Questão jurídica completa tipo PARECER."""
-    perguntas_parecer = [
-        PerguntaComResposta(
-            pergunta="Analise a constitucionalidade da lei em questão.",
-            padrao_resposta="A análise deve considerar os princípios constitucionais aplicáveis...",
-            sugestao_resposta="Estruture a análise em: controle de constitucionalidade, princípios violados, precedentes."
-        ),
-        PerguntaComResposta(
-            pergunta="Qual o posicionamento doutrinário predominante?",
-            padrao_resposta="A doutrina majoritária entende que...",
-            sugestao_resposta="Cite autores relevantes e posições divergentes."
-        ),
-        PerguntaComResposta(
-            pergunta="Como proceder diante do caso concreto?",
-            padrao_resposta="Recomenda-se a adoção das seguintes medidas...",
-            sugestao_resposta="Apresente soluções práticas e fundamentadas."
-        )
-    ]
-    
     return QuestaoJuridica(
-        id_questao="quest-parecer-12345",
+        id_questao="parecer-test-12345",
         id_materia="MAT-002",
-        disciplina="Direito Constitucional",
-        texto_apoio="O Ministério Público Federal consulta sobre a constitucionalidade de lei municipal que restringe o direito de manifestação em locais públicos. A norma estabelece procedimentos específicos para autorização prévia de manifestações, suscitando questões sobre liberdade de expressão e competência legislativa municipal. O caso envolve conflitos entre segurança pública e direitos fundamentais, exigindo análise aprofundada dos princípios constitucionais aplicáveis.",
-        tipo_texto_apoio="situação hipotética",
+        disciplina="Direito Administrativo",
+        tipo_questao=TipoQuestao.PARECER,
+        texto_apoio="O órgão consultante solicita parecer sobre a constitucionalidade de determinada lei municipal que estabelece restrições ao comércio local. A questão envolve análise dos princípios da livre iniciativa, competência municipal e proporcionalidade das medidas restritivas.",
+        tipo_texto_apoio="consulta jurídica",
         perguntas=[
             "Analise a constitucionalidade da lei em questão.",
             "Qual o posicionamento doutrinário predominante?",
             "Como proceder diante do caso concreto?"
         ],
-        perguntas_com_respostas=perguntas_parecer,
-        padrao_resposta_geral="O parecer deve abordar sistematicamente: 1) análise de constitucionalidade formal e material; 2) exame da competência legislativa; 3) ponderação entre direitos fundamentais e segurança pública; 4) precedentes jurisprudenciais; 5) conclusão fundamentada com recomendações práticas.",
-        topicos_avaliacao=[],
-        referencias_legais=[referencia_legal_sample],
-        fontes_consultadas=["Jurisprudência constitucional", "Doutrina especializada"],
+        padrao_resposta="A análise deve considerar os princípios constitucionais aplicáveis, incluindo controle de constitucionalidade, precedentes relevantes e posicionamento doutrinário predominante. Recomenda-se estruturar o parecer em relatório, fundamentação e conclusão.",
+        topicos_avaliacao=[{
+            "topico_principal": "Controle de constitucionalidade",
+            "subtopicos": ["Competência municipal", "Livre iniciativa", "Proporcionalidade"],
+            "relevancia": "muito alta"
+        }],
         quesitos_fixos=quesitos_fixos_sample,
         quesitos_especificos=[],
-        nivel_complexidade="avançado",
-        score_qualidade=0.92,
-        cobertura_topicos=0.95,
-        data_geracao=datetime.now(),
+        data_geracao=datetime.now().isoformat(),
         versao_sistema="1.0.0",
-        tempo_geracao=75.8,
-        tokens_utilizados=2150,
-        validacao_estrutural=True,
-        pontos_melhoria=[]
+        tempo_geracao=67.8,
+        tokens_utilizados=1800,
+        validacao_estrutural=True
     )
 
 @pytest.fixture
 def questao_juridica_peca(quesitos_fixos_sample, referencia_legal_sample):
     """Questão jurídica completa tipo PEÇA."""
-    pergunta_peca = PerguntaComResposta(
-        pergunta="Elabore contestação fundamentada contra a ação de cobrança, destacando os vícios processuais e materiais identificados.",
-        padrao_resposta="A contestação deve arguir preliminarmente a incompetência do juízo e ausência de documentos essenciais, e no mérito impugnar o valor cobrado e a prescrição...",
-        sugestao_resposta="Estruture a peça em: preliminares processuais, impugnação ao valor da causa, mérito (prescrição, quitação), pedidos."
-    )
-    
     return QuestaoJuridica(
-        id_questao="quest-peca-12345",
+        id_questao="peca-test-12345",
         id_materia="MAT-003",
         disciplina="Direito Processual Civil",
-        texto_apoio="João da Silva foi citado em ação de cobrança movida pelo Banco ABC S.A., que cobra R$ 50.000,00 referentes a contrato de empréstimo supostamente firmado em 2018. O banco juntou apenas cópia simples do contrato, sem reconhecimento de firma. João alega que quitou a dívida em 2020 mediante depósito bancário, mas perdeu o comprovante. Ademais, entende que a ação foi proposta no foro incorreto, pois o contrato estabelece foro de eleição em cidade diversa da demanda.",
-        tipo_texto_apoio="situação hipotética",
-        perguntas=["Elabore contestação fundamentada contra a ação de cobrança, destacando os vícios processuais e materiais identificados."],
-        perguntas_com_respostas=[pergunta_peca],
-        padrao_resposta_geral="A estratégia defensiva deve priorizar: 1) preliminares de incompetência relativa e ausência de documento essencial; 2) impugnação ao valor da causa; 3) defesa de mérito baseada na quitação e prescrição intercorrente; 4) pedido de inversão do ônus da prova; 5) requerimentos processuais adequados.",
-        topicos_avaliacao=[],
-        referencias_legais=[referencia_legal_sample],
-        fontes_consultadas=["Jurisprudência processual", "Doutrina de processo civil"],
+        tipo_questao=TipoQuestao.PECA,
+        texto_apoio="João foi citado em ação de cobrança onde o autor pleiteia o pagamento de R$ 50.000,00 referentes a suposto empréstimo. João nega ter contraído qualquer empréstimo e sustenta que o documento apresentado é falso. O prazo para contestação está em curso.",
+        tipo_texto_apoio="caso processual",
+        perguntas=["Elabore contestação defendendo os interesses de João."],
+        padrao_resposta="A contestação deve arguir preliminarmente vícios processuais se existentes, contestar o mérito negando a existência do empréstimo, questionar a autenticidade do documento e requerer a improcedência da ação. Importante incluir pedido de prova pericial grafotécnica.",
+        topicos_avaliacao=[{
+            "topico_principal": "Defesa processual",
+            "subtopicos": ["Contestação", "Prova documental", "Perícia grafotécnica"],
+            "relevancia": "alta"
+        }],
         quesitos_fixos=quesitos_fixos_sample,
-        quesitos_especificos=[],
-        nivel_complexidade="intermediário",
-        score_qualidade=0.88,
-        cobertura_topicos=0.85,
-        data_geracao=datetime.now(),
+        quesitos_especificos=[{
+            "quesito_variavel": "Estratégia de defesa processual",
+            "criterios": {
+                "conceito_0": "Não apresenta estratégia defensiva",
+                "conceito_1": "Estratégia básica com falhas",
+                "conceito_2": "Estratégia adequada",
+                "conceito_3": "Estratégia bem fundamentada",
+                "conceito_4": "Estratégia exemplar e completa"
+            }
+        }],
+        data_geracao=datetime.now().isoformat(),
         versao_sistema="1.0.0",
-        tempo_geracao=62.3,
-        tokens_utilizados=1850,
-        validacao_estrutural=True,
-        pontos_melhoria=["Maior detalhamento dos aspectos probatórios"]
+        tempo_geracao=52.3,
+        tokens_utilizados=1450,
+        validacao_estrutural=True
     )
 
 # ===================================================================================================== #

@@ -33,7 +33,6 @@ async def executar_fluxo_principal(flow_input: FlowInput) -> FlowOutput:
     logger.info(f"🚀 INICIANDO GERAÇÃO DE QUESTÃO")
     logger.info(f"📚 Disciplina: {flow_input.disciplina}")
     logger.info(f"🔢 Número de perguntas: {flow_input.numero_perguntas}")
-    logger.info(f"📊 Nível de complexidade: {flow_input.nivel_complexidade}")
     logger.info(f"🏭 Ambiente: {flow_input.environment}")
     
     start_time = datetime.now()
@@ -164,25 +163,22 @@ def executar_modo_interativo():
         
         # Nível de complexidade
         complexidade_input = input("Nível de complexidade [intermediário]: ").strip()
-        nivel_complexidade = complexidade_input if complexidade_input else "intermediário"
         
         # Número de perguntas
         perguntas_input = input("Número de perguntas [2]: ").strip()
         try:
-            numero_perguntas = int(perguntas_input) if perguntas_input else 3
+            numero_perguntas = int(perguntas_input) if perguntas_input else 2
         except ValueError:
-            numero_perguntas = 3
+            numero_perguntas = 2
         
         print(f"\n🚀 Iniciando geração de questão...")
         print(f"   Disciplina: {disciplina}")
-        print(f"   Complexidade: {nivel_complexidade}")
         print(f"   Perguntas: {numero_perguntas}")
         
         # Criar FlowInput e executar fluxo
         flow_input = FlowInput(
             disciplina=disciplina,
-            numero_perguntas=numero_perguntas,
-            nivel_complexidade=nivel_complexidade
+            numero_perguntas=numero_perguntas
         )
         import asyncio
         resultado = asyncio.run(executar_fluxo_principal(flow_input))
