@@ -13,10 +13,10 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock, patch, AsyncMock
 
-from subjective_question_generation.models.base import TipoQuestao, TipoPeca
-from subjective_question_generation.models.flow_models import FlowInput, FlowOutput
-from subjective_question_generation.flow.flow_manager import FlowManager
-from subjective_question_generation.constants import MATERIAS_OPCOES
+from src.subjective_question_generation.models.base import TipoQuestao, TipoPeca
+from src.subjective_question_generation.models.flow_models import FlowInput, FlowOutput
+from src.subjective_question_generation.flow.flow_manager import FlowManager
+from src.subjective_question_generation.constants import MATERIAS_OPCOES
 
 class TestFlowManagerInitialization:
     """Testa inicialização do FlowManager."""

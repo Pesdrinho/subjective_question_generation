@@ -11,8 +11,8 @@ import asyncio
 from fastapi.testclient import TestClient
 from unittest.mock import Mock, patch, AsyncMock
 
-from subjective_question_generation.api import app
-from subjective_question_generation.models.base import TipoQuestao, TipoPeca
+from src.subjective_question_generation.api import app
+from src.subjective_question_generation.models.base import TipoQuestao, TipoPeca
 
 # Cliente de teste para a API
 client = TestClient(app)

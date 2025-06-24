@@ -9,12 +9,12 @@ import pytest
 from datetime import datetime, timedelta
 from unittest.mock import Mock
 
-from subjective_question_generation.models.base import TipoQuestao, TipoPeca
-from subjective_question_generation.models.flow_models import (
+from src.subjective_question_generation.models.base import TipoQuestao, TipoPeca
+from src.subjective_question_generation.models.flow_models import (
     FlowInput, FlowState, FlowMetadata, ExecutionStep, ExecutionStatus, CrewType
 )
-from subjective_question_generation.models.final_output import QuestaoJuridica
-from subjective_question_generation.utils.state_validators import (
+from src.subjective_question_generation.models.final_output import QuestaoJuridica
+from src.subjective_question_generation.utils.state_validators import (
     FlowStateValidator, StateTransitionValidator, validate_input, validate_state, validate_questao
 )
 
