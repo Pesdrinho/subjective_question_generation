@@ -6,7 +6,7 @@ import os
 import json
 import yaml
 from datetime import datetime
-from ...llms import deepseek_chat, gemini_pro, gemini_flash, gpt4_1_nano
+from ...llms import gemini_flash_thinking, gemini_flash, gemini_flash, gpt4_1_nano
 from ...models.crew_outputs import AnswerCrewOutput, FormatterCrewOutput
 from ...models.final_output import QuestaoJuridica
 from ...models.base import QuesitosFixos, QuesitoCriterio
@@ -159,7 +159,7 @@ class FormatterCrew:
             
             Seus critérios focam na capacidade de análise jurídica, fundamentação sólida 
             e apresentação formal adequada para órgãos consultantes.""",
-            llm=deepseek_chat,
+            llm=gemini_flash_thinking,
             verbose=True,
             allow_delegation=False,
         )
@@ -180,7 +180,7 @@ class FormatterCrew:
             - **Fundamentação Legal**: Adequação das bases legais à estratégia
             
             Seus critérios medem a eficácia da defesa e a competência processual do candidato.""",
-            llm=gemini_pro,
+            llm=gemini_flash,
             verbose=True,
             allow_delegation=False,
         )

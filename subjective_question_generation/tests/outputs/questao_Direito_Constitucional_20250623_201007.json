@@ -1,0 +1,72 @@
+{
+  "id_questao": "quest_fallback",
+  "id_materia": "45f88f55c75ad199792acf683fa8b616",
+  "disciplina": "Direito Constitucional",
+  "texto_apoio": "No contexto do Direito Constitucional, considere a seguinte situação hipotética: O Município de Nova Esperança decidiu implementar a 'Lei de Proteção aos Animais', que proíbe a realização de quaisquer eventos que permitam a exposição de animais a situações de risco ou sofrimento. A nova legislação foi amplamente apoiada pela população, mas também gerou polêmica entre os organizadores de rodeios e feiras agropecuárias que tradicionalmente ocorriam na cidade. Esses eventos alegam que a proibição fere seu direito à liberdade de expressão e ao desenvolvimento de suas atividades econômicas. Diante deste cenário, seus organizadores apresentaram ao Poder Judiciário um mandado de segurança visando a suspensão da lei, argumentando que ela comprime suas liberdades individuais e a diversidade cultural da localidade. Além disso, sustentam que a lei infringe o devido processo legal, pois houve uma falta de consulta pública que poderia levar a um debate mais amplo sobre a questão.",
+  "tipo_texto_apoio": "Padrão",
+  "perguntas": [
+    "Explique de que forma a competência municipal para legislar sobre proteção animal pode conflitar com direitos fundamentais como a liberdade de expressão (dificuldade: básico).",
+    "Analise quais princípios constitucionais poderiam ser invocados tanto pelos defensores quanto pelos opositores da Lei de Proteção aos Animais no caso concreto (dificuldade: intermediário).",
+    "Considerando o controle de constitucionalidade, discorra sobre os possíveis critérios que o Poder Judiciário deveria adotar para julgar o mandado de segurança contra a lei municipal (dificuldade: avançado)."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Discorra sobre o princípio da dignidade da pessoa humana na ordem jurídica brasileira, abordando sua natureza, função e aplicações práticas, bem como as controvérsias atuais relacionadas à sua interpretação.",
+      "padrao_resposta": "1. **Natureza e Fundamento:**\n   O princípio da dignidade da pessoa humana (PDPP) é o fundamento primário e axiológico da República Federativa do Brasil, conforme estabelecido no artigo 1º, inciso III, da Constituição Federal de 1988 (CF/88). Trata-se de um valor supremo, um macroprincípio, que orienta todo o ordenamento jurídico e se irradia por todos os ramos do direito. Não é um direito fundamental em si, mas o alicerce sobre o qual todos os direitos fundamentais se sustentam. Sua natureza é de norma jusfundamental com densidade axiológica, possuindo eficácia normatizadora e vinculante.\n\n   *   **Doutrina:** Autores como Ingo Wolfgang Sarlet e Luís Roberto Barroso ressaltam que a dignidade não é um conceito absoluto ou estático, mas dinâmico e contextual, que exige constante reinterpretação à luz das transformações sociais. Sarlet a define como \"a qualidade intrínseca e distintiva de cada ser humano que faz com que ele mereça o mesmo respeito e consideração por parte do Estado e da comunidade, implicando, neste sentido, um complexo de direitos e deveres fundamentais que assegurem à pessoa tanto contra todo e qualquer ato de cunho degradante e desumano, como venha a lhe garantir as condições existenciais mínimas para uma vida saudável, além de propiciar e promover sua participação ativa e corresponsável nos destinos da própria existência e da comunidade.\" (SARLET, Ingo Wolfgang. Dignidade da Pessoa Humana e Direitos Fundamentais na Constituição Federal de 1988. Porto Alegre: Livraria do Advogado, 2019, p. 77).\n\n2. **Funções Principais:**\n   A PDPP possui múltiplas funções no sistema jurídico:\n   *   **Função Asseguradora (Defensiva):** Garante a não-violação e a não-lesão, protegendo o indivíduo contra ações estatais ou privadas que violem sua integridade física, moral e psíquica (ex: tortura, tratamento desumano, coisificação). Atua como limite ao poder estatal.\n   *   **Função Promocional (Positiva):** Impele o Estado a criar condições e políticas públicas que permitam o pleno desenvolvimento das potencialidades humanas e a garantia de uma existência digna (ex: direito à saúde, educação, moradia, saneamento básico). Exige prestações positivas do Estado.\n   *   **Função Hermenêutica/Interpretativa:** Serve como critério de interpretação de todo o ordenamento jurídico. Diante de duas ou mais interpretações possíveis de uma norma, a que melhor se coaduna com a dignidade deve prevalecer.\n   *   **Função Limitadora (ou 'Freio de Arrumação'):** Limita a ação dos particulares e do próprio legislador, impedindo a criação de leis ou a prática de atos que desrespeitem o mínimo existencial ou a integridade humana.\n\n3. **Aplicações Práticas e Jurisprudência:**\n   O Supremo Tribunal Federal (STF) tem aplicado amplamente o princípio em diversas áreas:\n   *   **Direito à Saúde:** Julgamento de casos de acesso a medicamentos de alto custo ou tratamentos não disponibilizados pelo SUS (ex: ADPF 45, ADI 5090). O \"mínimo existencial\" em saúde é pautado pela dignidade.\n   *   **Direitos Sexuais e Reprodutivos:** Reconhecimento da união homoafetiva (ADPF 132 e ADI 4277), interrupção da gravidez de fetos anencefálicos (ADPF 54). Nessas decisões, a autonomia e a dignidade do indivíduo foram preponderantes.\n   *   **Direito Penitenciário:** Julgamento do 'Estado de Coisas Inconstitucional' no sistema prisional brasileiro (ADPF 347), reconhecendo a violação sistemática dos direitos fundamentais dos presos, incluindo a dignidade, devido às condições subumanas.\n   *   **Direito do Trabalho:** Combate ao trabalho escravo e condições análogas à escravidão. A dignidade é o baluarte contra a exploração e a coisificação do trabalhador.\n   *   **Direito à Morte Digna:** Embora ainda haja controvérsias, debates sobre eutanásia e morte assistida são permeados pela discussão da autonomia individual e da dignidade no fim da vida.\n\n4. **Controvérsias Atuais:**\n   Apesar de sua centralidade, o PDPP não está imune a controvérsias:\n   *   **Conceito Abrangente vs. Essência Nuclear:** Há um debate sobre a extensão da dignidade. Enquanto alguns autores defendem um conceito amplo que abranja diversas dimensões da vida humana, outros buscam delimitar um \"mínimo essencial\" para evitar que o princípio se torne um conceito vazio, 'pan-dignidade', aplicável a tudo e, portanto, a nada. A 'inflação' do discurso da dignidade pode esvaziá-lo de sentido.\n   *   **Ponderação com Outros Princípios:** A dignidade frequentemente entra em colisão com outros princípios fundamentais (ex: liberdade de expressão vs. honra e imagem; dignidade do indivíduo vs. segurança pública). A ponderação de interesses, como a realizada pelo STF, busca harmonizar esses valores, nem sempre em consenso.\n   *   **Dignidade da Pessoa Humana vs. Vida (fetos, embriões):** A controvérsia sobre a tutela da vida intrauterina e as técnicas de reprodução assistida (células-tronco embrionárias, por exemplo) levanta questões complexas sobre quando a dignidade se inicia e como se equilibra com o direito à vida potencial.\n   *   **Direitos Sociais e Reserva do Possível:** A efetivação dos direitos sociais, que são intrinsecamente ligados à dignidade (moradia, saúde, educação), esbarra na \"reserva do possível\". A jurisprudência tem buscado um equilíbrio, determinando um \"mínimo existencial\" que o Estado é obrigado a garantir, sob pena de violação da dignidade.\n   *   **Inteligência Artificial e Dignidade:** Com o avanço da IA, surgem novos desafios sobre a proteção da autonomia, privacidade e não-discriminação dos indivíduos frente a algoritmos e decisões automatizadas, levantando discussões sobre parâmetros éticos e a necessidade de 'dignidade algorítmica'.\n\nConclui-se que a dignidade da pessoa humana, embora seja o alicerce do sistema jurídico brasileiro, permanece como um conceito dinâmico e desafiador, exigindo constante reflexão e adequação às novas realidades sociais e tecnológicas.",
+      "sugestao_resposta": "O princípio da dignidade da pessoa humana (PDPP), consagrado no artigo 1º, inciso III, da Constituição Federal de 1988, é o pilar axiológico da República Federativa do Brasil e o alicerce sobre o qual todos os direitos fundamentais se sustentam. Sua natureza não é de um direito fundamental em si, mas de um macroprincípio, um valor supremo que irradia por todo o ordenamento jurídico, conferindo-lhe sentido e finalidade. Como salienta a doutrina, a dignidade é a qualidade intrínseca de cada ser humano que impõe respeito e consideração, garantindo-lhe um complexo de direitos e deveres para uma vida plena e a proteção contra tratamentos degradantes.\n\nEste princípio exerce funções vitais no direito brasileiro. Atua como escudo defensivo, protegendo o indivíduo contra violações (ex: tortura), e como força promocional, compelindo o Estado a garantir prestações positivas (ex: saúde e educação). É, ainda, uma lente hermenêutica fundamental para a interpretação das normas jurídicas, assegurando que a escolha de sentidos se coadune com a promoção da dignidade. Sua função limitadora impede que ações estatais ou privadas desrespeitem o mínimo existencial.\n\nNa prática, o Supremo Tribunal Federal (STF) tem aplicado o PDPP de forma abrangente. Na saúde, fundamenta o acesso a medicamentos essenciais; nos direitos sexuais e reprodutivos, embasou o reconhecimento da união homoafetiva e a decisão sobre a anencefalia; e no sistema prisional, balizou o reconhecimento do 'Estado de Coisas Inconstitucional', exigindo condições mínimas de existência digna para os detentos. Exemplos como o combate ao trabalho escravo também evidenciam sua força.\n\nContudo, a interpretação e aplicação do PDPP não estão isentas de controvérsias atuais. Discute-se a elasticidade de seu conceito – se deve ser amplo para abarcar novas realidades ou mais restrito para evitar esvaziamento. A ponderação com outros princípios, como liberdade de expressão, por exemplo, gera tensões constantes que exigem harmonização. Desafios modernos, como a regulamentação da Inteligência Artificial e a garantia de direitos sociais frente à reserva do possível, também colocam a dignidade em pauta, exigindo adaptação e novas abordagens jurídicas para a proteção da pessoa humana em um cenário de rápidas transformações."
+    }
+  ],
+  "padrao_resposta_geral": "O padrão de resposta ideal para questões que exigem análise de princípios constitucionais como a dignidade da pessoa humana, em formato dissertativo, deve começar pela **definição e fundamento normativo** do princípio, citando a CF/88 e buscando suporte doutrinário qualificado para aprofundar sua natureza axiológica. Em seguida, é crucial explorar as **diversas funções** que o princípio desempenha no ordenamento jurídico (tais como as funções defensiva, promocional, hermenêutica e limitadora), explicando como cada uma contribui para a efetividade do valor. O próximo passo é demonstrar a **aplicação prática e a relevância jurisprudencial**, apresentando casos notáveis julgados pelo Supremo Tribunal Federal ou outros tribunais que ilustrem como o princípio foi aplicado para tutelar direitos ou solucionar conflitos, mostrando a concretude de sua atuação. Por fim, é indispensável abordar as **controvérsias e desafios atuais** relacionados à interpretação e implementação do princípio, como a sua 'interface' com a reserva do possível, a ponderação com outros direitos fundamentais, ou desafios impostos pelas novas tecnologias, que demonstrem um pensamento crítico e atualizado do candidato. A estrutura deve ser lógica, com introdução, desenvolvimento em tópicos claros e conclusão coerente, utilizando linguagem técnica precisa e fluida, e articulando teoria, jurisprudência e casos concretos para demonstrar um domínio completo do tema.",
+  "topicos_avaliacao": [],
+  "referencias_legais": [],
+  "fontes_consultadas": [],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência total de argumentação",
+      "conceito_1": "Argumentação precária",
+      "conceito_2": "Argumentação satisfatória",
+      "conceito_3": "Argumentação excelente",
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Ausência de articulação lógica",
+      "conceito_1": "Articulação precária",
+      "conceito_2": "Articulação satisfatória",
+      "conceito_3": "Articulação excelente",
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação inadequada",
+      "conceito_1": "Comunicação precária",
+      "conceito_2": "Comunicação satisfatória",
+      "conceito_3": "Comunicação excelente",
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Erros grosseiros",
+      "conceito_1": "Deslizes esporádicos",
+      "conceito_2": "Bom domínio",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Terminologia inadequada",
+      "conceito_1": "Terminologia imprecisa",
+      "conceito_2": "Terminologia precisa",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [],
+  "nivel_complexidade": "intermediário",
+  "score_qualidade": 0.5,
+  "cobertura_topicos": 0.5,
+  "data_geracao": "2025-06-23 20:10:07.023104",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": false,
+  "pontos_melhoria": [
+    "Questão gerada em modo fallback"
+  ]
+}

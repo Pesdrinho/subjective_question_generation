@@ -13,6 +13,8 @@ from datetime import datetime
 
 from ..models.flow_models import FlowState, FlowInput, FlowOutput, FlowMetadata
 from ..models.final_output import QuestaoJuridica
+from ..models.base import TipoQuestao, TipoPeca
+from ..constants import MATERIAS_OPCOES
 from ..logging import FlowLogger
 from .questao_flow import QuestaoFlow
 
@@ -22,6 +24,7 @@ class FlowManager:
     
     Fornece interface simplificada para executar o fluxo completo,
     com gerenciamento de estado, logging e salvamento de resultados.
+    Suporta todos os tipos de questão: PARECER, PEÇA e PADRÃO.
     """
     
     def __init__(self, 
@@ -50,12 +53,18 @@ class FlowManager:
             "total_executions": 0,
             "successful_executions": 0,
             "failed_executions": 0,
-            "average_duration": 0.0
+            "average_duration": 0.0,
+            # Estatísticas por tipo de questão
+            "executions_by_type": {
+                "parecer": {"total": 0, "success": 0},
+                "peca": {"total": 0, "success": 0},
+                "padrao": {"total": 0, "success": 0}
+            }
         }
     
     async def executar_fluxo(self, input_data: FlowInput) -> FlowOutput:
         """
-        Executa o fluxo principal de geração de questões.
+        Executa o fluxo principal de geração de questões com validação completa.
         
         Args:
             input_data: Dados de entrada para o fluxo
@@ -65,23 +74,36 @@ class FlowManager:
         """
         self.execution_stats["total_executions"] += 1
         
+        # Validar entrada
+        try:
+            input_data = self._validar_entrada(input_data)
+        except ValueError as e:
+            self.logger.error(f"Erro de validação de entrada: {e}")
+            return self._criar_output_erro(str(e))
+        
+        # Atualizar estatísticas por tipo
+        tipo_questao = input_data.tipo_questao.value.lower()
+        self.execution_stats["executions_by_type"][tipo_questao]["total"] += 1
+        
         # Inicializar estado do fluxo
         flow_state = self._criar_estado_inicial(input_data)
         
         try:
-            # Criar flow (sem atribuir state diretamente)
+            # Criar flow
             flow = QuestaoFlow(logger=self.logger)
             
-            self.logger.info(f"Iniciando execução do fluxo: {flow_state.state_id}")
+            self.logger.info(f"🚀 Iniciando execução do fluxo: {flow_state.state_id}")
+            self.logger.info(f"📋 Tipo de questão: {input_data.tipo_questao.value}")
+            if input_data.tipo_peca:
+                self.logger.info(f"⚖️ Tipo de peça: {input_data.tipo_peca.value}")
             
-            # Executar o fluxo passando o estado através de inputs
-            # O estado é automaticamente gerenciado pelo CrewAI Flow
+            # Executar o fluxo
             flow_inputs = {
-                "id": flow_state.state_id,  # ID para identificar o estado
+                "id": flow_state.state_id,
                 "disciplina": flow_state.disciplina,
                 "id_materia": flow_state.id_materia,
-                "tipo_questao": flow_state.tipo_questao,
-                "tipo_peca": flow_state.tipo_peca,
+                "tipo_questao": flow_state.tipo_questao.value,
+                "tipo_peca": flow_state.tipo_peca.value if flow_state.tipo_peca else None,
                 "custom_instructions": flow_state.custom_instructions
             }
             
@@ -93,21 +115,32 @@ class FlowManager:
             # Configurar metadata de fim
             if hasattr(final_state, 'metadata') and final_state.metadata:
                 final_state.metadata.execution_end = datetime.now()
-                self._atualizar_estatisticas(getattr(final_state.metadata, 'total_duration', None))
+                if final_state.metadata.execution_start:
+                    duration = (final_state.metadata.execution_end - final_state.metadata.execution_start).total_seconds()
+                    final_state.metadata.total_duration = duration
+                    self._atualizar_estatisticas(duration)
             
             # Processar resultado final
             resultado = self._processar_resultado_final(final_state, result)
             
-            # Salvar questão se gerada com sucesso
+            # Validar questão se gerada
             if resultado.questao:
-                arquivo_salvo = self._salvar_questao(resultado.questao)
-                resultado.arquivo_salvo = arquivo_salvo
+                try:
+                    self._validar_questao_gerada(resultado.questao, input_data.tipo_questao)
+                    arquivo_salvo = self._salvar_questao(resultado.questao)
+                    resultado.arquivo_salvo = arquivo_salvo
+                except Exception as e:
+                    self.logger.warning(f"Questão gerada mas com problemas de validação: {e}")
+                    resultado.status = "partial_success"
+                    resultado.mensagem += f" (Avisos: {e})"
             
-            # Atualizar estatísticas
-            self.execution_stats["successful_executions"] += 1
+            # Atualizar estatísticas de sucesso
+            if resultado.status in ["success", "partial_success"]:
+                self.execution_stats["successful_executions"] += 1
+                self.execution_stats["executions_by_type"][tipo_questao]["success"] += 1
             
             # Log final
-            self.logger.info(f"Fluxo concluído com status: {resultado.status}")
+            self.logger.info(f"✅ Fluxo concluído com status: {resultado.status}")
             
             return resultado
             
@@ -116,17 +149,16 @@ class FlowManager:
             error_msg = f"Erro na execução do fluxo: {str(e)}"
             self.logger.error(error_msg)
             
-            # Tentar obter o estado final, ou criar um básico se não disponível
+            # Tentar obter o estado final
             try:
                 final_state = flow.state if 'flow' in locals() else None
             except:
                 final_state = None
             
-            # Se não conseguir obter o estado, criar um básico
             if not final_state:
                 final_state = self._criar_estado_inicial(input_data)
                 
-            # Marcar como falha - verificar se final_state é válido
+            # Marcar como falha
             if hasattr(final_state, 'has_errors'):
                 final_state.has_errors = True
             if hasattr(final_state, 'metadata') and final_state.metadata:
@@ -135,7 +167,6 @@ class FlowManager:
             # Atualizar estatísticas
             self.execution_stats["failed_executions"] += 1
             
-            # Retornar output de erro
             return FlowOutput(
                 questao=None,
                 flow_metadata=getattr(final_state, 'metadata', None) or FlowMetadata(),
@@ -143,9 +174,11 @@ class FlowManager:
                 status="error",
                 mensagem=error_msg
             )
-    
+
     async def executar_fluxo_simplificado(self, 
                                    disciplina: str,
+                                   tipo_questao: TipoQuestao = TipoQuestao.PADRAO,
+                                   tipo_peca: Optional[TipoPeca] = None,
                                    nivel_complexidade: str = "intermediário",
                                    numero_perguntas: int = 2) -> FlowOutput:
         """
@@ -153,6 +186,8 @@ class FlowManager:
         
         Args:
             disciplina: Disciplina jurídica
+            tipo_questao: Tipo de questão (PARECER, PECA, PADRAO)
+            tipo_peca: Tipo específico de peça (se tipo_questao for PECA)
             nivel_complexidade: Nível de complexidade
             numero_perguntas: Número de perguntas
             
@@ -161,18 +196,120 @@ class FlowManager:
         """
         input_data = FlowInput(
             disciplina=disciplina,
+            tipo_questao=tipo_questao,
+            tipo_peca=tipo_peca,
             nivel_complexidade=nivel_complexidade,
             numero_perguntas=numero_perguntas
         )
         
         return await self.executar_fluxo(input_data)
-    
+
+    def _validar_entrada(self, input_data: FlowInput) -> FlowInput:
+        """
+        Valida e normaliza os dados de entrada.
+        
+        Args:
+            input_data: Dados de entrada
+            
+        Returns:
+            Dados validados e normalizados
+            
+        Raises:
+            ValueError: Se os dados forem inválidos
+        """
+        # Validar disciplina
+        if input_data.disciplina not in MATERIAS_OPCOES:
+            raise ValueError(f"Disciplina '{input_data.disciplina}' não é válida. "
+                           f"Opções: {', '.join(MATERIAS_OPCOES)}")
+        
+        # Validar tipo de questão
+        if not isinstance(input_data.tipo_questao, TipoQuestao):
+            raise ValueError(f"Tipo de questão deve ser uma instância de TipoQuestao")
+        
+        # Validar tipo de peça se necessário
+        if input_data.tipo_questao == TipoQuestao.PECA:
+            if not input_data.tipo_peca:
+                raise ValueError("Tipo de peça é obrigatório quando tipo_questao é PECA")
+            if not isinstance(input_data.tipo_peca, TipoPeca):
+                raise ValueError("Tipo de peça deve ser uma instância de TipoPeca")
+        elif input_data.tipo_questao != TipoQuestao.PECA and input_data.tipo_peca:
+            # Se não é PECA mas foi especificado tipo_peca, limpar
+            input_data.tipo_peca = None
+        
+        # Validar número de perguntas por tipo
+        if input_data.tipo_questao == TipoQuestao.PARECER:
+            # PARECER sempre tem 3 perguntas
+            input_data.numero_perguntas = 3
+        elif input_data.tipo_questao == TipoQuestao.PECA:
+            # PEÇA sempre tem 1 comando
+            input_data.numero_perguntas = 1
+        # PADRÃO mantém o número especificado (default 2)
+        
+        return input_data
+
+    def _validar_questao_gerada(self, questao: QuestaoJuridica, tipo_questao: TipoQuestao):
+        """
+        Valida a questão gerada conforme o tipo.
+        
+        Args:
+            questao: Questão gerada
+            tipo_questao: Tipo esperado da questão
+            
+        Raises:
+            ValueError: Se a questão não atender aos critérios do tipo
+        """
+        if tipo_questao == TipoQuestao.PARECER:
+            # Validar estrutura de PARECER
+            if len(questao.perguntas) != 3:
+                raise ValueError(f"PARECER deve ter 3 perguntas, encontradas {len(questao.perguntas)}")
+            
+            # Verificar se tem os 6 quesitos formais
+            quesitos_necessarios = {
+                "argumentacao", "raciocinio", "comunicacao", 
+                "vernaculo", "linguagem_juridica", "cobertura_conteudo"
+            }
+            quesitos_presentes = set(questao.quesitos_fixos.keys())
+            if not quesitos_necessarios.issubset(quesitos_presentes):
+                missing = quesitos_necessarios - quesitos_presentes
+                raise ValueError(f"PARECER deve ter os 6 quesitos formais. Faltando: {missing}")
+        
+        elif tipo_questao == TipoQuestao.PECA:
+            # Validar estrutura de PEÇA
+            if len(questao.perguntas) != 1:
+                raise ValueError(f"PEÇA deve ter 1 comando, encontrados {len(questao.perguntas)}")
+            
+            # Verificar quesitos específicos de peça
+            if not questao.quesitos_especificos:
+                raise ValueError("PEÇA deve ter quesitos específicos de defesa processual")
+        
+        elif tipo_questao == TipoQuestao.PADRAO:
+            # Validar estrutura PADRÃO
+            if len(questao.perguntas) < 1:
+                raise ValueError("Questão PADRÃO deve ter pelo menos 1 pergunta")
+        
+        # Validações gerais
+        if not questao.texto_apoio or len(questao.texto_apoio) < 50:
+            raise ValueError("Texto de apoio muito curto ou ausente")
+        
+        if not questao.perguntas_com_respostas:
+            raise ValueError("Deve haver pelo menos uma pergunta com resposta")
+
+    def _criar_output_erro(self, mensagem: str) -> FlowOutput:
+        """Cria um output de erro padrão."""
+        return FlowOutput(
+            questao=None,
+            flow_metadata=FlowMetadata(),
+            estado_final=FlowState(),
+            status="error",
+            mensagem=mensagem
+        )
+
     def obter_estatisticas(self) -> Dict[str, Any]:
         """
-        Retorna estatísticas de execução.
+        Retorna estatísticas detalhadas de execução.
         
         Returns:
-            Dicionário com estatísticas
+            Dicionário com estatísticas gerais e por tipo
         """
         success_rate = 0.0
         if self.execution_stats["total_executions"] > 0:
@@ -181,9 +318,25 @@ class FlowManager:
                 self.execution_stats["total_executions"]
             )
         
+        # Calcular estatísticas por tipo
+        stats_by_type = {}
+        for tipo, data in self.execution_stats["executions_by_type"].items():
+            if data["total"] > 0:
+                type_success_rate = data["success"] / data["total"]
+            else:
+                type_success_rate = 0.0
+            
+            stats_by_type[tipo] = {
+                "total_executions": data["total"],
+                "successful_executions": data["success"],
+                "failed_executions": data["total"] - data["success"],
+                "success_rate": type_success_rate
+            }
+        
         return {
             **self.execution_stats,
-            "success_rate": success_rate
+            "success_rate": success_rate,
+            "statistics_by_type": stats_by_type
         }
     
     def listar_questoes_geradas(self) -> list:
@@ -410,9 +563,12 @@ class FlowManager:
             duracao: Duração da execução em segundos
         """
         if duracao is not None:
+            # Incrementar total antes de calcular média
+            self.execution_stats["total_executions"] += 1
             total = self.execution_stats["total_executions"]
             current_avg = self.execution_stats["average_duration"]
             
-            # Calcular nova média
-            new_avg = ((current_avg * (total - 1)) + duracao) / total
-            self.execution_stats["average_duration"] = new_avg 
+            # Calcular nova média só se total > 0
+            if total > 0:
+                new_avg = ((current_avg * (total - 1)) + duracao) / total
+                self.execution_stats["average_duration"] = new_avg 

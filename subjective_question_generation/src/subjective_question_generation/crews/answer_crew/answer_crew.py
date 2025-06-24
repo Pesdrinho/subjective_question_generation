@@ -5,7 +5,7 @@ from crewai.tasks.task_output import TaskOutput
 import os
 import json
 import yaml
-from ...llms import deepseek_chat, gemini_pro, gemini_flash, gpt4_1_nano
+from ...llms import gemini_flash_thinking, gemini_flash, gemini_flash, gpt4_1_nano
 from ...models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
 from ...models.base import PerguntaComResposta
 from ...tools import WebSearchTool, QdrantVectorTool
@@ -203,7 +203,7 @@ class AnswerCrew:
         
         return Agent(
             config=config_source,
-            llm=deepseek_chat,
+            llm=gemini_flash_thinking,
             tools=tools,
             verbose=True,
             allow_delegation=False,
@@ -243,7 +243,7 @@ class AnswerCrew:
             em órgãos públicos. Domina a estrutura formal de pareceres (Relatório + Fundamentação + Conclusão) 
             e sabe criar tanto padrões explicativos para estudo quanto sugestões de texto final que o candidato 
             escreveria como resposta formal ao órgão consultante.""",
-            llm=deepseek_chat,
+            llm=gemini_flash_thinking,
             verbose=True,
             allow_delegation=False,
         )
@@ -258,7 +258,7 @@ class AnswerCrew:
             em diferentes tipos de peças (contestação, apelação, recursos). Domina estratégias de defesa 
             e sabe criar tanto padrões explicativos quanto sugestões de texto que o candidato escreveria 
             como procurador defendendo efetivamente o caso.""",
-            llm=gemini_pro,
+            llm=gemini_flash,
             verbose=True,
             allow_delegation=False,
         )

@@ -2,7 +2,7 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 import os
 import yaml
-from ...llms import deepseek_chat, gemini_pro, gemini_flash, gpt4o_mini
+from ...llms import gemini_flash_thinking, gemini_flash, gemini_flash, gpt4o_mini
 from ...models.crew_outputs import QuestionCrewOutput
 from ...tools import WebSearchTool
 from typing import Dict, Any
@@ -116,7 +116,7 @@ class QuestionCrew:
         
         return Agent(
             config=config_source,
-            llm=deepseek_chat,
+            llm=gemini_flash_thinking,
             verbose=True,
             allow_delegation=False,
         )

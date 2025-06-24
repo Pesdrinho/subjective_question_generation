@@ -206,6 +206,14 @@ async def iniciar_geracao_questao(background_tasks: BackgroundTasks, payload: Pa
                 detail=f"Disciplina '{payload.disciplina}' não encontrada. Opções: {', '.join(MATERIAS_OPCOES)}"
             )
         
+        # Validar tipo de peça se necessário
+        if payload.tipo_questao == TipoQuestao.PECA and not payload.tipo_peca:
+            api_logger.warning(f"❌ Tipo de peça obrigatório para questão tipo PEÇA")
+            raise HTTPException(
+                status_code=400,
+                detail="Tipo de peça é obrigatório quando tipo_questao é 'peca'"
+            )
+        
         # Gerar ID único para a tarefa
         from uuid import uuid4
         tarefa_id = str(uuid4())
@@ -217,6 +225,8 @@ async def iniciar_geracao_questao(background_tasks: BackgroundTasks, payload: Pa
             "status": "criado",
             "progresso": 0,
             "disciplina": payload.disciplina,
+            "tipo_questao": payload.tipo_questao.value,
+            "tipo_peca": payload.tipo_peca.value if payload.tipo_peca else None,
             "timestamp_inicio": datetime.now().isoformat(),
             "logs": [f"{datetime.now().isoformat()}: Tarefa criada"]
         }
@@ -272,10 +282,88 @@ async def verificar_status_tarefa_detalhado(tarefa_id: str):
             "status": tarefa["status"],
             "progresso": tarefa["progresso"],
             "disciplina": tarefa["disciplina"],
+            "tipo_questao": tarefa.get("tipo_questao", "padrao"),
+            "tipo_peca": tarefa.get("tipo_peca"),
             "timestamp_inicio": tarefa["timestamp_inicio"],
             "resultado": tarefa.get("resultado"),
             "mensagem_erro": tarefa.get("mensagem"),
             "logs_recentes": tarefa.get("logs", [])[-5:]  # Últimos 5 logs
+        }
+    )
+
+
+@app.get("/estatisticas", response_model=APIResponse)
+async def obter_estatisticas_sistema():
+    """Obtém estatísticas detalhadas do sistema."""
+    api_logger.info("📈 Consultando estatísticas do sistema")
+    
+    try:
+        # Criar FlowManager temporário para obter estatísticas
+        from .flow import FlowManager
+        flow_manager = FlowManager()
+        stats = flow_manager.obter_estatisticas()
+        
+        return APIResponse(
+            status="success",
+            mensagem="Estatísticas do sistema",
+            dados={
+                "estatisticas_gerais": {
+                    "total_execucoes": stats["total_executions"],
+                    "execucoes_com_sucesso": stats["successful_executions"],
+                    "execucoes_com_falha": stats["failed_executions"],
+                    "taxa_sucesso": f"{stats['success_rate']:.1%}",
+                    "tempo_medio_execucao": f"{stats['average_duration']:.2f}s"
+                },
+                "estatisticas_por_tipo": stats.get("statistics_by_type", {}),
+                "tarefas_em_andamento": len(tarefas_em_andamento),
+                "timestamp": datetime.now().isoformat()
+            }
+        )
+    
+    except Exception as e:
+        api_logger.error(f"❌ Erro ao obter estatísticas: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erro interno ao obter estatísticas: {str(e)}"
+        )
+
+
+@app.get("/tipos-questao", response_model=APIResponse)
+async def listar_tipos_questao():
+    """Lista todos os tipos de questão disponíveis com suas descrições."""
+    api_logger.info("📋 Listando tipos de questão disponíveis")
+    
+    tipos_info = {
+        "parecer": {
+            "nome": "Parecer Jurídico",
+            "descricao": "Narrativa de situação com dúvida jurídica (max 120 linhas) + 3 perguntas específicas",
+            "estrutura": "Relatório + Fundamentação + Conclusão",
+            "quesitos": "6 quesitos formais obrigatórios",
+            "numero_perguntas": 3
+        },
+        "peca": {
+            "nome": "Peça Processual",
+            "descricao": "Situação fática processual + 1 comando de defesa/interpretação",
+            "tipos_disponiveis": [tipo.value for tipo in TipoPeca],
+            "estrutura": "Estratégia processual focada na defesa",
+            "quesitos": "Quesitos específicos de defesa processual",
+            "numero_perguntas": 1
+        },
+        "padrao": {
+            "nome": "Questão Padrão",
+            "descricao": "Texto corrido + perguntas diretas (estrutura tradicional)",
+            "estrutura": "Texto de apoio + perguntas didáticas",
+            "quesitos": "Quesitos focados em conhecimento técnico",
+            "numero_perguntas": "2 (configurável)"
+        }
+    }
+    
+    return APIResponse(
+        status="success",
+        mensagem="Tipos de questão disponíveis",
+        dados={
+            "tipos": tipos_info,
+            "total_tipos": len(tipos_info)
         }
     )
 

@@ -1,0 +1,230 @@
+{
+  "id_questao": "JUR-2024-001",
+  "id_materia": "DIR001",
+  "disciplina": "Direito Civil",
+  "texto_apoio": "Em 15 de março de 2024, João e Maria celebraram um contrato de compra e venda de um imóvel, localizado na Rua das Flores, nº 123, Bairro A, Cidade B. O valor acordado foi de R$ 500.000,00, a ser pago em 10 parcelas mensais e sucessivas. O contrato foi assinado pelas partes e por duas testemunhas, mas não foi levado a registro no Cartório de Registro de Imóveis competente. Após o pagamento da terceira parcela, Maria, vendedora do imóvel, faleceu. Seus herdeiros, cientes da situação, negam-se a dar continuidade ao negócio, alegando que o contrato não possui validade jurídica por não ter sido registrado. João o procura, como advogado(a), para obter uma solução para o impasse.",
+  "tipo_texto_apoio": "Caso Concreto",
+  "perguntas": [
+    "Qual a validade jurídica do contrato de compra e venda celebrado entre João e Maria, considerando a ausência de registro?",
+    "Quais as medidas legais que João pode pleitear para garantir seus direitos?",
+    "A morte da vendedora Maria tem implicações na validade ou execução do contrato?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Qual a validade jurídica do contrato de compra e venda celebrado entre João e Maria, considerando a ausência de registro?",
+      "padrao_resposta": "O contrato de compra e venda de bens imóveis, mesmo que não levado a registro no Cartório de Registro de Imóveis, possui validade jurídica entre as partes, configurando um direito pessoal. A ausência de registro impede apenas a oponibilidade 'erga omnes' (perante terceiros) e a transferência da propriedade, que ocorre somente com o registro, conforme o art. 1.245 do Código Civil. Contudo, o promissário comprador pode exigir a celebração do contrato definitivo ou a adjudicação compulsória.",
+      "sugestao_resposta": "Incluir a distinção entre validade do contrato e transferência da propriedade. Citar a Súmula 239 do STJ e o art. 462 do Código Civil."
+    },
+    {
+      "pergunta": "Quais as medidas legais que João pode pleitear para garantir seus direitos?",
+      "padrao_resposta": "João pode pleitear a ação de adjudicação compulsória, com base nos arts. 1.417 e 1.418 do Código Civil, combinados com os artigos do Código de Processo Civil que tratam do tema. Alternativamente, pode buscar o cumprimento do contrato ou, em sede de perdas e danos, caso a adjudicação se mostre impossível.",
+      "sugestao_resposta": "Detalhar os requisitos para a adjudicação compulsória. Mencionar a possibilidade de tutela antecipada ou provisória em caso de urgência."
+    },
+    {
+      "pergunta": "A morte da vendedora Maria tem implicações na validade ou execução do contrato?",
+      "padrao_resposta": "A morte da vendedora, por si só, não implica na invalidade ou extinção do contrato, a menos que se trate de obrigação personalíssima, o que não é o caso da compra e venda de imóvel. As obrigações e direitos decorrentes do contrato transmitem-se aos herdeiros de Maria, que devem cumprir o avençado, nos limites da herança, conforme o princípio da 'saisine' (art. 1.784 do Código Civil) e a regra de que a herança responde pelas dívidas do falecido (art. 1.997 do Código Civil).",
+      "sugestao_resposta": "Explorar o conceito de relativização da 'affectio societatis' em contratos de compra e venda. Citar a responsabilidade dos herdeiros e o espólio."
+    }
+  ],
+  "padrao_resposta_geral": "O caso apresentado envolve a validade e a execução de um contrato de compra e venda de imóvel não registrado, após o falecimento da vendedora. É fundamental abordar a distinção entre a validade do contrato (direito pessoal) e a transferência da propriedade (direito real), as medidas cabíveis para o promissário comprador (como a adjudicação compulsória) e os efeitos da morte de uma das partes nas obrigações contratuais, que se transmitem aos herdeiros. A resposta deve demonstrar conhecimento sobre o Código Civil (compra e venda, direitos reais, sucessões) e o Código de Processo Civil (adjudicação compulsória).",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Validade do Contrato de Compra e Venda de Imóvel",
+      "subtopicos": [
+        "Distinção entre validade 'inter partes' e 'erga omnes' (registro)",
+        "Aplicabilidade do Art. 1.227 e Art. 1.245 do Código Civil",
+        "Conceito de promessa de compra e venda e direito pessoal"
+      ],
+      "relevancia": "Fundamental"
+    },
+    {
+      "topico_principal": "Adjudicação Compulsória",
+      "subtopicos": [
+        "Natureza jurídica e requisitos",
+        "Base legal (Art. 1.417, 1.418 do Código Civil; Súmula 239 do STJ)",
+        "Procedimento e aplicabilidade no caso concreto"
+      ],
+      "relevancia": "Fundamental"
+    },
+    {
+      "topico_principal": "Consequências do Falecimento do Vendedor",
+      "subtopicos": [
+        "Transmissão das obrigações aos herdeiros (princípio da saisine)",
+        "Responsabilidade da herança por dívidas do falecido",
+        "Irrelevância da morte para a validade do contrato de compra e venda"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Princípios Contratuais",
+      "subtopicos": [
+        "Força obrigatória dos contratos (pacta sunt servanda)",
+        "Função social do contrato",
+        "Boa-fé objetiva"
+      ],
+      "relevancia": "Média"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "462",
+      "descricao": "Código Civil - Conclusão do contrato preliminar",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "1227",
+      "descricao": "Código Civil - Direitos reais sobre imóveis - registro",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "1245",
+      "descricao": "Código Civil - Transferência da propriedade de bem imóvel",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "1417",
+      "descricao": "Código Civil - Contrato de promessa de compra e venda",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "1418",
+      "descricao": "Código Civil - Adjudicação compulsória",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "1784",
+      "descricao": "Código Civil - Princípio da 'saisine'",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "1997",
+      "descricao": "Código Civil - Responsabilidade da herança",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Súmula",
+      "numero": "239",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Súmula do STJ - O direito à adjudicação compulsória não se condiciona ao registro do compromisso de compra e venda no cartório de imóveis.",
+      "url": "https://www.stj.jus.br/docs_internet/sumulas/sum_239.htm"
+    }
+  ],
+  "fontes_consultadas": [
+    "GONÇALVES, Carlos Roberto. Direito Civil Brasileiro, Volume 3: Contratos e Atos Unilaterais. 19. ed. São Paulo: Saraiva Educação, 2022.",
+    "TARTUCE, Flávio. Manual de Direito Civil: Volume Único. 12. ed. Rio de Janeiro: Forense; São Paulo: Método, 2022.",
+    "Jurisprudência do Superior Tribunal de Justiça (STJ) sobre adjudicação compulsória e validade de contratos não registrados."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de desenvolver raciocínio lógico e coerente na defesa dos pontos abordados (5%).",
+      "conceito_1": "Habilidade em articular argumentos jurídicos de forma clara e fundamentada (10%).",
+      "conceito_2": "Coerência e correção da linha argumentativa (15%).",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Compreensão do problema jurídico e identificação dos pontos relevantes (5%).",
+      "conceito_1": "Aplicação adequada dos conhecimentos jurídicos à situação-problema (10%).",
+      "conceito_2": "Capacidade de propor soluções jurídicas viáveis e pertinentes (15%).",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Estrutura lógica e organização das ideias apresentadas (5%).",
+      "conceito_1": "Clareza e objetividade na exposição dos argumentos (10%).",
+      "conceito_2": "Articulação e fluidez da escrita, facilitando a compreensão (15%).",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Correção gramatical (ortografia, concordância, regência) (5%).",
+      "conceito_1": "Uso adequado da pontuação e da acentuação (10%).",
+      "conceito_2": "Revisão e ausência de erros de digitação (5%).",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso preciso e adequado da terminologia jurídica (5%).",
+      "conceito_1": "Aplicação correta de brocardos e expressões latinas, quando cabíveis (5%).",
+      "conceito_2": "Conformidade com a padronização e formalidade da linguagem jurídica (10%).",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Análise da Validade Contratual (Parecer)",
+      "criterios": {
+        "conceito_0": "Análise completa da validade do contrato de compra e venda versus registro (5%).",
+        "conceito_1": "Correta fundamentação legal para a validade 'inter partes' do contrato não registrado (10%).",
+        "conceito_2": "Adequada distinção entre direito pessoal e direito real na análise (10%).",
+        "conceito_3": "Citação da Súmula 239 do STJ (5%).",
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Recomendações Jurídicas (Parecer)",
+      "criterios": {
+        "conceito_0": "Proposição correta da adjudicação compulsória como principal medida (5%).",
+        "conceito_1": "Fundamentação legal da adjudicação compulsória (Art. 1.417/1.418 CC) (10%).",
+        "conceito_2": "Consideração de outras medidas cabíveis (perdas e danos, cumprimento do contrato) (5%).",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Impacto do Falecimento (Parecer)",
+      "criterios": {
+        "conceito_0": "Correta análise do impacto do falecimento: obrigações transmitidas aos herdeiros (5%).",
+        "conceito_1": "Fundamentação no princípio da saisine (Art. 1.784 CC) e responsabilidade da herança (Art. 1.997 CC) (10%).",
+        "conceito_2": "Ausência de extinção do contrato por morte, por não ser obrigação personalíssima (5%).",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Estrutura e Forma (Parecer)",
+      "criterios": {
+        "conceito_0": "Estrutura de parecer jurídico (ementa, relatório, fundamentação, conclusão) (5%).",
+        "conceito_1": "Clareza na separação dos tópicos e subtópicos (10%).",
+        "conceito_2": "Conclusão clara e direta, respondendo às perguntas do consulente (5%).",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 0.98,
+  "data_geracao": "2024-05-24 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 3.75,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Adicionar um exemplo prático de cálculo de perdas e danos, se aplicável.",
+    "Incluir referências a doutrinas minoritárias, caso existam, para um aprofundamento maior."
+  ]
+}

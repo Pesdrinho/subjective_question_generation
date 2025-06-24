@@ -1,0 +1,193 @@
+{
+  "id_questao": "JURIDICA_20231027_001",
+  "id_materia": "DIR_CONST_001",
+  "disciplina": "Direito Constitucional",
+  "texto_apoio": "Nos termos da Constituição Federal de 1988, analise os princípios fundamentais da República Federativa do Brasil, em especial aqueles que tratam da soberania e da dignidade da pessoa humana. Discorra sobre a aplicação prática de tais princípios no ordenamento jurídico brasileiro, citando exemplos de sua materialização em leis e decisões judiciais.",
+  "tipo_texto_apoio": "Analítico",
+  "perguntas": [
+    "Quais são os fundamentos da República Federativa do Brasil, conforme o artigo 1º da Constituição Federal?",
+    "Explique o princípio da dignidade da pessoa humana e sua relevância para a ordem constitucional brasileira.",
+    "De que forma o princípio da soberania se manifesta no Direito Constitucional brasileiro?",
+    "Apresente exemplos práticos da aplicação da dignidade da pessoa humana e da soberania, citando legislações e/ou decisões judiciais."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Quais são os fundamentos da República Federativa do Brasil, conforme o artigo 1º da Constituição Federal?",
+      "padrao_resposta": "Os fundamentos da República Federativa do Brasil, conforme o art. 1º da Constituição Federal de 1988, são: a soberania, a cidadania, a dignidade da pessoa humana, os valores sociais do trabalho e da livre iniciativa, e o pluralismo político (SOCIODIVAPLU).",
+      "sugestao_resposta": "Mencione os cinco fundamentos, utilizando, se possível, o mnemônico SOCIODIVAPLU para auxiliar na memorização e enumeração completa."
+    },
+    {
+      "pergunta": "Explique o princípio da dignidade da pessoa humana e sua relevância para a ordem constitucional brasileira.",
+      "padrao_resposta": "A dignidade da pessoa humana é o valor supremo do ordenamento jurídico brasileiro, sendo o alicerce sobre o qual se estrutura todo o sistema de direitos e garantias fundamentais. Serve como vetor interpretativo de todas as normas jurídicas, assegurando ao indivíduo um mínimo existencial digno e o pleno desenvolvimento de sua personalidade. Sua relevância reside em sua função de proteger o indivíduo contra abusos estatais ou privados, garantindo sua integridade física e moral e o respeito aos seus direitos fundamentais.",
+      "sugestao_resposta": "Aborde o conceito de dignidade como alicerce, valor supremo e vetor interpretativo, destacando sua função protetiva no Estado Democrático de Direito."
+    },
+    {
+      "pergunta": "De que forma o princípio da soberania se manifesta no Direito Constitucional brasileiro?",
+      "padrao_resposta": "A soberania manifesta-se como o poder supremo do Estado, tanto no plano interno (autonomia para criar e aplicar suas próprias leis sem intervenção externa, limitando-se apenas pelos direitos fundamentais e normas supranacionais que aceite) quanto no plano externo (independência nas relações internacionais, capacidade de celebrar tratados e representar-se). Internamente, expressa-se na supremacia da Constituição Federal e na capacidade do Estado de exercer o monopólio da força. Externamente, caracteriza-se pela autodeterminação dos povos e pela igualdade entre os Estados.",
+      "sugestao_resposta": "Diferencie a soberania interna (supremacia da Constituição) da externa (independência internacional), citando exemplos de como cada uma se manifesta."
+    },
+    {
+      "pergunta": "Apresente exemplos práticos da aplicação da dignidade da pessoa humana e da soberania, citando legislações e/ou decisões judiciais.",
+      "padrao_resposta": "Dignidade da pessoa humana: Lei Maria da Penha (Lei nº 11.340/2006) – proteção contra a violência doméstica e familiar; ADPF 132 (STF) – reconhecimento da união homoafetiva como entidade familiar; Súmula Vinculante 11 (STF) – uso de algemas. Soberania: A capacidade do Brasil de definir sua política externa sem interferências (não alinhamento automático a blocos econômicos ou militares); o controle do território nacional pelas Forças Armadas; a autonomia para legislar sobre temas internos como o sistema tributário, independentemente de pressões externas.",
+      "sugestao_resposta": "Para dignidade, utilize exemplos relacionados a direitos sociais, proteção de minorias ou direitos individuais. Para soberania, pense em exemplos de autodeterminação, controle de fronteiras ou autonomia legislativa."
+    }
+  ],
+  "padrao_resposta_geral": "A resposta deve demonstrar conhecimento aprofundado dos fundamentos da República Federativa do Brasil, em especial a soberania e a dignidade da pessoa humana, conforme o Art. 1º da CF/88. É essencial que o candidato não apenas defina os princípios, mas também os articule com o sistema jurídico brasileiro, apresentando exemplos concretos de sua aplicação em leis e decisões judiciais. A clareza, a precisão terminológica e a capacidade de argumentação jurídica são critérios essenciais.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Fundamentos da República Federativa do Brasil (Art. 1º CF)",
+      "subtopicos": [
+        "Soberania",
+        "Cidadania",
+        "Dignidade da Pessoa Humana",
+        "Valores Sociais do Trabalho e da Livre Iniciativa",
+        "Pluralismo Político"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Princípio da Dignidade da Pessoa Humana",
+      "subtopicos": [
+        "Conceito e natureza jurídica",
+        "Função e relevância para o ordenamento",
+        "Exemplos de aplicação (legislação e jurisprudência)"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Princípio da Soberania",
+      "subtopicos": [
+        "Conceito e manifestação (interna e externa)",
+        "Limites da soberania",
+        "Exemplos de aplicação (legislação e prática governamental)"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Articulação e Interrelação dos Princípios",
+      "subtopicos": [
+        "Coerência na argumentação",
+        "Capacidade de interligar conceitos"
+      ],
+      "relevancia": "Média"
+    },
+    {
+      "topico_principal": "Qualidade da Fundamentação Jurídica",
+      "subtopicos": [
+        "Precisão na citação de leis e súmulas",
+        "Correção na interpretação e aplicação de jurisprudência"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "1º",
+      "descricao": "Fundamentos da República Federativa do Brasil",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "11.340",
+      "ano": "2006",
+      "artigo": null,
+      "descricao": "Lei Maria da Penha",
+      "url": "http://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm"
+    },
+    {
+      "tipo": "ADPF",
+      "numero": "132",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Reconhecimento da união homoafetiva como entidade familiar",
+      "url": "http://redir.stf.jus.br/paginadorpub/paginador.jsp?docTP=TP&docID=4378771"
+    },
+    {
+      "tipo": "Súmula Vinculante",
+      "numero": "11",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Uso de algemas",
+      "url": "http://www.stf.jus.br/portal/cms/vernoticiaDisplay.asp?idConteudo=112708"
+    }
+  ],
+  "fontes_consultadas": [
+    "SILVA, José Afonso da. Curso de Direito Constitucional Positivo. 43. ed. São Paulo: Malheiros, 2020.",
+    "MORAES, Alexandre de. Direito Constitucional. 37. ed. São Paulo: Atlas, 2021.",
+    "LENZA, Pedro. Direito Constitucional Esquematizado. 25. ed. São Paulo: Saraiva Educação, 2021.",
+    "Jurisprudência consolidada do Supremo Tribunal Federal (STF)."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de desenvolver raciocínio lógico e coerente.",
+      "conceito_1": "Conexão entre ideias e argumentos apresentados.",
+      "conceito_2": "Uso de fundamentos jurídicos para embasar a resposta.",
+      "conceito_3": "Proposição de soluções ou análises frente ao problema.",
+      "conceito_4": "Clareza e objetividade na exposição dos argumentos."
+    },
+    "raciocinio": {
+      "conceito_0": "Compreensão e delimitação do problema proposto.",
+      "conceito_1": "Identificação dos pontos jurídicos relevantes.",
+      "conceito_2": "Aplicação de princípios e normas ao caso concreto.",
+      "conceito_3": "Capacidade de síntese e análise crítica.",
+      "conceito_4": "Construção de uma linha de raciocínio jurídica consistente."
+    },
+    "comunicacao": {
+      "conceito_0": "Fluidez e clareza na expressão das ideias.",
+      "conceito_1": "Organização textual (parágrafos, pontuação).",
+      "conceito_2": "Coesão e coerência na escrita.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Correção gramatical (ortografia, concordância, regência).",
+      "conceito_1": "Adequação vocabular.",
+      "conceito_2": "Ausência de vícios de linguagem.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso correto de termos e conceitos jurídicos.",
+      "conceito_1": "Precisão terminológica.",
+      "conceito_2": "Fundamentação legal adequada.",
+      "conceito_3": "Referência a doutrina e jurisprudência pertinentes.",
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Domínio dos Fundamentos Constitucionais",
+      "criterios": {
+        "conceito_0": "Identifica corretamente todos os fundamentos do Art. 1º da CF.",
+        "conceito_1": "Apresenta definição clara e precisa da Soberania.",
+        "conceito_2": "Apresenta definição clara e precisa da Dignidade da Pessoa Humana.",
+        "conceito_3": "Demonstra compreensão da aplicação prática e relevância dos princípios.",
+        "conceito_4": "Fornece exemplos pertinentes e corretos de leis/decisões para ambos os princípios."
+      }
+    },
+    {
+      "quesito_variavel": "Capacidade de Análise e Síntese",
+      "criterios": {
+        "conceito_0": "Estrutura a resposta de forma lógica, abordando todos os quesitos da pergunta.",
+        "conceito_1": "Associa os conceitos teóricos a situações práticas.",
+        "conceito_2": "Escreve de forma concisa e objetiva, evitando redundâncias.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2023-10-27 10:00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Adicionar um exemplo jurisprudencial mais recente para o princípio da soberania, se houver um caso de grande repercussão."
+  ]
+}

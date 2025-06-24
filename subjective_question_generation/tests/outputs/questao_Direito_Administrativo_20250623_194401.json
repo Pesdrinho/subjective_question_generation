@@ -1,0 +1,175 @@
+{
+  "id_questao": "JURIDICA-20231026-001",
+  "id_materia": "DIR-ADMNISTRATIVO",
+  "disciplina": "Direito Administrativo",
+  "texto_apoio": "O texto de apoio fornecido nas questões inclui fundamentos jurídicos, conceitos relevantes, legislação aplicável, jurisprudência, e contextualização do tema. Estes elementos sustentam a compreensão do assunto e orientam a elaboração de respostas estruturadas.",
+  "tipo_texto_apoio": "Explicativo Geral",
+  "perguntas": [
+    "Questão sobre a aplicação do princípio da legalidade na administração pública.",
+    "Questão relacionada à estratégia de defesa em processo civil.",
+    "Questão abordando conhecimentos técnicos e doutrinários sobre direito constitucional."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Questão sobre a aplicação do princípio da legalidade na administração pública.",
+      "padrao_resposta": "Apresenta análise jurídica, fundamentação e conclusão, estruturada para parecer técnico ou relatório.",
+      "sugestao_resposta": "Iniciar com introdução clara; Usar linguagem técnica e objetiva; Supportar afirmações com legislação e jurisprudência; Concluir com síntese do entendimento."
+    },
+    {
+      "pergunta": "Questão relacionada à estratégia de defesa em processo civil.",
+      "padrao_resposta": "Estratégia de defesa detalhada, com enfoque na argumentação processual e na estratégia jurídica.",
+      "sugestao_resposta": "Definir objetivos do documento; Elencar fatos relevantes; Utilizar dispositivos legais e jurisprudenciais; Estruturar em tópicos com aprofundamento."
+    },
+    {
+      "pergunta": "Questão abordando conhecimentos técnicos e doutrinários sobre direito constitucional.",
+      "padrao_resposta": "Conteúdo técnico, organizado de forma didática, com conceitos bem definidos e explicações acessíveis.",
+      "sugestao_resposta": "Utilizar linguagem clara; Apresentar conceitos na sequência lógica; Incluir exemplos ilustrativos; Priorizar clareza e objetividade."
+    }
+  ],
+  "padrao_resposta_geral": "As respostas devem apresentar: Fundamentação jurídica, legislação pertinente, jurisprudência relevante, estratégias processuais, dispositivos legais, precedentes judiciais, argumentos de defesa associados, conceitos doutrinários, artigos de lei, explicações técnicas e exemplos didáticos para clareza.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Princípio da Legalidade na Administração Pública",
+      "subtopicos": [
+        "Fundamentação jurídica",
+        "Legislação pertinente",
+        "Jurisprudência relevante",
+        "Elementos argumentativos"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Estratégia de Defesa em Processo Civil",
+      "subtopicos": [
+        "Estratégias processuais",
+        "Dispositivos legais",
+        "Precedentes judiciais",
+        "Argumentos de defesa"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Conhecimentos Técnicos e Doutrinários em Direito Constitucional",
+      "subtopicos": [
+        "Conceitos doutrinários",
+        "Artigos de lei",
+        "Explicações técnicas",
+        "Exemplos didáticos"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Artigo",
+      "numero": "37",
+      "ano": "1988",
+      "artigo": "caput",
+      "descricao": "Princípio da Legalidade na Administração Pública",
+      "url": null
+    },
+    {
+      "tipo": "Código",
+      "numero": "Lei nº 13.105",
+      "ano": "2015",
+      "artigo": null,
+      "descricao": "Código de Processo Civil",
+      "url": null
+    },
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Direito Constitucional",
+      "url": null
+    }
+  ],
+  "fontes_consultadas": [
+    "Doutrina especializada em Direito Administrativo",
+    "Doutrina especializada em Direito Processual Civil",
+    "Doutrina especializada em Direito Constitucional",
+    "Súmulas e informativos de jurisprudência dos tribunais superiores"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de apresentar e desenvolver argumentos de forma clara e lógica.",
+      "conceito_1": "Utilização de raciocínio dedutivo e indutivo para sustentar as posições.",
+      "conceito_2": "Coerência entre as premissas e as conclusões apresentadas.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Habilidade de compreender o problema e aplicar os conhecimentos jurídicos de forma pertinente.",
+      "conceito_1": "Capacidade de identificar as questões centrais e secundárias do enunciado.",
+      "conceito_2": "Organização do pensamento para construir uma resposta estruturada.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Habilidade de expressar ideias de forma clara, concisa e objetiva.",
+      "conceito_1": "Adequação da linguagem ao público-alvo e ao tipo de texto.",
+      "conceito_2": "Estruturação do texto que facilita a compreensão.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Observância das normas da Língua Portuguesa (gramática, ortografia e pontuação).",
+      "conceito_1": "Coesão e coerência textual.",
+      "conceito_2": "Adequação do vocabulário ao contexto jurídico.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Precisão e correção no uso dos termos e conceitos jurídicos.",
+      "conceito_1": "Domínio da terminologia própria do Direito.",
+      "conceito_2": "Capacidade de articular conceitos e princípios jurídicos de forma técnica.",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Fundamentação Jurídica Sólida (PARECER)",
+      "criterios": {
+        "conceito_0": "Apresentação de legislação e jurisprudência atualizadas e pertinentes.",
+        "conceito_1": "Análise crítica dos dispositivos legais e julgados aplicáveis.",
+        "conceito_2": "Coerência entre a fundamentação e a conclusão exarada.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Estratégia Processual Clara (PEÇA)",
+      "criterios": {
+        "conceito_0": "Definição de objetivos claros para a peça processual.",
+        "conceito_1": "Seleção adequada de fatos e argumentos jurídicos para a defesa.",
+        "conceito_2": "Organização lógica dos tópicos da peça, seguindo ritos processuais.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Conteúdo Técnico Acessível (PADRÃO)",
+      "criterios": {
+        "conceito_0": "Explicação clara e didática de conceitos complexos.",
+        "conceito_1": "Uso de exemplos ilustrativos para auxiliar a compreensão.",
+        "conceito_2": "Organização do conteúdo de forma progressiva e coerente.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2023-10-26 10:00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Atualização periódica de legislações específicas e jurisprudências para garantir a atualidade do conteúdo.",
+    "Ampliação da base de exemplos práticos para cada tipo de questão."
+  ]
+}
