@@ -1,0 +1,148 @@
+{
+  "id_questao": "JUR-PARECER-001",
+  "id_materia": "DRT-DAD",
+  "disciplina": "Direito do Trabalho e Direito Administrativo",
+  "texto_apoio": "O contrato de trabalho é regulado pela CLT e caracteriza-se pela relação de subordinação, pessoalidade, não eventualidade e onerosidade. Já para a validade do ato administrativo, são requisitos a competência do agente, a finalidade pública, o motivo, o objeto, a forma e a publicidade.",
+  "tipo_texto_apoio": "Caso hipotético/Contexto teórico",
+  "perguntas": [
+    "Diante do cenário apresentado, discorra sobre a natureza jurídica do contrato de trabalho e seus elementos constitutivos.",
+    "Com base nos requisitos estabelecidos pela doutrina e legislação, analise a validade do ato administrativo."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Diante do cenário apresentado, discorra sobre a natureza jurídica do contrato de trabalho e seus elementos constitutivos.",
+      "padrao_resposta": "A natureza jurídica do contrato de trabalho é de espécie de contrato bilateral de prestação de serviço subordinada, regulado pela Consolidação das Leis do Trabalho (CLT), caracterizado pela subordinação jurídica, pessoalidade, não eventualidade (habitualidade) e onerosidade. Esses elementos são cumulativos e essenciais para a configuração do vínculo empregatício.",
+      "sugestao_resposta": "Utilizar terminologia técnica adequada, como 'subordinação jurídica' e 'não eventualidade'. Incluir referências à CLT e aos elementos essenciais do contrato de trabalho, explicando brevemente cada um."
+    },
+    {
+      "pergunta": "Com base nos requisitos estabelecidos pela doutrina e legislação, analise a validade do ato administrativo.",
+      "padrao_resposta": "Para que o ato administrativo seja válido, é necessário que ele seja realizado por autoridade competente, com finalidade pública (interesse público), motivado, e que observe o procedimento legalmente previsto (forma). Além disso, deve ter objeto lícito e possível, e ser publicizado, quando exigido legalmente. A ausência de qualquer um desses requisitos (competência, finalidade, forma, motivo, objeto e publicidade) pode ensejar a nulidade do ato.",
+      "sugestao_resposta": "Priorizar os elementos essenciais do ato administrativo (competência, finalidade, forma, motivo, objeto e publicidade). Incorporar conceitos de legalidade e motivação como pilares da validade administrativa, mencionando a consequência da inobservância dos requisitos."
+    }
+  ],
+  "padrao_resposta_geral": "O candidato deverá demonstrar conhecimento aprofundado sobre os fundamentos do Direito do Trabalho e do Direito Administrativo, abordando de maneira clara e concisa a natureza jurídica do contrato de trabalho e os requisitos de validade do ato administrativo, utilizando linguagem jurídica adequada e apresentando argumentos consistentes.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Direito do Trabalho",
+      "subtopicos": [
+        "Natureza jurídica do contrato de trabalho",
+        "Elementos caracterizadores (subordinação, pessoalidade, habitualidade, onerosidade)",
+        "Regulação pela CLT"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Direito Administrativo",
+      "subtopicos": [
+        "Requisitos de validade do ato administrativo (competência, finalidade, forma, motivo, objeto, publicidade)",
+        "Consequências da ausência de requisitos"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "5.452",
+      "ano": "1943",
+      "artigo": "Arts. 2º, 3º e 442 e ss.",
+      "descricao": "Consolidação das Leis do Trabalho (CLT)",
+      "url": "http://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+    },
+    {
+      "tipo": "Doutrina",
+      "numero": "Não aplicável",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Doutrina de Direito Administrativo (ex: Hely Lopes Meirelles, Maria Sylvia Zanella Di Pietro) sobre atos administrativos.",
+      "url": null
+    }
+  ],
+  "fontes_consultadas": [
+    "CLT - Consolidação das Leis do Trabalho",
+    "Doutrina especializada em Direito do Trabalho (ex: Maurício Godinho Delgado)",
+    "Doutrina especializada em Direito Administrativo (ex: Hely Lopes Meirelles, Maria Sylvia Zanella Di Pietro)",
+    "Jurisprudência consolidada sobre contrato de trabalho e ato administrativo."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de desenvolver raciocínio lógico e coerente.",
+      "conceito_1": "Habilidade de defender um ponto de vista com fundamentos jurídicos.",
+      "conceito_2": "Estruturação clara das ideias e argumentos.",
+      "conceito_3": "Profundidade e solidez dos argumentos apresentados.",
+      "conceito_4": "Coerência interna e externa dos argumentos."
+    },
+    "raciocinio": {
+      "conceito_0": "Capacidade de interpretar e aplicar normas jurídicas aos fatos.",
+      "conceito_1": "Habilidade de identificar os pontos relevantes da questão.",
+      "conceito_2": "Proposição de soluções jurídicas adequadas para o problema.",
+      "conceito_3": "Articulação lógica entre conceitos e princípios jurídicos.",
+      "conceito_4": "Demonstração de abstração e generalização em teses jurídicas."
+    },
+    "comunicacao": {
+      "conceito_0": "Clareza e precisão na exposição das ideias.",
+      "conceito_1": "Concissão e objetividade no desenvolvimento do texto.",
+      "conceito_2": "Organização textual, com parágrafos bem estruturados e pontuação adequada.",
+      "conceito_3": "Adaptação da linguagem ao contexto jurídico.",
+      "conceito_4": "Coesão e coerência na redação."
+    },
+    "vernaculo": {
+      "conceito_0": "Domínio da norma culta da língua portuguesa.",
+      "conceito_1": "Ausência de erros gramaticais (acentuação, ortografia, concordância, regência).",
+      "conceito_2": "Utilização adequada da pontuação e da crase.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Aplicação correta de termos e expressões jurídicas.",
+      "conceito_1": "Uso de vocabulário técnico-jurídico apropriado.",
+      "conceito_2": "Citação correta de leis, artigos e súmulas, quando cabível.",
+      "conceito_3": "Postura profissional e formal na escrita jurídica.",
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Estrutura do Parecer Jurídico",
+      "criterios": {
+        "conceito_0": "Apresentação da questão ou consulta no início do parecer.",
+        "conceito_1": "Divisão clara em introdução, fundamentação/análise e conclusão.",
+        "conceito_2": "Coerência na sequência lógica dos tópicos abordados.",
+        "conceito_3": "Adequação ao formato de relatório jurídico.",
+        "conceito_4": "Clareza na recomendação ou opinião final."
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação Legal e Doutrinária",
+      "criterios": {
+        "conceito_0": "Adequada citação e aplicação da CLT ao contrato de trabalho.",
+        "conceito_1": "Correta identificação e explicação dos requisitos do ato administrativo com base na doutrina.",
+        "conceito_2": "Articulação da legislação e doutrina para sustentar as respostas.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Análise dos Elementos Essenciais",
+      "criterios": {
+        "conceito_0": "Compreensão e detalhamento dos elementos caracterizadores do contrato de trabalho.",
+        "conceito_1": "Exaustão na enumeração e descrição dos requisitos de validade do ato administrativo.",
+        "conceito_2": "Demonstração de interdisciplinaridade entre os tópicos.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2024-05-19 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1200,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Explorar mais cenários práticos para cada questão, se o formato permitir.",
+    "Adicionar referências jurisprudenciais específicas para enriquecer a fundamentação."
+  ]
+}

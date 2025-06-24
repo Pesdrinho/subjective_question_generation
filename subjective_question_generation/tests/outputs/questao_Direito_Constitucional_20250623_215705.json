@@ -1,0 +1,209 @@
+{
+  "id_questao": "JURIDICA-20240427-001",
+  "id_materia": "DIR-CONST-001",
+  "disciplina": "Direito Constitucional",
+  "texto_apoio": "O controle de constitucionalidade é um mecanismo jurídico que visa garantir a supremacia da Constituição Federal, assegurando que todas as leis e atos normativos estejam em conformidade com seus preceitos. No Brasil, o sistema de controle de constitucionalidade é misto, compreendendo tanto o controle difuso (incidental, exercido por qualquer juiz ou tribunal) quanto o controle concentrado (principal, exercido primariamente pelo Supremo Tribunal Federal). Ambos os tipos possuem nuances e requisitos específicos para sua aplicação, bem como efeitos distintos sobre a norma impugnada. A jurisprudência do STF tem um papel fundamental na conformação e evolução desses mecanismos, com destaque para a interpretação de conceitos como a legitimidade para propositura de ações de controle concentrado e os efeitos prospectivos (ex nunc) ou retroativos (ex tunc) das decisões.",
+  "tipo_texto_apoio": "Explicativo-Teórico",
+  "perguntas": [
+    "Explique as diferenças e semelhanças entre o controle de constitucionalidade difuso e o controle concentrado no ordenamento jurídico brasileiro.",
+    "Quais são os principais instrumentos processuais disponíveis para a instauração do controle de constitucionalidade concentrado e quem possui legitimidade para propor essas ações?",
+    "Discorra sobre os efeitos das decisões proferidas em sede de controle de constitucionalidade, diferenciando os efeitos da declaração de inconstitucionalidade no controle difuso e no controle concentrado."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Explique as diferenças e semelhanças entre o controle de constitucionalidade difuso e o controle concentrado no ordenamento jurídico brasileiro.",
+      "padrao_resposta": "O controle difuso é exercido incidenter tantum por qualquer juiz ou tribunal, com efeitos inter partes e ex tunc (regra geral), visando à solução de um caso concreto. O controle concentrado é exercido precipuamente pelo STF, por meio de ações específicas (ADI, ADPF, ADO, ADC), com efeitos erga omnes e ex tunc (regra geral), buscando a defesa objetiva da Constituição. Ambos visam à supremacia constitucional.",
+      "sugestao_resposta": "Abordar a natureza (subjetiva vs. objetiva), a via de acesso (incidental vs. principal), o órgão julgador (qualquer juiz vs. STF), e os efeitos da decisão (inter partes vs. erga omnes)."
+    },
+    {
+      "pergunta": "Quais são os principais instrumentos processuais disponíveis para a instauração do controle de constitucionalidade concentrado e quem possui legitimidade para propor essas ações?",
+      "padrao_resposta": "Os principais instrumentos são: Ação Direta de Inconstitucionalidade (ADI), Arguição de Descumprimento de Preceito Fundamental (ADPF), Ação Direta de Inconstitucionalidade por Omissão (ADO) e Ação Declaratória de Constitucionalidade (ADC). A legitimidade, conforme art. 103 da CF/88, inclui o Presidente da República, a Mesa do Senado Federal, a Mesa da Câmara dos Deputados, a Mesa de Assembleia Legislativa ou da Câmara Legislativa do DF, Governadores de Estado ou do DF, Procurador-Geral da República, Conselho Federal da OAB, partido político com representação no Congresso Nacional, e confederações sindicais ou entidades de classe de âmbito nacional.",
+      "sugestao_resposta": "Listar as ações e, para cada uma, citar os legitimados ativos do art. 103 da CF/88, com ênfase na distinção entre legitimados universais e especiais (pertinência temática)."
+    },
+    {
+      "pergunta": "Discorra sobre os efeitos das decisões proferidas em sede de controle de constitucionalidade, diferenciando os efeitos da declaração de inconstitucionalidade no controle difuso e no controle concentrado.",
+      "padrao_resposta": "No controle difuso, a declaração de inconstitucionalidade possui, via de regra, efeitos inter partes (restritos às partes do processo) e ex tunc (retroativos, invalidando a norma desde sua origem), podendo o Senado Federal suspender a execução da lei por resolução (efeito erga omnes). No controle concentrado, as decisões têm, como regra, efeitos erga omnes (eficácia contra todos) e ex tunc, sendo possível a modulação de efeitos (ex nunc ou a partir de um termo futuro) pelo STF, por maioria de dois terços, em razão de segurança jurídica ou excepcional interesse social (art. 27 da Lei nº 9.868/99).",
+      "sugestao_resposta": "Comparar os efeitos quanto à abrangência (inter partes/erga omnes) e ao tempo (ex tunc/ex nunc), explicando a modulação de efeitos no controle concentrado e a atuação do Senado no controle difuso."
+    }
+  ],
+  "padrao_resposta_geral": "A resposta deve demonstrar profundo conhecimento dos institutos do controle de constitucionalidade, diferenciando os tipos de controle (difuso e concentrado) nos aspectos de modalidade de provocação, órgão competente, legitimidade, instrumentos processuais e efeitos das decisões. É crucial a menção aos dispositivos constitucionais e legais pertinentes, bem como a jurisprudência relevante do STF, como a aplicabilidade da modulação de efeitos.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Controle de Constitucionalidade Difuso",
+      "subtopicos": [
+        "Conceito",
+        "Forma de exercício",
+        "Efeitos da decisão (inter partes, ex tunc)",
+        "Papel do Senado Federal (Resolução nº 22/1989)"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Controle de Constitucionalidade Concentrado",
+      "subtopicos": [
+        "Conceito",
+        "Órgão competente (STF)",
+        "Ações pertinentes (ADI, ADPF, ADO, ADC)",
+        "Legitimidade ativa (art. 103, CF/88)"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Efeitos das Decisões",
+      "subtopicos": [
+        "Diferenciação entre controle difuso e concentrado",
+        "Efeitos erga omnes e ex tunc (regra geral)",
+        "Modulação de efeitos (Art. 27, Lei 9.868/99)"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fundamentação Legal e Jurisprudencial",
+      "subtopicos": [
+        "Artigos da Constituição Federal (Art. 102, 103, etc.)",
+        "Lei nº 9.868/99",
+        "Lei nº 9.882/99",
+        "Jurisprudência relevante do STF"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "102",
+      "descricao": "Competência do Supremo Tribunal Federal, incluindo o controle de constitucionalidade.",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    },
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "103",
+      "descricao": "Legitimidade para propositura de ações de controle concentrado.",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "9868",
+      "ano": "1999",
+      "artigo": "27",
+      "descricao": "Disciplina o processo e julgamento da ADI e ADC, incluindo a modulação de efeitos.",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/L9868.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "9882",
+      "ano": "1999",
+      "artigo": null,
+      "descricao": "Disciplina o processo e julgamento da ADPF.",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/L9882.htm"
+    },
+    {
+      "tipo": "Súmula",
+      "numero": "347",
+      "ano": null,
+      "artigo": null,
+      "descricao": "STF: O Supremo Tribunal Federal não tem competência para apreciar originariamente a constitucionalidade de leis ou atos normativos estaduais perante a Constituição Federal.",
+      "url": "http://www.stf.jus.br/portal/jurisprudencia/menuSumario.asp?sumula=2163"
+    }
+  ],
+  "fontes_consultadas": [
+    "Moraes, Alexandre de. Direito Constitucional. São Paulo: Atlas.",
+    "Barroso, Luís Roberto. O Controle de Constitucionalidade no Direito Brasileiro. São Paulo: Saraiva.",
+    "Nunes Junior, Américo. Controle de Constitucionalidade. Salvador: JusPodivm.",
+    "Jurisprudência do Supremo Tribunal Federal (STF)."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência de coesão lógica ou estrutural; ideias desconexas.",
+      "conceito_1": "Argumentação incipiente, com falhas na conexão de ideias.",
+      "conceito_2": "Argumentação básica, com alguma conexão, mas sem profundidade.",
+      "conceito_3": "Argumentação clara e coerente, apresentando fluxo lógico de ideias.",
+      "conceito_4": "Argumentação robusta, original, com encadeamento lógico irretocável e forte poder de convencimento."
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio confuso ou equivocado na análise do problema.",
+      "conceito_1": "Raciocínio simplório, com interpretações superficiais ou imprecisas.",
+      "conceito_2": "Raciocínio direto, focado na aplicação básica das normas, sem maior reflexão crítica.",
+      "conceito_3": "Raciocínio analítico, capaz de identificar os pontos cruciais e aplicar os conceitos de forma adequada.",
+      "conceito_4": "Raciocínio complexo e sofisticado, com discernimento crítico, identificando relações intrínsecas e apresentando soluções inovadoras/aprofundadas."
+    },
+    "comunicacao": {
+      "conceito_0": "Texto ininteligível ou desorganizado.",
+      "conceito_1": "Dificuldade na expressão e transmissão de ideias.",
+      "conceito_2": "Comunicação funcional, mas com uso limitado de recursos expressivos.",
+      "conceito_3": "Comunicação eficaz, com exposição clara e concisa, facilitando a compreensão.",
+      "conceito_4": "Comunicação excepcional e persuasiva, com domínio completo da expressão e clareza impecável."
+    },
+    "vernaculo": {
+      "conceito_0": "Erros gramaticais e ortográficos graves que comprometem a compreensão.",
+      "conceito_1": "Muitos erros gramaticais e ortográficos que prejudicam a qualidade do texto.",
+      "conceito_2": "Alguns erros gramaticais e ortográficos, mas que não impedem a compreensão.",
+      "conceito_3": "Adequação à norma culta, com poucos erros gramaticais e ortográficos.",
+      "conceito_4": "Exímio domínio da norma culta, com texto claro, preciso e sem vícios de linguagem."
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso inadequado ou ausência de terminologia jurídica.",
+      "conceito_1": "Uso incorreto ou limitado de termos jurídicos.",
+      "conceito_2": "Uso básico e por vezes impreciso de termos jurídicos.",
+      "conceito_3": "Emprego técnico e adequado da terminologia jurídica.",
+      "conceito_4": "Domínio pleno e emprego sofisticado da linguagem jurídica, com precisão terminológica e conceitual."
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Identificação e Diferenciação dos Controles (Difuso/Concentrado)",
+      "criterios": {
+        "conceito_0": "Não identifica ou confunde os tipos de controle.",
+        "conceito_1": "Identifica os tipos, mas de forma superficial ou com falhas na diferenciação.",
+        "conceito_2": "Identifica e diferencia os tipos de controle com precisão aceitável, mas sem detalhamento.",
+        "conceito_3": "Identifica e diferencia claramente os tipos de controle, apontando suas características essenciais.",
+        "conceito_4": "Identifica, diferencia e analisa profundamente os tipos de controle, incluindo nuances e exceções."
+      }
+    },
+    {
+      "quesito_variavel": "Domínio dos Instrumentos e Legitimidade",
+      "criterios": {
+        "conceito_0": "Não conhece ou erra completamente os instrumentos/legitimados.",
+        "conceito_1": "Conhece parcialmente os instrumentos ou confunde a legitimidade.",
+        "conceito_2": "Apresenta os principais instrumentos e legitimados de forma correta, mas sem aprofundamento.",
+        "conceito_3": "Apresenta com exatidão os instrumentos processuais do controle concentrado e a lista completa dos legitimados, conforme CF/88.",
+        "conceito_4": "Apresenta com exatidão, detalhamento e crítica os instrumentos e legitimados, incluindo discussões doutrinárias/jurisprudenciais pertinentes."
+      }
+    },
+    {
+      "quesito_variavel": "Análise dos Efeitos das Decisões",
+      "criterios": {
+        "conceito_0": "Não aborda ou confunde os efeitos das decisões.",
+        "conceito_1": "Aborda os efeitos de forma confusa ou incompleta.",
+        "conceito_2": "Aborda os efeitos básicos (inter partes, erga omnes, ex tunc), mas sem aprofundamento na modulação.",
+        "conceito_3": "Diferencia claramente os efeitos no controle difuso e concentrado, incluindo a modulação de efeitos (art. 27, Lei 9.868/99).",
+        "conceito_4": "Diferencia, analisa criticamente e explora a complexidade dos efeitos das decisões, citando precedentes relevantes para a modulação."
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação Jurídica e Doutrinária",
+      "criterios": {
+        "conceito_0": "Ausência ou uso incorreto de fundamentação legal/doutrinária.",
+        "conceito_1": "Fundamentação mínima ou superficial/imprecisa.",
+        "conceito_2": "Fundamentação pertinente, porém genérica ou incompleta.",
+        "conceito_3": "Fundamentação sólida, com citação dos principais dispositivos legais e menção a doutrina relevante.",
+        "conceito_4": "Fundamentação robusta e aprofundada, com citação precisa e contextualizada de dispositivos legais, doutrina e jurisprudência atualizada."
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 0.98,
+  "data_geracao": "2024-04-27 10:30:00+00:00",
+  "versao_sistema": "1.0.0-beta",
+  "tempo_geracao": 3.75,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Adicionar um sub-tópico sobre 'Jurisprudência vinculante' dentro da seção de efeitos das decisões para enriquecer o quesito de efeitos."
+  ]
+}

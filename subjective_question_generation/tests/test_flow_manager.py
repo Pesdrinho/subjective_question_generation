@@ -73,22 +73,19 @@ class TestFlowManagerValidation:
             assert validated.disciplina == flow_input.disciplina
             assert validated.tipo_questao == flow_input.tipo_questao
     
-    def test_input_validation_invalid_disciplina(self, flow_manager_mock):
+    def test_validar_entrada_disciplina_invalida(self, flow_manager_mock):
         """Testa validação com disciplina inválida."""
-        invalid_input = FlowInput(
-            disciplina="Direito Inexistente",
-            tipo_questao=TipoQuestao.PADRAO
-        )
+        invalid_input = FlowInput(disciplina="Disciplina Inexistente")
         
         with pytest.raises(ValueError, match="não é válida"):
             flow_manager_mock._validar_entrada(invalid_input)
     
-    def test_input_validation_peca_without_tipo_peca(self, flow_manager_mock):
-        """Testa validação de PEÇA sem tipo_peca."""
+    def test_validar_entrada_tipo_peca_obrigatorio(self, flow_manager_mock):
+        """Testa validação quando PEÇA não tem tipo_peca."""
         invalid_input = FlowInput(
             disciplina="Direito Civil",
-            tipo_questao=TipoQuestao.PECA
-            # tipo_peca ausente
+            tipo_questao=TipoQuestao.PECA,
+            tipo_peca=None
         )
         
         with pytest.raises(ValueError, match="Tipo de peça é obrigatório"):

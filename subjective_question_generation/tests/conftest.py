@@ -19,20 +19,20 @@ from unittest.mock import Mock, MagicMock, AsyncMock
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from subjective_question_generation.models.base import (
+from src.subjective_question_generation.models.base import (
     TipoQuestao, TipoPeca, QuesitoCriterio, QuesitosFixos, 
     PerguntaComResposta, ReferenciaLegal
 )
-from subjective_question_generation.models.flow_models import (
+from src.subjective_question_generation.models.flow_models import (
     FlowInput, FlowState, FlowOutput, FlowMetadata, ExecutionStep, ExecutionStatus, CrewType
 )
-from subjective_question_generation.models.crew_outputs import (
+from src.subjective_question_generation.models.crew_outputs import (
     QuestionCrewOutput, AnswerCrewOutput, FormatterCrewOutput
 )
-from subjective_question_generation.models.final_output import QuestaoJuridica
-from subjective_question_generation.utils.crew_helpers import CrewConditionChecker, CrewConfigLoader
-from subjective_question_generation.utils.state_validators import FlowStateValidator
-from subjective_question_generation.flow.flow_manager import FlowManager
+from src.subjective_question_generation.models.final_output import QuestaoJuridica
+from src.subjective_question_generation.utils.crew_helpers import CrewConfigLoader
+from src.subjective_question_generation.utils.state_validators import FlowStateValidator
+from src.subjective_question_generation.flow.flow_manager import FlowManager
 
 # ===================================================================================================== #
 #                                        FIXTURES DE CONFIGURAÇÃO                                      #
@@ -99,21 +99,22 @@ def quesitos_fixos_sample(quesito_criterio_sample):
 
 @pytest.fixture
 def pergunta_com_resposta_sample():
-    """Exemplo de pergunta com resposta para testes."""
+    """Pergunta com resposta de exemplo."""
     return PerguntaComResposta(
-        pergunta="Analise os princípios constitucionais aplicáveis ao caso.",
-        padrao_resposta="O caso envolve os princípios da legalidade, isonomia e devido processo legal...",
-        sugestao_resposta="Com base na análise constitucional, verifica-se que..."
+        pergunta="Explique o princípio da legalidade no direito administrativo.",
+        padrao_resposta="O princípio da legalidade determina que a administração pública só pode atuar conforme previsto em lei, limitando o poder discricionário e garantindo segurança jurídica aos administrados.",
+        sugestao_resposta="A resposta deve abordar: conceito de legalidade, aplicação prática, limitações ao poder administrativo e exemplos jurisprudenciais."
     )
 
 @pytest.fixture
 def referencia_legal_sample():
-    """Exemplo de referência legal para testes."""
+    """Referência legal de exemplo."""
     return ReferenciaLegal(
         tipo="Constituição Federal",
         numero="1988",
-        artigo="5º",
-        descricao="Direitos e garantias fundamentais",
+        ano="1988",
+        artigo="37",
+        descricao="A administração pública direta e indireta obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência",
         url="http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
     )
 
@@ -283,95 +284,116 @@ def questao_juridica_padrao(pergunta_com_resposta_sample, quesitos_fixos_sample,
         id_questao="quest-test-12345",
         id_materia="MAT-001",
         disciplina="Direito Constitucional",
-        texto_apoio="Texto de apoio completo sobre direito constitucional com mais de 50 caracteres para atender aos requisitos mínimos de validação...",
-        tipo_texto_apoio="situação hipotética",
-        perguntas=["Qual a aplicabilidade dos direitos fundamentais?"],
+        texto_apoio="A Constituição Federal de 1988 estabelece os princípios fundamentais que devem nortear a administração pública brasileira. Estes princípios encontram-se expressos no artigo 37, caput, e constituem diretrizes obrigatórias para toda a atividade administrativa, seja ela desenvolvida pela administração direta ou indireta. O respeito a esses princípios é essencial para garantir a legitimidade e a eficácia da atuação estatal.",
+        tipo_texto_apoio="texto doutrinário",
+        perguntas=["Explique o princípio da legalidade no direito administrativo."],
         perguntas_com_respostas=[pergunta_com_resposta_sample],
-        padrao_resposta_geral="Resposta geral integrada que explica todos os aspectos da questão...",
+        padrao_resposta_geral="O princípio da legalidade no direito administrativo determina que a administração pública só pode atuar quando houver previsão legal específica, diferentemente dos particulares que podem fazer tudo que não está proibido. Este princípio garante segurança jurídica e limita o poder discricionário da administração.",
+        topicos_avaliacao=[],
+        referencias_legais=[referencia_legal_sample],
+        fontes_consultadas=["Doutrina de Direito Administrativo", "Jurisprudência do STF"],
         quesitos_fixos=quesitos_fixos_sample,
         quesitos_especificos=[],
-        referencias_legais=[referencia_legal_sample],
+        nivel_complexidade="intermediário",
+        score_qualidade=0.85,
+        cobertura_topicos=0.90,
         data_geracao=datetime.now(),
-        versao_sistema="2.0.0"
+        versao_sistema="1.0.0",
+        tempo_geracao=45.2,
+        tokens_utilizados=1250,
+        validacao_estrutural=True,
+        pontos_melhoria=[]
     )
 
 @pytest.fixture
-def questao_juridica_parecer(quesitos_fixos_sample, referencia_legal_sample):
+def questao_juridica_parecer(pergunta_com_resposta_sample, quesitos_fixos_sample, referencia_legal_sample):
     """Questão jurídica completa tipo PARECER."""
     perguntas_parecer = [
         PerguntaComResposta(
-            pergunta="Relatório sobre a situação apresentada.",
-            padrao_resposta="Análise detalhada dos fatos...",
-            sugestao_resposta="RELATÓRIO: Os fatos apresentados demonstram..."
+            pergunta="Analise a constitucionalidade da lei em questão.",
+            padrao_resposta="A análise deve considerar os princípios constitucionais aplicáveis...",
+            sugestao_resposta="Estruture a análise em: controle de constitucionalidade, princípios violados, precedentes."
         ),
         PerguntaComResposta(
-            pergunta="Fundamentação jurídica aplicável.",
-            padrao_resposta="Base legal e doutrinária...",
-            sugestao_resposta="FUNDAMENTAÇÃO: Com base no ordenamento jurídico..."
+            pergunta="Qual o posicionamento doutrinário predominante?",
+            padrao_resposta="A doutrina majoritária entende que...",
+            sugestao_resposta="Cite autores relevantes e posições divergentes."
         ),
         PerguntaComResposta(
-            pergunta="Conclusão e parecer final.",
-            padrao_resposta="Síntese conclusiva...",
-            sugestao_resposta="CONCLUSÃO: Diante do exposto, conclui-se que..."
+            pergunta="Como proceder diante do caso concreto?",
+            padrao_resposta="Recomenda-se a adoção das seguintes medidas...",
+            sugestao_resposta="Apresente soluções práticas e fundamentadas."
         )
     ]
     
     return QuestaoJuridica(
         id_questao="quest-parecer-12345",
         id_materia="MAT-002",
-        disciplina="Direito Administrativo",
-        texto_apoio="Narrativa completa da situação para parecer jurídico com extensão adequada para análise complexa de direito administrativo...",
-        tipo_texto_apoio="evento contextualizador",
+        disciplina="Direito Constitucional",
+        texto_apoio="O Ministério Público Federal consulta sobre a constitucionalidade de lei municipal que restringe o direito de manifestação em locais públicos. A norma estabelece procedimentos específicos para autorização prévia de manifestações, suscitando questões sobre liberdade de expressão e competência legislativa municipal. O caso envolve conflitos entre segurança pública e direitos fundamentais, exigindo análise aprofundada dos princípios constitucionais aplicáveis.",
+        tipo_texto_apoio="situação hipotética",
         perguntas=[
-            "Relatório sobre a situação apresentada.",
-            "Fundamentação jurídica aplicável.",
-            "Conclusão e parecer final."
+            "Analise a constitucionalidade da lei em questão.",
+            "Qual o posicionamento doutrinário predominante?",
+            "Como proceder diante do caso concreto?"
         ],
         perguntas_com_respostas=perguntas_parecer,
-        padrao_resposta_geral="Padrão de resposta integrado para parecer jurídico completo...",
+        padrao_resposta_geral="O parecer deve abordar sistematicamente: 1) análise de constitucionalidade formal e material; 2) exame da competência legislativa; 3) ponderação entre direitos fundamentais e segurança pública; 4) precedentes jurisprudenciais; 5) conclusão fundamentada com recomendações práticas.",
+        topicos_avaliacao=[],
+        referencias_legais=[referencia_legal_sample],
+        fontes_consultadas=["Jurisprudência constitucional", "Doutrina especializada"],
         quesitos_fixos=quesitos_fixos_sample,
         quesitos_especificos=[],
-        referencias_legais=[referencia_legal_sample],
+        nivel_complexidade="avançado",
+        score_qualidade=0.92,
+        cobertura_topicos=0.95,
         data_geracao=datetime.now(),
-        versao_sistema="2.0.0"
+        versao_sistema="1.0.0",
+        tempo_geracao=75.8,
+        tokens_utilizados=2150,
+        validacao_estrutural=True,
+        pontos_melhoria=[]
     )
 
 @pytest.fixture
 def questao_juridica_peca(quesitos_fixos_sample, referencia_legal_sample):
     """Questão jurídica completa tipo PEÇA."""
-    comando_peca = PerguntaComResposta(
-        pergunta="Elabore contestação fundamentada contra a ação proposta.",
-        padrao_resposta="Estratégia de defesa processual...",
-        sugestao_resposta="CONTESTAÇÃO: Vem o réu, por seu procurador..."
+    pergunta_peca = PerguntaComResposta(
+        pergunta="Elabore contestação fundamentada contra a ação de cobrança, destacando os vícios processuais e materiais identificados.",
+        padrao_resposta="A contestação deve arguir preliminarmente a incompetência do juízo e ausência de documentos essenciais, e no mérito impugnar o valor cobrado e a prescrição...",
+        sugestao_resposta="Estruture a peça em: preliminares processuais, impugnação ao valor da causa, mérito (prescrição, quitação), pedidos."
     )
     
     return QuestaoJuridica(
         id_questao="quest-peca-12345",
         id_materia="MAT-003",
         disciplina="Direito Processual Civil",
-        texto_apoio="Situação fática processual para elaboração de peça jurídica com contexto suficiente para contestação fundamentada...",
+        texto_apoio="João da Silva foi citado em ação de cobrança movida pelo Banco ABC S.A., que cobra R$ 50.000,00 referentes a contrato de empréstimo supostamente firmado em 2018. O banco juntou apenas cópia simples do contrato, sem reconhecimento de firma. João alega que quitou a dívida em 2020 mediante depósito bancário, mas perdeu o comprovante. Ademais, entende que a ação foi proposta no foro incorreto, pois o contrato estabelece foro de eleição em cidade diversa da demanda.",
         tipo_texto_apoio="situação hipotética",
-        perguntas=["Elabore contestação fundamentada contra a ação proposta."],
-        perguntas_com_respostas=[comando_peca],
-        padrao_resposta_geral="Padrão de resposta para elaboração de peça processual...",
+        perguntas=["Elabore contestação fundamentada contra a ação de cobrança, destacando os vícios processuais e materiais identificados."],
+        perguntas_com_respostas=[pergunta_peca],
+        padrao_resposta_geral="A estratégia defensiva deve priorizar: 1) preliminares de incompetência relativa e ausência de documento essencial; 2) impugnação ao valor da causa; 3) defesa de mérito baseada na quitação e prescrição intercorrente; 4) pedido de inversão do ônus da prova; 5) requerimentos processuais adequados.",
+        topicos_avaliacao=[],
+        referencias_legais=[referencia_legal_sample],
+        fontes_consultadas=["Jurisprudência processual", "Doutrina de processo civil"],
         quesitos_fixos=quesitos_fixos_sample,
         quesitos_especificos=[],
-        referencias_legais=[referencia_legal_sample],
+        nivel_complexidade="intermediário",
+        score_qualidade=0.88,
+        cobertura_topicos=0.85,
         data_geracao=datetime.now(),
-        versao_sistema="2.0.0"
+        versao_sistema="1.0.0",
+        tempo_geracao=62.3,
+        tokens_utilizados=1850,
+        validacao_estrutural=True,
+        pontos_melhoria=["Maior detalhamento dos aspectos probatórios"]
     )
 
 # ===================================================================================================== #
 #                                        FIXTURES DE COMPONENTES                                       #
 # ===================================================================================================== #
 
-@pytest.fixture
-def crew_condition_checker():
-    """CrewConditionChecker para testes."""
-    return CrewConditionChecker({
-        "tipo_questao": "padrao",
-        "disciplina": "Direito Constitucional"
-    })
+# crew_condition_checker removido - não usado mais
 
 @pytest.fixture
 def flow_manager_mock(temp_output_dir):

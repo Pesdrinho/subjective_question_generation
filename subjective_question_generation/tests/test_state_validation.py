@@ -370,7 +370,7 @@ class TestQuestaoValidation:
         """Testa que PARECER com texto muito curto falha."""
         questao_juridica_parecer.texto_apoio = "Texto muito curto para parecer"  # Menos de 100 caracteres
         
-        with pytest.raises(ValueError, match="PARECER deve ter texto de apoio mais extenso"):
+        with pytest.raises(ValueError, match="texto_apoio muito curto ou ausente"):
             validate_questao(questao_juridica_parecer, TipoQuestao.PARECER)
     
     def test_invalid_peca_wrong_number_commands(self, questao_juridica_peca):
@@ -383,8 +383,8 @@ class TestQuestaoValidation:
     
     def test_invalid_peca_no_processual_keywords(self, questao_juridica_peca):
         """Testa que PEÇA sem palavras-chave processuais falha."""
-        # Remover palavras-chave processuais da pergunta
-        questao_juridica_peca.perguntas[0].pergunta = "Analise a situação jurídica."
+        # Remover palavras-chave processuais da pergunta (perguntas é lista de strings)
+        questao_juridica_peca.perguntas[0] = "Analise a situação jurídica."
         
         with pytest.raises(ValueError, match="PEÇA deve conter comando processual reconhecível"):
             validate_questao(questao_juridica_peca, TipoQuestao.PECA)
@@ -426,16 +426,23 @@ class TestStateTransitionValidation:
     def test_invalid_transition_time_regression(self, flow_state_initial, flow_state_completed):
         """Testa que regressão temporal falha."""
         # Fazer o estado "final" ter timestamp anterior
-        flow_state_completed.metadata.execution_start = flow_state_initial.metadata.execution_start - timedelta(minutes=1)
+        earlier_time = flow_state_initial.metadata.execution_start - timedelta(minutes=1)
+        flow_state_completed.metadata.execution_start = earlier_time
+        flow_state_completed.metadata.execution_end = earlier_time + timedelta(seconds=1)
+        flow_state_completed.metadata.total_duration = 1.0
         
         with pytest.raises(ValueError, match="execution_start não pode retroceder"):
             StateTransitionValidator.validate_transition(flow_state_initial, flow_state_completed)
     
-    def test_invalid_transition_steps_regression(self, flow_state_initial, flow_state_completed):
+    def test_invalid_transition_steps_regression(self, flow_state_initial, flow_state_completed, execution_step_sample):
         """Testa que regressão de etapas falha."""
         # Estado "final" com menos etapas que o inicial
-        flow_state_initial.execution_steps = [Mock(), Mock()]  # 2 etapas
-        flow_state_completed.execution_steps = [Mock()]  # 1 etapa
+        step1 = execution_step_sample
+        step2 = execution_step_sample.model_copy()
+        step2.step_id = "step-2"
+        
+        flow_state_initial.execution_steps = [step1, step2]  # 2 etapas
+        flow_state_completed.execution_steps = [step1]  # 1 etapa
         
         with pytest.raises(ValueError, match="execution_steps não podem diminuir"):
             StateTransitionValidator.validate_transition(flow_state_initial, flow_state_completed)
