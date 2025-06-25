@@ -120,12 +120,8 @@ def test_crews_imports():
         print(f"  ❌ AnswerCrew: {e}")
         return False
     
-    try:
-        from subjective_question_generation.crews.formatter_crew.formatter_crew import FormatterCrew
-        print("  ✅ FormatterCrew")
-    except ImportError as e:
-        print(f"  ❌ FormatterCrew: {e}")
-        return False
+    # FormatterCrew REMOVIDA - substituída por formatação determinística
+    print("  ✅ FormatterCrew: REMOVIDA (formatação determinística)")
     
     return True
 

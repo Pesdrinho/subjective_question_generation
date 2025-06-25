@@ -27,7 +27,8 @@ from src.subjective_question_generation.models.flow_models import (
     FlowInput, FlowState, FlowOutput, FlowMetadata, ExecutionStep, ExecutionStatus, CrewType
 )
 from src.subjective_question_generation.models.crew_outputs import (
-    QuestionCrewOutput, AnswerCrewOutput, FormatterCrewOutput
+    QuestionCrewOutput, AnswerCrewOutput
+    # FormatterCrewOutput REMOVIDO - substituído por formatação determinística
 )
 from src.subjective_question_generation.models.final_output import QuestaoJuridica
 from src.subjective_question_generation.utils.crew_helpers import CrewConfigLoader
@@ -242,17 +243,10 @@ def answer_crew_output_sample(referencia_legal_sample):
         padrao_resposta="O princípio da legalidade determina que a administração pública só pode atuar conforme previsto em lei, limitando o poder discricionário e garantindo segurança jurídica aos administrados."
     )
 
-@pytest.fixture
-def formatter_crew_output_sample():
-    """Exemplo de output da Formatter Crew."""
-    return FormatterCrewOutput(
-        question_crew_id="test_question_123",
-        answer_crew_id="test_answer_456",
-        formatacao_concluida=True,
-        quesitos_gerados=True,
-        validacao_estrutural=True,
-        tempo_processamento=45.2
-    )
+# FIXTURE REMOVIDA - FormatterCrew foi substituída por formatação determinística
+# @pytest.fixture
+# def formatter_crew_output_sample():
+#     """Exemplo de output da Formatter Crew - REMOVIDO."""
 
 # ===================================================================================================== #
 #                                        FIXTURES DE QUESTÃO FINAL                                     #

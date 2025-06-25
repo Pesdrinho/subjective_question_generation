@@ -64,116 +64,63 @@ class FlowManager:
     
     async def executar_fluxo(self, input_data: FlowInput) -> FlowOutput:
         """
-        Executa o fluxo principal de geração de questões com validação completa.
+        Executa o fluxo SIMPLIFICADO de geração de questões.
         
-        Args:
-            input_data: Dados de entrada para o fluxo
-            
-        Returns:
-            Resultado da execução com questão gerada e metadados
+        VERSÃO SIMPLIFICADA - sem complexidade desnecessária.
         """
-        self.execution_stats["total_executions"] += 1
-        
-        # Validar entrada
-        try:
-            input_data = self._validar_entrada(input_data)
-        except ValueError as e:
-            self.logger.error(f"Erro de validação de entrada: {e}")
-            return self._criar_output_erro(str(e))
-        
-        # Atualizar estatísticas por tipo
-        tipo_questao = input_data.tipo_questao.value.lower()
-        self.execution_stats["executions_by_type"][tipo_questao]["total"] += 1
-        
-        # Inicializar estado do fluxo
-        flow_state = self._criar_estado_inicial(input_data)
+        start_time = datetime.now()
         
         try:
-            # Criar flow
+            # Validação básica
+            if not input_data.disciplina:
+                return self._criar_output_erro("Disciplina é obrigatória")
+            
+            self.logger.info(f"🚀 INICIANDO FLUXO SIMPLIFICADO")
+            self.logger.info(f"📚 Disciplina: {input_data.disciplina}")
+            self.logger.info(f"📋 Tipo: {input_data.tipo_questao.value}")
+            
+            # Criar flow simples
             flow = QuestaoFlow(logger=self.logger)
             
-            self.logger.info(f"🚀 Iniciando execução do fluxo: {flow_state.state_id}")
-            self.logger.info(f"📋 Tipo de questão: {input_data.tipo_questao.value}")
-            if input_data.tipo_peca:
-                self.logger.info(f"⚖️ Tipo de peça: {input_data.tipo_peca.value}")
-            
-            # Executar o fluxo
+            # Inputs simplificados
             flow_inputs = {
-                "id": flow_state.state_id,
-                "disciplina": flow_state.disciplina,
-                "id_materia": flow_state.id_materia,
-                "tipo_questao": flow_state.tipo_questao.value,
-                "tipo_peca": flow_state.tipo_peca.value if flow_state.tipo_peca else None,
-                "custom_instructions": flow_state.custom_instructions
+                "disciplina": input_data.disciplina,
+                "id_materia": input_data.id_materia or f"MAT_{input_data.disciplina.replace(' ', '_').upper()}",
+                "tipo_questao": input_data.tipo_questao.value,
+                "tipo_peca": input_data.tipo_peca.value if input_data.tipo_peca else None
             }
             
+            # Executar flow
             result = await flow.kickoff_async(inputs=flow_inputs)
             
-            # Obter o estado final do flow após execução
-            final_state = flow.state
+            # Obter questão gerada
+            questao_gerada = getattr(flow.state, 'formatter_output', None) or result
             
-            # Configurar metadata de fim
-            if hasattr(final_state, 'metadata') and final_state.metadata:
-                final_state.metadata.execution_end = datetime.now()
-                if final_state.metadata.execution_start:
-                    duration = (final_state.metadata.execution_end - final_state.metadata.execution_start).total_seconds()
-                    final_state.metadata.total_duration = duration
-                    self._atualizar_estatisticas(duration)
+            # Calcular tempo
+            duration = (datetime.now() - start_time).total_seconds()
             
-            # Processar resultado final
-            resultado = self._processar_resultado_final(final_state, result)
-            
-            # Validar questão se gerada
-            if resultado.questao:
-                try:
-                    self._validar_questao_gerada(resultado.questao, input_data.tipo_questao)
-                    arquivo_salvo = self._salvar_questao(resultado.questao)
-                    resultado.arquivo_salvo = arquivo_salvo
-                except Exception as e:
-                    self.logger.warning(f"Questão gerada mas com problemas de validação: {e}")
-                    resultado.status = "partial_success"
-                    resultado.mensagem += f" (Avisos: {e})"
-            
-            # Atualizar estatísticas de sucesso
-            if resultado.status in ["success", "partial_success"]:
-                self.execution_stats["successful_executions"] += 1
-                self.execution_stats["executions_by_type"][tipo_questao]["success"] += 1
-            
-            # Log final
-            self.logger.info(f"✅ Fluxo concluído com status: {resultado.status}")
-            
-            return resultado
-            
-        except Exception as e:
-            # Tratamento de erro
-            error_msg = f"Erro na execução do fluxo: {str(e)}"
-            self.logger.error(error_msg)
-            
-            # Tentar obter o estado final
-            try:
-                final_state = flow.state if 'flow' in locals() else None
-            except:
-                final_state = None
-            
-            if not final_state:
-                final_state = self._criar_estado_inicial(input_data)
+            if questao_gerada:
+                # Salvar questão
+                arquivo_salvo = self._salvar_questao(questao_gerada)
                 
-            # Marcar como falha
-            if hasattr(final_state, 'has_errors'):
-                final_state.has_errors = True
-            if hasattr(final_state, 'metadata') and final_state.metadata:
-                final_state.metadata.execution_end = datetime.now()
-            
-            # Atualizar estatísticas
-            self.execution_stats["failed_executions"] += 1
-            
-            return FlowOutput(
-                questao=None,
-                flow_metadata=getattr(final_state, 'metadata', None) or FlowMetadata(),
-                estado_final=final_state,
-                status="error",
-                mensagem=error_msg
-            )
+                self.logger.info(f"✅ FLUXO COMPLETO EM {duration:.2f}s")
+                self.logger.info(f"💾 Arquivo salvo: {arquivo_salvo}")
+                
+                return FlowOutput(
+                    questao=questao_gerada,
+                    flow_metadata=FlowMetadata(total_duration=duration),
+                    estado_final=flow.state,
+                    status="success",
+                    arquivo_salvo=arquivo_salvo,
+                    mensagem=f"Questão gerada com sucesso em {duration:.2f}s"
+                )
+            else:
+                return self._criar_output_erro("Questão não foi gerada")
+                
+        except Exception as e:
+            error_msg = f"Erro no fluxo: {str(e)}"
+            self.logger.error(error_msg)
+            return self._criar_output_erro(error_msg)
 
     async def executar_fluxo_simplificado(self, 
                                    disciplina: str,
@@ -234,13 +181,20 @@ class FlowManager:
             input_data.tipo_peca = None
         
         # Validar número de perguntas por tipo
+        original_perguntas = input_data.numero_perguntas
         if input_data.tipo_questao == TipoQuestao.PARECER:
             # PARECER sempre tem 3 perguntas
             input_data.numero_perguntas = 3
+            if original_perguntas != 3:
+                self.logger.info(f"📋 PARECER: ajustando número de perguntas de {original_perguntas} para 3")
         elif input_data.tipo_questao == TipoQuestao.PECA:
             # PEÇA sempre tem 1 comando
             input_data.numero_perguntas = 1
+            if original_perguntas != 1:
+                self.logger.info(f"⚖️ PEÇA: ajustando número de perguntas de {original_perguntas} para 1")
         # PADRÃO mantém o número especificado (default 2)
+        
+        self.logger.info(f"✅ Validação concluída - Tipo: {input_data.tipo_questao.value}, Perguntas: {input_data.numero_perguntas}")
         
         return input_data
 
@@ -427,7 +381,7 @@ class FlowManager:
         # Construir questão final a partir do resultado do flow
         questao_final = None
         
-        # Verificar se temos result válido (que pode vir da FormatterCrew)
+                    # Verificar se temos result válido (formatação determinística)
         if result:
             try:
                 # Se o result tem model_dump, usar diretamente
@@ -481,7 +435,7 @@ class FlowManager:
         Returns:
             Questão jurídica completa
         """
-        # Esta implementação agora é simplificada pois usamos o resultado direto da FormatterCrew
+        # Esta implementação agora é simplificada pois usamos formatação determinística
         # Este método só é chamado em casos especiais de fallback
         
         # Criar uma questão básica como fallback

@@ -32,6 +32,9 @@ async def executar_fluxo_principal(flow_input: FlowInput) -> FlowOutput:
     """
     logger.info(f"🚀 INICIANDO GERAÇÃO DE QUESTÃO")
     logger.info(f"📚 Disciplina: {flow_input.disciplina}")
+    logger.info(f"📋 Tipo de questão: {flow_input.tipo_questao.value.upper()}")
+    if flow_input.tipo_peca:
+        logger.info(f"⚖️  Tipo de peça: {flow_input.tipo_peca.value}")
     logger.info(f"🔢 Número de perguntas: {flow_input.numero_perguntas}")
     logger.info(f"🏭 Ambiente: {flow_input.environment}")
     
@@ -202,7 +205,6 @@ def executar_modo_batch(disciplinas: list,
     """
     print(f"\n🔄 Executando modo batch para {len(disciplinas)} disciplinas...")
     
-    flow_manager = FlowManager(output_dir=output_dir)
     resultados = []
     
     for i, disciplina in enumerate(disciplinas, 1):
@@ -210,7 +212,8 @@ def executar_modo_batch(disciplinas: list,
         
         try:
             import asyncio
-            resultado = asyncio.run(flow_manager.executar_fluxo_simplificado(disciplina))
+            flow_input = FlowInput(disciplina=disciplina)
+            resultado = asyncio.run(executar_fluxo_principal(flow_input))
             resultados.append(resultado)
             
             status_icon = "✅" if resultado.status == "success" else "❌"
@@ -225,12 +228,11 @@ def executar_modo_batch(disciplinas: list,
     print("RESUMO DO BATCH")
     print(f"{'='*50}")
     
-    stats = flow_manager.obter_estatisticas()
-    print(f"Total processado: {stats['total_executions']}")
-    print(f"Sucessos: {stats['successful_executions']}")
-    print(f"Falhas: {stats['failed_executions']}")
-    print(f"Taxa de sucesso: {stats['success_rate']:.1%}")
-    print(f"Tempo médio: {stats['average_duration']:.2f}s")
+    sucessos = len([r for r in resultados if r.status == "success"])
+    print(f"Total processado: {len(disciplinas)}")
+    print(f"Sucessos: {sucessos}")
+    print(f"Falhas: {len(disciplinas) - sucessos}")
+    print(f"Taxa de sucesso: {sucessos/len(disciplinas):.1%}")
 
 # Ponto de entrada principal
 def main():

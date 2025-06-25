@@ -80,42 +80,5 @@ class AnswerCrewOutput(BaseModel):
         default=None
     )
 
-class FormatterCrewOutput(BaseModel):
-    """
-    Output da Formatter Crew - responsável pela formatação final.
-    
-    Esta crew recebe os outputs das crews anteriores e produz
-    a questão jurídica completa e formatada.
-    """
-    # Referências aos inputs
-    question_crew_id: str = Field(
-        description="ID único do output da Question Crew"
-    )
-    answer_crew_id: str = Field(
-        description="ID único do output da Answer Crew"
-    )
-    
-    # Status da formatação
-    formatacao_concluida: bool = Field(
-        description="Indica se a formatação foi concluída com sucesso"
-    )
-    quesitos_gerados: bool = Field(
-        description="Indica se os quesitos foram gerados corretamente"
-    )
-    validacao_estrutural: bool = Field(
-        description="Indica se a validação estrutural passou"
-    )
-    
-    # Metadados de execução
-    timestamp: datetime = Field(
-        description="Timestamp de quando o output foi gerado",
-        default_factory=datetime.now
-    )
-    tempo_processamento: Optional[float] = Field(
-        description="Tempo total de processamento em segundos",
-        default=None
-    )
-    tokens_utilizados: Optional[int] = Field(
-        description="Número de tokens utilizados na formatação",
-        default=None
-    ) 
+# FormatterCrewOutput REMOVIDO - substituído por formatação determinística
+# Agora usamos formatador_deterministico.py que retorna QuestaoJuridica diretamente 

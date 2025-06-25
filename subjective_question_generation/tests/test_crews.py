@@ -10,9 +10,9 @@ import json
 from datetime import datetime
 
 from src.subjective_question_generation.models.crew_outputs import (
-    QuestionCrewOutput,
-    AnswerCrewOutput, 
-    FormatterCrewOutput
+    QuestionCrewOutput, 
+    AnswerCrewOutput
+    # FormatterCrewOutput REMOVIDO - substituído por formatação determinística
 )
 
 class TestQuestionCrew:
@@ -111,36 +111,9 @@ class TestAnswerCrew:
         output = AnswerCrewOutput.model_validate(mock_answer_crew_output)
         assert output.padrao_resposta == ""
 
-class TestFormatterCrew:
-    """Testes para a Formatter Crew."""
-    
-    @pytest.fixture
-    def mock_formatter_crew_output(self):
-        """Output mock da Formatter Crew."""
-        return {
-            "question_crew_id": "test_question_123",
-            "answer_crew_id": "test_answer_456", 
-            "formatacao_concluida": True,
-            "quesitos_gerados": True,
-            "validacao_estrutural": True,
-            "tempo_processamento": 45.2
-        }
-    
-    def test_formatter_crew_output_validation(self, mock_formatter_crew_output):
-        """Testa se o output da Formatter Crew é válido."""
-        output = FormatterCrewOutput.model_validate(mock_formatter_crew_output)
-        
-        assert output.formatacao_concluida is True
-        assert output.quesitos_gerados is True
-        assert output.validacao_estrutural is True
-    
-    def test_formatter_crew_boolean_flags(self, mock_formatter_crew_output):
-        """Testa flags booleanas da Formatter Crew."""
-        output = FormatterCrewOutput.model_validate(mock_formatter_crew_output)
-        
-        assert isinstance(output.formatacao_concluida, bool)
-        assert isinstance(output.quesitos_gerados, bool) 
-        assert isinstance(output.validacao_estrutural, bool)
+# CLASSE REMOVIDA - FormatterCrew foi substituída por formatação determinística
+# class TestFormatterCrew:
+#     """Testes para a Formatter Crew - REMOVIDOS após implementação determinística."""
 
 class TestCrewIntegration:
     """Testes de integração entre crews."""
@@ -168,20 +141,13 @@ class TestCrewIntegration:
         
         answer_output = AnswerCrewOutput.model_validate(answer_data)
         
-        # Formatter Crew deve poder usar dados de ambas
-        formatter_data = {
-            "question_crew_id": str(question_output.timestamp),
-            "answer_crew_id": str(answer_output.timestamp),
-            "formatacao_concluida": True,
-            "quesitos_gerados": True,
-            "validacao_estrutural": True
-        }
+        # Formatação agora é determinística - FormatterCrew foi removida
+        # O formatador_deterministico.py usa diretamente question_output e answer_output
         
-        formatter_output = FormatterCrewOutput.model_validate(formatter_data)
-        
-        # Verificar consistência dos IDs
-        assert formatter_output.question_crew_id == str(question_output.timestamp)
-        assert formatter_output.answer_crew_id == str(answer_output.timestamp)
+        # Verificar que os dados fluem corretamente entre crews
+        assert answer_data["question_crew_id"] == str(question_output.timestamp)
+        assert question_output.disciplina == "Direito Constitucional"
+        assert answer_output.padrao_resposta == "Resposta teste"
 
 # Função para executar testes específicos de uma crew
 def run_specific_crew_tests(crew_name: str):
@@ -196,7 +162,7 @@ def run_specific_crew_tests(crew_name: str):
     elif crew_name.lower() == "answer":
         pytest.main([__file__ + "::TestAnswerCrew", "-v"])
     elif crew_name.lower() == "formatter":
-        pytest.main([__file__ + "::TestFormatterCrew", "-v"])
+        print("FormatterCrew foi removida - use formatação determinística")
     else:
         print(f"Crew '{crew_name}' não reconhecida. Use: question, answer, formatter")
 

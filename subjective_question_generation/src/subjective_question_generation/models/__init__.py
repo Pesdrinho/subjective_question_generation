@@ -20,8 +20,8 @@ from .base import (
 
 from .crew_outputs import (
     QuestionCrewOutput,
-    AnswerCrewOutput,
-    FormatterCrewOutput
+    AnswerCrewOutput
+    # FormatterCrewOutput REMOVIDO - substituído por formatação determinística
 )
 
 from .flow_models import (
@@ -47,10 +47,10 @@ __all__ = [
     "ReferenciaLegal",
     "TopicoAvaliacao",
     
-    # Crew outputs
+        # Crew outputs
     "QuestionCrewOutput",
-    "AnswerCrewOutput", 
-    "FormatterCrewOutput",
+    "AnswerCrewOutput",
+    # "FormatterCrewOutput", # REMOVIDO - formatação determinística
     
     # Flow models
     "FlowState",

@@ -1,0 +1,57 @@
+{
+  "id_questao": "QJ001_CF88_DirSociais",
+  "id_materia": "CONSTITUCIONAL",
+  "disciplina": "Direito Constitucional",
+  "tipo_questao": "padrao",
+  "tipo_peca": null,
+  "texto_apoio": "A Constituição Federal de 1988 estabelece uma série de direitos e garantias fundamentais que visam assegurar a dignidade da pessoa humana e a limitação do poder estatal. Entre eles, destacam-se os direitos sociais, artísticos e culturais, políticos e os de nacionalidade, além da igualdade perante a lei e a inviolabilidade da vida, da liberdade, da igualdade, da segurança e da propriedade. A aplicação e interpretação desses direitos são temas de constante debate no cenário jurídico brasileiro.",
+  "tipo_texto_apoio": "Texto Expositivo",
+  "perguntas": [
+    "De acordo com o texto constitucional, qual dos direitos fundamentais abaixo é considerado um direito social?"
+  ],
+  "padrao_resposta": "O direito à organização sindical está previsto no Art. 8º da Constituição Federal, inserido no Título II, Capítulo II, que trata dos Direitos Sociais. As demais opções (propriedade, voto, inviolabilidade do domicílio) são, respectivamente, direito individual (Art. 5º, XXII), direito político (Art. 14), e garantia individual (Art. 5º, XI), não se enquadrando como direitos sociais em sua essência.",
+  "topicos_avaliacao": [],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Conceito 0: Inadequado",
+      "conceito_1": "Conceito 1: Básico",
+      "conceito_2": "Conceito 2: Satisfatório",
+      "conceito_3": "Conceito 3: Bom",
+      "conceito_4": "Conceito 4: Excelente"
+    },
+    "raciocinio": {
+      "conceito_0": "Conceito 0: Inadequado",
+      "conceito_1": "Conceito 1: Básico",
+      "conceito_2": "Conceito 2: Satisfatório",
+      "conceito_3": "Conceito 3: Bom",
+      "conceito_4": "Conceito 4: Excelente"
+    },
+    "comunicacao": {
+      "conceito_0": "Conceito 0: Inadequado",
+      "conceito_1": "Conceito 1: Básico",
+      "conceito_2": "Conceito 2: Satisfatório",
+      "conceito_3": "Conceito 3: Bom",
+      "conceito_4": "Conceito 4: Excelente"
+    },
+    "vernaculo": {
+      "conceito_0": "Conceito 0: Inadequado",
+      "conceito_1": "Conceito 1: Básico",
+      "conceito_2": "Conceito 2: Satisfatório",
+      "conceito_3": "Conceito 3: Bom",
+      "conceito_4": "Conceito 4: Excelente"
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Conceito 0: Inadequado",
+      "conceito_1": "Conceito 1: Básico",
+      "conceito_2": "Conceito 2: Satisfatório",
+      "conceito_3": "Conceito 3: Bom",
+      "conceito_4": "Conceito 4: Excelente"
+    }
+  },
+  "quesitos_especificos": [],
+  "data_geracao": "2025-06-24 20:04:27.251737",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": true
+}

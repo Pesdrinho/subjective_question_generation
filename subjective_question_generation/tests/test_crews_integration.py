@@ -11,7 +11,7 @@ from crewai.tasks.task_output import TaskOutput
 
 from src.subjective_question_generation.crews.question_crew.question_crew import QuestionCrew
 from src.subjective_question_generation.crews.answer_crew.answer_crew import AnswerCrew
-from src.subjective_question_generation.crews.formatter_crew.formatter_crew import FormatterCrew
+# from src.subjective_question_generation.crews.formatter_crew.formatter_crew import FormatterCrew  # REMOVIDA
 from src.subjective_question_generation.utils.crew_helpers import (
     CrewConfigLoader, 
     CrewValidationHelper,
@@ -72,35 +72,10 @@ class TestCrewConditions:
         mock_output.raw = {'tipo_questao': ''}
         assert crew._is_padrao(mock_output) == True
     
-    def test_formatter_crew_is_parecer_true(self):
-        """Testa detecção correta de tipo PARECER na FormatterCrew."""
-        crew = FormatterCrew()
-        crew.crew_inputs = {'tipo_questao': 'parecer'}
-        
-        mock_output = Mock(spec=TaskOutput)
-        mock_output.raw = {'tipo_questao': 'parecer'}
-        
-        assert crew._is_parecer(mock_output) == True
-    
-    def test_formatter_crew_is_peca_true(self):
-        """Testa detecção correta de tipo PEÇA na FormatterCrew."""
-        crew = FormatterCrew()
-        crew.crew_inputs = {'tipo_questao': 'peca'}
-        
-        mock_output = Mock(spec=TaskOutput)
-        mock_output.raw = {'tipo_questao': 'peca'}
-        
-        assert crew._is_peca(mock_output) == True
-    
-    def test_formatter_crew_is_padrao_true(self):
-        """Testa detecção correta de tipo PADRÃO na FormatterCrew."""
-        crew = FormatterCrew()
-        crew.crew_inputs = {'tipo_questao': 'padrao'}
-        
-        mock_output = Mock(spec=TaskOutput)
-        mock_output.raw = {'tipo_questao': 'padrao'}
-        
-        assert crew._is_padrao(mock_output) == True
+    # TESTES DA FORMATTERCREW REMOVIDOS - substituída por formatação determinística
+    # def test_formatter_crew_is_parecer_true(self):
+    # def test_formatter_crew_is_peca_true(self):
+    # def test_formatter_crew_is_padrao_true(self):
     
     def test_condition_from_question_data_context(self):
         """Testa detecção através de question_data no contexto."""
@@ -206,43 +181,8 @@ class TestAnswerCrewConditionalTasks:
             pytest.skip(f"Task requer agentes configurados: {e}")
 
 class TestFormatterCrewConditionalTasks:
-    """Testa as conditional tasks da FormatterCrew."""
-    
-    def test_formatter_crew_parecer_quesitos_creation(self):
-        """Testa criação da task de quesitos para PARECER."""
-        crew = FormatterCrew()
-        
-        try:
-            task = crew.gerar_quesitos_parecer()
-            assert task is not None
-            assert hasattr(task, 'condition')
-            
-        except Exception as e:
-            pytest.skip(f"Task requer agentes configurados: {e}")
-    
-    def test_formatter_crew_peca_quesitos_creation(self):
-        """Testa criação da task de quesitos para PEÇA."""
-        crew = FormatterCrew()
-        
-        try:
-            task = crew.gerar_quesitos_peca()
-            assert task is not None
-            assert hasattr(task, 'condition')
-            
-        except Exception as e:
-            pytest.skip(f"Task requer agentes configurados: {e}")
-    
-    def test_formatter_crew_padrao_quesitos_creation(self):
-        """Testa criação da task de quesitos para PADRÃO."""
-        crew = FormatterCrew()
-        
-        try:
-            task = crew.gerar_quesitos_padrao()
-            assert task is not None
-            assert hasattr(task, 'condition')
-            
-        except Exception as e:
-            pytest.skip(f"Task requer agentes configurados: {e}")
+    # Esta classe inteira foi comentada - FormatterCrew não existe mais
+    pass
 
 class TestCrewConfigLoading:
     """Testa carregamento de configurações das crews."""

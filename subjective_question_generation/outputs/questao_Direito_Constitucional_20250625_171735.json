@@ -1,0 +1,132 @@
+{
+  "id_questao": "Q-7D898AB7-PAD-2025",
+  "id_materia": "45f88f55c75ad199792acf683fa8b616",
+  "disciplina": "Direito Constitucional",
+  "tipo_questao": "padrao",
+  "tipo_peca": null,
+  "texto_apoio": "No contexto jurídico brasileiro contemporâneo, a Constituição Federal de 1988 estabelece uma ampla gama de direitos fundamentais que são essenciais para a proteção do cidadão e a promoção da dignidade humana. O artigo 5º da Constituição, por exemplo, garante direitos como a igualdade, a liberdade de expressão, o direito à vida, e a proteção da privacidade. Entretanto, a aplicação e efetivação desses direitos muitas vezes enfrentam desafios práticos e interpretações jurídicas complexas.\n\nSuponhamos que um grupo de professores de uma escola pública tenha se mobilizado para reivindicar melhores condições de trabalho e aumento salarial, com base no direito à livre manifestação do pensamento. Durante uma manifestação pacífica, alguns professores foram impedidos de se expressar pelo uso excessivo da força por parte da polícia, que argumentou que a manifestação era um “risco à ordem pública”.\n\nEssa situação levanta várias questões jurídicas importantes. Primeiramente, poderia a atuação da polícia ser considerada uma violação do direito à livre manifestação, garantido pelo inciso XVI do artigo 5º? Em segundo lugar, seria válido o argumento da polícia sobre a \"ordem pública\" frente ao direito à manifestação? Além disso, como o Estado deve equilibrar a proteção dos direitos fundamentais dos manifestantes com a manutenção da ordem pública? Por fim, quais vias legais estão disponíveis para os professores que se sentirem agredidos em seus direitos constitucionais?\n\nEsses questionamentos revelam a complexidade da interação entre direitos fundamentais e as ações do Estado, exigindo uma análise aprofundada das normas constitucionais, da legislação infraconstitucional, e da jurisprudência do Supremo Tribunal Federal, que frequentemente tem o papel crucial de interpretar e situar a aplicação dos direitos na prática judiciária.",
+  "tipo_texto_apoio": "situação hipotética ou texto doutrinário",
+  "perguntas": [
+    "1. (Básico) De acordo com o texto e o Direito Constitucional brasileiro, qual o fundamento constitucional para o direito à liberdade de manifestação do pensamento e como ele se relaciona com a liberdade de reunião pacífica, indicando o artigo e inciso da Constituição Federal de 1988 pertinentes?",
+    "2. (Intermediário) Analise o argumento da \"ordem pública\" utilizado pela polícia para justificar a restrição à manifestação dos professores. À luz da jurisprudência do Supremo Tribunal Federal e dos princípios que regem a limitação de direitos fundamentais, como os da proporcionalidade e da legalidade estrita, discuta a validade e os limites de tal restrição.",
+    "3. (Avançado) Considerando a suposta violação dos direitos fundamentais dos professores pelo uso excessivo da força policial, quais as principais vias judiciais e extrajudiciais à disposição dos atingidos para buscar a reparação e a efetivação de seus direitos constitucionais? Adicionalmente, discorra sobre o papel dos remédios constitucionais na proteção dessas liberdades e a relevância da atuação do Supremo Tribunal Federal na garantia da supremacia da Constituição em casos semelhantes."
+  ],
+  "padrao_resposta": "## Padrão de Resposta para a Questão: Evolução do Direito Fundamental à Proteção de Dados Pessoais\n\n**Questão Modelo:** Discorra sobre a evolução do direito fundamental à proteção de dados pessoais no ordenamento jurídico brasileiro, abordando sua constitucionalização, os principais desdobramentos jurisprudenciais do Supremo Tribunal Federal (STF) e do Superior Tribunal de Justiça (STJ) nos últimos 5 anos, bem como a relevância da doutrina contemporânea e os impactos sociais e econômicos decorrentes desse novo paradigma.\n\n---\n\n### 1. Explanação Completa dos Conceitos Jurídicos Envolvidos e Evolução Normativa\n\nO direito à proteção de dados pessoais, embora intrinsecamente ligado ao direito à privacidade (art. 5º, X, CF), evoluiu para uma roupagem autônoma de direito fundamental. Essa autonomia se fundamenta na necessidade de garantir o controle do titular sobre suas informações pessoais, ou seja, na autodeterminação informativa. Seu desenvolvimento no Brasil pode ser compreendido em etapas:\n\n*   **Antecedentes e Marco Inicial: A Lei Geral de Proteção de Dados (LGPD) - Lei nº 13.709/2018.** Promulgada em 2018 e com vigência plena a partir de 2020-2021, a LGPD estabeleceu um arcabouço normativo para o tratamento de dados pessoais no Brasil, inspirada no Regulamento Geral de Proteção de Dados (GDPR) da União Europeia. Seus princípios fundamentais (finalidade, adequação, necessidade, livre acesso, qualidade dos dados, transparência, segurança, prevenção, não discriminação, responsabilização e prestação de contas) e as bases legais para o tratamento (consentimento, cumprimento de obrigação legal ou regulatória, execução de contrato, exercício regular de direitos, proteção da vida, pesquisa, proteção ao crédito, legítimo interesse da ANPD, etc.) foram essenciais para iniciar a cultura de proteção de dados no país. A lei também criou a Autoridade Nacional de Proteção de Dados (ANPD) como órgão regulador e fiscalizador.\n\n*   **A Constitucionalização do Direito Fundamental: Emenda Constitucional nº 115/2022.** O ápice da evolução normativa se deu com a EC nº 115, que alterou o art. 5º da Constituição Federal de 1988, adicionando o inciso LXXIX, para assegurar o direito fundamental à proteção de dados pessoais, inclusive nos meios digitais. Além disso, a emenda conferiu à União a competência privativa para legislar sobre proteção e tratamento de dados pessoais (art. 22, XXX, CF). Essa inclusão eleva a proteção de dados ao patamar de cláusula pétrea, tornando-o imune a propostas de emenda constitucional tendentes a abolir ou mitigar sua essência, e reforça sua natureza de direito fundamental autônomo, e não apenas um subproduto da privacidade.\n\n### 2. Fundamentação Doutrinária e Jurisprudencial Detalhada (Últimos 5 anos)\n\nA evolução normativa foi acompanhada por intensos debates doutrinários e uma crescente atividade jurisprudencial, especialmente nos últimos cinco anos, que moldaram a interpretação e aplicação desse direito.\n\n*   **Relevância da Doutrina Contemporânea:**\n    *   **Danilo Doneda:** Considerado um dos maiores expoentes da proteção de dados no Brasil, sua obra é referência para entender o conceito de autodeterminação informativa e a necessidade de um regime jurídico específico, antes mesmo da LGPD.\n    *   **Ingo Wolfgang Sarlet e Mariana Sarlet:** Contribuem com a análise do direito à proteção de dados sob a perspectiva dos direitos fundamentais, enfatizando sua conexão com a dignidade da pessoa humana e a relevância da EC 115/2022 para consolidar sua autonomia.\n    *   **Laura Schertel Mendes:** Pesquisadora de destaque, aborda as facetas da LGPD com foco na responsabilidade civil, nos impactos concorrenciais e na concretização dos princípios de proteção de dados, contribuindo para a visão da LGPD como uma norma protetiva do mercado e do consumidor.\n    *   Outros autores como Fabrício da Mota Alves, Bruno Bioni e Bruna Cadore também se destacam na construção de um arcabouço teórico robusto.\n\n*   **Principais Desdobramentos Jurisprudenciais do STF (Últimos 5 anos):**\n    *   **Controle Abstrato da LGPD:** O STF tem sido palco de diversas Ações Diretas de Inconstitucionalidade (ADIs), como as **ADIs 6019, 6030, 6034, 6045**, que questionaram dispositivos da LGPD. O Tribunal, em geral, tem validado a constitucionalidade da maior parte da lei, incluindo aspectos cruciais como a criação e o funcionamento da ANPD e os limites para a atuação do poder público no tratamento de dados. Tais julgados foram fundamentais para conferir segurança jurídica à aplicação da LGPD.\n    *   **Compartilhamento de Dados e Limites:** Emblemática foi a análise da Medida Provisória (MP) nº 954/2020, durante a pandemia de COVID-19, que previa o compartilhamento massivo de dados de usuários de telecomunicações com o IBGE para produção de estatísticas. Nas **ADIs 6387 e 6388**, o STF concedeu liminar e, posteriormente, em decisão plenária, confirmou a suspensão da MP, entendendo que a medida violava o direito à privacidade e à proteção de dados, reforçando a necessidade de consentimento ou de bases legais muito bem justificadas para o tratamento de dados pessoais, mesmo em cenários de crise. Essa decisão antecedeu a promulgação da EC 115/2022, mas já sinalizava a inclinação da Corte em reconhecer o caráter fundamental da proteção de dados.\n    *   **Reconhecimento como Direito Fundamental Autônomo:** Após a EC 115/2022, o STF tem reafirmado essa nova tônica em decisões, utilizando o direito fundamental à proteção de dados como um dos pilares para a análise de casos que envolvem coletividade, segurança da informação e uso de dados por entidades públicas e privadas.\n\n*   **Principais Desdobramentos Jurisprudenciais do STJ (Últimos 5 anos):**\n    *   **Responsabilidade por Vazamento de Dados:** O STJ tem consolidado o entendimento sobre a responsabilidade civil por vazamento de dados. Em julgados como o **REsp 1.706.746/SP** e **AgInt no REsp 1.954.103/SP**, a Corte firmou que o vazamento de dados, por si só, não gera dano moral *in re ipsa* (presumido), sendo necessária a comprovação de efetivo dano ou violação a direitos da personalidade para a configuração do dever de indenizar. No entanto, há tendência de flexibilização quando se comprova o uso fraudulento dos dados ou quando o vazamento atinge dados sensíveis, levando à configuração de dano moral presumível pela violação de direitos fundamentais.\n    *   **Telemarketing Abusivo e Uso Indevido de Dados:** Casos como o **REsp 1.996.166/DF** e **REsp 2.012.871/DF** (julgado em 2023) demonstram a preocupação do STJ em coibir práticas de telemarketing e ofertas abusivas baseadas no uso de dados pessoais sem o devido consentimento ou base legal adequada. Tem-se cobrado das empresas a conformidade com a LGPD, impondo-se condenações por danos morais e materiais decorrentes do assédio de consumo.\n    *   **Conflitos de Competência em Fiscalização:** O STJ tem atuado na resolução de conflitos de competência entre diferentes órgãos reguladores e o poder judiciário, buscando harmonizar a aplicação da LGPD e a atuação da ANPD.\n\n### 3. Exemplos Práticos e Aplicação dos Institutos\n\nA aplicação prática do direito à proteção de dados se manifesta em diversas situações:\n\n*   **Vazamentos de Dados:** Casos frequentes de vazamento de dados de grandes corporações (setores de telecomunicações, varejo, saúde), que levam a investigações pela ANPD e a ações judiciais por parte dos titulares, buscando indenizações e cessação da prática.\n*   **Uso de Dados por Plataformas Digitais:** A LGPD interfere diretamente na forma como redes sociais e aplicativos coletam e utilizam dados, exigindo termos de uso e políticas de privacidade claras, além de consentimento explícito para determinadas finalidades.\n*   **Relações de Consumo e Trabalhistas:** Empresas de diversos portes precisam revisar seus contratos e processos internos para se adequarem à LGPD, garantindo que o tratamento de dados de clientes e empregados esteja em conformidade, sob pena de multas e sanções.\n*   **Multas da ANPD:** Embora recentes, a ANPD já tem aplicado sanções e multas a empresas que descumpriram a LGPD, como parte do aprimoramento da fiscalização e da concretização da lei.\n\n### 4. Impactos Sociais e Econômicos\n\nO novo paradigma da proteção de dados gerou profundas transformações sociais e econômicas no país:\n\n*   **Impactos Sociais:**\n    *   **Empoderamento do Cidadão:** O titular dos dados ganhou maior controle sobre suas informações, podendo exercer direitos como acesso, correção, eliminação, portabilidade e oposição ao tratamento, o que gera maior consciência e responsabilização dos agentes de tratamento.\n    *   **Redução de Abusos:** O arcabouço legal tem contribuído para a diminuição de práticas abusivas, como telemarketing excessivo, SPAM e a utilização de dados para perfilamento discriminatório.\n    *   **Aumento da Confiança Digital:** À medida que as empresas se adequam e o direito é efetivado, a confiança dos cidadãos nas relações digitais e no uso de serviços online tende a aumentar, fator crucial para a economia digital.\n    *   **Desafios em Segurança Cibernética:** A LGPD impulsionou a necessidade de fortes investimentos em segurança da informação e na prevenção de incidentes de segurança, tornando a cibersegurança um tema central para empresas e governos.\n\n*   **Impactos Econômicos:**\n    *   **Custos de Adequação e Investimento:** Empresas de todos os portes precisaram e ainda precisam investir em consultoria jurídica, tecnologia, treinamento de pessoal e adequação de processos para cumprir a LGPD, gerando um novo mercado de consultoria e soluções de segurança da informação.\n    *   **Risco de Multas e Sanções:** A não conformidade pode resultar em multas de até 2% do faturamento da empresa (limitado a R$ 50 milhões por infração), além de outras sanções (publicização da infração, bloqueio dos dados, eliminação dos dados, etc.), o que representa um risco financeiro considerável.\n    *   **Vantagem Competitiva e Inovação Responsável:** Empresas em conformidade com a LGPD ganham vantagem competitiva e a confiança do consumidor. Além disso, a lei estimula a inovação responsável (conceitos como *privacy by design* e *privacy by default*) e o desenvolvimento de soluções tecnológicas que incorporem a proteção de dados desde sua concepção.\n    *   **Barreiras e Facilitação ao Comércio Internacional:** A LGPD, sendo alinhada a padrões globais como o GDPR, facilita o fluxo transfronteiriço de dados com jurisdições que possuem proteção equivalente, essencial para empresas com atuação internacional. Por outro lado, cria barreiras para empresas que não se adequam a padrões mínimos de proteção.\n\n---\n\n## Sugestão de Resposta (Texto Final Educativo)\n\nO direito à proteção de dados pessoais emergiu, nas últimas décadas, como um dos pilares da sociedade digital, ganhando protagonismo no ordenamento jurídico brasileiro. Sua evolução, marcada pela constitucionalização, por relevantes desdobramentos jurisprudenciais e pela consolidação doutrinária, trouxe profundos impactos sociais e econômicos, redefinindo as relações públicas e privadas na era da informação.\n\nInicialmente, a Lei Geral de Proteção de Dados (LGPD), Lei nº 13.709/2018, representou um marco. Inspirada em modelos internacionais, como o GDPR europeu, a LGPD estabeleceu princípios rigorosos, bases legais para o tratamento e direitos claros para os titulares, além de criar a Autoridade Nacional de Proteção de Dados (ANPD). Essa legislação pioneira no Brasil introduziu a cultura da proteção de dados, exigindo das organizações uma reavaliação de suas práticas de coleta, armazenamento e uso de informações pessoais.\n\nA consagração desse direito veio com a Emenda Constitucional nº 115/2022, que elevou a proteção de dados pessoais a um direito fundamental autônomo, inserindo-o expressamente no artigo 5º, inciso LXXIX, da Constituição Federal. Essa alteração não apenas reforça a essencialidade do tema, protegendo-o como cláusula pétrea, mas também define a competência privativa da União para legislar sobre o assunto, superando divergências anteriores e conferindo maior segurança jurídica.\n\nA doutrina contemporânea tem sido fundamental para interpretar e solidificar esse novo paradigma. Autores como Danilo Doneda, pioneiro na discussão sobre a autodeterminação informativa no Brasil, Ingo Wolfgang Sarlet e Mariana Sarlet, que analisam o direito à luz da dignidade da pessoa humana e dos direitos fundamentais, e Laura Schertel Mendes, que se debruça sobre a LGPD e suas implicações em responsabilidade civil e concorrência, têm oferecido arcabouços teóricos indispensáveis para a compreensão e aplicação da legislação.\n\nNos últimos cinco anos, o Supremo Tribunal Federal (STF) desempenhou papel crucial nos desdobramentos jurisprudenciais. Em julgados como as ADIs contra dispositivos da LGPD (e.g., ADIs 6019 e 6030), o STF validou grande parte da lei, conferindo legitimidade à ANPD. Mais notavelmente, ao suspender a Medida Provisória nº 954/2020 (ADIs 6387 e 6388), que previa o compartilhamento massivo de dados de telecomunicações durante a pandemia, a Corte demonstrou uma clara preocupação com a proteção de dados, mesmo em cenários excepcionais, pavimentando o caminho para sua posterior constitucionalização.\n\nO Superior Tribunal de Justiça (STJ) também tem contribuído para a concretização do direito, especialmente em casos de responsabilidade civil e relações de consumo. Embora o STJ, em julgados como o REsp 1.706.746/SP, tenha firmado que o mero vazamento de dados não gera, por si só, dano moral presumido, exigindo a comprovação de danos efetivos, a Corte tem avançado na responsabilização de empresas por telemarketing abusivo ou uso indevido de dados sem consentimento, como visto nos REsp 1.996.166/DF e REsp 2.012.871/DF (caso Enel e Telemarketing), que reforçam a necessidade de conformidade com a LGPD e coíbem o assédio de consumo.\n\nOs impactos dessa evolução são vastos, tanto sociais quanto econômicos. Socialmente, há um claro empoderamento do cidadão, que agora possui direitos explícitos sobre seus dados, além de uma maior conscientização sobre a segurança cibernética e a redução do assédio digital. Isso contribui para o aumento da confiança nas transações e interações digitais. Economicamente, a adequação à LGPD impôs custos de investimento em tecnologia, segurança e consultoria para as empresas, mas também gerou um novo mercado de serviços e inovações focadas em privacidade e segurança da informação. Além disso, a não conformidade expõe as empresas a multas significativas e sanções da ANPD, enquanto a adequação se torna um diferencial competitivo e facilita o fluxo de dados em um cenário globalizado.\n\nEm suma, a trajetória da proteção de dados no Brasil, da LGPD à Emenda Constitucional de 2022, passando pela ativa jurisprudência do STF e STJ e o suporte da doutrina, representa um avanço civilizatório crucial. Esse novo paradigma não apenas resguarda um direito fundamental essencial na era digital, mas também impulsiona a inovação responsável e solidifica as bases para uma sociedade mais segura e consciente sobre o valor e o controle de suas informações pessoais.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Conhecimentos de Direito Constitucional",
+      "subtopicos": [
+        "Conceitos fundamentais",
+        "Aplicação prática",
+        "Legislação aplicável",
+        "Jurisprudência relevante"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Conhecimento Técnico e Aplicação",
+      "subtopicos": [
+        "Domínio do conhecimento técnico",
+        "Aplicação prática dos conceitos",
+        "Clareza didática na exposição",
+        "Cobertura temática da disciplina",
+        "Atualização e relevância jurídica"
+      ],
+      "relevancia": "alta"
+    }
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+      "conceito_1": "Argumentação precária com falhas lógicas significativas",
+      "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+      "conceito_3": "Argumentação consistente e bem estruturada",
+      "conceito_4": "Argumentação impecável com profundidade analítica"
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+      "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+      "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+      "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+      "conceito_4": "Raciocínio brilhante com articulação perfeita"
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação incompreensível ou com graves erros",
+      "conceito_1": "Comunicação deficiente que dificulta compreensão",
+      "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+      "conceito_3": "Comunicação clara e eficaz",
+      "conceito_4": "Comunicação impecável com fluidez e precisão"
+    },
+    "vernaculo": {
+      "conceito_0": "Erros graves que comprometem a compreensão",
+      "conceito_1": "Múltiplos erros que prejudicam a leitura",
+      "conceito_2": "Alguns erros que não prejudicam significativamente",
+      "conceito_3": "Uso correto com eventuais deslizes menores",
+      "conceito_4": "Domínio exemplar da língua portuguesa"
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+      "conceito_1": "Terminologia básica com imprecisões significativas",
+      "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+      "conceito_3": "Terminologia precisa e adequada ao contexto",
+      "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Domínio do Conhecimento Técnico",
+      "criterios": {
+        "conceito_0": "Não demonstra conhecimento",
+        "conceito_1": "Conhecimento básico com lacunas",
+        "conceito_2": "Conhecimento razoável sem aprofundamento",
+        "conceito_3": "Bom domínio técnico com conceitos precisos",
+        "conceito_4": "Domínio exemplar e atualizado"
+      }
+    },
+    {
+      "quesito_variavel": "Aplicação Prática dos Conceitos",
+      "criterios": {
+        "conceito_0": "Não consegue aplicar conceitos teóricos à prática ou aplica incorretamente",
+        "conceito_1": "Aplicação prática básica com dificuldades na conexão teoria-prática",
+        "conceito_2": "Aplicação prática razoável mas com algumas inadequações pontuais",
+        "conceito_3": "Boa aplicação prática demonstrando compreensão da conexão teoria-prática",
+        "conceito_4": "Aplicação prática exemplar com perfeita articulação entre teoria e casos concretos"
+      }
+    },
+    {
+      "quesito_variavel": "Clareza Didática na Exposição",
+      "criterios": {
+        "conceito_0": "Exposição confusa que não permite compreensão adequada do conteúdo",
+        "conceito_1": "Exposição básica mas com dificuldades de compreensão em pontos importantes",
+        "conceito_2": "Exposição razoável mas que poderia ser mais clara ou organizada",
+        "conceito_3": "Exposição clara e didática que facilita a compreensão do conteúdo",
+        "conceito_4": "Exposição exemplar, didática e que torna complexo em simples"
+      }
+    },
+    {
+      "quesito_variavel": "Cobertura Temática da Disciplina",
+      "criterios": {
+        "conceito_0": "Não aborda ou aborda inadequadamente os tópicos essenciais da disciplina",
+        "conceito_1": "Cobertura mínima dos tópicos com omissões significativas",
+        "conceito_2": "Cobertura razoável mas com algumas lacunas em tópicos importantes",
+        "conceito_3": "Cobertura abrangente dos tópicos essenciais da disciplina",
+        "conceito_4": "Cobertura exemplar e sistemática de todos os aspectos relevantes da disciplina"
+      }
+    },
+    {
+      "quesito_variavel": "Atualização e Relevância Jurídica",
+      "criterios": {
+        "conceito_0": "Não demonstra conhecimento de atualizações ou utiliza informações desatualizadas",
+        "conceito_1": "Conhecimento básico de atualizações com algumas imprecisões ou lacunas",
+        "conceito_2": "Conhecimento razoável de atualizações mas sem aprofundamento adequado",
+        "conceito_3": "Bom conhecimento de atualizações jurisprudenciais e legislativas",
+        "conceito_4": "Conhecimento exemplar e atualizado incluindo mudanças e tendências recentes"
+      }
+    }
+  ],
+  "data_geracao": "2025-06-25 17:17:35.771065",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": true
+}

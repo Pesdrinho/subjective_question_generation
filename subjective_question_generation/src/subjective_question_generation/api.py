@@ -382,7 +382,7 @@ if __name__ == "__main__":
     print("Exemplo de uso da função executar_fluxo_principal diretamente:")
     
     # Criar o payload de entrada
-    payload_exemplo = PayloadEntrada(disciplina="Direito Constitucional")
+    payload_exemplo = PayloadEntrada(disciplina="Direito Constitucional", tipo_questao=TipoQuestao.PARECER)
     
     # Converter para FlowInput
     flow_input = FlowInput(disciplina=payload_exemplo.disciplina)

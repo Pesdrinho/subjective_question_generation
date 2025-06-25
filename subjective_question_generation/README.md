@@ -101,7 +101,7 @@ subjective_question_generation/
         ├── constants.py
         ├── crews/
         │   ├── answer_crew/
-        │   ├── formatter_crew/
+        │   ├── (formatter_crew/ - REMOVIDA)
         │   └── question_crew/
         ├── llms.py
         ├── main.py
@@ -123,7 +123,7 @@ subjective_question_generation/
    - Especialista: Elabora fundamentação técnica
    - Professor: Produz resposta didática
 
-3. **FormatterCrew**: Formata em JSON padronizado
+3. **Formatação Determinística**: Formatação direta sem LLM (quesitos padronizados)
    - Formatador: Estrutura todos os componentes
 
 ## Disciplinas Suportadas

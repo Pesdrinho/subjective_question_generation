@@ -2,14 +2,10 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 import os
 import yaml
-from ...llms import gemini_flash_thinking, gemini_flash, gemini_flash, gpt4o_mini
+from ...llms import gemini_flash_thinking, gpt4o_mini
 from ...models.crew_outputs import QuestionCrewOutput
 from ...tools import WebSearchTool
 from typing import Dict, Any
-
-# TODO: Definir os caminhos corretos para os PDFs ou tornar configurável
-# pdf_search_jurisprudencias_tool = PDFSearchTool(pdf='src/subjective_question_generation/utils/sources/jurisprudencia_selecionada.pdf')
-# pdf_search_questoes_tool = PDFSearchTool(pdf='src/subjective_question_generation/utils/sources/questoes_cespe.pdf')
 
 @CrewBase
 class QuestionCrew:

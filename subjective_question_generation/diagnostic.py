@@ -168,8 +168,8 @@ def check_yaml_configs():
         "src/subjective_question_generation/crews/question_crew/config/tasks.yaml",
         "src/subjective_question_generation/crews/answer_crew/config/agents.yaml",
         "src/subjective_question_generation/crews/answer_crew/config/tasks.yaml",
-        "src/subjective_question_generation/crews/formatter_crew/config/agents.yaml",
-        "src/subjective_question_generation/crews/formatter_crew/config/tasks.yaml"
+                    # "src/subjective_question_generation/crews/formatter_crew/config/agents.yaml", # REMOVIDA
+            # "src/subjective_question_generation/crews/formatter_crew/config/tasks.yaml" # REMOVIDA
     ]
     
     yaml_issues = []
