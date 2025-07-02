@@ -1,106 +1,36 @@
 # ===================================================================================================== #
-#                                QUESTION CREW - TASKS                                                  #
+#                                QUESTION CREW - TASKS SIMPLIFICADAS                                   #
 # ===================================================================================================== #
 
 gerar_texto_apoio:
   description: |
-    Com base na disciplina de '{disciplina}', tipo de questão '{tipo_questao}' e tipo de peça '{tipo_peca}' (se aplicável), 
-    você deve gerar o conteúdo base apropriado para uma questão de concurso oral jurídico.
-
-    **INSTRUÇÕES ESPECÍFICAS POR TIPO DE QUESTÃO:**
+    Gerar conteúdo base contextualizado para questão jurídica de acordo com o tipo especificado:
+    PARECER (parecer jurídico estruturado), PEÇA (situação fática processual) ou PADRÃO (texto de apoio).
     
-    **SE TIPO_QUESTAO = 'PARECER':**
-    - Gere um parecer jurídico completo (narrativa de situação com dúvida jurídica)
-    - Estrutura: Relatório + Fundamentação + Conclusão
-    - Máximo de 120 linhas
-    - Deve conter múltiplos questionamentos jurídicos complexos
-    - Simule um órgão público/empresa consultando sobre questões jurídicas específicas da disciplina
+    Disciplina: '{disciplina}'
+    Tipo: '{tipo_questao}'
+    Peça: '{tipo_peca}' (se aplicável)
     
-    **SE TIPO_QUESTAO = 'PECA':**
-    - Gere uma situação fática que resultará em um processo judicial
-    - O tipo específico de peça é: {tipo_peca}
-    - Apresente o contexto processual onde o candidato atuará como procurador
-    - Inclua todos os elementos factuais necessários para a defesa
-    - Foque nos aspectos que permitam argumentação jurídica robusta
-    
-    **SE TIPO_QUESTAO = 'PADRAO':**
-    - Gere um texto de apoio contextualizado (situação hipotética, caso concreto ou evento)
-    - Entre 200-400 palavras
-    - Situação que permita múltiplas perguntas diretas sobre a disciplina
-    
-    **CARACTERÍSTICAS GERAIS:**
-    - Linguagem técnica apropriada ao nível do concurso
-    - Utilize suas ferramentas de pesquisa para garantir atualidade
-    - Precisão de referências jurisprudenciais e legislativas
-    - Relevância dos temas abordados para {disciplina}
+    Utilize ferramentas de pesquisa para garantir atualidade e precisão jurídica.
 
   expected_output: |
-    **CONTEÚDO BASE GERADO**
-    [Texto do parecer/situação fática/texto de apoio aqui - No máximo 120 linhas]
-
-    **TIPO DE QUESTÃO:** {tipo_questao}
-    **TIPO DE PEÇA:** {tipo_peca} (se aplicável)
-
-    **ELEMENTOS JURÍDICOS PRESENTES:**
-    - [Instituto jurídico 1]
-    - [Instituto jurídico 2]
-    - [Instituto jurídico 3]
+    Conteúdo base estruturado conforme o tipo de questão solicitado, 
+    incluindo elementos jurídicos relevantes para a disciplina especificada.
 
 gerar_perguntas_estruturadas:
   description: |
-    Com base no conteúdo base fornecido pela tarefa anterior e o tipo de questão '{tipo_questao}', 
-    você deve elaborar a estrutura completa seguindo rigorosamente o modelo QuestionCrewOutput.
-
-    **INSTRUÇÕES POR TIPO DE QUESTÃO:**
-
-    **SE TIPO_QUESTAO = 'PARECER':**
-    - Elabore exatamente 3 perguntas sobre o parecer gerado
-    - As perguntas devem abordar os questionamentos apresentados no parecer
-    - Foque em: interpretação jurídica, aplicação de normas, e conclusões fundamentadas
-    - Campo "perguntas": lista com as 3 perguntas sobre o parecer
+    Elaborar estrutura completa da questão seguindo o modelo QuestionCrewOutput.
     
-    **SE TIPO_QUESTAO = 'PECA':**
-    - Elabore 1 comando de interpretação/defesa da peça processual
-    - O comando deve orientar a atuação como procurador na defesa do caso
-    - Exemplo: "Elabore a defesa mais completa possível para o caso apresentado"
-    - Campo "perguntas": lista com 1 comando de defesa/interpretação
+    Com base no conteúdo gerado anteriormente e tipo '{tipo_questao}':
+    - PARECER: 3 perguntas sobre os questionamentos do parecer
+    - PEÇA: 1 comando de defesa/interpretação processual  
+    - PADRÃO: 3 perguntas graduadas (básico → intermediário → avançado)
     
-    **SE TIPO_QUESTAO = 'PADRAO':**
-    - Elabore 3 perguntas diretas sobre conhecimentos específicos da disciplina
-    - Graduação de dificuldade (básico → intermediário → avançado)
-    - Perguntas que explorem diferentes aspectos do texto de apoio
-    - Campo "perguntas": lista com as 3 perguntas graduadas
-
-    **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
-    ```json
-    {
-      "id_materia": "string - código identificador da matéria",
-      "disciplina": "{disciplina}",
-      "texto_apoio": "string - conteúdo completo da tarefa anterior",
-      "tipo_texto_apoio": "string - 'Parecer', 'Peça Processual' ou tipo original",
-      "perguntas": ["lista conforme o tipo de questão"],
-      "topicos_avaliacao": [
-        {
-          "topico_principal": "string",
-          "subtopicos": ["lista de strings"],
-          "relevancia": "alta/média/baixa"
-        }
-      ]
-    }
-    ```
-
-    **TÓPICOS DE AVALIAÇÃO:**
-    - Para PARECER: Foque em capacidade de análise, fundamentação e conclusão
-    - Para PEÇA: Foque em estratégia processual, argumentação e técnica jurídica
-    - Para PADRÃO: Foque nos conhecimentos técnicos específicos da disciplina
+    Incluir tópicos de avaliação apropriados para '{disciplina}'.
 
   expected_output: |
-    Um objeto JSON válido seguindo exatamente o modelo QuestionCrewOutput.
-    
-    IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-    
-    O JSON deve refletir o tipo de questão solicitado e conter o número correto de perguntas/comandos
-    conforme especificado para cada tipo.
+    Objeto JSON válido seguindo exatamente o modelo QuestionCrewOutput.
+    IMPORTANTE: Retornar APENAS o JSON, sem texto adicional ou formatação markdown.
 
 # revisar_questao:
 #   description: >

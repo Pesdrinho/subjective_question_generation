@@ -1,0 +1,142 @@
+{
+  "id_questao": "Q-21241285-PAR-2025",
+  "id_materia": "c8e9d1f80e384587bc4a2597f1d11c79",
+  "disciplina": "Direito Processual Civil",
+  "tipo_questao": "parecer",
+  "tipo_peca": null,
+  "texto_apoio": "PARECER JURÍDICO\n\nRELATÓRIO\n\nTrata-se de consulta formulada pela Prefeitura Municipal de Verdelândia, que busca esclarecimentos sobre questões referentes ao processo administrativo e ao exercício do direito à ampla defesa em face de sanções aplicadas a servidores públicos. Os questionamentos levantados pela administração pública são os seguintes:\n\n1. É possível a instauração de um processo administrativo disciplinar sem a oitiva prévia do servidor?\n2. Quais são as garantias processuais que devem ser asseguradas ao servidor durante o procedimiento, especialmente no que tange ao direito de defesa?\n3. Como se deve proceder em caso de sanção culminante em demissão, e quais as implicações da nova legislação sobre o tema?\n\nFUNDAMENTAÇÃO\n\nNo tocante ao primeiro questionamento, a Lei nº 8.112/1990, que trata do regime jurídico dos servidores civis da União e, por extensão, das autarquias e fundações a ela vinculadas, estabelece requisitos para a instauração do processo administrativo disciplinar (PAD). Embora a oitiva prévia do servidor não seja expressamente mencionada como condição para abertura do procedimento, o direito à ampla defesa e ao contraditório, assegurado pelo artigo 5º, incisos LV da Constituição Federal de 1988, tem sido a interpretação dominante na jurisprudência. O Supremo Tribunal Federal já decidiu que a ampla defesa deve ser garantida em qualquer procedimento que pode levar à punição.\n\nSobre a segunda questão, é imperativo que durante o curso do PAD, o servidor tenha acesso ao inteiro teor do processo, podendo apresentar defesas e produzir provas. A jurisprudência tem enfatizado a importância de garantir tempo adequado para a formalização de defesa, com ampla oportunidade para a argumentação e apresentação de elementos que possam influenciar no resultado do julgamento. A nova tramitação do Código de Processo Civil, aplicável por analogia a processos administrativos, reforça essa posição ao estabelecer o contraditório como um princípio fundamental.\n\nPor fim, em caso de sanção que envolva a demissão do servidor, é importante destacar que a nova legislação de Processo Administrativo Disciplinar (Lei nº 14.133/2021) estabelece regras mais rigorosas quanto à motivação do ato administrativo, exigindo que haja uma ampla e detalhada fundamentação para a imposição da penalidade. A demissão deve ser precedida de um processo administrativo regular que respeite os direitos do servidor.\n\nCONCLUSÃO\n\nDiante do exposto, conclui-se que:\n1. A instauração do PAD deve garantir o direito de o servidor ser ouvido antes da aplicação de qualquer sanção, resguardando a ampla defesa prevista na Constituição.\n2. As garantias processuais são imprescindíveis, devendo ser assegurada a possibilidade de defesa em todas as fases do procedimento.\n3. Em casos de demissão, deve haver uma rigorosa observância das normas vigentes, a fim de legitimar a sanção imposta ao servidor.",
+  "tipo_texto_apoio": "situação hipotética com questionamentos jurídicos",
+  "perguntas": [
+    "O parecer conclui que a instauração do PAD deve garantir a oitiva prévia do servidor antes da aplicação de 'qualquer sanção'. Considerando a distinção entre a fase de instauração do processo e a aplicação da penalidade, analise juridicamente se a exigência da oitiva prévia se aplica à mera instauração do PAD ou apenas à fase que antecede a imposição de uma sanção, fundamentando sua resposta com base nos princípios constitucionais e na Lei nº 8.112/1990.",
+    "O parecer menciona a aplicação analógica do Código de Processo Civil para reforçar o princípio do contraditório em processos administrativos. Explique como o art. 5º da Constituição Federal, o princípio do contraditório e o da ampla defesa (com base na Lei nº 9.784/99, não citada no parecer) interagem para garantir as 'garantias processuais imprescindíveis' ao servidor, detalhando a extensão dessas garantias em todas as fases do PAD.",
+    "O parecer cita a Lei nº 14.133/2021 (Nova Lei de Licitações e Contratos Administrativos) para fundamentar a rigorosa observância das normas na demissão, exigindo ampla e detalhada fundamentação do ato. Discorra sobre a pertinência e a extensão da aplicação da Lei nº 14.133/2021 ao processo administrativo disciplinar de demissão de servidores públicos, considerando que esta lei primariamente disciplina licitações e contratos, e discuta se há outros fundamentos jurídicos para a motivação rigorosa em atos de demissão em direito administrativo disciplinar."
+  ],
+  "padrao_resposta": "## Padrão de Resposta: A Teoria do Diálogo das Fontes no Direito Brasileiro\n\n### 1. Explanação Completa dos Conceitos Jurídicos Envolvidos\n\nA Teoria do Diálogo das Fontes, desenvolvida por Erik Jayme na Alemanha e amplamente difundida no Brasil por Cláudia Lima Marques, propõe um método de aplicação e interpretação de normas jurídicas que busca harmonizar e coordenar diferentes diplomas legais que incidem sobre uma mesma relação jurídica. Ao invés de uma revogação pura e simples ('lex posterior derogat legi priori' ou 'lex specialis derogat legi generali'), o diálogo das fontes preconiza a aplicação conjunta e complementar das normas, buscando a máxima efetividade do sistema e a proteção do hipossuficiente ou da finalidade social que a norma visa atingir.\n\nEste conceito se opõe à concepção clássica da antinomia, que imporia a escolha de uma única norma em detrimento da outra. No diálogo das fontes, as normas são vistas como complementares, e eventuais conflitos são resolvidos por meio de uma 'cooperação' entre elas, operando-se uma coordenação sistêmica.\n\nExistem diferentes modalidades de diálogo, destacando-se:\n*   **Diálogo Sistemático de Coerência:** As normas se complementam e se reforçam mutuamente, preenchendo lacunas ou estendendo o alcance protetivo. Exemplo: aplicação do Código de Defesa do Consumidor (CDC) e do Código Civil (CC) em contratos bancários ou de seguro.\n*   **Diálogo Sistemático de Conflito de Aplicação:** Normas que aparentemente se conflitam são aplicadas em camadas, prevalecendo aquela que melhor atende à finalidade social ou à proteção da parte mais fraca. A norma geral pode ser afastada pela especial, mas não revogada, podendo retornar sua aplicação subsidiária. Exemplo: Prazos prescricionais do CDC versus CC.\n*   **Diálogo de Influência:** Uma lei mais nova ou mais específica influencia a interpretação e aplicação de uma lei mais antiga ou geral, sem necessariamente revogá-la. Exemplo: A interpretação do Código Civil à luz dos princípios constitucionais e do CDC.\n*   **Diálogo de Complementaridade e Subsidiariedade:** Uma norma preenche a lacuna de outra, ou é aplicada quando a norma principal não é suficiente para o caso concreto.\n\n### 2. Fundamentação Doutrinária e Jurisprudencial Detalhada\n\n**Doutrina:**\n\nA doutrina brasileira, capitaneada por Cláudia Lima Marques, tem sido a principal difusora da Teoria do Diálogo das Fontes. Em sua obra 'Contratos no Código de Defesa do Consumidor: O Novo Regime das Relações Contratuais', ela argumenta que o CDC não revogou o Código Civil, mas sim estabeleceu um microsistema jurídico de proteção ao consumidor que se relaciona com o Código Civil de forma coordenada e complementar. A Teoria do Diálogo das Fontes permite a convivência harmônica entre os dois diplomas, utilizando o mais favorável ao consumidor ou aplicando-os em conjunto para garantir a maior proteção possível.\n\nOutros autores, como Bruno Miragem, também contribuem para o aprofundamento do tema, enfatizando a importância do diálogo para a efetividade dos direitos fundamentais e para a superação de lacunas e antinomias aparentes no ordenamento jurídico complexo e multifacetado.\n\n**Jurisprudência:**\n\nO Superior Tribunal de Justiça (STJ) tem aplicado consistentemente a Teoria do Diálogo das Fontes, especialmente em relações de consumo que envolvem aspectos do Direito Civil. Um marco importante é o **REsp 1.109.845/RJ**, julgado em 2010, que discutiu a aplicação do Código de Defesa do Consumidor em contratos de incorporação imobiliária. O STJ afirmou que o CDC é aplicável às relações entre incorporador e adquirente de unidade imobiliária, sem afastar a aplicação subsidiária do Código Civil, desde que as normas não sejam contraditórias e visem à proteção do consumidor.\n\nOutros exemplos incluem:\n*   **Aplicação de prazos prescricionais:** O STJ tem entendido que, em ações de reparação de danos decorrentes de fato do produto ou do serviço, aplica-se o prazo quinquenal do art. 27 do CDC, preferencialmente ao prazo trienal do art. 206, § 3º, V, do Código Civil, quando a relação é de consumo (ex: REsp 1.838.749/RS).\n*   **Contratos bancários e de seguro:** A aplicação conjugada do CDC e das normas específicas do Código Civil ou de leis especiais (ex: Lei 9.656/98 para planos de saúde), buscando a interpretação mais favorável ao consumidor e a vedação de cláusulas abusivas (ex: Súmula 297 do STJ - 'O Código de Defesa do Consumidor é aplicável às instituições financeiras.').\n*   **Incidência do CDC em contratos de transporte rodoviário de passageiros:** A jurisprudência reconhece a aplicação do CDC, sem afastar o Código Civil, para regular o dever de indenizar por acidentes, sob uma ótica de responsabilidade objetiva do transportador (ex: REsp 1.483.914/SP).\n\n### 3. Exemplos Práticos e Aplicação dos Institutos\n\n**Exemplo 1: Contrato de Seguro de Veículo**\n\nUm consumidor contrata um seguro de veículo. O contrato contém cláusulas sobre exclusão de cobertura em caso de embriaguez do segurado. Se ocorrer um sinistro e a seguradora se recusar a pagar a indenização com base nesta cláusula, o diálogo das fontes se manifesta da seguinte forma:\n\n*   **Código Civil (art. 768):** Prevê a perda do direito à indenização se o segurado agravar intencionalmente o risco.\n*   **Código de Defesa do Consumidor (art. 47):** Determina a interpretação das cláusulas contratuais da forma mais favorável ao consumidor. Cláusulas que coloquem o consumidor em desvantagem exagerada são nulas (art. 51, IV).\n\nNo Diálogo das Fontes, o STJ tem mitigado a aplicação literal do art. 768 do CC, exigindo que a embriaguez seja a causa determinante do sinistro e não apenas um fator concomitante, e que a seguradora comprove o nexo causal entre a embriaguez e o agravamento do risco. A interpretação é feita sob a perspectiva do CDC, protegendo o consumidor contra abusividades e garantindo a função social do contrato de seguro. Ou seja, as duas normas dialogam para alcançar uma solução justa e protetiva.\n\n**Exemplo 2: Contrato de Compra e Venda de Imóvel na Planta**\n\nUm consumidor adquire um imóvel na planta de uma construtora. O contrato prevê multa por atraso na entrega para o comprador, mas não para a construtora. O diálogo das fontes permite:\n\n*   **Código Civil:** Permite a livre estipulação de cláusulas contratuais entre as partes, mas exige boa-fé (art. 422) e função social do contrato (art. 421).\n*   **Código de Defesa do Consumidor (art. 51, IV e XV):** Considera nulas as cláusulas que estabeleçam obrigações iníquas, abusivas, que coloquem o consumidor em desvantagem exagerada, ou que ofendam os princípios fundamentais do sistema jurídico.\n\nO STJ, aplicando o Diálogo das Fontes, firmou o entendimento de que a cláusula penal estipulada exclusivamente para o promitente comprador deve ser interpretada de forma extensiva, aplicando-se também por simetria, na hipótese de inadimplemento da incorporadora (Tese da Tema 971 do STJ). Reconhece-se a natureza de consumo da relação, e as normas do CC são aplicadas sob a lente do CDC, buscando o equilíbrio contratual.\n\n### 4. Material de Estudo Estruturado e Compreensível\n\nPara aprofundamento, sugere-se a leitura dos seguintes materiais:\n\n*   **Livros:**\n    *   MARQUES, Cláudia Lima. *Contratos no Código de Defesa do Consumidor: O Novo Regime das Relações Contratuais*. São Paulo: Saraiva Educação (última edição).\n    *   MIRAGEM, Bruno. *Direito do Consumidor*. São Paulo: Revista dos Tribunais (última edição).\n*   **Artigos Científicos:** Buscar artigos em periódicos jurídicos renomados (como Revista de Direito do Consumidor, RT, RDPriv) sobre 'Diálogo das Fontes' e 'CDC e Código Civil'.\n*   **Jurisprudência do STJ:** Pesquisar no site do Superior Tribunal de Justiça (www.stj.jus.br) julgados sobre 'Diálogo das Fontes', 'CDC e Código Civil', 'responsabilidade civil e consumo'.\n*   **Súmulas STJ:** Súmula 297 (CDC e instituições financeiras), Súmula 602 (CDC e fundações de previdência privada), Súmula 608 (CDC e planos de saúde de autogestão).\n*   **Legislação:** Código de Defesa do Consumidor (Lei 8.078/90) e Código Civil (Lei 10.406/02).\n\n--- \n\n## Sugestão de Resposta: A Teoria do Diálogo das Fontes no Direito Brasileiro\n\nA Teoria do Diálogo das Fontes, conceito de aplicação e interpretação de normas jurídicas difundido no Brasil pela Professora Cláudia Lima Marques, propõe a integração e harmonização de diferentes diplomas legais que incidem simultaneamente sobre uma mesma relação jurídica. Diferente da clássica noção de antinomia (que resolveria conflitos por revogação ou prevalência de uma lei sobre outra), o Diálogo das Fontes preza pela coexistência e aplicação coordenada das normas, buscando a máxima efetividade do sistema e a proteção da parte vulnerável da relação, ou a consecução da finalidade social da norma.\n\nEsta teoria se manifesta em diversas modalidades, como o diálogo sistemático de coerência, onde normas se complementam para ampliar a proteção (ex: CDC e Código Civil em contratos de consumo), e o diálogo de conflito de aplicação, onde a norma aparentemente em desvantagem não é revogada, mas permanece em subsidiariedade ou tem sua aplicabilidade afastada em prol da norma mais protetiva ou específica para o caso concreto (ex: prazos prescricionais do CDC versus CC).\n\nUm dos principais campos de aplicação e fundamento doutrinário desta teoria reside na relação entre o Código Civil (CC) e o Código de Defesa do Consumidor (CDC). A doutrina majoritária e a jurisprudência consolidada do Superior Tribunal de Justiça (STJ) entendem que o CDC não revogou o CC, mas estabeleceu um microssistema de proteção ao consumidor. Assim, a aplicação das normas civis ocorre sob a lente dos princípios do CDC, buscando o equilíbrio contratual e a proteção do consumidor. O **REsp 1.109.845/RJ** é um precedente exemplar, ao admitir a aplicação do CDC em contratos de incorporação imobiliária sem afastar as normas do Código Civil, que podem ser aplicadas subsidiariamente, desde que em harmonia com a proteção consumerista.\n\nNa prática, o Diálogo das Fontes é crucial para a solução de casos complexos. Por exemplo, em contratos de seguro de veículo, embora o Código Civil (art. 768) preveja a perda do direito à indenização em caso de agravamento intencional do risco pelo segurado (como a condução sob efeito de álcool), o STJ, em diálogo com o CDC (art. 47 e 51, IV), exige a prova do nexo causal direto entre a embriaguez e o sinistro, e interpreta a cláusula restritiva de forma menos gravosa ao consumidor, garantindo que a seguradora comprove que a embriaguez foi a causa determinante do acidente. Essa abordagem harmônica assegura a função social do contrato e a proteção do consumidor, sem desconsiderar a base civilista, mas adequando-a ao sistema de proteção.\n\nOutro exemplo é a discussão sobre a simetria de multas em contratos de compra e venda de imóvel na planta. Se o contrato prever multa apenas ao comprador por atraso, o STJ, com base no Diálogo das Fontes (Tema 971 do STJ), tem admitido a aplicação recíproca da mesma multa à construtora em caso de atraso na entrega, fundamentando na quebra da equivalência contratual e na vulnerabilidade do consumidor, fazendo prevalecer os princípios do CDC em diálogo com os preceitos de boa-fé e equilíbrio do Código Civil.\n\nEm suma, a Teoria do Diálogo das Fontes é uma ferramenta interpretativa essencial no direito brasileiro contemporâneo, permitindo a superação de antinomias aparentes, a máxima efetividade das normas e a garantia de direitos, especialmente em relações complexas como as de consumo, através da aplicação coordenada e complementar de diferentes diplomas legais.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Conhecimentos de Direito Processual Civil",
+      "subtopicos": [
+        "Conceitos fundamentais",
+        "Aplicação prática",
+        "Legislação aplicável",
+        "Jurisprudência relevante"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Técnica de Elaboração de Parecer",
+      "subtopicos": [
+        "Estrutura formal do parecer",
+        "Análise jurídica dos questionamentos",
+        "Fundamentação legal e doutrinária",
+        "Conclusão e orientação ao órgão",
+        "Sugestão de resposta prática"
+      ],
+      "relevancia": "alta"
+    }
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+      "conceito_1": "Argumentação precária com falhas lógicas significativas",
+      "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+      "conceito_3": "Argumentação consistente e bem estruturada",
+      "conceito_4": "Argumentação impecável com profundidade analítica"
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+      "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+      "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+      "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+      "conceito_4": "Raciocínio brilhante com articulação perfeita"
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação incompreensível ou com graves erros",
+      "conceito_1": "Comunicação deficiente que dificulta compreensão",
+      "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+      "conceito_3": "Comunicação clara e eficaz",
+      "conceito_4": "Comunicação impecável com fluidez e precisão"
+    },
+    "vernaculo": {
+      "conceito_0": "Erros graves que comprometem a compreensão",
+      "conceito_1": "Múltiplos erros que prejudicam a leitura",
+      "conceito_2": "Alguns erros que não prejudicam significativamente",
+      "conceito_3": "Uso correto com eventuais deslizes menores",
+      "conceito_4": "Domínio exemplar da língua portuguesa"
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+      "conceito_1": "Terminologia básica com imprecisões significativas",
+      "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+      "conceito_3": "Terminologia precisa e adequada ao contexto",
+      "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Estrutura Formal do Parecer",
+      "criterios": {
+        "conceito_0": "Não apresenta estrutura de parecer",
+        "conceito_1": "Estrutura com graves falhas organizacionais",
+        "conceito_2": "Estrutura reconhecível mas com inconsistências",
+        "conceito_3": "Estrutura formal completa e organizada",
+        "conceito_4": "Estrutura impecável e fluida"
+      }
+    },
+    {
+      "quesito_variavel": "Análise Jurídica dos Questionamentos",
+      "criterios": {
+        "conceito_0": "Não aborda ou aborda de forma completamente equivocada os questionamentos apresentados",
+        "conceito_1": "Abordagem superficial com compreensão inadequada dos questionamentos jurídicos",
+        "conceito_2": "Análise razoável mas sem o aprofundamento necessário para todos os questionamentos",
+        "conceito_3": "Análise detalhada e fundamentada de todos os questionamentos com boa base jurídica",
+        "conceito_4": "Análise exemplar, exaustiva e tecnicamente precisa de todos os aspectos questionados"
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação Legal e Doutrinária",
+      "criterios": {
+        "conceito_0": "Ausência de fundamentação legal ou fundamentação completamente inadequada",
+        "conceito_1": "Fundamentação precária com citações imprecisas ou inadequadas ao caso",
+        "conceito_2": "Fundamentação razoável mas com algumas lacunas na base legal ou doutrinária",
+        "conceito_3": "Fundamentação sólida com citações precisas de legislação, doutrina e jurisprudência",
+        "conceito_4": "Fundamentação exemplar com ampla base normativa, doutrinária e jurisprudencial atualizada"
+      }
+    },
+    {
+      "quesito_variavel": "Cobertura dos Pontos Essenciais",
+      "criterios": {
+        "conceito_0": "Não aborda ou aborda de forma insuficiente os pontos essenciais do parecer",
+        "conceito_1": "Cobertura mínima dos pontos principais com omissões significativas",
+        "conceito_2": "Cobertura adequada mas com algumas omissões ou superficialidade em pontos importantes",
+        "conceito_3": "Cobertura abrangente de todos os pontos essenciais com tratamento adequado",
+        "conceito_4": "Cobertura exemplar e sistemática de todos os aspectos com profundidade e precisão"
+      }
+    },
+    {
+      "quesito_variavel": "Conclusão e Orientação ao Órgão Consultante",
+      "criterios": {
+        "conceito_0": "Conclusão ausente, incoerente ou que não orienta adequadamente o órgão",
+        "conceito_1": "Conclusão básica mas sem clareza suficiente para orientar a decisão do órgão",
+        "conceito_2": "Conclusão razoável mas que poderia ser mais precisa ou orientativa",
+        "conceito_3": "Conclusão clara, objetiva e que orienta adequadamente o órgão consultante",
+        "conceito_4": "Conclusão exemplar, didática e que oferece orientação completa e prática ao órgão"
+      }
+    },
+    {
+      "quesito_variavel": "Sugestão de Resposta Prática",
+      "criterios": {
+        "conceito_0": "Não apresenta sugestão de resposta ou apresenta de forma inadequada",
+        "conceito_1": "Sugestão básica mas sem elementos suficientes para aplicação prática",
+        "conceito_2": "Sugestão razoável mas que carece de alguns elementos práticos importantes",
+        "conceito_3": "Sugestão completa e prática que pode ser utilizada diretamente pelo órgão",
+        "conceito_4": "Sugestão exemplar, completa e didática que serve como modelo de resposta"
+      }
+    }
+  ],
+  "data_geracao": "2025-06-25 17:42:03.050767",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": true
+}

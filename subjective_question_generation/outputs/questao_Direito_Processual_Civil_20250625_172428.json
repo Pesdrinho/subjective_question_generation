@@ -1,0 +1,130 @@
+{
+  "id_questao": "Q-B92FE550-PEC-2025",
+  "id_materia": "c8e9d1f80e384587bc4a2597f1d11c79",
+  "disciplina": "Direito Processual Civil",
+  "tipo_questao": "peca",
+  "tipo_peca": "contestacao",
+  "texto_apoio": "SITUAÇÃO FÁTICA:\n\n*Contexto*: Ana, proprietária de um pequeno comércio de roupas, ajuizou uma ação de indenização por danos materiais em face de João, um vizinho, pela alegação de que este causou um alagamento em sua loja devido ao desvio de água da chuva de sua propriedade. Ana afirmou que o desvio inadequado do sistema de drenagem de João resultou em danos significativos à sua mercadoria, totalizando R$ 30.000,00.\n\n*Petição Inicial*: Na inicial, Ana juntou fotos dos danos, orçamentos para reparo e uma declaração de um engenheiro afirmando que o sistema de drenagem de João era inadequado e estava contribuindo para o alagamento em sua loja.\n\nAÇÃO E CONTEXTO PROCESSUAL:\n\nDurante o trâmite judicial, a contestação de João deve se basear em vários aspectos jurídicos e fáticos que demonstram a improcedência da ação de Ana. O procurador de João atuará, portanto, na confecção desta peça.\n\nELEMENTOS JURÍDICOS PRESENTES NA CONTESTAÇÃO:\n\n- **Fato Impeditivo**: João argumentará que o alagamento não se deve a um desvio intencional da água, mas a uma falha no sistema de drenagem pública, da qual não é responsável. Contudo, também apresentará provas de que Ana não realizou manutenções adequadas em suas instalações, o que poderia ter evitado os danos.\n\n- **Excludente de Responsabilidade**: João poderá alegar a força maior, argumentando que as chuvas que ocorreram na data dos fatos foram além das previsões normais e que a própria natureza do evento se enquadra como um fator atenuante ou excludente da sua responsabilidade.\n\n- **Provas e Testemunhas**: No momento da contestação, João apresentará testemunhas que afirmam que ao longo do período das chuvas, o sistema de drenagem pública falhou, além de laudos técnicos que comprovam que a loja de Ana estava suscetível a alagamentos independentes da ação de João.\n\nTIPO DE QUESTÃO: peca  \nTIPO DE PEÇA: contestação  \n\nELEMENTOS JURÍDICOS PRESENTES:\n- Fato Impeditivo\n- Excludente de Responsabilidade\n- Provas e Testemunhas",
+  "tipo_texto_apoio": "situação fática para elaboração de peça processual",
+  "perguntas": [
+    "Na condição de procurador(a) de João, elabore a peça de Contestação mais completa e tecnicamente fundamentada possível, abordando todos os pontos pertinentes à defesa, considerando os elementos jurídicos e fáticos apresentados, e buscando a improcedência total dos pedidos da autora."
+  ],
+  "padrao_resposta": "Padrão de resposta não disponível",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Conhecimentos de Direito Processual Civil",
+      "subtopicos": [
+        "Conceitos fundamentais",
+        "Aplicação prática",
+        "Legislação aplicável",
+        "Jurisprudência relevante"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Técnica de Elaboração de Peça Processual",
+      "subtopicos": [
+        "Estratégia processual adequada",
+        "Técnica de peticionamento",
+        "Cobertura dos pontos de defesa",
+        "Fundamentação processual e material",
+        "Eficácia da defesa proposta"
+      ],
+      "relevancia": "alta"
+    }
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+      "conceito_1": "Argumentação precária com falhas lógicas significativas",
+      "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+      "conceito_3": "Argumentação consistente e bem estruturada",
+      "conceito_4": "Argumentação impecável com profundidade analítica"
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+      "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+      "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+      "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+      "conceito_4": "Raciocínio brilhante com articulação perfeita"
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação incompreensível ou com graves erros",
+      "conceito_1": "Comunicação deficiente que dificulta compreensão",
+      "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+      "conceito_3": "Comunicação clara e eficaz",
+      "conceito_4": "Comunicação impecável com fluidez e precisão"
+    },
+    "vernaculo": {
+      "conceito_0": "Erros graves que comprometem a compreensão",
+      "conceito_1": "Múltiplos erros que prejudicam a leitura",
+      "conceito_2": "Alguns erros que não prejudicam significativamente",
+      "conceito_3": "Uso correto com eventuais deslizes menores",
+      "conceito_4": "Domínio exemplar da língua portuguesa"
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+      "conceito_1": "Terminologia básica com imprecisões significativas",
+      "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+      "conceito_3": "Terminologia precisa e adequada ao contexto",
+      "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Estratégia Processual Adequada",
+      "criterios": {
+        "conceito_0": "Estratégia inexistente ou inadequada",
+        "conceito_1": "Estratégia básica com falhas",
+        "conceito_2": "Estratégia razoável com inadequações",
+        "conceito_3": "Estratégia bem definida e adequada",
+        "conceito_4": "Estratégia exemplar e perfeita"
+      }
+    },
+    {
+      "quesito_variavel": "Técnica de Peticionamento",
+      "criterios": {
+        "conceito_0": "Não demonstra domínio da técnica de peticionamento ou aplica incorretamente",
+        "conceito_1": "Técnica básica com falhas significativas na estruturação da peça processual",
+        "conceito_2": "Técnica adequada mas com algumas falhas na organização ou apresentação",
+        "conceito_3": "Boa técnica de peticionamento com estrutura adequada e clara",
+        "conceito_4": "Técnica exemplar demonstrando total domínio da arte do peticionamento"
+      }
+    },
+    {
+      "quesito_variavel": "Cobertura dos Pontos de Defesa",
+      "criterios": {
+        "conceito_0": "Não aborda ou aborda inadequadamente os pontos essenciais de defesa",
+        "conceito_1": "Cobertura mínima dos pontos de defesa com omissões significativas",
+        "conceito_2": "Cobertura razoável mas com algumas omissões em pontos importantes de defesa",
+        "conceito_3": "Cobertura abrangente de todos os pontos essenciais de defesa",
+        "conceito_4": "Cobertura exemplar e estratégica de todos os aspectos defensivos possíveis"
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação Processual e Material",
+      "criterios": {
+        "conceito_0": "Fundamentação ausente ou completamente inadequada",
+        "conceito_1": "Fundamentação precária com base legal insuficiente para a defesa",
+        "conceito_2": "Fundamentação razoável mas com algumas lacunas processuais ou materiais",
+        "conceito_3": "Fundamentação sólida com base legal e processual adequada",
+        "conceito_4": "Fundamentação exemplar com ampla base normativa e processual"
+      }
+    },
+    {
+      "quesito_variavel": "Eficácia da Defesa Proposta",
+      "criterios": {
+        "conceito_0": "Defesa ineficaz ou que não atende aos objetivos processuais",
+        "conceito_1": "Defesa básica com baixa probabilidade de êxito processual",
+        "conceito_2": "Defesa razoável com chances moderadas de êxito",
+        "conceito_3": "Defesa eficaz com boa fundamentação e chances reais de êxito",
+        "conceito_4": "Defesa exemplar com alta probabilidade de êxito e estratégia sofisticada"
+      }
+    }
+  ],
+  "data_geracao": "2025-06-25 17:24:28.267540",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": true
+}
