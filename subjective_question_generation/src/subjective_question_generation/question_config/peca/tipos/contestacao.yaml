@@ -1,0 +1,70 @@
+# ===================================================================================================== #
+#                            CONFIGURAÇÃO ESPECÍFICA - CONTESTAÇÃO                                     #
+# ===================================================================================================== #
+
+# Herda configurações base de peça e especializa para contestação
+tipo_peca: "contestacao"
+herda_base: true
+
+# Prompt específico para contestação
+prompt_especifico: |
+  **INSTRUÇÕES ESPECÍFICAS PARA CONTESTAÇÃO:**
+  - Gere uma situação onde o candidato atuará como ADVOGADO DO RÉU
+  - Apresente a petição inicial do autor com seus fundamentos
+  - Inclua elementos que permitam contestação por negativa geral e específica
+  - Foque em: vícios processuais, prescrição, decadência, incompetência, ilegitimidade
+  - Situação deve permitir argumentação tanto processual quanto de mérito
+
+  **ELEMENTOS ESPECÍFICOS DA CONTESTAÇÃO:**
+  - Questões preliminares (vícios, incompetência, etc.)
+  - Defesa de mérito (negativa dos fatos, direito do réu)
+  - Documentos que possam instruir a contestação
+  - Eventual pedido contraposto
+
+  **COMANDO SUGERIDO:**
+  "Elabore a contestação mais completa possível, abordando tanto as preliminares 
+  quanto o mérito da demanda apresentada."
+
+# Quesitos específicos adicionais para contestação
+quesitos_adicionais:
+  - quesito_variavel: "Análise das Preliminares Processuais"
+    criterios:
+      conceito_0: "Não identifica ou aborda preliminares cabíveis"
+      conceito_1: "Identifica poucas preliminares com fundamentação deficiente"
+      conceito_2: "Identifica preliminares principais com fundamentação razoável"
+      conceito_3: "Análise completa das preliminares com boa fundamentação"
+      conceito_4: "Análise exemplar e estratégica de todas as preliminares possíveis"
+
+  - quesito_variavel: "Defesa de Mérito e Contraposição"
+    criterios:
+      conceito_0: "Defesa de mérito inexistente ou inadequada"
+      conceito_1: "Defesa básica sem estratégia clara"
+      conceito_2: "Defesa razoável mas com lacunas importantes"
+      conceito_3: "Defesa completa e bem fundamentada"
+      conceito_4: "Defesa exemplar com contraposição estratégica"
+
+# Prompt específico para geração de padrão de resposta de CONTESTAÇÃO
+gerar_padrao_resposta_especifico: |
+  **ESPECIALIZAÇÃO PARA CONTESTAÇÃO:**
+  
+  - Foque na DEFESA DO RÉU com análise completa das preliminares
+  - Desenvolva estratégia que combine questões processuais e de mérito
+  - Priorize: incompetência, ilegitimidade, prescrição, decadência
+  - Estruture defesa de mérito robusta com negativa dos fatos
+  - Considere possibilidade de pedido contraposto quando cabível
+  - Utilize documentos e provas que fortaleçam a defesa
+  - Demonstre técnica específica de contestação cível
+
+  **ESTRUTURA ADICIONAL PARA CONTESTAÇÃO:**
+  - Preliminares processuais (prioridade máxima)
+  - Defesa de mérito fundamentada
+  - Impugnação específica dos fatos
+  - Documentos e requerimentos probatórios
+
+# Tópicos de avaliação específicos
+topicos_especificos:
+  - "Análise de preliminares processuais"
+  - "Técnica de contestação"
+  - "Defesa de mérito"
+  - "Estratégia defensiva"
+  - "Uso de documentos e provas" 

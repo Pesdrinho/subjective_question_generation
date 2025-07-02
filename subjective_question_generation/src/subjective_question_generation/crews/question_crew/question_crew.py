@@ -1,10 +1,12 @@
 """
-Question Crew - Geração de questões jurídicas base.
+Question Crew - Geração de questões jurídicas com prompts dinâmicos.
 
 Crew responsável por gerar o conteúdo inicial de questões jurídicas:
 - Texto de apoio contextualizado  
 - Perguntas estruturadas por tipo
 - Tópicos de avaliação
+
+VERSÃO MODULAR: Usa sistema de seleção condicional de prompts.
 """
 
 from crewai import Agent, Crew, Process, Task
@@ -16,7 +18,9 @@ from typing import Optional
 
 from ...llms import gemini_flash_thinking, gpt4o_mini
 from ...models.crew_outputs import QuestionCrewOutput
+from ...models.base import TipoQuestao, TipoPeca
 from ...tools import WebSearchTool
+from ...question_config.prompt_selector import prompt_selector
 
 # Constantes para modelos LLM
 PROFESSOR_MODEL = gpt4o_mini
@@ -25,8 +29,7 @@ ESPECIALISTA_MODEL = gemini_flash_thinking
 # Constantes para configuração
 CONFIG_DIR = Path(__file__).parent / "config"
 AGENTS_CONFIG = CONFIG_DIR / "agents.yaml"
-TASKS_CONFIG = CONFIG_DIR / "tasks.yaml" 
-PROMPTS_CONFIG = CONFIG_DIR / "prompts.yaml"
+TASKS_CONFIG = CONFIG_DIR / "tasks.yaml"
 
 # Fontes jurídicas confiáveis para pesquisa
 FONTES_JURIDICAS = [
@@ -39,23 +42,25 @@ class QuestionCrew:
     """
     Crew para geração dos elementos iniciais de uma questão jurídica.
     
-    Responsabilidades:
-    1. Gerar texto de apoio contextualizado por tipo de questão
-    2. Elaborar perguntas estruturadas conforme especificações
-    3. Criar tópicos de avaliação apropriados à disciplina
+    VERSÃO MODULAR: Usa sistema de seleção condicional de prompts
+    baseado no tipo de questão e peça.
     """
 
     def __init__(self):
         """Inicializa a QuestionCrew com configurações simplificadas."""
         super().__init__()
         
-        # Carregar configurações (sem validações desnecessárias)
+        # Carregar configurações básicas
         self.agents_config = self._load_yaml(AGENTS_CONFIG)
         self.tasks_config = self._load_yaml(TASKS_CONFIG)
-        self.prompts_config = self._load_yaml(PROMPTS_CONFIG)
         
-        # Inicializar ferramenta de pesquisa (simplificado)
+        # Inicializar ferramenta de pesquisa
         self.web_search_tool = self._init_web_search_tool()
+        
+        # Armazenar inputs dinâmicos para geração de prompts
+        self.disciplina = ""
+        self.tipo_questao = TipoQuestao.PADRAO
+        self.tipo_peca = None
 
     def _load_yaml(self, file_path: Path) -> dict:
         """Carrega arquivo YAML de forma simplificada."""
@@ -75,43 +80,35 @@ class QuestionCrew:
         except Exception:
             return None
 
-    def _build_prompt(self, task_name: str, **kwargs) -> str:
+    def configurar_inputs(self, disciplina: str, tipo_questao: TipoQuestao, tipo_peca: Optional[TipoPeca] = None):
         """
-        Constrói prompt detalhado usando o arquivo prompts.yaml.
+        Configura os inputs dinâmicos para geração de prompts.
         
         Args:
-            task_name: Nome da task (gerar_texto_apoio, gerar_perguntas_estruturadas)
-            **kwargs: Variáveis para interpolação no prompt
+            disciplina: Disciplina jurídica
+            tipo_questao: Tipo da questão
+            tipo_peca: Tipo específico de peça (se aplicável)
+        """
+        self.disciplina = disciplina
+        self.tipo_questao = tipo_questao
+        self.tipo_peca = tipo_peca
+
+    def obter_prompt_dinamico(self, task_name: str) -> str:
+        """
+        Obtém prompt dinâmico baseado no tipo de questão e peça.
+        
+        Args:
+            task_name: Nome da task (gerar_texto_apoio ou gerar_perguntas_estruturadas)
             
         Returns:
             Prompt completo formatado
         """
-        if not self.prompts_config.get(task_name):
-            return ""
-            
-        prompt_config = self.prompts_config[task_name]
-        
-        # Montar prompt completo
-        sections = [
-            prompt_config.get('prompt_base', ''),
-            prompt_config.get('instrucoes_parecer', ''),
-            prompt_config.get('instrucoes_peca', ''),
-            prompt_config.get('instrucoes_padrao', ''),
-            prompt_config.get('caracteristicas_gerais', ''),
-            prompt_config.get('estrutura_output', ''),
-            prompt_config.get('topicos_avaliacao', ''),
-            prompt_config.get('output_esperado', ''),
-            prompt_config.get('output_final', '')
-        ]
-        
-        # Filtrar seções vazias e juntar
-        prompt = '\n\n'.join(filter(None, sections))
-        
-        # Formatar com variáveis fornecidas
-        try:
-            return prompt.format(**kwargs)
-        except KeyError:
-            return prompt
+        return prompt_selector.obter_prompt_usuario(
+            disciplina=self.disciplina,
+            tipo_questao=self.tipo_questao,
+            tipo_peca=self.tipo_peca,
+            task_name=task_name
+        )
 
     # ===================================================================================================== #
     #                                         AGENTES                                                      #
@@ -146,17 +143,31 @@ class QuestionCrew:
 
     @task
     def gerar_texto_apoio(self) -> Task:
-        """Task para geração do texto de apoio contextual."""
+        """Task para geração do texto de apoio contextual com prompt dinâmico."""
+        # Obter prompt dinâmico baseado no tipo de questão
+        prompt_dinamico = self.obter_prompt_dinamico("gerar_texto_apoio")
+        
+        # Usar configuração base da task mas com prompt dinâmico
+        task_config = self.tasks_config.get('gerar_texto_apoio', {}).copy()
+        task_config['description'] = prompt_dinamico
+        
         return Task(
-            config=self.tasks_config.get('gerar_texto_apoio', {}),
+            config=task_config,
             agent=self.professor_questoes()
         )
 
     @task
     def gerar_perguntas_estruturadas(self) -> Task:
-        """Task para elaboração das perguntas estruturadas."""
+        """Task para elaboração das perguntas estruturadas com prompt dinâmico."""
+        # Obter prompt dinâmico baseado no tipo de questão
+        prompt_dinamico = self.obter_prompt_dinamico("gerar_perguntas_estruturadas")
+        
+        # Usar configuração base da task mas com prompt dinâmico
+        task_config = self.tasks_config.get('gerar_perguntas_estruturadas', {}).copy()
+        task_config['description'] = prompt_dinamico
+        
         return Task(
-            config=self.tasks_config.get('gerar_perguntas_estruturadas', {}),
+            config=task_config,
             agent=self.especialista_materia(),
             context=[self.gerar_texto_apoio()],
             output_pydantic=QuestionCrewOutput
@@ -175,3 +186,35 @@ class QuestionCrew:
             verbose=True,
             process=Process.sequential,
         )
+
+    # ===================================================================================================== #
+    #                                    MÉTODO DE EXECUÇÃO                                                #
+    # ===================================================================================================== #
+
+    def executar_com_inputs(self, disciplina: str, tipo_questao: TipoQuestao, 
+                           tipo_peca: Optional[TipoPeca] = None, **kwargs):
+        """
+        Executa a crew com inputs específicos, configurando prompts dinâmicos.
+        
+        Args:
+            disciplina: Disciplina jurídica
+            tipo_questao: Tipo da questão
+            tipo_peca: Tipo específico de peça (se aplicável)
+            **kwargs: Outros inputs para a crew
+            
+        Returns:
+            Resultado da execução da crew
+        """
+        # Configurar inputs dinâmicos
+        self.configurar_inputs(disciplina, tipo_questao, tipo_peca)
+        
+        # Preparar inputs para crew
+        crew_inputs = {
+            "disciplina": disciplina,
+            "tipo_questao": tipo_questao.value,
+            "tipo_peca": tipo_peca.value if tipo_peca else None,
+            **kwargs
+        }
+        
+        # Executar crew
+        return self.crew().kickoff(inputs=crew_inputs)

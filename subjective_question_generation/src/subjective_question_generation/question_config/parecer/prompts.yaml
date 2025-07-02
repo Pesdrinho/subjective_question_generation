@@ -1,0 +1,166 @@
+# ===================================================================================================== #
+#                                 PROMPTS ESPECÍFICOS - QUESTÕES PARECER                              #
+# ===================================================================================================== #
+
+# Configuração específica para questões tipo PARECER
+tipo_questao: "parecer"
+numero_perguntas: 3
+
+# Prompt para geração do texto de apoio (narrativa do parecer)
+gerar_texto_apoio: |
+  Com base na disciplina de '{disciplina}', você deve gerar um parecer jurídico completo 
+  para uma questão de concurso oral jurídico tipo PARECER.
+
+  **INSTRUÇÕES ESPECÍFICAS PARA PARECER:**
+  - Gere um parecer jurídico completo (narrativa de situação com dúvida jurídica)
+  - Estrutura: Relatório + Fundamentação + Conclusão
+  - Máximo de 120 linhas
+  - Deve conter múltiplos questionamentos jurídicos complexos
+  - Simule um órgão público/empresa consultando sobre questões jurídicas específicas da disciplina
+  - Linguagem técnica apropriada ao nível do concurso
+  - Utilize suas ferramentas de pesquisa para garantir atualidade
+  - Precisão de referências jurisprudenciais e legislativas
+  - Relevância dos temas abordados para {disciplina}
+
+  **ESTRUTURA DO PARECER:**
+  1. **RELATÓRIO:** Exposição dos fatos e questionamentos apresentados
+  2. **FUNDAMENTAÇÃO:** Base jurídica, doutrinária e jurisprudencial
+  3. **CONCLUSÃO:** Respostas objetivas aos questionamentos
+
+  **ELEMENTOS ESPERADOS:**
+  - Múltiplos questionamentos jurídicos complexos
+  - Situação que exija análise aprofundada
+  - Contexto de consulta de órgão público/empresa
+  - Aplicação prática dos institutos jurídicos
+
+  **OUTPUT ESPERADO:**
+  [Parecer jurídico completo - Máximo 120 linhas]
+
+  **QUESTIONAMENTOS JURÍDICOS PRESENTES:**
+  - [Questionamento 1]
+  - [Questionamento 2] 
+  - [Questionamento 3]
+
+# Prompt para geração das perguntas estruturadas
+gerar_perguntas_estruturadas: |
+  Com base no parecer jurídico fornecido e a disciplina '{disciplina}', você deve elaborar 
+  exatamente 3 perguntas sobre os questionamentos apresentados no parecer.
+
+  **ESTRUTURA ESPECÍFICA PARA PARECER:**
+  - Elabore exatamente 3 perguntas sobre o parecer gerado
+  - As perguntas devem abordar os questionamentos apresentados no parecer
+  - Foque em: interpretação jurídica, aplicação de normas, e conclusões fundamentadas
+  - Cada pergunta deve explorar um aspecto diferente dos questionamentos
+
+  **CARACTERÍSTICAS DAS PERGUNTAS:**
+  1. **Primeira pergunta:** Análise jurídica dos questionamentos
+  2. **Segunda pergunta:** Fundamentação legal e doutrinária
+  3. **Terceira pergunta:** Conclusão e orientação prática
+
+  **TÓPICOS DE AVALIAÇÃO PARA PARECER:**
+  - Estrutura formal do parecer
+  - Análise jurídica dos questionamentos
+  - Fundamentação legal e doutrinária
+  - Cobertura dos pontos essenciais
+  - Conclusão e orientação ao órgão consultante
+  - Sugestão de resposta prática
+
+  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
+  ```json
+  {
+    "id_materia": "string - código identificador da matéria",
+    "disciplina": "{disciplina}",
+    "texto_apoio": "string - parecer jurídico completo da tarefa anterior",
+    "tipo_texto_apoio": "situação hipotética com questionamentos jurídicos",
+    "perguntas": ["pergunta 1", "pergunta 2", "pergunta 3"],
+    "topicos_avaliacao": [
+      {
+        "topico_principal": "Conhecimentos de {disciplina}",
+        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
+        "relevancia": "alta"
+      },
+      {
+        "topico_principal": "Técnica de Elaboração de Parecer",
+        "subtopicos": ["Estrutura formal do parecer", "Análise jurídica dos questionamentos", "Fundamentação legal e doutrinária", "Conclusão e orientação ao órgão", "Sugestão de resposta prática"],
+        "relevancia": "alta"
+      }
+    ]
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  O JSON deve conter exatamente 3 perguntas conforme especificado.
+
+# Prompt para geração do padrão de resposta
+gerar_padrao_resposta: |
+  Com base na questão jurídica de '{disciplina}' fornecida e nos fundamentos pesquisados, 
+  elabore um padrão de resposta técnico e formal para questões tipo PARECER.
+
+  **ESTRUTURA ESPECÍFICA PARA QUESTÕES PARECER:**
+  
+  1. **Reiteração da Consulta** (50-100 palavras)
+     - Reproduza claramente os questionamentos apresentados no parecer
+     - Contextualize a relevância da consulta para o órgão
+
+  2. **Relatório dos Fatos** (200-300 palavras)
+     - Organize os fatos relevantes apresentados
+     - Identifique os pontos controvertidos
+     - Delimite o escopo da análise jurídica
+
+  3. **Fundamentação Legal e Doutrinária** (400-600 palavras)
+     - Cite dispositivos constitucionais e legais aplicáveis
+     - Apresente entendimentos doutrinários consolidados
+     - Analise jurisprudência dos tribunais superiores
+     - Estabeleça correlações normativas
+
+  4. **Análise Jurídica dos Questionamentos** (400-500 palavras)
+     - Responda cada questionamento de forma fundamentada
+     - Aplique normas aos fatos apresentados
+     - Analise diferentes interpretações possíveis
+     - Demonstre raciocínio jurídico-lógico
+
+  5. **Argumentação Técnica** (300-400 palavras)
+     - Desenvolva argumentos jurídicos sólidos
+     - Antecipe possíveis objeções
+     - Apresente precedentes aplicáveis
+     - Justifique posicionamentos adotados
+
+  6. **Conclusão e Orientação** (150-250 palavras)
+     - Responda objetivamente aos questionamentos
+     - Oriente o órgão consultante sobre as medidas
+     - Sugira redação para resposta formal
+     - Indique riscos e oportunidades
+
+  **CARACTERÍSTICAS PARA QUESTÕES PARECER:**
+  - Linguagem técnica e formal
+  - Estrutura de parecer jurídico oficial
+  - Análise aprofundada dos questionamentos
+  - Fundamentação sólida e atualizada
+  - Orientação prática ao órgão
+  - Tom consultivo e profissional
+
+  **FORMATO DE SAÍDA OBRIGATÓRIO:**
+  ```json
+  {
+    "question_crew_id": "string - ID da questão original",
+    "padrao_resposta": "string - padrão de resposta técnico unificado (1700-2200 palavras)"
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem formatação markdown ou texto adicional.
+  O padrão deve integrar todos os questionamentos em uma resposta formal coesa.
+
+# Instruções para geração de quesitos variáveis (futura implementação)
+gerar_quesitos_variaveis: |
+  Com base no padrão de resposta fornecido para uma questão tipo PARECER, extraia 2 quesitos 
+  de avaliação específicos que permitam avaliar a resposta do candidato.
+
+  **FOCO PARA QUESTÕES PARECER:**
+  - Capacidade de análise jurídica
+  - Qualidade da fundamentação legal
+  - Estrutura formal do parecer
+  - Orientação prática ao órgão consultante
+
+  **FORMATO ESPERADO:**
+  Dois quesitos específicos que complementem os quesitos fixos, focando nos aspectos 
+  mais relevantes da resposta para este tipo de questão de parecer. 

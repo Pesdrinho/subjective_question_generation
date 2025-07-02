@@ -1,0 +1,92 @@
+# ===================================================================================================== #
+#                                 QUESITOS FIXOS - QUESTÕES PARECER                                    #
+# ===================================================================================================== #
+
+# Quesitos fixos aplicados a TODAS as questões tipo PARECER
+# Estes quesitos são determinísticos e sempre os mesmos
+
+quesitos_fixos:
+  argumentacao:
+    conceito_0: "Ausência total de argumentação ou argumentação incoerente"
+    conceito_1: "Argumentação precária com falhas lógicas significativas"
+    conceito_2: "Argumentação razoável com lógica, mas com algumas lacunas"
+    conceito_3: "Argumentação consistente e bem estruturada"
+    conceito_4: "Argumentação impecável com profundidade analítica"
+
+  raciocinio:
+    conceito_0: "Raciocínio inexistente ou desconexo com o tema"
+    conceito_1: "Raciocínio confuso ou parcialmente desvinculado"
+    conceito_2: "Raciocínio claro mas com dificuldade em ideias complexas"
+    conceito_3: "Raciocínio jurídico-lógico bem desenvolvido"
+    conceito_4: "Raciocínio brilhante com articulação perfeita"
+
+  comunicacao:
+    conceito_0: "Comunicação incompreensível ou com graves erros"
+    conceito_1: "Comunicação deficiente que dificulta compreensão"
+    conceito_2: "Comunicação compreensível mas poderia ser mais clara"
+    conceito_3: "Comunicação clara e eficaz"
+    conceito_4: "Comunicação impecável com fluidez e precisão"
+
+  vernaculo:
+    conceito_0: "Erros graves que comprometem a compreensão"
+    conceito_1: "Múltiplos erros que prejudicam a leitura"
+    conceito_2: "Alguns erros que não prejudicam significativamente"
+    conceito_3: "Uso correto com eventuais deslizes menores"
+    conceito_4: "Domínio exemplar da língua portuguesa"
+
+  linguagem_juridica:
+    conceito_0: "Uso inadequado ou ausência de terminologia jurídica"
+    conceito_1: "Terminologia básica com imprecisões significativas"
+    conceito_2: "Uso adequado com algumas imprecisões pontuais"
+    conceito_3: "Terminologia precisa e adequada ao contexto"
+    conceito_4: "Domínio exemplar da linguagem jurídica técnica"
+
+# Quesitos específicos para questões PARECER (6 quesitos obrigatórios)
+quesitos_especificos:
+  - quesito_variavel: "Estrutura Formal do Parecer"
+    criterios:
+      conceito_0: "Não apresenta estrutura de parecer"
+      conceito_1: "Estrutura com graves falhas organizacionais"
+      conceito_2: "Estrutura reconhecível mas com inconsistências"
+      conceito_3: "Estrutura formal completa e organizada"
+      conceito_4: "Estrutura impecável e fluida"
+
+  - quesito_variavel: "Análise Jurídica dos Questionamentos"
+    criterios:
+      conceito_0: "Não aborda ou aborda de forma completamente equivocada os questionamentos apresentados"
+      conceito_1: "Abordagem superficial com compreensão inadequada dos questionamentos jurídicos"
+      conceito_2: "Análise razoável mas sem o aprofundamento necessário para todos os questionamentos"
+      conceito_3: "Análise detalhada e fundamentada de todos os questionamentos com boa base jurídica"
+      conceito_4: "Análise exemplar, exaustiva e tecnicamente precisa de todos os aspectos questionados"
+
+  - quesito_variavel: "Fundamentação Legal e Doutrinária"
+    criterios:
+      conceito_0: "Ausência de fundamentação legal ou fundamentação completamente inadequada"
+      conceito_1: "Fundamentação precária com citações imprecisas ou inadequadas ao caso"
+      conceito_2: "Fundamentação razoável mas com algumas lacunas na base legal ou doutrinária"
+      conceito_3: "Fundamentação sólida com citações precisas de legislação, doutrina e jurisprudência"
+      conceito_4: "Fundamentação exemplar com ampla base normativa, doutrinária e jurisprudencial atualizada"
+
+  - quesito_variavel: "Cobertura dos Pontos Essenciais"
+    criterios:
+      conceito_0: "Não aborda ou aborda de forma insuficiente os pontos essenciais do parecer"
+      conceito_1: "Cobertura mínima dos pontos principais com omissões significativas"
+      conceito_2: "Cobertura adequada mas com algumas omissões ou superficialidade em pontos importantes"
+      conceito_3: "Cobertura abrangente de todos os pontos essenciais com tratamento adequado"
+      conceito_4: "Cobertura exemplar e sistemática de todos os aspectos com profundidade e precisão"
+
+  - quesito_variavel: "Conclusão e Orientação ao Órgão Consultante"
+    criterios:
+      conceito_0: "Conclusão ausente, incoerente ou que não orienta adequadamente o órgão"
+      conceito_1: "Conclusão básica mas sem clareza suficiente para orientar a decisão do órgão"
+      conceito_2: "Conclusão razoável mas que poderia ser mais precisa ou orientativa"
+      conceito_3: "Conclusão clara, objetiva e que orienta adequadamente o órgão consultante"
+      conceito_4: "Conclusão exemplar, didática e que oferece orientação completa e prática ao órgão"
+
+  - quesito_variavel: "Sugestão de Resposta Prática"
+    criterios:
+      conceito_0: "Não apresenta sugestão de resposta ou apresenta de forma inadequada"
+      conceito_1: "Sugestão básica mas sem elementos suficientes para aplicação prática"
+      conceito_2: "Sugestão razoável mas que carece de alguns elementos práticos importantes"
+      conceito_3: "Sugestão completa e prática que pode ser utilizada diretamente pelo órgão"
+      conceito_4: "Sugestão exemplar, completa e didática que serve como modelo de resposta" 

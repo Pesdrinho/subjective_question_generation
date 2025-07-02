@@ -12,7 +12,7 @@ import uuid
 from .models.final_output import QuestaoJuridica, gerar_id_questao_deterministico
 from .models.base import TipoQuestao, TipoPeca, TopicoAvaliacao
 from .models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
-from .quesitos_constantes import obter_quesitos_para_tipo
+from .question_config.quesitos_loader import obter_quesitos_para_tipo
 from .constants import MATERIAS  # Importa o mapeamento de matérias
 
 def formatar_questao_juridica_deterministicamente(

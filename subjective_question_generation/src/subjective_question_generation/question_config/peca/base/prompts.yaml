@@ -1,0 +1,165 @@
+# ===================================================================================================== #
+#                                 PROMPTS BASE - QUESTÕES PEÇA PROCESSUAL                             #
+# ===================================================================================================== #
+
+# Configuração específica para questões tipo PEÇA (base)
+tipo_questao: "peca"
+numero_perguntas: 1
+
+# Prompt para geração do texto de apoio (situação fática)
+gerar_texto_apoio: |
+  Com base na disciplina de '{disciplina}' e tipo de peça '{tipo_peca}', você deve gerar 
+  uma situação fática que resultará em um processo judicial para questão de concurso oral jurídico.
+
+  **INSTRUÇÕES ESPECÍFICAS PARA PEÇA PROCESSUAL:**
+  - Gere uma situação fática que resultará em um processo judicial
+  - O tipo específico de peça é: {tipo_peca}
+  - Apresente o contexto processual onde o candidato atuará como procurador
+  - Inclua todos os elementos factuais necessários para a defesa
+  - Foque nos aspectos que permitam argumentação jurídica robusta
+  - Linguagem técnica apropriada ao nível do concurso
+  - Utilize suas ferramentas de pesquisa para garantir atualidade
+  - Precisão de referências jurisprudenciais e legislativas
+  - Relevância dos temas abordados para {disciplina}
+
+  **ELEMENTOS ESPERADOS:**
+  - Situação fática clara e detalhada
+  - Contexto processual específico para o tipo de peça
+  - Elementos que permitam estratégia de defesa
+  - Fundamentos para argumentação jurídica robusta
+
+  **OUTPUT ESPERADO:**
+  [Situação fática para elaboração de peça processual]
+
+  **ELEMENTOS PROCESSUAIS PRESENTES:**
+  - [Elemento processual 1]
+  - [Elemento processual 2]
+  - [Elemento processual 3]
+
+# Prompt para geração das perguntas estruturadas
+gerar_perguntas_estruturadas: |
+  Com base na situação fática fornecida, disciplina '{disciplina}' e tipo de peça '{tipo_peca}', 
+  você deve elaborar 1 comando de interpretação/defesa da peça processual.
+
+  **ESTRUTURA ESPECÍFICA PARA PEÇA:**
+  - Elabore 1 comando de interpretação/defesa da peça processual
+  - O comando deve orientar a atuação como procurador na defesa do caso
+  - Exemplo: "Elabore a defesa mais completa possível para o caso apresentado"
+  - Foque em: estratégia processual, argumentação jurídica e técnica de defesa
+
+  **CARACTERÍSTICAS DO COMANDO:**
+  - Comando claro e direto para elaboração da peça
+  - Orientação para atuação como procurador/defensor
+  - Foco na estratégia processual adequada ao tipo de peça
+
+  **TÓPICOS DE AVALIAÇÃO PARA PEÇA:**
+  - Estratégia processual adequada
+  - Técnica de peticionamento
+  - Cobertura dos pontos de defesa
+  - Fundamentação processual e material
+  - Eficácia da defesa proposta
+
+  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
+  ```json
+  {
+    "id_materia": "string - código identificador da matéria",
+    "disciplina": "{disciplina}",
+    "texto_apoio": "string - situação fática completa da tarefa anterior",
+    "tipo_texto_apoio": "situação fática para elaboração de peça processual",
+    "perguntas": ["comando para elaboração da peça"],
+    "topicos_avaliacao": [
+      {
+        "topico_principal": "Conhecimentos de {disciplina}",
+        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
+        "relevancia": "alta"
+      },
+      {
+        "topico_principal": "Técnica de Elaboração de Peça Processual",
+        "subtopicos": ["Estratégia processual adequada", "Técnica de peticionamento", "Cobertura dos pontos de defesa", "Fundamentação processual e material", "Eficácia da defesa proposta"],
+        "relevancia": "alta"
+      }
+    ]
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  O JSON deve conter exatamente 1 comando conforme especificado.
+
+# Prompt para geração do padrão de resposta
+gerar_padrao_resposta: |
+  Com base na questão jurídica de '{disciplina}' fornecida e nos fundamentos pesquisados, 
+  elabore um padrão de resposta estratégico e técnico para questões tipo PEÇA PROCESSUAL.
+
+  **ESTRUTURA ESPECÍFICA PARA QUESTÕES PEÇA:**
+  
+  1. **Análise da Situação Fática** (100-150 palavras)
+     - Reproduza e organize os fatos relevantes
+     - Identifique a posição processual do cliente
+     - Delimite o objeto da defesa ou pretensão
+
+  2. **Estratégia Processual** (300-400 palavras)
+     - Defina a estratégia geral de atuação
+     - Identifique preliminares processuais cabíveis
+     - Analise questões de competência e procedimento
+     - Estabeleça linha de defesa ou ataque
+
+  3. **Fundamentação Processual e Material** (400-600 palavras)
+     - Cite dispositivos processuais aplicáveis
+     - Apresente normas de direito material pertinentes
+     - Analise jurisprudência dos tribunais superiores
+     - Correlacione fatos com fundamentos jurídicos
+
+  4. **Técnica de Peticionamento** (400-500 palavras)
+     - Estruture argumentos de forma persuasiva
+     - Desenvolva teses de defesa ou ataque
+     - Aplique técnicas advocatícias eficazes
+     - Antecipe contra-argumentos da parte adversa
+
+  5. **Argumentação Jurídica** (300-400 palavras)
+     - Construa argumentos sólidos e convincentes
+     - Utilize precedentes favoráveis
+     - Demonstre interpretação jurídica consistente
+     - Articule defesa de mérito quando aplicável
+
+  6. **Conclusão Estratégica** (150-200 palavras)
+     - Sintetize a estratégia processual adotada
+     - Formule pedidos específicos e adequados
+     - Indique próximos passos processuais
+     - Avalie chances de êxito da estratégia
+
+  **CARACTERÍSTICAS PARA QUESTÕES PEÇA:**
+  - Linguagem processual técnica e persuasiva
+  - Foco na estratégia de defesa/ataque
+  - Técnica advocatícia aplicada
+  - Argumentação sólida e convincente
+  - Visão prática do processo
+  - Orientação para o êxito processual
+
+  **TIPO DE PEÇA ESPECÍFICO:** {tipo_peca}
+  **ADAPTAÇÕES NECESSÁRIAS:** Ajuste a estratégia e técnica conforme o tipo específico de peça.
+
+  **FORMATO DE SAÍDA OBRIGATÓRIO:**
+  ```json
+  {
+    "question_crew_id": "string - ID da questão original",
+    "padrao_resposta": "string - padrão de resposta estratégico unificado (1600-2100 palavras)"
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem formatação markdown ou texto adicional.
+  O padrão deve integrar a estratégia processual em uma resposta técnica coesa.
+
+# Instruções para geração de quesitos variáveis (futura implementação)
+gerar_quesitos_variaveis: |
+  Com base no padrão de resposta fornecido para uma questão tipo PEÇA, extraia 2 quesitos 
+  de avaliação específicos que permitam avaliar a resposta do candidato.
+
+  **FOCO PARA QUESTÕES PEÇA:**
+  - Estratégia processual demonstrada
+  - Qualidade da técnica de peticionamento
+  - Eficácia da defesa proposta
+  - Fundamentação processual e material
+
+  **FORMATO ESPERADO:**
+  Dois quesitos específicos que complementem os quesitos fixos, focando nos aspectos 
+  mais relevantes da resposta para este tipo de peça processual. 
