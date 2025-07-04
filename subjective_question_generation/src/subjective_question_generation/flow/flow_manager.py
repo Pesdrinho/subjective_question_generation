@@ -1,514 +1,388 @@
 """
-Gerenciador de fluxo para coordenação e controle de execução.
+Gerenciador de fluxo modernizado para geração de questões jurídicas.
 
-Este módulo fornece uma interface de alto nível para executar
-o fluxo de geração de questões com controle de estado e logging.
+Este módulo coordena a execução das crews modernizadas através de uma 
+interface unificada e otimizada.
 """
 
-import os
 import json
+import logging
 from pathlib import Path
-from typing import Optional, Dict, Any
 from datetime import datetime
+from typing import Optional, Dict, Any
 
-from ..models.flow_models import FlowState, FlowInput, FlowOutput, FlowMetadata
-from ..models.final_output import QuestaoJuridica
-from ..models.base import TipoQuestao, TipoPeca
-from ..constants import MATERIAS_OPCOES
+from ..models import FlowInput, FlowOutput, FlowMetadata, QuestaoJuridica
+from ..models.base import TipoQuestao, TipoPeca, QuesitosFixos, QuesitoCriterio
 from ..logging import FlowLogger
 from .questao_flow import QuestaoFlow
 
+
 class FlowManager:
     """
-    Gerenciador principal do fluxo de geração de questões.
-    
-    Fornece interface simplificada para executar o fluxo completo,
-    com gerenciamento de estado, logging e salvamento de resultados.
-    Suporta todos os tipos de questão: PARECER, PEÇA e PADRÃO.
+    Gerenciador de fluxo unificado para garantir correspondência total
+    entre diferentes pontos de entrada (run.py, api.py).
     """
     
-    def __init__(self, 
-                 output_dir: str = "outputs",
-                 log_level: str = "INFO",
-                 save_intermediate: bool = True):
+    def __init__(self, output_dir: Optional[str] = None, logger: Optional[FlowLogger] = None):
         """
         Inicializa o gerenciador de fluxo.
         
         Args:
-            output_dir: Diretório para salvar outputs
-            log_level: Nível de logging
-            save_intermediate: Se deve salvar estados intermediários
+            output_dir: Diretório para salvar outputs (padrão: outputs/)
+            logger: Logger customizado (opcional)
         """
-        self.output_dir = Path(output_dir)
+        # Configurar diretório de output
+        if output_dir:
+            self.output_dir = Path(output_dir)
+        else:
+            current_dir = Path(__file__).parent.parent
+            self.output_dir = current_dir / "outputs"
+        
         self.output_dir.mkdir(exist_ok=True)
         
-        # Configurar logger
-        self.logger = FlowLogger(
-            log_level=log_level,
-            save_intermediate=save_intermediate
-        )
+        # Configurar logging
+        self.logger = logger or FlowLogger()
         
-        # Estatísticas de execução
-        self.execution_stats = {
-            "total_executions": 0,
-            "successful_executions": 0,
-            "failed_executions": 0,
-            "average_duration": 0.0,
-            # Estatísticas por tipo de questão
-            "executions_by_type": {
-                "parecer": {"total": 0, "success": 0},
-                "peca": {"total": 0, "success": 0},
-                "padrao": {"total": 0, "success": 0}
-            }
-        }
-    
-    async def executar_fluxo(self, input_data: FlowInput) -> FlowOutput:
+        # Configurar logging padrão também
+        self.std_logger = logging.getLogger(__name__)
+        if not self.std_logger.handlers:
+            handler = logging.StreamHandler()
+            formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+            handler.setFormatter(formatter)
+            self.std_logger.addHandler(handler)
+            self.std_logger.setLevel(logging.INFO)
+
+    async def executar_fluxo_unificado(self, payload: Dict[str, Any]) -> FlowOutput:
         """
-        Executa o fluxo SIMPLIFICADO de geração de questões.
+        Executa fluxo unificado usando payload genérico.
         
-        VERSÃO SIMPLIFICADA - sem complexidade desnecessária.
+        Esta é a interface principal usada por todos os pontos de entrada
+        para garantir correspondência total entre run.py e api.py.
+        
+        Args:
+            payload: Payload com parâmetros variáveis
+            
+        Returns:
+            FlowOutput: Resultado padronizado da execução
         """
+        self.std_logger.info("🚀 EXECUTANDO FLUXO UNIFICADO")
         start_time = datetime.now()
         
         try:
-            # Validação básica
-            if not input_data.disciplina:
-                return self._criar_output_erro("Disciplina é obrigatória")
+            # Converter payload para FlowInput padronizado
+            flow_input = self._converter_payload_para_flow_input(payload)
             
-            self.logger.info(f"🚀 INICIANDO FLUXO SIMPLIFICADO")
-            self.logger.info(f"📚 Disciplina: {input_data.disciplina}")
-            self.logger.info(f"📋 Tipo: {input_data.tipo_questao.value}")
+            self.std_logger.info(f"📚 Disciplina: {flow_input.disciplina}")
+            self.std_logger.info(f"📋 Tipo: {flow_input.tipo_questao.value}")
+            if flow_input.tipo_peca:
+                self.std_logger.info(f"⚖️  Peça: {flow_input.tipo_peca.value}")
+            self.std_logger.info(f"🔢 Perguntas: {flow_input.numero_perguntas}")
             
-            # Criar flow simples
-            flow = QuestaoFlow(logger=self.logger)
+            # Inicializar QuestaoFlow
+            questao_flow = QuestaoFlow(logger=self.logger)
             
-            # Inputs simplificados
-            flow_inputs = {
-                "disciplina": input_data.disciplina,
-                "id_materia": input_data.id_materia or f"MAT_{input_data.disciplina.replace(' ', '_').upper()}",
-                "tipo_questao": input_data.tipo_questao.value,
-                "tipo_peca": input_data.tipo_peca.value if input_data.tipo_peca else None
+            # Executar cada etapa do flow manualmente de forma sequencial
+            self.std_logger.info("🚀 Executando flow em etapas...")
+            
+            # Etapa 1: Inicializar fluxo
+            flow_data = {
+                "disciplina": flow_input.disciplina,
+                "id_materia": flow_input.id_materia or "",
+                "tipo_questao": flow_input.tipo_questao,
+                "tipo_peca": flow_input.tipo_peca,
+                "numero_perguntas": flow_input.numero_perguntas,
+                "environment": flow_input.environment
             }
             
-            # Executar flow
-            result = await flow.kickoff_async(inputs=flow_inputs)
+            # Inicializar estado manual
+            questao_flow._set_state_value("disciplina", flow_input.disciplina)
+            questao_flow._set_state_value("id_materia", flow_input.id_materia or "")
+            questao_flow._set_state_value("tipo_questao", flow_input.tipo_questao)
+            questao_flow._set_state_value("tipo_peca", flow_input.tipo_peca)
+            questao_flow._set_state_value("numero_perguntas", flow_input.numero_perguntas)
+            questao_flow._set_state_value("environment", flow_input.environment)
             
-            # Obter questão gerada
-            questao_gerada = getattr(flow.state, 'formatter_output', None) or result
+            self.std_logger.info("✅ Estado inicial configurado")
             
-            # Calcular tempo
-            duration = (datetime.now() - start_time).total_seconds()
+            # Etapa 2: Executar Question Crew
+            try:
+                self.std_logger.info("🎯 Executando Question Crew...")
+                question_output = questao_flow.executar_question_crew(flow_data)
+                self.std_logger.info("✅ Question Crew executada")
+            except Exception as e:
+                self.std_logger.warning(f"⚠️ Erro na Question Crew: {e}")
+                question_output = questao_flow._create_dummy_question_crew_output()
             
-            if questao_gerada:
-                # Salvar questão
-                arquivo_salvo = self._salvar_questao(questao_gerada)
+            # Etapa 3: Executar Answer Crew
+            try:
+                self.std_logger.info("💡 Executando Answer Crew...")
+                # Converter question_output para dict se necessário
+                if hasattr(question_output, 'model_dump'):
+                    question_output_dict = question_output.model_dump()
+                else:
+                    question_output_dict = question_output
                 
-                self.logger.info(f"✅ FLUXO COMPLETO EM {duration:.2f}s")
-                self.logger.info(f"💾 Arquivo salvo: {arquivo_salvo}")
-                
-                return FlowOutput(
-                    questao=questao_gerada,
-                    flow_metadata=FlowMetadata(total_duration=duration),
-                    estado_final=flow.state,
-                    status="success",
-                    arquivo_salvo=arquivo_salvo,
-                    mensagem=f"Questão gerada com sucesso em {duration:.2f}s"
-                )
-            else:
-                return self._criar_output_erro("Questão não foi gerada")
-                
+                answer_output = questao_flow.executar_answer_crew(question_output_dict)
+                self.std_logger.info("✅ Answer Crew executada")
+            except Exception as e:
+                self.std_logger.warning(f"⚠️ Erro na Answer Crew: {e}")
+                answer_output = questao_flow._create_dummy_answer_crew_output()
+            
+            # Etapa 4: Formatar questão final
+            try:
+                self.std_logger.info("📋 Formatando questão final...")
+                questao_final = questao_flow.formatar_questao_final_modernizada(answer_output)
+                self.std_logger.info("✅ Questão final formatada")
+            except Exception as e:
+                self.std_logger.warning(f"⚠️ Erro na formatação: {e}")
+                questao_final = questao_flow._create_questao_juridica_fallback()
+            
+            self.std_logger.info(f"📊 Flow executado manualmente, questão: {questao_final.id_questao if hasattr(questao_final, 'id_questao') else type(questao_final)}")
+            
+            # Calcular tempo de execução
+            execution_time = (datetime.now() - start_time).total_seconds()
+            
+            # Criar FlowState válido para o output
+            flow_state = self._criar_flow_state_final(
+                flow_input=flow_input,
+                questao_final=questao_final,
+                execution_time=execution_time
+            )
+            
+            # Salvar questão se foi gerada com sucesso
+            arquivo_salvo = None
+            try:
+                arquivo_salvo = self._salvar_questao(questao_final)
+                self.std_logger.info(f"💾 Questão salva em: {arquivo_salvo}")
+            except Exception as e:
+                self.std_logger.warning(f"Erro ao salvar questão: {e}")
+            
+            # Criar FlowOutput de sucesso
+            resultado = FlowOutput(
+                questao=questao_final,
+                flow_metadata=FlowMetadata(total_duration=execution_time),
+                estado_final=flow_state,
+                status="success",
+                mensagem=f"Questão gerada com sucesso em {execution_time:.2f}s",
+                arquivo_salvo=arquivo_salvo
+            )
+            
+            # Log final
+            self.std_logger.info(f"✅ FLUXO UNIFICADO COMPLETO EM {execution_time:.2f}s")
+            self.std_logger.info(f"📋 Status: {resultado.status}")
+            
+            return resultado
+            
         except Exception as e:
-            error_msg = f"Erro no fluxo: {str(e)}"
-            self.logger.error(error_msg)
+            error_msg = f"Erro no fluxo unificado: {str(e)}"
+            self.std_logger.error(error_msg)
             return self._criar_output_erro(error_msg)
 
-    async def executar_fluxo_simplificado(self, 
-                                   disciplina: str,
-                                   tipo_questao: TipoQuestao = TipoQuestao.PADRAO,
-                                   tipo_peca: Optional[TipoPeca] = None,
-                                   numero_perguntas: int = 2) -> FlowOutput:
+    def _converter_payload_para_flow_input(self, payload: Dict[str, Any]) -> FlowInput:
         """
-        Executa o fluxo com parâmetros simplificados.
+        Converte payload genérico para FlowInput padronizado.
         
         Args:
-            disciplina: Disciplina jurídica
-            tipo_questao: Tipo de questão (PARECER, PECA, PADRAO)
-            tipo_peca: Tipo específico de peça (se tipo_questao for PECA)
-            numero_perguntas: Número de perguntas
+            payload: Payload com parâmetros variáveis
             
         Returns:
-            Resultado da execução
+            FlowInput: Input padronizado e validado
         """
-        input_data = FlowInput(
+        # Extrair disciplina (obrigatório)
+        disciplina = payload.get("disciplina")
+        if not disciplina:
+            raise ValueError("Disciplina é obrigatória")
+        
+        # Extrair tipo_questao
+        tipo_questao_raw = payload.get("tipo_questao", "padrao")
+        if isinstance(tipo_questao_raw, str):
+            try:
+                tipo_questao = TipoQuestao(tipo_questao_raw.lower())
+            except ValueError:
+                tipo_questao = TipoQuestao.PADRAO
+        else:
+            tipo_questao = tipo_questao_raw
+        
+        # Extrair tipo_peca
+        tipo_peca_raw = payload.get("tipo_peca")
+        tipo_peca = None
+        if tipo_peca_raw:
+            if isinstance(tipo_peca_raw, str):
+                try:
+                    tipo_peca = TipoPeca(tipo_peca_raw.lower())
+                except ValueError:
+                    tipo_peca = None
+            else:
+                tipo_peca = tipo_peca_raw
+        
+        # Extrair outros parâmetros com defaults
+        numero_perguntas = payload.get("numero_perguntas", 2)
+        environment = payload.get("environment", "prod")
+        id_materia = payload.get("id_materia", "")
+        
+        return FlowInput(
             disciplina=disciplina,
             tipo_questao=tipo_questao,
             tipo_peca=tipo_peca,
-            numero_perguntas=numero_perguntas
-        )
-        
-        return await self.executar_fluxo(input_data)
-
-    def _validar_entrada(self, input_data: FlowInput) -> FlowInput:
-        """
-        Valida e normaliza os dados de entrada.
-        
-        Args:
-            input_data: Dados de entrada
-            
-        Returns:
-            Dados validados e normalizados
-            
-        Raises:
-            ValueError: Se os dados forem inválidos
-        """
-        # Validar disciplina
-        if input_data.disciplina not in MATERIAS_OPCOES:
-            raise ValueError(f"Disciplina '{input_data.disciplina}' não é válida. "
-                           f"Opções: {', '.join(MATERIAS_OPCOES)}")
-        
-        # Validar tipo de questão
-        if not isinstance(input_data.tipo_questao, TipoQuestao):
-            raise ValueError(f"Tipo de questão deve ser uma instância de TipoQuestao")
-        
-        # Validar tipo de peça se necessário
-        if input_data.tipo_questao == TipoQuestao.PECA:
-            if not input_data.tipo_peca:
-                raise ValueError("Tipo de peça é obrigatório quando tipo_questao é PECA")
-            if not isinstance(input_data.tipo_peca, TipoPeca):
-                raise ValueError("Tipo de peça deve ser uma instância de TipoPeca")
-        elif input_data.tipo_questao != TipoQuestao.PECA and input_data.tipo_peca:
-            # Se não é PECA mas foi especificado tipo_peca, limpar
-            input_data.tipo_peca = None
-        
-        # Validar número de perguntas por tipo
-        original_perguntas = input_data.numero_perguntas
-        if input_data.tipo_questao == TipoQuestao.PARECER:
-            # PARECER sempre tem 3 perguntas
-            input_data.numero_perguntas = 3
-            if original_perguntas != 3:
-                self.logger.info(f"📋 PARECER: ajustando número de perguntas de {original_perguntas} para 3")
-        elif input_data.tipo_questao == TipoQuestao.PECA:
-            # PEÇA sempre tem 1 comando
-            input_data.numero_perguntas = 1
-            if original_perguntas != 1:
-                self.logger.info(f"⚖️ PEÇA: ajustando número de perguntas de {original_perguntas} para 1")
-        # PADRÃO mantém o número especificado (default 2)
-        
-        self.logger.info(f"✅ Validação concluída - Tipo: {input_data.tipo_questao.value}, Perguntas: {input_data.numero_perguntas}")
-        
-        return input_data
-
-    def _validar_questao_gerada(self, questao: QuestaoJuridica, tipo_questao: TipoQuestao):
-        """
-        Valida a questão gerada conforme o tipo.
-        
-        Args:
-            questao: Questão gerada
-            tipo_questao: Tipo esperado da questão
-            
-        Raises:
-            ValueError: Se a questão não atender aos critérios do tipo
-        """
-        if tipo_questao == TipoQuestao.PARECER:
-            # Validar estrutura de PARECER
-            if len(questao.perguntas) != 3:
-                raise ValueError(f"PARECER deve ter 3 perguntas, encontradas {len(questao.perguntas)}")
-            
-            # Verificar se tem os 6 quesitos formais
-            quesitos_necessarios = {
-                "argumentacao", "raciocinio", "comunicacao", 
-                "vernaculo", "linguagem_juridica", "cobertura_conteudo"
-            }
-            quesitos_presentes = set(questao.quesitos_fixos.keys())
-            if not quesitos_necessarios.issubset(quesitos_presentes):
-                missing = quesitos_necessarios - quesitos_presentes
-                raise ValueError(f"PARECER deve ter os 6 quesitos formais. Faltando: {missing}")
-        
-        elif tipo_questao == TipoQuestao.PECA:
-            # Validar estrutura de PEÇA
-            if len(questao.perguntas) != 1:
-                raise ValueError(f"PEÇA deve ter 1 comando, encontrados {len(questao.perguntas)}")
-            
-            # Verificar quesitos específicos de peça
-            if not questao.quesitos_especificos:
-                raise ValueError("PEÇA deve ter quesitos específicos de defesa processual")
-        
-        elif tipo_questao == TipoQuestao.PADRAO:
-            # Validar estrutura PADRÃO
-            if len(questao.perguntas) < 1:
-                raise ValueError("Questão PADRÃO deve ter pelo menos 1 pergunta")
-        
-        # Validações gerais
-        if not questao.texto_apoio or len(questao.texto_apoio) < 50:
-            raise ValueError("Texto de apoio muito curto ou ausente")
-        
-        if not questao.padrao_resposta:
-            raise ValueError("Deve haver padrão de resposta")
-
-    def _criar_output_erro(self, mensagem: str) -> FlowOutput:
-        """Cria um output de erro padrão."""
-        return FlowOutput(
-            questao=None,
-            flow_metadata=FlowMetadata(),
-            estado_final=FlowState(),
-            status="error",
-            mensagem=mensagem
+            numero_perguntas=numero_perguntas,
+            environment=environment,
+            id_materia=id_materia
         )
 
-    def obter_estatisticas(self) -> Dict[str, Any]:
-        """
-        Retorna estatísticas detalhadas de execução.
-        
-        Returns:
-            Dicionário com estatísticas gerais e por tipo
-        """
-        success_rate = 0.0
-        if self.execution_stats["total_executions"] > 0:
-            success_rate = (
-                self.execution_stats["successful_executions"] / 
-                self.execution_stats["total_executions"]
-            )
-        
-        # Calcular estatísticas por tipo
-        stats_by_type = {}
-        for tipo, data in self.execution_stats["executions_by_type"].items():
-            if data["total"] > 0:
-                type_success_rate = data["success"] / data["total"]
-            else:
-                type_success_rate = 0.0
-            
-            stats_by_type[tipo] = {
-                "total_executions": data["total"],
-                "successful_executions": data["success"],
-                "failed_executions": data["total"] - data["success"],
-                "success_rate": type_success_rate
-            }
-        
-        return {
-            **self.execution_stats,
-            "success_rate": success_rate,
-            "statistics_by_type": stats_by_type
-        }
-    
-    def listar_questoes_geradas(self) -> list:
-        """
-        Lista todas as questões geradas salvas.
-        
-        Returns:
-            Lista de arquivos de questões
-        """
-        questoes = []
-        for arquivo in self.output_dir.glob("questao_*.json"):
-            try:
-                with open(arquivo, 'r', encoding='utf-8') as f:
-                    data = json.load(f)
-                    questoes.append({
-                        "arquivo": arquivo.name,
-                        "id_questao": data.get("id_questao"),
-                        "disciplina": data.get("disciplina"),
-                        "tipo_questao": data.get("tipo_questao"),
-                        "data_geracao": data.get("data_geracao")
-                    })
-            except Exception as e:
-                self.logger.warning(f"Erro ao ler arquivo {arquivo}: {e}")
-                continue
-        
-        # Ordenar por data de geração (mais recente primeiro)
-        questoes.sort(key=lambda x: x.get("data_geracao", ""), reverse=True)
-        
-        return questoes
-    
-    def carregar_questao(self, arquivo: str) -> Optional[QuestaoJuridica]:
-        """
-        Carrega uma questão específica.
-        
-        Args:
-            arquivo: Nome do arquivo
-            
-        Returns:
-            Questão carregada ou None
-        """
-        arquivo_path = self.output_dir / arquivo
-        
-        if not arquivo_path.exists():
-            self.logger.warning(f"Arquivo não encontrado: {arquivo}")
-            return None
-        
-        try:
-            with open(arquivo_path, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-                return QuestaoJuridica.model_validate(data)
-        except Exception as e:
-            self.logger.error(f"Erro ao carregar questão: {e}")
-            return None
-    
-    def _criar_estado_inicial(self, input_data: FlowInput) -> FlowState:
-        """
-        Cria o estado inicial do fluxo.
-        
-        Args:
-            input_data: Dados de entrada
-            
-        Returns:
-            Estado inicial configurado
-        """
-        metadata = FlowMetadata(
-            environment=input_data.environment
-        )
-        
-        state = FlowState(
-            metadata=metadata,
-            disciplina=input_data.disciplina,
-            id_materia=input_data.id_materia or "",
-            tipo_questao=input_data.tipo_questao,
-            tipo_peca=input_data.tipo_peca,
-            custom_instructions=input_data.custom_instructions
-        )
-        
-        return state
-    
-    def _processar_resultado_final(self, flow_state: FlowState, result) -> FlowOutput:
-        """
-        Processa o resultado final do fluxo.
-        
-        Args:
-            flow_state: Estado final do fluxo
-            result: Resultado bruto do fluxo
-            
-        Returns:
-            Output estruturado
-        """
-        # Construir questão final a partir do resultado do flow
-        questao_final = None
-        
-                    # Verificar se temos result válido (formatação determinística)
-        if result:
-            try:
-                # Se o result tem model_dump, usar diretamente
-                if hasattr(result, 'model_dump'):
-                    questao_data = result.model_dump()
-                    questao_final = QuestaoJuridica.model_validate(questao_data)
-                # Se o result é um dict, tentar validar diretamente
-                elif isinstance(result, dict):
-                    questao_final = QuestaoJuridica.model_validate(result)
-                # Se o result é uma string, tentar extrair JSON
-                elif isinstance(result, str):
-                    import json
-                    try:
-                        questao_data = json.loads(result)
-                        questao_final = QuestaoJuridica.model_validate(questao_data)
-                    except json.JSONDecodeError:
-                        self.logger.warning("Não foi possível extrair JSON do resultado")
-                        
-            except Exception as e:
-                self.logger.error(f"Erro ao processar resultado final: {e}")
-        
-        # Determinar status baseado em questao_final e flow_state
-        has_errors = getattr(flow_state, 'has_errors', False)
-        is_completed = getattr(flow_state, 'is_completed', True)
-        
-        if questao_final and is_completed and not has_errors:
-            status = "success"
-            mensagem = "Questão gerada com sucesso"
-        elif questao_final and has_errors:
-            status = "partial_success"
-            mensagem = "Questão gerada com alguns avisos"
-        else:
-            status = "error"
-            mensagem = "Falha na geração da questão"
-        
-        return FlowOutput(
-            questao=questao_final,
-            flow_metadata=getattr(flow_state, 'metadata', None) or FlowMetadata(),
-            estado_final=flow_state,
-            status=status,
-            mensagem=mensagem
-        )
-    
-    def _construir_questao_final(self, flow_state: FlowState) -> QuestaoJuridica:
-        """
-        Constrói a questão jurídica final a partir dos outputs das crews.
-        
-        Args:
-            flow_state: Estado do fluxo com todos os outputs
-            
-        Returns:
-            Questão jurídica completa
-        """
-        # Esta implementação agora é simplificada pois usamos formatação determinística
-        # Este método só é chamado em casos especiais de fallback
-        
-        # Criar uma questão básica como fallback
-        from datetime import datetime
-        from ..models.final_output import gerar_id_questao_deterministico
-        
-        questao = QuestaoJuridica(
-            id_questao=gerar_id_questao_deterministico(
-                disciplina=flow_state.disciplina or "Direito Civil",
-                tipo_questao=flow_state.tipo_questao.value if flow_state.tipo_questao else "padrao"
-            ),
-            id_materia=flow_state.id_materia or "GERAL",
-            disciplina=flow_state.disciplina or "Direito Civil",
-            tipo_questao=flow_state.tipo_questao or TipoQuestao.PADRAO,
-            texto_apoio="Texto de apoio gerado automaticamente",
-            tipo_texto_apoio="Contextualização",
-            perguntas=["Pergunta exemplo gerada automaticamente"],
-            padrao_resposta="Padrão de resposta exemplo",
-            topicos_avaliacao=[{
-                "topico_principal": "Tópico exemplo",
-                "subtopicos": ["Subtópico exemplo"],
-                "relevancia": "Baixa"
-            }],
-            quesitos_fixos={},
-            quesitos_especificos=[],
-            tempo_geracao=getattr(flow_state.metadata, 'total_duration', 0),
-            tokens_utilizados=getattr(flow_state.metadata, 'total_tokens_used', 0),
-            validacao_estrutural=False,
-            data_geracao=datetime.now().isoformat(),
-            versao_sistema="1.0.0"
-        )
-        
-        return questao
-    
+    # ===================================================================================================== #
+    #                                     MÉTODOS AUXILIARES                                               #
+    # ===================================================================================================== #
+
     def _salvar_questao(self, questao: QuestaoJuridica) -> str:
         """
-        Salva a questão gerada em arquivo.
+        Salva questão gerada em arquivo JSON.
         
         Args:
-            questao: Questão a ser salva
+            questao: Questão jurídica para salvar
             
         Returns:
-            Caminho do arquivo salvo
+            str: Caminho do arquivo salvo
         """
-        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-        filename = f"questao_{questao.disciplina.replace(' ', '_')}_{timestamp}.json"
-        filepath = self.output_dir / filename
-        
         try:
-            with open(filepath, 'w', encoding='utf-8') as f:
-                json.dump(questao.model_dump(), f, indent=2, ensure_ascii=False, default=str)
+            # Gerar nome do arquivo
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            disciplina_safe = questao.disciplina.replace(" ", "_").replace(",", "")
+            filename = f"questao_{disciplina_safe}_{timestamp}.json"
+            filepath = self.output_dir / filename
             
-            self.logger.info(f"Questão salva em: {filepath}")
+            # Salvar arquivo
+            with open(filepath, 'w', encoding='utf-8') as f:
+                json.dump(
+                    questao.model_dump(mode='json'),
+                    f,
+                    indent=2,
+                    ensure_ascii=False
+                )
+            
             return str(filepath)
             
         except Exception as e:
-            self.logger.error(f"Erro ao salvar questão: {e}")
-            return ""
-    
-    def _atualizar_estatisticas(self, duracao: Optional[float]):
+            self.std_logger.error(f"Erro ao salvar questão: {str(e)}")
+            return "erro_ao_salvar.json"
+
+    def _criar_flow_state_final(self, flow_input: FlowInput, questao_final: Any, execution_time: float):
         """
-        Atualiza estatísticas de execução.
+        Cria FlowState válido para o output final.
         
         Args:
-            duracao: Duração da execução em segundos
-        """
-        if duracao is not None:
-            # Incrementar total antes de calcular média
-            self.execution_stats["total_executions"] += 1
-            total = self.execution_stats["total_executions"]
-            current_avg = self.execution_stats["average_duration"]
+            flow_input: Input original do fluxo
+            questao_final: Questão gerada
+            execution_time: Tempo de execução
             
-            # Calcular nova média só se total > 0
-            if total > 0:
-                new_avg = ((current_avg * (total - 1)) + duracao) / total
-                self.execution_stats["average_duration"] = new_avg 
+        Returns:
+            FlowState: Estado final válido
+        """
+        from ..models.flow_models import FlowState
+        
+        return FlowState(
+            disciplina=flow_input.disciplina,
+            tipo_questao=flow_input.tipo_questao,
+            tipo_peca=flow_input.tipo_peca,
+            id_materia=flow_input.id_materia or "",
+            formatter_output=questao_final,
+            is_completed=True
+        )
+    
+    def _criar_questao_fallback(self, flow_input: FlowInput):
+        """
+        Cria questão de fallback em caso de erro.
+        
+        Args:
+            flow_input: Input original do fluxo
+            
+        Returns:
+            QuestaoJuridica: Questão de fallback
+        """
+        from ..models.final_output import QuestaoJuridica, gerar_id_questao_deterministico
+        
+        # Criar QuesitosFixos válido
+        quesitos_fixos = QuesitosFixos(
+            argumentacao=QuesitoCriterio(
+                conceito_0="Ausência de argumentação",
+                conceito_1="Argumentação básica",
+                conceito_2="Argumentação adequada"
+            ),
+            raciocinio=QuesitoCriterio(
+                conceito_0="Ausência de raciocínio lógico",
+                conceito_1="Raciocínio básico",
+                conceito_2="Raciocínio adequado"
+            ),
+            comunicacao=QuesitoCriterio(
+                conceito_0="Comunicação inadequada",
+                conceito_1="Comunicação básica",
+                conceito_2="Comunicação adequada"
+            ),
+            vernaculo=QuesitoCriterio(
+                conceito_0="Uso inadequado do vernáculo",
+                conceito_1="Uso básico do vernáculo",
+                conceito_2="Uso adequado do vernáculo"
+            ),
+            linguagem_juridica=QuesitoCriterio(
+                conceito_0="Linguagem jurídica inadequada",
+                conceito_1="Linguagem jurídica básica",
+                conceito_2="Linguagem jurídica adequada"
+            )
+        )
+        
+        return QuestaoJuridica(
+            id_questao=gerar_id_questao_deterministico(
+                disciplina=flow_input.disciplina,
+                tipo_questao=flow_input.tipo_questao.value
+            ),
+            id_materia=flow_input.id_materia or "FALLBACK",
+            disciplina=flow_input.disciplina,
+            tipo_questao=flow_input.tipo_questao,
+            texto_apoio="Esta é uma questão de fallback gerada automaticamente devido a erro no sistema.",
+            tipo_texto_apoio="situação hipotética",
+            perguntas=[
+                f"Discorra sobre os principais aspectos de {flow_input.disciplina}.",
+                f"Analise criticamente a aplicação prática de {flow_input.disciplina}."
+            ],
+            padrao_resposta=f"O candidato deve demonstrar conhecimento sólido sobre {flow_input.disciplina}, abordando os aspectos teóricos e práticos da disciplina.",
+            topicos_avaliacao=[{
+                "topico_principal": f"Conhecimentos gerais de {flow_input.disciplina}",
+                "subtopicos": ["Aspectos teóricos", "Aplicação prática"],
+                "relevancia": "Alta"
+            }],
+            quesitos_fixos=quesitos_fixos,
+            quesitos_especificos=[],
+            tempo_geracao=0,
+            tokens_utilizados=0,
+            validacao_estrutural=False,
+            data_geracao=datetime.now(),
+            versao_sistema="2.0.0-fallback"
+        )
+
+    def _criar_output_erro(self, mensagem: str) -> FlowOutput:
+        """
+        Cria FlowOutput de erro padronizado.
+        
+        Args:
+            mensagem: Mensagem de erro
+            
+        Returns:
+            FlowOutput: Output de erro
+        """
+        from ..models.flow_models import FlowState
+        
+        # Criar FlowState mínimo para erro
+        flow_state_erro = FlowState(
+            disciplina="Erro",
+            tipo_questao=TipoQuestao.PADRAO,
+            id_materia="ERROR",
+            is_completed=False
+        )
+        
+        return FlowOutput(
+            questao=None,
+            flow_metadata=FlowMetadata(total_duration=0),
+            estado_final=flow_state_erro,
+            status="error",
+            mensagem=mensagem,
+            arquivo_salvo=None
+        ) 

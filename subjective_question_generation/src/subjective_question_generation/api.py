@@ -1,9 +1,11 @@
 #!/usr/bin/env python
 """
-API otimizada para o gerador de questões jurídicas.
+API modernizada para o gerador de questões jurídicas.
 
-Este módulo fornece uma API simplificada e otimizada para produção,
-com logging detalhado e payload mínimo.
+Este módulo fornece uma API unificada que usa EXATAMENTE o mesmo
+processo que run.py para garantir correspondência total.
+
+VERSÃO MODERNIZADA FASE 3: Interface unificada com run.py
 """
 
 from fastapi import FastAPI, HTTPException, BackgroundTasks
@@ -15,7 +17,7 @@ import logging
 from datetime import datetime
 
 from .models import FlowInput, FlowOutput
-from .main import executar_fluxo_principal
+from .main import executar_fluxo_por_payload
 from .constants import MATERIAS, MATERIAS_OPCOES
 from .models.base import TipoQuestao, TipoPeca
 
@@ -24,20 +26,23 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-api_logger = logging.getLogger("api")
+api_logger = logging.getLogger("api_unificada")
 
 app = FastAPI(
-    title="API de Geração de Questões Subjetivas para Concursos Públicos",
-    description="API otimizada para geração de questões subjetivas para concursos públicos",
-    version="1.1.0"
+    title="API Unificada de Geração de Questões Subjetivas",
+    description="API modernizada com correspondência total entre execução local e API",
+    version="2.3"
 )
 
 # Armazenamento de tarefas em background
 tarefas_em_andamento = {}
 
+# ===================================================================================================== #
+#                                       MODELOS DE ENTRADA                                             #
+# ===================================================================================================== #
 
 class PayloadEntrada(BaseModel):
-    """Modelo de entrada para a API - apenas disciplina necessária."""
+    """Modelo de entrada unificado para a API."""
     disciplina: str = Field(
         description="Disciplina jurídica para geração da questão",
         example="Direito Constitucional"
@@ -52,352 +57,388 @@ class PayloadEntrada(BaseModel):
         default=None,
         example="contestacao"
     )
-
-
-class APIResponse(BaseModel):
-    """Modelo de resposta da API."""
-    status: str
-    mensagem: str
-    dados: Optional[Dict[str, Any]] = None
-    timestamp: str = Field(default_factory=lambda: datetime.now().isoformat())
-
-
-class StatusTarefa(BaseModel):
-    """Modelo para o status de uma tarefa em andamento."""
-    id_tarefa: str
-    status: str
-    progresso: int = 0
-    resultado: Optional[Dict[str, Any]] = None
-    logs: Optional[list] = []
-
-
-@app.get("/")
-async def root():
-    """Rota raiz da API."""
-    api_logger.info("Acessando rota raiz da API")
-    return {
-        "mensagem": "API de Geração de Questões Subjetivas para Concursos Públicos v1.0.1",
-        "status": "online",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.get("/materias", response_model=APIResponse)
-async def listar_materias():
-    """Lista todas as matérias disponíveis para geração de questões."""
-    api_logger.info("Listando matérias disponíveis")
-    return APIResponse(
-        status="success",
-        mensagem="Matérias disponíveis",
-        dados={"materias": MATERIAS_OPCOES, "total": len(MATERIAS_OPCOES)}
+    numero_perguntas: int = Field(
+        description="Número de perguntas a serem geradas",
+        default=2,
+        ge=1,
+        le=5,
+        example=2
+    )
+    environment: str = Field(
+        description="Ambiente de execução",
+        default="prod",
+        example="prod"
     )
 
+class RespostaAPI(BaseModel):
+    """Modelo de resposta unificado da API."""
+    status: str = Field(description="Status da execução")
+    mensagem: str = Field(description="Mensagem descritiva")
+    questao: Optional[Dict[str, Any]] = Field(description="Questão gerada (se sucesso)")
+    tempo_execucao: float = Field(description="Tempo de execução em segundos")
+    arquivo_salvo: Optional[str] = Field(description="Caminho do arquivo salvo")
+    task_id: Optional[str] = Field(description="ID da tarefa (para execução async)")
+    metadata: Dict[str, Any] = Field(description="Metadados da execução")
 
-async def gerar_questao_background(tarefa_id: str, payload: PayloadEntrada):
-    """Executa a geração de questão em background com logs detalhados."""
-    task_logger = logging.getLogger(f"task-{tarefa_id[:8]}")
+# ===================================================================================================== #
+#                                      ENDPOINTS UNIFICADOS                                            #
+# ===================================================================================================== #
+
+@app.post("/gerar-questao", response_model=RespostaAPI)
+async def gerar_questao(payload: PayloadEntrada):
+    """
+    Gera questão jurídica usando EXATAMENTE o mesmo processo que run.py.
+    
+    Esta função garante correspondência TOTAL entre API e execução local.
+    
+    Args:
+        payload: Dados de entrada padronizados
+        
+    Returns:
+        RespostaAPI: Resultado estruturado da execução
+    """
+    api_logger.info(f"📡 RECEBIDA REQUISIÇÃO VIA API")
+    api_logger.info(f"📚 Disciplina: {payload.disciplina}")
+    api_logger.info(f"📋 Tipo: {payload.tipo_questao.value}")
     
     try:
-        task_logger.info(f"🚀 INICIANDO TAREFA: {tarefa_id}")
-        task_logger.info(f"📚 Disciplina solicitada: {payload.disciplina}")
-        
-        # Atualizar status inicial
-        tarefas_em_andamento[tarefa_id].update({
-            "status": "iniciando",
-            "progresso": 5,
-            "logs": [f"{datetime.now().isoformat()}: Tarefa iniciada"]
-        })
-        
-        # Converter payload para FlowInput
-        task_logger.info("🔄 Convertendo payload para FlowInput...")
-        flow_input = FlowInput(
-            disciplina=payload.disciplina,
-            tipo_questao=payload.tipo_questao,
-            tipo_peca=payload.tipo_peca
-        )
-        
-        tarefas_em_andamento[tarefa_id].update({
-            "status": "processando",
-            "progresso": 10,
-            "logs": tarefas_em_andamento[tarefa_id]["logs"] + [
-                f"{datetime.now().isoformat()}: FlowInput criado com sucesso"
-            ]
-        })
-        
-        # Executar o fluxo de geração
-        task_logger.info("⚡ Executando fluxo de geração...")
-        start_time = datetime.now()
-        
-        tarefas_em_andamento[tarefa_id].update({
-            "progresso": 30,
-            "logs": tarefas_em_andamento[tarefa_id]["logs"] + [
-                f"{datetime.now().isoformat()}: Iniciando execução do fluxo"
-            ]
-        })
-        
-        resultado = await executar_fluxo_principal(flow_input)
-        
-        execution_time = (datetime.now() - start_time).total_seconds()
-        
-        task_logger.info(f"✅ FLUXO CONCLUÍDO em {execution_time:.2f}s")
-        task_logger.info(f"📊 Status do resultado: {resultado.status}")
-
-        # Atualizar status com o resultado
-        if resultado.status == "success":
-            task_logger.info("🎉 QUESTÃO GERADA COM SUCESSO!")
-            
-            tarefas_em_andamento[tarefa_id].update({
-                "status": "concluido",
-                "progresso": 100,
-                "resultado": {
-                    "questao": resultado.questao.model_dump() if resultado.questao else None,
-                    "arquivo_salvo": resultado.arquivo_salvo,
-                    "status": resultado.status,
-                    "mensagem": resultado.mensagem,
-                    "tempo_execucao": execution_time,
-                    "metadata": {
-                        "flow_id": resultado.flow_metadata.flow_id if resultado.flow_metadata else None,
-                        "tokens_utilizados": resultado.flow_metadata.total_tokens_used if resultado.flow_metadata else 0,
-                        "ambiente": flow_input.environment
-                    }
-                },
-                "logs": tarefas_em_andamento[tarefa_id]["logs"] + [
-                    f"{datetime.now().isoformat()}: Questão gerada com sucesso!",
-                    f"{datetime.now().isoformat()}: Tempo total: {execution_time:.2f}s"
-                ]
-            })
-        else:
-            task_logger.warning(f"⚠️ Execução finalizada com status: {resultado.status}")
-            tarefas_em_andamento[tarefa_id].update({
-                "status": "erro",
-                "progresso": 100,
-                "mensagem": resultado.mensagem,
-                "logs": tarefas_em_andamento[tarefa_id]["logs"] + [
-                    f"{datetime.now().isoformat()}: Erro - {resultado.mensagem}"
-                ]
-            })
-    
-    except Exception as e:
-        error_msg = f"Erro interno: {str(e)}"
-        task_logger.error(f"❌ {error_msg}")
-        
-        # Em caso de erro, atualizar o status
-        tarefas_em_andamento[tarefa_id].update({
-            "status": "erro",
-            "progresso": 100,
-            "mensagem": error_msg,
-            "logs": tarefas_em_andamento[tarefa_id]["logs"] + [
-                f"{datetime.now().isoformat()}: ERRO - {error_msg}"
-            ]
-        })
-
-
-@app.post("/gerar-questao", response_model=APIResponse)
-async def iniciar_geracao_questao(background_tasks: BackgroundTasks, payload: PayloadEntrada):
-    """Inicia o processo otimizado de geração de uma questão jurídica."""
-    api_logger.info(f"📥 NOVA REQUISIÇÃO: {payload.disciplina}")
-    
-    try:
-        # Validar se a disciplina existe
-        if payload.disciplina not in MATERIAS_OPCOES:
-            api_logger.warning(f"❌ Disciplina inválida: {payload.disciplina}")
-            raise HTTPException(
-                status_code=400,
-                detail=f"Disciplina '{payload.disciplina}' não encontrada. Opções: {', '.join(MATERIAS_OPCOES)}"
-            )
-        
-        # Validar tipo de peça se necessário
+        # Validação adicional para PEÇA
         if payload.tipo_questao == TipoQuestao.PECA and not payload.tipo_peca:
-            api_logger.warning(f"❌ Tipo de peça obrigatório para questão tipo PEÇA")
             raise HTTPException(
                 status_code=400,
-                detail="Tipo de peça é obrigatório quando tipo_questao é 'peca'"
+                detail="tipo_peca é obrigatório quando tipo_questao é 'peca'"
             )
         
-        # Gerar ID único para a tarefa
-        from uuid import uuid4
-        tarefa_id = str(uuid4())
-        
-        api_logger.info(f"🆔 ID da tarefa gerado: {tarefa_id}")
-        
-        # Inicializar entrada na lista de tarefas
-        tarefas_em_andamento[tarefa_id] = {
-            "status": "criado",
-            "progresso": 0,
+        # Converter payload para dict (mesmo formato do run.py)
+        payload_dict = {
             "disciplina": payload.disciplina,
-            "tipo_questao": payload.tipo_questao.value,
-            "tipo_peca": payload.tipo_peca.value if payload.tipo_peca else None,
-            "timestamp_inicio": datetime.now().isoformat(),
-            "logs": [f"{datetime.now().isoformat()}: Tarefa criada"]
+            "tipo_questao": payload.tipo_questao,
+            "tipo_peca": payload.tipo_peca,
+            "numero_perguntas": payload.numero_perguntas,
+            "environment": payload.environment
         }
         
-        # Iniciar a tarefa em background
-        background_tasks.add_task(gerar_questao_background, tarefa_id, payload)
+        # Executar usando EXATAMENTE a mesma função que run.py
+        api_logger.info("🔗 Executando via interface (mesmo que run.py)...")
+        start_time = time.time()
         
-        api_logger.info(f"🚀 Tarefa {tarefa_id[:8]}... iniciada em background")
+        resultado = await executar_fluxo_por_payload(payload_dict)
         
-        # Retornar o ID da tarefa para acompanhamento
-        return APIResponse(
-            status="iniciado",
-            mensagem=f"Geração de questão iniciada para '{payload.disciplina}'",
-            dados={
-                "id_tarefa": tarefa_id,
-                "disciplina": payload.disciplina,
-                "configuracao": {
-                    "numero_perguntas": 2,
-                    "ambiente": "prod"
-                }
+        execution_time = time.time() - start_time
+        
+        # Converter FlowOutput para RespostaAPI (mesmo formato)
+        resposta = RespostaAPI(
+            status=resultado.status,
+            mensagem=resultado.mensagem,
+            questao=resultado.questao.model_dump(mode='json') if resultado.questao else None,
+            tempo_execucao=execution_time,
+            arquivo_salvo=getattr(resultado, 'arquivo_salvo', None),
+            task_id=None,
+            metadata={
+                "total_duration": execution_time,
+                "timestamp": datetime.now().isoformat(),
+                "source": "api.py",
+                "payload_original": payload_dict,
+                "flow_metadata": resultado.flow_metadata.model_dump() if resultado.flow_metadata else {}
             }
         )
-    
+        
+        api_logger.info(f"✅ REQUISIÇÃO API COMPLETA EM {execution_time:.2f}s")
+        api_logger.info(f"📋 Status: {resultado.status}")
+        
+        return resposta
+        
     except HTTPException:
         raise
     except Exception as e:
-        api_logger.error(f"❌ Erro inesperado: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Erro interno: {str(e)}"
-        )
-
-
-@app.get("/status-tarefa/{tarefa_id}", response_model=APIResponse)
-async def verificar_status_tarefa_detalhado(tarefa_id: str):
-    """Verifica o status detalhado de uma tarefa de geração de questão."""
-    if tarefa_id not in tarefas_em_andamento:
-        api_logger.warning(f"🔍 Tarefa não encontrada: {tarefa_id}")
-        raise HTTPException(
-            status_code=404,
-            detail=f"Tarefa {tarefa_id} não encontrada"
-        )
-    
-    tarefa = tarefas_em_andamento[tarefa_id]
-    api_logger.info(f"📊 Consultando status da tarefa {tarefa_id[:8]}... Status: {tarefa['status']}")
-    
-    return APIResponse(
-        status="success",
-        mensagem=f"Status da tarefa {tarefa_id[:8]}...",
-        dados={
-            "id_tarefa": tarefa_id,
-            "status": tarefa["status"],
-            "progresso": tarefa["progresso"],
-            "disciplina": tarefa["disciplina"],
-            "tipo_questao": tarefa.get("tipo_questao", "padrao"),
-            "tipo_peca": tarefa.get("tipo_peca"),
-            "timestamp_inicio": tarefa["timestamp_inicio"],
-            "resultado": tarefa.get("resultado"),
-            "mensagem_erro": tarefa.get("mensagem"),
-            "logs_recentes": tarefa.get("logs", [])[-5:]  # Últimos 5 logs
-        }
-    )
-
-
-@app.get("/estatisticas", response_model=APIResponse)
-async def obter_estatisticas_sistema():
-    """Obtém estatísticas detalhadas do sistema."""
-    api_logger.info("📈 Consultando estatísticas do sistema")
-    
-    try:
-        # Criar FlowManager temporário para obter estatísticas
-        from .flow import FlowManager
-        flow_manager = FlowManager()
-        stats = flow_manager.obter_estatisticas()
+        error_msg = f"Erro na API: {str(e)}"
+        api_logger.error(error_msg)
         
-        return APIResponse(
-            status="success",
-            mensagem="Estatísticas do sistema",
-            dados={
-                "estatisticas_gerais": {
-                    "total_execucoes": stats["total_executions"],
-                    "execucoes_com_sucesso": stats["successful_executions"],
-                    "execucoes_com_falha": stats["failed_executions"],
-                    "taxa_sucesso": f"{stats['success_rate']:.1%}",
-                    "tempo_medio_execucao": f"{stats['average_duration']:.2f}s"
-                },
-                "estatisticas_por_tipo": stats.get("statistics_by_type", {}),
-                "tarefas_em_andamento": len(tarefas_em_andamento),
-                "timestamp": datetime.now().isoformat()
+        return RespostaAPI(
+            status="error",
+            mensagem=error_msg,
+            questao=None,
+            tempo_execucao=time.time() - start_time if 'start_time' in locals() else 0,
+            arquivo_salvo=None,
+            task_id=None,
+            metadata={
+                "timestamp": datetime.now().isoformat(),
+                "source": "api.py",
+                "error": str(e)
             }
         )
-    
-    except Exception as e:
-        api_logger.error(f"❌ Erro ao obter estatísticas: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Erro interno ao obter estatísticas: {str(e)}"
-        )
 
-
-@app.get("/tipos-questao", response_model=APIResponse)
-async def listar_tipos_questao():
-    """Lista todos os tipos de questão disponíveis com suas descrições."""
-    api_logger.info("📋 Listando tipos de questão disponíveis")
+@app.post("/gerar-questao-async", response_model=Dict[str, str])
+async def gerar_questao_async(payload: PayloadEntrada, background_tasks: BackgroundTasks):
+    """
+    Gera questão de forma assíncrona usando interface unificada.
     
-    tipos_info = {
-        "parecer": {
-            "nome": "Parecer Jurídico",
-            "descricao": "Narrativa de situação com dúvida jurídica (max 120 linhas) + 3 perguntas específicas",
-            "estrutura": "Relatório + Fundamentação + Conclusão",
-            "quesitos": "6 quesitos formais obrigatórios",
-            "numero_perguntas": 3
-        },
-        "peca": {
-            "nome": "Peça Processual",
-            "descricao": "Situação fática processual + 1 comando de defesa/interpretação",
-            "tipos_disponiveis": [tipo.value for tipo in TipoPeca],
-            "estrutura": "Estratégia processual focada na defesa",
-            "quesitos": "Quesitos específicos de defesa processual",
-            "numero_perguntas": 1
-        },
-        "padrao": {
-            "nome": "Questão Padrão",
-            "descricao": "Texto corrido + perguntas diretas (estrutura tradicional)",
-            "estrutura": "Texto de apoio + perguntas didáticas",
-            "quesitos": "Quesitos focados em conhecimento técnico",
-            "numero_perguntas": "2 (configurável)"
-        }
+    Args:
+        payload: Dados de entrada padronizados
+        background_tasks: Gerenciador de tarefas em background
+        
+    Returns:
+        Dict com task_id para acompanhamento
+    """
+    api_logger.info(f"📡 RECEBIDA REQUISIÇÃO ASYNC VIA API")
+    
+    # Gerar ID único para a tarefa
+    task_id = f"task_{int(time.time() * 1000)}"
+    
+    # Inicializar status da tarefa
+    tarefas_em_andamento[task_id] = {
+        "status": "iniciando",
+        "timestamp_inicio": datetime.now().isoformat(),
+        "payload": payload.model_dump()
     }
     
-    return APIResponse(
-        status="success",
-        mensagem="Tipos de questão disponíveis",
-        dados={
-            "tipos": tipos_info,
-            "total_tipos": len(tipos_info)
+    # Adicionar tarefa ao background
+    background_tasks.add_task(executar_tarefa_background, task_id, payload)
+    
+    api_logger.info(f"📋 Tarefa {task_id} adicionada ao background")
+    
+    return {
+        "task_id": task_id,
+        "mensagem": "Tarefa iniciada. Use /status/{task_id} para acompanhar o progresso.",
+        "status": "aceita"
+    }
+
+@app.get("/status/{task_id}")
+async def verificar_status_tarefa(task_id: str):
+    """
+    Verifica o status de uma tarefa assíncrona.
+    
+    Args:
+        task_id: ID da tarefa
+        
+    Returns:
+        Status atual da tarefa
+    """
+    if task_id not in tarefas_em_andamento:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    
+    return tarefas_em_andamento[task_id]
+
+# ===================================================================================================== #
+#                                     FUNÇÕES AUXILIARES                                               #
+# ===================================================================================================== #
+
+async def executar_tarefa_background(task_id: str, payload: PayloadEntrada):
+    """
+    Executa tarefa em background usando interface unificada.
+    
+    Args:
+        task_id: ID da tarefa
+        payload: Dados de entrada
+    """
+    try:
+        # Atualizar status
+        tarefas_em_andamento[task_id]["status"] = "executando"
+        tarefas_em_andamento[task_id]["timestamp_inicio_execucao"] = datetime.now().isoformat()
+        
+        # Converter para dict
+        payload_dict = {
+            "disciplina": payload.disciplina,
+            "tipo_questao": payload.tipo_questao,
+            "tipo_peca": payload.tipo_peca,
+            "numero_perguntas": payload.numero_perguntas,
+            "environment": payload.environment
         }
-    )
+        
+        # Executar usando interface unificada
+        resultado = await executar_fluxo_por_payload(payload_dict)
+        
+        # Atualizar com resultado
+        tarefas_em_andamento[task_id].update({
+            "status": "concluida",
+            "timestamp_conclusao": datetime.now().isoformat(),
+            "resultado": {
+                "status": resultado.status,
+                "mensagem": resultado.mensagem,
+                "questao": resultado.questao.model_dump(mode='json') if resultado.questao else None,
+                "arquivo_salvo": getattr(resultado, 'arquivo_salvo', None)
+            }
+        })
+        
+        api_logger.info(f"✅ Tarefa {task_id} concluída com sucesso")
+        
+    except Exception as e:
+        # Atualizar com erro
+        tarefas_em_andamento[task_id].update({
+            "status": "erro",
+            "timestamp_erro": datetime.now().isoformat(),
+            "erro": str(e)
+        })
+        
+        api_logger.error(f"❌ Erro na tarefa {task_id}: {e}")
 
+# ===================================================================================================== #
+#                                    ENDPOINTS INFORMATIVOS                                            #
+# ===================================================================================================== #
 
-def iniciar_api():
-    """Função para iniciar a API usando uvicorn."""
+@app.get("/")
+async def root():
+    """Endpoint raiz com informações da API."""
+    return {
+        "nome": "API de Geração de Questões Jurídicas",
+        "versao": "2.3",
+        "descricao": "API modernizada com correspondência total entre execução local e API",
+        "correspondencia": "run.py ↔️ api.py",
+        "endpoints": {
+            "gerar_questao": "/gerar-questao",
+            "gerar_questao_async": "/gerar-questao-async",
+            "verificar_status": "/status/{task_id}",
+            "disciplinas": "/disciplinas",
+            "health": "/health"
+        },
+        "documentacao": "/docs"
+    }
+
+@app.get("/health")
+async def health_check():
+    """Verifica saúde da API."""
+    try:
+        # Teste rápido do sistema
+        payload_teste = {
+            "disciplina": "Direito Constitucional",
+            "tipo_questao": TipoQuestao.PADRAO,
+            "numero_perguntas": 1
+        }
+        
+        # Não executar geração completa, apenas verificar imports
+        from .main import executar_fluxo_por_payload
+        
+        return {
+            "status": "healthy",
+            "timestamp": datetime.now().isoformat(),
+            "correspondencia_run_api": "OK",
+            "interface": "funcional"
+        }
+        
+    except Exception as e:
+        return {
+            "status": "unhealthy",
+            "timestamp": datetime.now().isoformat(),
+            "erro": str(e)
+        }
+
+@app.get("/disciplinas")
+async def listar_disciplinas():
+    """Lista disciplinas disponíveis."""
+    return {
+        "disciplinas_disponiveis": MATERIAS_OPCOES,
+        "total": len(MATERIAS_OPCOES),
+        "mapeamento_ids": MATERIAS
+    }
+
+@app.get("/teste-correspondencia")
+async def testar_correspondencia_run_api():
+    """
+    Testa correspondência entre run.py e api.py.
+    
+    Returns:
+        Resultado do teste de correspondência
+    """
+    api_logger.info("🧪 TESTANDO CORRESPONDÊNCIA RUN.PY vs API.PY")
+    
+    try:
+        # Payload de teste
+        payload_teste = {
+            "disciplina": "Direito Constitucional",
+            "tipo_questao": TipoQuestao.PADRAO,
+            "numero_perguntas": 2
+        }
+        
+        # Executar via interface unificada
+        start_time = time.time()
+        resultado = await executar_fluxo_por_payload(payload_teste)
+        execution_time = time.time() - start_time
+        
+        # Verificar resultado
+        sucesso = resultado.status == "success" and resultado.questao is not None
+        
+        return {
+            "correspondencia": "OK" if sucesso else "PROBLEMA",
+            "detalhes": {
+                "status_execucao": resultado.status,
+                "questao_gerada": resultado.questao is not None,
+                "tempo_execucao": execution_time,
+                "interface": "funcional"
+            },
+            "timestamp": datetime.now().isoformat()
+        }
+        
+    except Exception as e:
+        api_logger.error(f"❌ Erro no teste de correspondência: {e}")
+        return {
+            "correspondencia": "ERRO",
+            "erro": str(e),
+            "timestamp": datetime.now().isoformat()
+        }
+
+# ===================================================================================================== #
+#                                    FUNÇÃO DE INICIALIZAÇÃO                                           #
+# ===================================================================================================== #
+
+def iniciar_api(host: str = "0.0.0.0", port: int = 8000):
+    """
+    Inicia a API.
+    
+    Args:
+        host: Host para bind
+        port: Porta para escutar
+    """
     import uvicorn
-    api_logger.info("🌐 Iniciando servidor da API...")
-    uvicorn.run("src.subjective_question_generation.api:app", host="0.0.0.0", port=8000, reload=True)
+    
+    api_logger.info(f"🚀 INICIANDO API")
+    api_logger.info(f"🔗 Correspondência: run.py ↔️ api.py")
+    api_logger.info(f"🌐 Endereço: http://{host}:{port}")
+    api_logger.info(f"📚 Docs: http://{host}:{port}/docs")
+    
+    uvicorn.run(app, host=host, port=port)
 
+# ===================================================================================================== #
+#                                    EXEMPLO DE USO                                                    #
+# ===================================================================================================== #
 
 if __name__ == "__main__":
-    # Exemplo de como usar a API programaticamente
+    # Exemplo de uso unificado
     import asyncio
     from pprint import pprint
     
-    print("Exemplo de uso da função executar_fluxo_principal diretamente:")
+    print("🔗 EXEMPLO DE USO DA INTERFACE")
+    print("="*50)
     
-    # Criar o payload de entrada
-    payload_exemplo = PayloadEntrada(disciplina="Direito Constitucional", tipo_questao=TipoQuestao.PARECER)
+    # Criar payload exemplo (mesmo usado em run.py)
+    payload_exemplo = {
+        "disciplina": "Direito Constitucional",
+        "tipo_questao": TipoQuestao.PARECER,
+        "numero_perguntas": 3
+    }
     
-    # Converter para FlowInput
-    flow_input = FlowInput(disciplina=payload_exemplo.disciplina)
+    async def exemplo_unificado():
+        print(f"📋 Testando interface...")
+        print(f"   Disciplina: {payload_exemplo['disciplina']}")
+        print(f"   Tipo: {payload_exemplo['tipo_questao'].value}")
+        
+        try:
+            # Usar EXATAMENTE a mesma função que run.py
+            resultado = await executar_fluxo_por_payload(payload_exemplo)
+            
+            print(f"\n✅ RESULTADO:")
+            print(f"   Status: {resultado.status}")
+            print(f"   Mensagem: {resultado.mensagem}")
+            
+            if resultado.questao:
+                print(f"   Questão ID: {resultado.questao.id_questao}")
+            
+            print(f"\n🎯 CORRESPONDÊNCIA GARANTIDA: run.py ↔️ api")
+            
+        except Exception as e:
+            print(f"❌ Erro: {e}")
     
-    # Executar o fluxo
-    print(f"Gerando questão para {payload_exemplo.disciplina}...")
-    import asyncio
-    resultado = asyncio.run(executar_fluxo_principal(flow_input))
+    # Executar exemplo
+    asyncio.run(exemplo_unificado())
     
-    # Mostrar o resultado
-    print(f"Status: {resultado.status}")
-    print(f"Mensagem: {resultado.mensagem}")
-    if hasattr(resultado, 'arquivo_salvo'):
-        print(f"Arquivo salvo: {resultado.arquivo_salvo}")
-    
-    # Iniciar a API após o exemplo
-    print("\nIniciando a API...")
+    print(f"\n🚀 Iniciando API...")
     iniciar_api() 

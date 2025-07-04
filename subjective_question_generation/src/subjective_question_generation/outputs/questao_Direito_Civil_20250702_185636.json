@@ -1,0 +1,57 @@
+{
+  "id_questao": "quest_fallback",
+  "id_materia": "",
+  "disciplina": "Direito Civil",
+  "tipo_questao": "padrao",
+  "tipo_peca": null,
+  "texto_apoio": "Texto de apoio não disponível",
+  "tipo_texto_apoio": "situação hipotética",
+  "perguntas": [
+    "Pergunta não disponível"
+  ],
+  "padrao_resposta": "Padrão de resposta fallback",
+  "topicos_avaliacao": [],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência de argumentação",
+      "conceito_1": "Argumentação básica",
+      "conceito_2": "Argumentação adequada",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Ausência de raciocínio lógico",
+      "conceito_1": "Raciocínio básico",
+      "conceito_2": "Raciocínio adequado",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação inadequada",
+      "conceito_1": "Comunicação básica",
+      "conceito_2": "Comunicação adequada",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Uso inadequado do vernáculo",
+      "conceito_1": "Uso básico do vernáculo",
+      "conceito_2": "Uso adequado do vernáculo",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Linguagem jurídica inadequada",
+      "conceito_1": "Linguagem jurídica básica",
+      "conceito_2": "Linguagem jurídica adequada",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [],
+  "data_geracao": "2025-07-02T18:56:36.472192",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": false
+}
