@@ -15,7 +15,7 @@ COPY subjective_question_generation/src/ /app/
 RUN pip install -e .
 
 # 7. Definir variáveis de ambiente
-ENV PYTHONPATH=/app
+ENV PYTHONPATH=/app:/app/subjective_question_generation
 ENV PYTHONUNBUFFERED=1
 
 # 8. Expor porta
