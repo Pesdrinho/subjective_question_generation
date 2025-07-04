@@ -1,0 +1,153 @@
+# ===================================================================================================== #
+#                                 PROMPTS ESPECÍFICOS - QUESTÕES PADRÃO                               #
+# ===================================================================================================== #
+
+# Configuração específica para questões tipo PADRÃO
+tipo_questao: "padrao"
+numero_perguntas: 2
+
+# Prompt para geração do texto de apoio
+gerar_texto_apoio: |
+  Com base na disciplina de '{disciplina}', você deve gerar um texto de apoio contextualizado 
+  para uma questão de concurso oral jurídico tipo PADRÃO.
+
+  **INSTRUÇÕES ESPECÍFICAS PARA QUESTÃO PADRÃO:**
+  - Gere um texto de apoio contextualizado (situação hipotética, caso concreto ou evento)
+  - Entre 200-400 palavras
+  - Situação que permita múltiplas perguntas diretas sobre a disciplina
+  - Linguagem técnica apropriada ao nível do concurso
+  - Utilize suas ferramentas de pesquisa para garantir atualidade
+  - Precisão de referências jurisprudenciais e legislativas
+  - Relevância dos temas abordados para {disciplina}
+
+  **ELEMENTOS ESPERADOS:**
+  - Contexto jurídico claro e relevante
+  - Múltiplos institutos jurídicos da disciplina
+  - Situação que permita análise teórica e prática
+  - Atualidade e relevância dos temas
+
+  **OUTPUT ESPERADO:**
+  [Texto de apoio contextualizado - Entre 200-400 palavras]
+
+  **ELEMENTOS JURÍDICOS PRESENTES:**
+  - [Instituto jurídico 1]
+  - [Instituto jurídico 2]
+  - [Instituto jurídico 3]
+
+# Prompt para geração das perguntas estruturadas
+gerar_perguntas_estruturadas: |
+  Com base no texto de apoio fornecido e a disciplina '{disciplina}', você deve elaborar 
+  exatamente 2 perguntas diretas sobre conhecimentos específicos da disciplina.
+
+  **ESTRUTURA ESPECÍFICA PARA QUESTÃO PADRÃO:**
+  - Elabore exatamente 2 perguntas diretas sobre conhecimentos específicos da disciplina
+  - Graduação de dificuldade (intermediário → avançado)
+  - Perguntas que explorem diferentes aspectos do texto de apoio
+  - Foque nos conhecimentos técnicos específicos da disciplina
+
+  **CARACTERÍSTICAS DAS PERGUNTAS:**
+  1. **Primeira pergunta:** Conhecimento técnico fundamental
+  2. **Segunda pergunta:** Aplicação prática e análise aprofundada
+
+  **TÓPICOS DE AVALIAÇÃO PARA PADRÃO:**
+  - Domínio do conhecimento técnico
+  - Aplicação prática dos conceitos
+  - Clareza didática na exposição
+  - Cobertura temática da disciplina
+  - Atualização e relevância jurídica
+
+  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
+  ```json
+  {
+    "id_materia": "string - código identificador da matéria",
+    "disciplina": "{disciplina}",
+    "texto_apoio": "string - conteúdo completo da tarefa anterior",
+    "tipo_texto_apoio": "situação hipotética ou texto doutrinário",
+    "perguntas": ["pergunta 1", "pergunta 2"],
+    "topicos_avaliacao": [
+      {
+        "topico_principal": "Conhecimentos de {disciplina}",
+        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
+        "relevancia": "alta"
+      },
+      {
+        "topico_principal": "Conhecimento Técnico e Aplicação",
+        "subtopicos": ["Domínio do conhecimento técnico", "Aplicação prática dos conceitos", "Clareza didática na exposição", "Cobertura temática da disciplina", "Atualização e relevância jurídica"],
+        "relevancia": "alta"
+      }
+    ]
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  O JSON deve conter exatamente 2 perguntas conforme especificado.
+
+# Prompt para geração do padrão de resposta
+gerar_padrao_resposta: |
+  Com base na questão jurídica de '{disciplina}' fornecida e nos fundamentos pesquisados, 
+  elabore um padrão de resposta didático e tecnicamente preciso para questões tipo PADRÃO.
+
+  **ESTRUTURA ESPECÍFICA PARA QUESTÕES PADRÃO:**
+  
+  1. **Reiteração da Pergunta** (50-100 palavras)
+     - Reproduza claramente as perguntas formuladas
+     - Contextualize a relevância das questões para o estudo
+
+  2. **Introdução Contextual** (200-300 palavras)
+     - Situe os temas no contexto da disciplina jurídica
+     - Apresente os principais institutos envolvidos
+     - Destaque a importância prática e teórica
+
+  3. **Fundamentação Legal** (300-500 palavras)
+     - Cite dispositivos constitucionais e legais pertinentes
+     - Explique o conteúdo e alcance das normas
+     - Estabeleça conexões sistemáticas entre os institutos
+
+  4. **Análise Jurisprudencial** (300-500 palavras)
+     - Apresente decisões relevantes dos tribunais superiores
+     - Explique a ratio decidendi dos precedentes
+     - Demonstre a evolução dos entendimentos
+
+  5. **Argumentação Didática** (300-400 palavras)
+     - Explique conceitos complexos de forma didática
+     - Apresente exemplos práticos de aplicação
+     - Conecte teoria com a prática jurídica
+
+  6. **Conclusão Educativa** (150-200 palavras)
+     - Responda objetivamente às perguntas
+     - Sintetize os principais conceitos aprendidos
+     - Ofereça dicas de estudo e aprofundamento
+
+  **CARACTERÍSTICAS PARA QUESTÕES PADRÃO:**
+  - Linguagem didática e pedagógica
+  - Explicações detalhadas dos conceitos
+  - Exemplos práticos abundantes
+  - Foco no aprendizado e compreensão
+  - Estrutura clara e organizada
+  - Material de estudo eficaz
+
+  **FORMATO DE SAÍDA OBRIGATÓRIO:**
+  ```json
+  {
+    "question_crew_id": "string - ID da questão original",
+    "padrao_resposta": "string - padrão de resposta didático unificado (1500-2000 palavras)"
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem formatação markdown ou texto adicional.
+  O padrão deve integrar todas as perguntas em uma resposta didática coesa.
+
+# Instruções para geração de quesitos variáveis (futura implementação)
+gerar_quesitos_variaveis: |
+  Com base no padrão de resposta fornecido para uma questão tipo PADRÃO, extraia 2 quesitos 
+  de avaliação específicos que permitam avaliar a resposta do candidato.
+
+  **FOCO PARA QUESTÕES PADRÃO:**
+  - Conhecimento técnico demonstrado
+  - Capacidade de aplicação prática
+  - Clareza na exposição dos conceitos
+  - Atualização do conhecimento jurídico
+
+  **FORMATO ESPERADO:**
+  Dois quesitos específicos que complementem os quesitos fixos, focando nos aspectos 
+  mais relevantes da resposta para este tipo de questão. 

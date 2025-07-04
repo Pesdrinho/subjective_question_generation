@@ -8,6 +8,22 @@ do sistema, incluindo quesitos de avaliação e elementos fundamentais.
 from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 from datetime import datetime
+from enum import Enum
+
+class TipoQuestao(str, Enum):
+    """Define os tipos de questões subjetivas que podem ser geradas."""
+    PADRAO = "padrao"
+    PARECER = "parecer"
+    PECA = "peca"
+
+class TipoPeca(str, Enum):
+    """Define os tipos de peças processuais que podem ser geradas."""
+    CONTESTACAO = "contestacao"
+    APELACAO = "apelacao"
+    AGRAVO_DE_INSTRUMENTO = "agravo_de_instrumento"
+    RECURSO_ESPECIAL = "recurso_especial"
+    RECURSO_EXTRAORDINARIO = "recurso_extraordinario"
+    PETICAO_INICIAL = "peticao_inicial"
 
 class QuesitoCriterio(BaseModel):
     """
@@ -69,20 +85,6 @@ class QuesitoPergunta(BaseModel):
     )
     criterios: QuesitoCriterio = Field(
         description="Critérios de avaliação para esta pergunta específica"
-    )
-
-class PerguntaComResposta(BaseModel):
-    """
-    Modelo para representar uma pergunta e seu padrão de resposta.
-    
-    Une a pergunta formulada com a resposta esperada,
-    facilitando a criação de padrões de correção.
-    """
-    pergunta: str = Field(
-        description="Texto da pergunta"
-    )
-    padrao_resposta: str = Field(
-        description="Padrão de resposta específico para esta pergunta"
     )
 
 class ReferenciaLegal(BaseModel):

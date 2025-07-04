@@ -1,209 +1,78 @@
-#!/usr/bin/env python3
-"""
-Script principal para execução do sistema de geração de questões jurídicas.
-
-Este script serve como ponto de entrada unificado para executar o sistema
-refatorado com todas as funcionalidades implementadas.
-"""
-
-import sys
-import os
+import asyncio
+import logging
 from pathlib import Path
+from datetime import datetime
 
-# Adicionar o diretório src ao path para imports
-current_dir = Path(__file__).parent
-src_dir = current_dir.parent
-sys.path.insert(0, str(src_dir))
+# Configurar logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
 
-def main():
+from .models.flow_models import FlowInput
+from .models.base import TipoQuestao, TipoPeca
+from .main import executar_fluxo_principal
+
+async def run_flow(flow_input: FlowInput):
     """
-    Função principal que executa o sistema de geração de questões jurídicas.
+    Executa o fluxo de geração de questão.
     
-    Este é o ponto de entrada unificado que utiliza o sistema refatorado
-    com todas as melhorias implementadas.
+    Args:
+        flow_input: Dados de entrada com disciplina e configurações
+        
+    Returns:
+        Resultado da execução
     """
+    print(f"🚀 Iniciando geração de questão...")
+    print(f"📚 Disciplina: {flow_input.disciplina}")
+    print(f"📋 Tipo: {flow_input.tipo_questao.value}")
+    if flow_input.tipo_peca:
+        print(f"⚖️  Peça: {flow_input.tipo_peca.value}")
+    print(f"🔢 Perguntas: {flow_input.numero_perguntas}")
+    
+    start_time = datetime.now()
+    
     try:
-        # Importar o sistema refatorado
-        from subjective_question_generation.main import main as sistema_refatorado
+        # Executar fluxo
+        resultado = await executar_fluxo_principal(flow_input)
         
-        print("=== SISTEMA DE GERAÇÃO DE QUESTÕES JURÍDICAS ===")
-        print("Versão Refatorada - Arquitetura Modular")
-        print("=" * 55)
+        # Calcular tempo
+        execution_time = (datetime.now() - start_time).total_seconds()
         
-        # Executar o sistema refatorado
-        sistema_refatorado()
-        
-    except ImportError as e:
-        print(f"❌ Erro de importação: {e}")
-        print("Verifique se todas as dependências estão instaladas.")
-        print("Execute: pip install -r requirements.txt")
-        sys.exit(1)
-        
-    except KeyboardInterrupt:
-        print("\n\n🛑 Execução interrompida pelo usuário.")
-        sys.exit(0)
-        
-    except Exception as e:
-        print(f"\n❌ Erro durante a execução: {e}")
-        print("\nPara mais informações, consulte os logs em 'logs/'")
-        sys.exit(1)
-
-def executar_teste_rapido():
-    """
-    Executa um teste rápido do sistema com configurações padrão.
-    """
-    try:
-        from subjective_question_generation.src.subjective_question_generation.main import executar_sistema
-        
-        print("🧪 Executando teste rápido do sistema...")
-        
-        resultado = executar_sistema(
-            disciplina="Direito Constitucional",
-            nivel_complexidade="intermediário",
-            numero_perguntas=2,
-            ambiente="test"
-        )
-        
-        print(f"\n✅ Teste concluído - Status: {resultado.status}")
+        # Exibir resultado
+        print("\n" + "="*70)
+        print("📋 RESULTADO DA EXECUÇÃO")
+        print("="*70)
+        print(f"Status: {resultado.status}")
+        print(f"Mensagem: {resultado.mensagem}")
         
         if resultado.questao:
-            print(f"📝 Questão gerada com sucesso!")
-            if (hasattr(resultado.questao, 'score_qualidade') and 
-                resultado.questao.score_qualidade is not None):
-                print(f"📊 Score de qualidade: {resultado.questao.score_qualidade:.2f}")
-            else:
-                print("📊 Score de qualidade: não disponível")
+            print(f"\n🎯 Questão gerada com sucesso!")
+            print(f"   ID: {resultado.questao.id_questao}")
+            print(f"   Disciplina: {resultado.questao.disciplina}")
+            print(f"   Tipo: {resultado.questao.tipo_questao.value}")
+            
+            if hasattr(resultado, 'arquivo_salvo') and resultado.arquivo_salvo:
+                print(f"   📁 Arquivo: {resultado.arquivo_salvo}")
         
-        return resultado.status == "success"
+        print(f"\n⏱️  Tempo de execução: {execution_time:.2f}s")
+        print("="*70)
         
-    except Exception as e:
-        print(f"❌ Erro no teste: {e}")
-        return False
-
-def executar_batch_completo():
-    """
-    Executa o sistema em modo batch para todas as disciplinas.
-    """
-    try:
-        from subjective_question_generation.src.subjective_question_generation.main import executar_modo_batch
-        from subjective_question_generation.constants import MATERIAS_OPCOES
-        
-        print("🔄 Executando processamento em lote...")
-        
-        executar_modo_batch(
-            disciplinas=MATERIAS_OPCOES[:5],  # Primeiras 5 disciplinas
-            output_dir="outputs/batch_completo"
-        )
+        return resultado
         
     except Exception as e:
-        print(f"❌ Erro no batch: {e}")
-
-def verificar_dependencias():
-    """
-    Verifica se todas as dependências necessárias estão disponíveis.
-    """
-    dependencias_obrigatorias = [
-        "crewai",
-        "pydantic", 
-        "dotenv"
-    ]
-    
-    dependencias_opcionais = [
-        "qdrant_client",
-        "sentence_transformers"
-    ]
-    
-    print("🔍 Verificando dependências...")
-    
-    problemas = []
-    
-    for dep in dependencias_obrigatorias:
-        try:
-            __import__(dep)
-            print(f"  ✅ {dep}")
-        except ImportError:
-            problemas.append(f"❌ {dep} (OBRIGATÓRIA)")
-    
-    for dep in dependencias_opcionais:
-        try:
-            __import__(dep)
-            print(f"  ✅ {dep}")
-        except ImportError:
-            print(f"  ⚠️  {dep} (opcional - algumas funcionalidades podem não estar disponíveis)")
-    
-    if problemas:
-        print("\n🚨 PROBLEMAS ENCONTRADOS:")
-        for problema in problemas:
-            print(f"  {problema}")
-        print("\nInstale as dependências com: pip install -r requirements.txt")
-        return False
-    
-    print("✅ Todas as dependências obrigatórias estão disponíveis!")
-    return True
-
-def exibir_ajuda():
-    """
-    Exibe informações de ajuda sobre como usar o script.
-    """
-    print("""
-📖 AJUDA - Sistema de Geração de Questões Jurídicas
-
-USO:
-    python run.py [comando]
-
-COMANDOS DISPONÍVEIS:
-    
-    (sem comando)   - Executa o sistema em modo interativo
-    test           - Executa teste rápido do sistema  
-    batch          - Executa processamento em lote (5 disciplinas)
-    deps           - Verifica dependências instaladas
-    help           - Exibe esta ajuda
-
-EXEMPLOS:
-    python run.py                    # Modo interativo
-    python run.py test              # Teste rápido
-    python run.py "Direito Civil"   # Disciplina específica
-    python run.py batch             # Modo batch
-
-ARQUIVOS DE CONFIGURAÇÃO:
-    - .env                          # Chaves de API
-    - constants.py                  # Configurações do sistema
-    - logs/                        # Logs de execução
-    - outputs/                     # Questões geradas
-
-Para mais informações, consulte a documentação do projeto.
-""")
+        print(f"\n❌ Erro durante a execução: {str(e)}")
+        raise
 
 if __name__ == "__main__":
-    # Processar argumentos de linha de comando
-    if len(sys.argv) > 1:
-        comando = sys.argv[1].lower()
-        
-        if comando in ["help", "-h", "--help"]:
-            exibir_ajuda()
-        elif comando == "test":
-            if not verificar_dependencias():
-                sys.exit(1)
-            sucesso = executar_teste_rapido()
-            sys.exit(0 if sucesso else 1)
-        elif comando == "batch":
-            if not verificar_dependencias():
-                sys.exit(1)
-            executar_batch_completo()
-        elif comando == "deps":
-            verificar_dependencias()
-        else:
-            # Tratar como disciplina específica
-            disciplina = " ".join(sys.argv[1:])
-            try:
-                from subjective_question_generation.src.subjective_question_generation.main import executar_sistema, exibir_resultado
-                resultado = executar_sistema(disciplina)
-                exibir_resultado(resultado)
-            except Exception as e:
-                print(f"❌ Erro: {e}")
-                sys.exit(1)
-    else:
-        # Modo padrão (interativo)
-        if not verificar_dependencias():
-            sys.exit(1)
-        main() 
+    
+    payload = FlowInput(
+        disciplina="Direito Civil",
+        tipo_questao=TipoQuestao.PECA,
+        tipo_peca=TipoPeca.CONTESTACAO,
+        numero_perguntas=2,
+        environment="prod"
+    )
+    
+    resultado = asyncio.run(run_flow(payload))
+    print("\n✅ Execução finalizada!") 

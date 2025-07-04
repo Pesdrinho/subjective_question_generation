@@ -1,0 +1,84 @@
+# ===================================================================================================== #
+#                                 QUESITOS FIXOS - QUESTÕES PADRÃO                                     #
+# ===================================================================================================== #
+
+# Quesitos fixos aplicados a TODAS as questões tipo PADRÃO
+# Estes quesitos são determinísticos e sempre os mesmos
+
+quesitos_fixos:
+  argumentacao:
+    conceito_0: "Ausência total de argumentação ou argumentação incoerente"
+    conceito_1: "Argumentação precária com falhas lógicas significativas"
+    conceito_2: "Argumentação razoável com lógica, mas com algumas lacunas"
+    conceito_3: "Argumentação consistente e bem estruturada"
+    conceito_4: "Argumentação impecável com profundidade analítica"
+
+  raciocinio:
+    conceito_0: "Raciocínio inexistente ou desconexo com o tema"
+    conceito_1: "Raciocínio confuso ou parcialmente desvinculado"
+    conceito_2: "Raciocínio claro mas com dificuldade em ideias complexas"
+    conceito_3: "Raciocínio jurídico-lógico bem desenvolvido"
+    conceito_4: "Raciocínio brilhante com articulação perfeita"
+
+  comunicacao:
+    conceito_0: "Comunicação incompreensível ou com graves erros"
+    conceito_1: "Comunicação deficiente que dificulta compreensão"
+    conceito_2: "Comunicação compreensível mas poderia ser mais clara"
+    conceito_3: "Comunicação clara e eficaz"
+    conceito_4: "Comunicação impecável com fluidez e precisão"
+
+  vernaculo:
+    conceito_0: "Erros graves que comprometem a compreensão"
+    conceito_1: "Múltiplos erros que prejudicam a leitura"
+    conceito_2: "Alguns erros que não prejudicam significativamente"
+    conceito_3: "Uso correto com eventuais deslizes menores"
+    conceito_4: "Domínio exemplar da língua portuguesa"
+
+  linguagem_juridica:
+    conceito_0: "Uso inadequado ou ausência de terminologia jurídica"
+    conceito_1: "Terminologia básica com imprecisões significativas"
+    conceito_2: "Uso adequado com algumas imprecisões pontuais"
+    conceito_3: "Terminologia precisa e adequada ao contexto"
+    conceito_4: "Domínio exemplar da linguagem jurídica técnica"
+
+# Quesitos específicos para questões PADRÃO
+quesitos_especificos:
+  - quesito_variavel: "Domínio do Conhecimento Técnico"
+    criterios:
+      conceito_0: "Não demonstra conhecimento"
+      conceito_1: "Conhecimento básico com lacunas"
+      conceito_2: "Conhecimento razoável sem aprofundamento"
+      conceito_3: "Bom domínio técnico com conceitos precisos"
+      conceito_4: "Domínio exemplar e atualizado"
+
+  - quesito_variavel: "Aplicação Prática dos Conceitos"
+    criterios:
+      conceito_0: "Não consegue aplicar conceitos teóricos à prática ou aplica incorretamente"
+      conceito_1: "Aplicação prática básica com dificuldades na conexão teoria-prática"
+      conceito_2: "Aplicação prática razoável mas com algumas inadequações pontuais"
+      conceito_3: "Boa aplicação prática demonstrando compreensão da conexão teoria-prática"
+      conceito_4: "Aplicação prática exemplar com perfeita articulação entre teoria e casos concretos"
+
+  - quesito_variavel: "Clareza Didática na Exposição"
+    criterios:
+      conceito_0: "Exposição confusa que não permite compreensão adequada do conteúdo"
+      conceito_1: "Exposição básica mas com dificuldades de compreensão em pontos importantes"
+      conceito_2: "Exposição razoável mas que poderia ser mais clara ou organizada"
+      conceito_3: "Exposição clara e didática que facilita a compreensão do conteúdo"
+      conceito_4: "Exposição exemplar, didática e que torna complexo em simples"
+
+  - quesito_variavel: "Cobertura Temática da Disciplina"
+    criterios:
+      conceito_0: "Não aborda ou aborda inadequadamente os tópicos essenciais da disciplina"
+      conceito_1: "Cobertura mínima dos tópicos com omissões significativas"
+      conceito_2: "Cobertura razoável mas com algumas lacunas em tópicos importantes"
+      conceito_3: "Cobertura abrangente dos tópicos essenciais da disciplina"
+      conceito_4: "Cobertura exemplar e sistemática de todos os aspectos relevantes da disciplina"
+
+  - quesito_variavel: "Atualização e Relevância Jurídica"
+    criterios:
+      conceito_0: "Não demonstra conhecimento de atualizações ou utiliza informações desatualizadas"
+      conceito_1: "Conhecimento básico de atualizações com algumas imprecisões ou lacunas"
+      conceito_2: "Conhecimento razoável de atualizações mas sem aprofundamento adequado"
+      conceito_3: "Bom conhecimento de atualizações jurisprudenciais e legislativas"
+      conceito_4: "Conhecimento exemplar e atualizado incluindo mudanças e tendências recentes" 

@@ -1,0 +1,196 @@
+{
+  "id_questao": "QJ-20240427-001",
+  "id_materia": "MD-DireitoCivil",
+  "disciplina": "Direito Processual Civil",
+  "texto_apoio": "A controvérsia jurídica envolvendo a aplicação da desconsideração da personalidade jurídica no âmbito das relações de consumo tem gerado diversos entendimentos jurisprudenciais. Considere o caso de uma sociedade empresária que, utilizando-se de má-fé, desvia bens para prejudicar consumidores em processo de execução. Discorra sobre os requisitos e a aplicação da desconsideração inversa da personalidade jurídica neste cenário, à luz da legislação e da jurisprudência atual, e os impactos no processo de execução.",
+  "tipo_texto_apoio": "Problema-Hipótetico",
+  "perguntas": [
+    "Qual o fundamento legal da desconsideração da personalidade jurídica no Código de Defesa do Consumidor?",
+    "Quais os requisitos para a aplicação da desconsideração inversa da personalidade jurídica?",
+    "Como se opera a desconsideração inversa da personalidade jurídica em um processo de execução?",
+    "Apresente precedentes jurisprudenciais relevantes do STJ sobre o tema."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Qual o fundamento legal da desconsideração da personalidade jurídica no Código de Defesa do Consumidor?",
+      "padrao_resposta": "O fundamento legal da desconsideração da personalidade jurídica nas relações de consumo encontra-se no artigo 28 do Código de Defesa do Consumidor (Lei 8.078/90), que adota a Teoria Menor da Desconsideração da Personalidade Jurídica, com requisitos mais brandos do que os previstos no Código Civil.",
+      "sugestao_resposta": "Explorar a diferença entre a teoria maior e menor e a razão de ser da aplicação da teoria menor no CDC."
+    },
+    {
+      "pergunta": "Quais os requisitos para a aplicação da desconsideração inversa da personalidade jurídica?",
+      "padrao_resposta": "A desconsideração inversa da personalidade jurídica ocorre quando o sócio utiliza-se da pessoa jurídica para ocultar ou desviar bens próprios, prejudicando seus credores. Os requisitos, por analogia ao art. 50 do Código Civil, adaptados para o CDC, exigem a comprovação de desvio de finalidade ou confusão patrimonial, no intuito de fraudar o consumidor, mesmo sem a prova do abuso da personalidade jurídica em si, bastando a insolvência ou a má-administração.",
+      "sugestao_resposta": "Detalhamento da jurisprudência do STJ que consolidou a aplicação da desconsideração inversa."
+    },
+    {
+      "pergunta": "Como se opera a desconsideração inversa da personalidade jurídica em um processo de execução?",
+      "padrao_resposta": "No processo de execução, a desconsideração inversa da personalidade jurídica é requerida mediante incidente processual (art. 133 e ss. do CPC), podendo o juiz, de ofício ou a requerimento da parte, determinar a citação dos sócios/administradores para manifestarem-se. Uma vez deferida, o patrimônio do sócio ou da empresa é atingido para satisfazer a dívida do consumidor.",
+      "sugestao_resposta": "Abordar as fases do incidente de desconsideração da personalidade jurídica e os efeitos práticos."
+    },
+    {
+      "pergunta": "Apresente precedentes jurisprudenciais relevantes do STJ sobre o tema.",
+      "padrao_resposta": "O Superior Tribunal de Justiça (STJ) tem se posicionado reiteradamente sobre o tema. Exemplos incluem o REsp 1.236.916/RS (que aborda a aplicação da teoria menor no CDC) e o REsp 1.312.592/PR (que reconhece a desconsideração inversa da personalidade jurídica como instrumento para combater a fraude contra credores).",
+      "sugestao_resposta": "Citar no mínimo dois acórdãos do STJ com ementas resumidas ou trechos relevantes."
+    }
+  ],
+  "padrao_resposta_geral": "A resposta deve demonstrar conhecimento aprofundado sobre a desconsideração da personalidade jurídica, com foco na sua aplicação inversa no contexto do CDC e das execuções, abordando os fundamentos legais, requisitos e a posição da jurisprudência do STJ. A argumentação deve ser clara, coerente e bem fundamentada, com referências normativas e jurisprudenciais pertinentes.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Fundamentação Legal",
+      "subtopicos": [
+        "Art. 28 CDC",
+        "Teoria Menor da Desconsideração",
+        "Relação com o Art. 50 CC"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Requisitos da Desconsideração Inversa",
+      "subtopicos": [
+        "Desvio de finalidade/Confusão patrimonial (adaptado ao CDC)",
+        "Diferença de requisitos para a desconsideração comum"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Mecanismo Processual",
+      "subtopicos": [
+        "Incidente de Desconsideração da Personalidade Jurídica (Art. 133 CPC)",
+        "Procedimento e efeitos no processo de execução"
+      ],
+      "relevancia": "média"
+    },
+    {
+      "topico_principal": "Jurisprudência do STJ",
+      "subtopicos": [
+        "Precedentes relevantes sobre a Teoria Menor no CDC",
+        "Precedentes sobre a Desconsideração Inversa"
+      ],
+      "relevancia": "alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "8078",
+      "ano": "1990",
+      "artigo": "28",
+      "descricao": "Código de Defesa do Consumidor",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/L8078.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "50",
+      "descricao": "Código Civil",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/L10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "13105",
+      "ano": "2015",
+      "artigo": "133, 134, 135, 136, 137",
+      "descricao": "Código de Processo Civil",
+      "url": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
+    },
+    {
+      "tipo": "Jurisprudência",
+      "numero": "REsp 1.236.916/RS",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Superior Tribunal de Justiça - Teoria Menor no CDC",
+      "url": null
+    },
+    {
+      "tipo": "Jurisprudência",
+      "numero": "REsp 1.312.592/PR",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Superior Tribunal de Justiça - Desconsideração Inversa",
+      "url": null
+    }
+  ],
+  "fontes_consultadas": [
+    "Doutrina de Direito Civil e Processual Civil (Carlos Roberto Gonçalves, Daniel Amorim Assumpção Neves)",
+    "Jurisprudência do Superior Tribunal de Justiça (STJ)",
+    "Legislação Brasileira (Código de Defesa do Consumidor, Código Civil, Código de Processo Civil)"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de desenvolver teses jurídicas com lógica e clareza.",
+      "conceito_1": "Utilização de raciocínio dedutivo ou indutivo na exposição dos fatos e normas.",
+      "conceito_2": "Coerência entre os argumentos apresentados e a conclusão.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Habilidade em aplicar o conhecimento jurídico ao caso concreto.",
+      "conceito_1": "Capacidade de identificar os pontos cruciais do problema e propor soluções.",
+      "conceito_2": "Organização de ideias de forma hierárquica e encadeada.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Coesão e coerência na redação.",
+      "conceito_1": "Uso adequado de conectivos e progressão textual.",
+      "conceito_2": "Clareza e precisão na exposição das ideias.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Domínio da norma culta da língua portuguesa.",
+      "conceito_1": "Ausência de erros gramaticais (ortografia, concordância, regência).",
+      "conceito_2": "Pontuação e acentuação corretas.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso de terminologia jurídica precisa e adequado ao contexto.",
+      "conceito_1": "Capacidade de empregar conceitos técnicos corretamente.",
+      "conceito_2": "Observância das formalidades da escrita jurídica.",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Fundamentação jurídica sólida",
+      "criterios": {
+        "conceito_0": "Identificação correta dos dispositivos legais aplicáveis (CDC, CC, CPC).",
+        "conceito_1": "Aplicação adequada da teoria menor e inversa da personalidade jurídica.",
+        "conceito_2": "Demonstração de conhecimento sobre a evolução doutrinária e jurisprudencial do tema.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Referências normativas e jurisprudenciais atualizadas",
+      "criterios": {
+        "conceito_0": "Citação de artigos de lei e precedentes do STJ pertinentes.",
+        "conceito_1": "Correção nas referências citadas (número da lei, artigo, REsp, etc.).",
+        "conceito_2": "Atualização das informações até o período solicitado (Outubro/2023).",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Análise da aplicação da desconsideração inversa em execução",
+      "criterios": {
+        "conceito_0": "Descrição clara de como o incidente de desconsideração é processado.",
+        "conceito_1": "Explicitação dos efeitos da desconsideração sobre o patrimônio dos envolvidos.",
+        "conceito_2": "Compreensão dos objetivos e limites da medida no processo executivo.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Alto",
+  "score_qualidade": 0.98,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2024-04-27 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 3.75,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

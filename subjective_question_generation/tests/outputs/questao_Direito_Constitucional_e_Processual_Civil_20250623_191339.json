@@ -1,0 +1,191 @@
+{
+  "id_questao": "QJ-20240427-001",
+  "id_materia": "MD-DireitoConstitucional-ProcessualCivil",
+  "disciplina": "Direito Constitucional e Processual Civil",
+  "texto_apoio": "Identificação de uma questão jurídica relacionada aos direitos fundamentais e aos procedimentos processuais civis, incluindo legislação aplicável, jurisprudência e doutrina pertinente.",
+  "tipo_texto_apoio": "Caso Hipotético",
+  "perguntas": [
+    "Qual a importância da liberdade de expressão no Estado Democrático de Direito?",
+    "Como se aplica a legislação processual civil na tutela de direitos individuais?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Qual a importância da liberdade de expressão no Estado Democrático de Direito?",
+      "padrao_resposta": "A liberdade de expressão é um pilar fundamental no Estado Democrático de Direito, essencial para a formação da opinião pública, o debate plural de ideias e o controle social sobre o poder. Contudo, não é um direito absoluto, encontrando limites em outros direitos fundamentais, como a honra, a imagem e a privacidade. A Constituição Federal, em seu Art. 5°, incisos IV, IX e Art. 220, assegura a livre manifestação do pensamento, a criação, a expressão e a informação, em qualquer forma, processo ou veículo. A jurisprudência do STF (ex: ADPF 130, RE 590123) tem balizado a importância desse direito e seus limites.",
+      "sugestao_resposta": "Incluir citações doutrinárias renomadas (ex: Alexandre de Moraes, Luís Roberto Barroso), ilustrar com casos concretos de ponderação (ex: liberdade de imprensa vs. direito à intimidade) e apresentar análises comparativas com outros sistemas jurídicos."
+    },
+    {
+      "pergunta": "Como se aplica a legislação processual civil na tutela de direitos individuais?",
+      "padrao_resposta": "A legislação processual civil (Código de Processo Civil - Lei nº 13.105/2015) é o instrumento pelo qual os direitos individuais são efetivados no âmbito judicial. Ela estabelece os procedimentos para o acesso à justiça, a tramitação das ações, a produção de provas, a emissão de decisões judiciais e sua execução. Na tutela de direitos individuais, destacam-se procedimentos como as ações de conhecimento (ordinárias, sumárias), tutelas provisórias (urgência e evidência) para proteção imediata de direitos, ações específicas como mandado de segurança, ação civil pública (quando o direito individual se insere em um contexto coletivo) e rito de execução para cumprimento das obrigações. A aplicação é guiada pelos princípios do devido processo legal, contraditório, ampla defesa e acesso à justiça (Art. 5º, XXXV e LV, CF; Art. 1º e ss., CPC).",
+      "sugestao_resposta": "Citar exemplos de procedimentos específicos para diferentes direitos (ex: ação de alimentos, ação de indenização por dano moral), mencionar a importância dos meios alternativos de solução de conflitos previstos no CPC e aprofundar na relevância das tutelas provisórias para garantir a efetividade da proteção."
+    }
+  ],
+  "padrao_resposta_geral": "A resposta deve demonstrar profundo conhecimento dos direitos fundamentais, especialmente a liberdade de expressão, e sua relação com o Estado Democrático de Direito, bem como a capacidade de aplicar os princípios e normas do Código de Processo Civil na proteção dos direitos individuais. A argumentação deve ser coesa, bem fundamentada em legislação, jurisprudência e doutrina.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Liberdade de Expressão",
+      "subtopicos": [
+        "Conceito e importância no E.D.D.",
+        "Limites constitucionais e legais",
+        "Jurisprudência e doutrina pertinente"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Aplicação da Legislação Processual Civil",
+      "subtopicos": [
+        "Princípios do CPC",
+        "Procedimentos para tutela de direitos individuais",
+        "Casos práticos de aplicação"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fundamentação Jurídica",
+      "subtopicos": [
+        "Artigos constitucionais e legais pertinentes",
+        "Citação de precedentes jurisprudenciais (STF, STJ)",
+        "Referência a doutrina especializada"
+      ],
+      "relevancia": "Essencial"
+    },
+    {
+      "topico_principal": "Estrutura e Argumentação",
+      "subtopicos": [
+        "Coerência e clareza da exposição",
+        "Capacidade de análise crítica",
+        "Conciliação entre princípios e limites"
+      ],
+      "relevancia": "Essencial"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "Art. 5°, IV, IX, LV, LIV, XXXV; Art. 220",
+      "descricao": "Declaração de direitos e garantias fundamentais.",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "13.105",
+      "ano": "2015",
+      "artigo": "Todos os Artigos relacionados aos procedimentos e princípios da tutela de direitos",
+      "descricao": "Código de Processo Civil.",
+      "url": "http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
+    },
+    {
+      "tipo": "Jurisprudência",
+      "numero": "ADPF 130",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Arguição de Descumprimento de Preceito Fundamental que tratou da Lei de Imprensa.",
+      "url": "http://www.stf.jus.br/portal/processo/verProcessoAndamento.asp?incidente=2693247"
+    },
+    {
+      "tipo": "Jurisprudência",
+      "numero": "RE 590123",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Recurso Extraordinário que abordou a liberdade de expressão e a imprensa.",
+      "url": "http://www.stf.jus.br/portal/processo/verProcessoAndamento.asp?incidente=2591605"
+    }
+  ],
+  "fontes_consultadas": [
+    "Question Crew - Base de Dados de Perguntas e Textos de Apoio",
+    "Answer Crew - Padrões e Sugestões de Resposta",
+    "Legislação Brasileira: Constituição Federal, Código de Processo Civil",
+    "Jurisprudência do Supremo Tribunal Federal (STF)",
+    "Doutrina jurídica especializada em Direito Constitucional e Processual Civil"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência de argumentação jurídica ou argumentação completamente alheia ao tema proposto.",
+      "conceito_1": "Argumentação incipiente, com pouca ou nenhuma fundamentação jurídica sólida.",
+      "conceito_2": "Argumentação básica, com alguma fundamentação, mas sem aprofundamento ou clareza completa.",
+      "conceito_3": "Argumentação bem estruturada, clara e com fundamentação jurídica adequada, embora possa apresentar ligeiras falhas em pontos secundários.",
+      "conceito_4": "Argumentação excelente, lógica, coesa, com robusta fundamentação jurídica e capacidade de análise crítica aprofundada."
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio inexistente ou totalmente equivocado, sem conexão lógica com a questão.",
+      "conceito_1": "Raciocínio confuso, com pouca clareza na exposição das ideias e dificuldade de estabelecer relações lógicas.",
+      "conceito_2": "Raciocínio elementar, compreendendo os pontos principais, mas sem capacidade de desenvolver análises complexas ou interligar temas.",
+      "conceito_3": "Raciocínio jurídico claro e consistente, demonstrando boa capacidade de análise, interligação de conceitos e resolução de problemas.",
+      "conceito_4": "Raciocínio jurídico impecável, com capacidade de síntese e análise excepcional, estabelecendo conexões complexas e apresentando soluções inovadoras para o problema."
+    },
+    "comunicacao": {
+      "conceito_0": "Incompreensibilidade total da resposta devido a problemas graves de comunicação.",
+      "conceito_1": "Comunicação deficiente, com dificuldades na expressão de ideias, tornando a compreensão parcial e exigindo esforço do leitor.",
+      "conceito_2": "Comunicação clara na maior parte, mas com alguns pontos de obscuridade ou imprecisão que dificultam a fluidez da leitura.",
+      "conceito_3": "Comunicação clara, concisa e objetiva, facilitando a compreensão integral da resposta, com bom uso de vocabulário.",
+      "conceito_4": "Comunicação exemplar, com fluidez, elegância e precisão terminológica, elevando a qualidade global da resposta."
+    },
+    "vernaculo": {
+      "conceito_0": "Erros gramaticais e ortográficos graves e constantes que inviabilizam a compreensão.",
+      "conceito_1": "Muitos erros gramaticais e ortográficos que prejudicam significativamente a leitura e a credibilidade da resposta.",
+      "conceito_2": "Erros gramaticais e ortográficos presentes, mas não impeditivos da compreensão, necessitando de revisão.",
+      "conceito_3": "Certo rigor gramatical e ortográfico, com poucos equívocos que não prejudicam a clareza da linguagem.",
+      "conceito_4": "Domínio pleno da norma culta, sem quaisquer erros gramaticais ou ortográficos, com vocabulário rico e adequado."
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Ausência de linguagem jurídica ou uso incorreto e inapropriado dos termos técnicos.",
+      "conceito_1": "Uso esparso e inadequado de termos jurídicos, demonstrando desconhecimento ou imprecisão.",
+      "conceito_2": "Uso de linguagem jurídica básica, com alguns equívocos ou imprecisões que denotam falta de domínio completo.",
+      "conceito_3": "Uso correto e pertinente da linguagem jurídica e dos termos técnicos, demonstrando familiaridade com o jargão profissional.",
+      "conceito_4": "Uso preciso, sofisticado e impecável da linguagem jurídica, com terminologia adequada e aprofundamento técnico, conferindo autoridade à resposta."
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Identificação e Análise da Questão Jurídica Principal (Liberdade de Expressão)",
+      "criterios": {
+        "conceito_0": "Não identifica a liberdade de expressão como direito fundamental relevante ou a aborda de forma completamente equivocada.",
+        "conceito_1": "Identifica a liberdade de expressão de forma superficial, sem aprofundar em sua natureza democrática ou seus limites.",
+        "conceito_2": "Identifica a liberdade de expressão e a relaciona ao Estado Democrático de Direito, mas com análise limitada dos seus princípios e balizas.",
+        "conceito_3": "Demonstra compreensão sólida da liberdade de expressão, sua importância no Estado Democrático de Direito e seus principais limites, citando a CF.",
+        "conceito_4": "Apresenta uma análise profunda e crítica da liberdade de expressão, contextualizando-a no Estado Democrático de Direito, com menção à jurisprudência e doutrina."
+      }
+    },
+    {
+      "quesito_variavel": "Aplicação Consistente da Legislação Processual Civil (Tutela de Direitos Individuais)",
+      "criterios": {
+        "conceito_0": "Não faz menção à legislação processual civil ou a aplica de forma totalmente errônea à tutela de direitos.",
+        "conceito_1": "Menciona o CPC de forma genérica, sem demonstrar compreensão de como seus dispositivos tutelam direitos individuais.",
+        "conceito_2": "Cita alguns artigos do CPC ou procedimentos, mas sem uma articulação clara de como eles se aplicam à tutela dos direitos individuais no caso concreto.",
+        "conceito_3": "Demonstra boa compreensão da aplicação do CPC na tutela de direitos, citando procedimentos e princípios relevantes de forma correta.",
+        "conceito_4": "Apresenta uma aplicação exemplar da legislação processual civil, articulando procedimentos, princípios e jurisprudência de forma coesa e estratégica para a tutela de direitos individuais."
+      }
+    },
+    {
+      "quesito_variavel": "Uso de Referências Legais, Jurisprudenciais e Doutrinárias",
+      "criterios": {
+        "conceito_0": "Não utiliza ou utiliza de forma incorreta e irrelevante nenhuma referência legal, jurisprudencial ou doutrinária.",
+        "conceito_1": "Cita referências de forma esparsa e imprecisa, sem conexão real com os argumentos apresentados.",
+        "conceito_2": "Cita algumas referências legais e básicas, mas com pouca exploração de jurisprudência ou doutrina relevante.",
+        "conceito_3": "Utiliza adequadamente as principais referências legais e alguns precedentes jurisprudenciais, enriquecendo a argumentação.",
+        "conceito_4": "Apóia a argumentação em um arcabouço sólido de referências legais, jurisprudenciais (incluindo julgados específicos) e doutrinárias, demonstrando pesquisa e domínio do tema."
+      }
+    },
+    {
+      "quesito_variavel": "Estrutura e Organização da Resposta (Considerando o tipo 'Padrão')",
+      "criterios": {
+        "conceito_0": "Ausência total de estrutura ou organização, tornando a resposta caótica.",
+        "conceito_1": "Estrutura confusa e desorganizada, dificultando a leitura e compreensão da lógica.",
+        "conceito_2": "Estrutura básica, mas com falhas na transição entre tópicos e na hierarquia das ideias.",
+        "conceito_3": "Resposta bem estruturada com introdução, desenvolvimento das ideias e conclusão, organizada de forma didática.",
+        "conceito_4": "Estrutura exemplar, com organização lógica e sistemática dos conceitos, clareza didática, fluidez entre os tópicos e apresentação impecável."
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2024-04-27 10:00:00+00:00",
+  "versao_sistema": "FormatadorFinalQuestaoJuridica-v1.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

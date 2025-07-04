@@ -1,0 +1,173 @@
+{
+  "id_questao": "JUR-2024-001",
+  "id_materia": "DIR_ADMIN",
+  "disciplina": "Direito Administrativo",
+  "texto_apoio": "A Lei Federal nº 8.666/93 estabelece normas gerais sobre licitações e contratos administrativos. Em seu artigo 37, inciso XXI, a Constituição Federal de 1988 prevê que as obras, serviços, compras e alienações serão contratados mediante processo de licitação pública que assegure igualdade de condições a todos os concorrentes. Considerando os princípios da Administração Pública, analise a seguinte situação hipotética: O Município Alfa, com o objetivo de construir uma nova Unidade Básica de Saúde (UBS), celebrou um contrato com a Construtora Beta, utilizando a modalidade de dispensa de licitação, sob a justificativa de urgência e calamidade pública, em razão de um surto de dengue que atingiu a região. No entanto, auditoria posterior revelou que a situação de urgência não era iminente e que a Construtora Beta era de propriedade do Prefeito do Município Gama, município vizinho, sem qualquer vínculo com o Prefeito do Município Alfa. A contratação ocorreu sem a devida publicação do ato de dispensa. Diante dessa situação, discorra sobre a legalidade do ato administrativo e as possíveis consequências jurídicas para os envolvidos.",
+  "tipo_texto_apoio": "Caso Hipotético com Fundamentação Legal",
+  "perguntas": [
+    "Qual é a matéria jurídica envolvida?",
+    "Quais os elementos essenciais para a resolução da questão?",
+    "Quais as possíveis teses defendidas ou defendidas?",
+    "Quais jurisprudências ou normativas devem ser consideradas?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Qual a validade da dispensa de licitação no caso apresentado?",
+      "padrao_resposta": "A dispensa de licitação, nos termos da Lei nº 8.666/93, é uma exceção à regra geral da licitação e exige a estrita observância dos requisitos legais, como a caracterização da situação de emergência ou calamidade pública, a urgência de atendimento, a não previsão de prorrogação dos contratos e a limitação ao necessário para o atendimento da situação emergencial. No caso, a auditoria posterior revelou que a situação de urgência não era iminente, descaracterizando o pressuposto para a dispensa.",
+      "sugestao_resposta": "Analisar os pressupostos da dispensa de licitação por emergência/calamidade pública (Art. 24, IV, da Lei 8.666/93) e confrontá-los com o caso concreto, destacando a ausência de iminência da urgência e a falta de publicação do ato da dispensa, que é condição de eficácia."
+    },
+    {
+      "pergunta": "Quais princípios da Administração Pública foram violados?",
+      "padrao_resposta": "Foram violados os princípios da legalidade (pela ausência dos requisitos para dispensa e da publicação), impessoalidade (pela contratação de empresa ligada a outro prefeito, mesmo que não diretamente envolvida com o gestor do Município Alfa, o que pode gerar questionamentos sobre o favorecimento e a ausência de isonomia), moralidade (pela descaracterização da urgência e conotação de direcionamento) e publicidade (pela ausência de publicação do ato de dispensa).",
+      "sugestao_resposta": "Elencar os princípios constitucionais da Administração Pública (art. 37, caput, CF) e relacionar cada um deles com as violações identificadas no caso concreto, enfatizando a importância da licitação como instrumento de concretização desses princípios."
+    },
+    {
+      "pergunta": "Quais as possíveis consequências jurídicas para o Prefeito do Município Alfa e para a Construtora Beta?",
+      "padrao_resposta": "As consequências jurídicas podem incluir a anulação do contrato administrativo, a responsabilização por ato de improbidade administrativa para o Prefeito do Município Alfa (Lei nº 8.429/92), nas modalidades que causam prejuízo ao erário ou violam princípios administrativos, sanções para a Construtora Beta (multa, declaração de inidoneidade para licitar ou contratar com a Administração Pública) e o dever de ressarcimento ao erário, se comprovado o dano.",
+      "sugestao_resposta": "Explorar as esferas de responsabilização: administrativa, civil (anulação do contrato, ressarcimento) e penal (se houver dolo e elementos para tipificação), mencionando as sanções previstas na Lei de Licitações e na Lei de Improbidade Administrativa."
+    }
+  ],
+  "padrao_resposta_geral": "A resposta deve demonstrar conhecimento aprofundado sobre os princípios da Administração Pública, o regime jurídico das licitações e contratos administrativos (especialmente as hipóteses de dispensa), e as consequências jurídicas decorrentes de sua inobservância. A fundamentação deve ser sólida, com citação expressa da legislação pertinente (CF/88, Lei nº 8.666/93, Lei nº 8.429/92) e, se cabível, da jurisprudência consolidada sobre o tema, como a do Superior Tribunal de Justiça (STJ) e do Tribunal de Contas da União (TCU).",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Regime Jurídico da Licitação",
+      "subtopicos": [
+        "Princípios da Licitação",
+        "Modalidades de Licitação e Dispensa/Inexigibilidade",
+        "Requisitos para Dispensa por Emergência/Calamidade."
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Princípios Constitucionais da Administração Pública",
+      "subtopicos": [
+        "Legalidade",
+        "Impessoalidade",
+        "Moralidade",
+        "Publicidade",
+        "Eficiência"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Atos de Improbidade Administrativa",
+      "subtopicos": [
+        "Tipos de Improbidade (Prejuízo ao Erário, Violação de Princípios)",
+        "Sanções Aplicáveis aos Agentes Públicos e Terceiros envolvidos"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "8666",
+      "ano": "1993",
+      "artigo": "24, IV",
+      "descricao": "Lei de Licitações e Contratos",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/L8666compilado.htm"
+    },
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "37, caput e XXI",
+      "descricao": "Princípios da Administração Pública e Exigência de Licitação",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituição/constituicao.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "8429",
+      "ano": "1992",
+      "artigo": null,
+      "descricao": "Lei de Improbidade Administrativa",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/L8429.htm"
+    }
+  ],
+  "fontes_consultadas": [
+    "DI PIETRO, Maria Sylvia Zanella. Direito Administrativo. 34. ed. Rio de Janeiro: Forense, 2021.",
+    "MEIRELLES, Hely Lopes. Direito Administrativo Brasileiro. 43. ed. São Paulo: Malheiros, 2019.",
+    "Jurisprudência consolidada do Superior Tribunal de Justiça (STJ) sobre licitações e improbidade administrativa.",
+    "Súmulas e Acórdãos do Tribunal de Contas da União (TCU) sobre dispensa de licitação."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de desenvolver raciocínio lógico e coerente, apresentando argumentos de forma clara e organizada.",
+      "conceito_1": "Utilização de premissas adequadas e conclusão devidamente fundamentada.",
+      "conceito_2": "Articulação de ideias e conceitos jurídicos de forma a sustentar a tese defendida.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Habilidade de identificar os pontos cruciais da questão e analisar as implicações jurídicas.",
+      "conceito_1": "Aplicação correta das normas e princípios ao caso concreto.",
+      "conceito_2": "Capacidade de realizar inferências e deduções pertinentes ao problema apresentado.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Clareza e objetividade na exposição das ideias.",
+      "conceito_1": "Coerência e coesão textual, garantindo a fluidez da leitura.",
+      "conceito_2": "Adequação da linguagem ao contexto jurídico-profissional.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Correção gramatical (ortografia, concordância, regência, crase, pontuação).",
+      "conceito_1": "Vocabulário apropriado e preciso.",
+      "conceito_2": "Ausência de vícios de linguagem e pleonasmos.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Correta utilização de termos e expressões técnico-jurídicas.",
+      "conceito_1": "Apresentação da matéria de forma concisa e precisa, sem rodeios.",
+      "conceito_2": "Conformidade com o padrão formal exigido no ambiente do Direito.",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Análise da Legalidade da Dispensa de Licitação",
+      "criterios": {
+        "conceito_0": "Verificação dos requisitos legais da dispensa (Art. 24, IV, Lei 8.666/93).",
+        "conceito_1": "Discussão sobre a real iminência da urgência no caso concreto.",
+        "conceito_2": "Avaliação da necessidade de publicação do ato e suas consequências.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Identificação e Análise dos Princípios Violados",
+      "criterios": {
+        "conceito_0": "Mencionar os princípios da Administração Pública (legalidade, impessoalidade, moralidade, publicidade, eficiência).",
+        "conceito_1": "Correlacionar cada princípio violado com a situação hipotética.",
+        "conceito_2": "Demonstrar a importância da licitação para a observância desses princípios.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Consequências Jurídicas para Envolvidos",
+      "criterios": {
+        "conceito_0": "Abordar a anulação do contrato administrativo.",
+        "conceito_1": "Analisar a responsabilidade do Prefeito sob a Lei de Improbidade Administrativa.",
+        "conceito_2": "Discorrer sobre as sanções aplicáveis à Construtora Beta.",
+        "conceito_3": "Considerar a possibilidade de ressarcimento ao erário.",
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2024-04-27 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Expandir casuística jurisprudencial nas referências."
+  ]
+}

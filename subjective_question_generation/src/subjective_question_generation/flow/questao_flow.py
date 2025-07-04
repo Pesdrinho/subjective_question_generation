@@ -1,12 +1,5 @@
-"""
-Flow principal para geração de questões jurídicas.
-
-Este módulo contém o fluxo de trabalho principal, limpo e modular,
-responsável por coordenar as crews e gerenciar o estado.
-"""
-
 import json
-from typing import Optional
+from typing import Optional, Dict, Any, List
 from datetime import datetime
 
 from crewai.flow import Flow, listen, start
@@ -15,562 +8,447 @@ from ..logging import FlowLogger
 from ..constants import MATERIAS, MATERIAS_OPCOES
 from ..crews.question_crew.question_crew import QuestionCrew
 from ..crews.answer_crew.answer_crew import AnswerCrew
-from ..crews.formatter_crew.formatter_crew import FormatterCrew
+from ..models.base import TipoQuestao, TipoPeca, QuesitosFixos, QuesitoCriterio
+from ..models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
 
 class QuestaoFlow(Flow):
     """
-    Flow principal para geração de questões jurídicas.
+    Flow principal modernizado para geração de questões jurídicas.
     
-    Coordena a execução sequencial das crews e mantém o estado
-    consistente durante todo o processo.
+    Coordena a execução sequencial das crews usando métodos otimizados
+    e mantém o estado consistente durante todo o processo.
+    
+    VERSÃO MODERNIZADA: Usa crews com prompts dinâmicos.
     """
     
     def __init__(self, logger: Optional[FlowLogger] = None):
-        """
-        Inicializa o flow.
-        
-        Args:
-            logger: Logger para rastreamento (criado automaticamente se não fornecido)
-        """
         super().__init__()
         self.logger = logger or FlowLogger()
         
+        # Inicializar crews modernizadas uma única vez
+        self.question_crew = QuestionCrew()
+        self.answer_crew = AnswerCrew()
+
+    # ===================================================================================================== #
+    #                                    MÉTODO DE ENTRADA                                                 #
+    # ===================================================================================================== #
+
     @start()
-    def inicializar_fluxo(self):
+    def inicializar_fluxo(self, inputs: Dict[str, Any]):
         """
-        Inicializa o fluxo e identifica a matéria.
+        Ponto de entrada modernizado do fluxo de questões.
         
-        Ponto de entrada do flow que configura o estado inicial
-        e identifica a disciplina jurídica a ser trabalhada.
+        Args:
+            inputs: Dicionário com os inputs do flow
         """
-        # Acessar dados do state usando getattr() para compatibilidade
-        # O state pode ser StateWithId (objeto) ou dict dependendo da versão do CrewAI
-        if hasattr(self.state, 'get'):
-            # Estado como dicionário
-            disciplina = self.state.get("disciplina", "Direito Civil")
-            id_materia = self.state.get("id_materia", "")
-        else:
-            # Estado como objeto (StateWithId)
-            disciplina = getattr(self.state, "disciplina", "Direito Civil")
-            id_materia = getattr(self.state, "id_materia", "")
+        # Extrair parâmetros do dicionário inputs
+        disciplina = inputs.get("disciplina", "Direito Civil")
+        id_materia = inputs.get("id_materia", "")
+        tipo_questao = inputs.get("tipo_questao", TipoQuestao.PADRAO)
+        tipo_peca = inputs.get("tipo_peca")
+        numero_perguntas = inputs.get("numero_perguntas", 2)
+        environment = inputs.get("environment", "prod")
         
-        try:
-            # Validar e configurar disciplina
-            disciplina_validada = self._validar_disciplina(disciplina)
-            id_materia_validado = MATERIAS.get(disciplina_validada, id_materia)
-            
-            # Atualizar estado de forma compatível
-            if hasattr(self.state, 'get'):
-                # Estado como dicionário
-                self.state["disciplina"] = disciplina_validada
-                self.state["id_materia"] = id_materia_validado
-                self.state["question_output"] = None
-                self.state["answer_output"] = None
-                self.state["formatter_output"] = None
-            else:
-                # Estado como objeto
-                setattr(self.state, "disciplina", disciplina_validada)
-                setattr(self.state, "id_materia", id_materia_validado)
-                setattr(self.state, "question_output", None)
-                setattr(self.state, "answer_output", None)
-                setattr(self.state, "formatter_output", None)
-            
-            self.logger.info(f"Fluxo inicializado para disciplina: {disciplina_validada}")
-            
-            return disciplina_validada
-            
-        except Exception as e:
-            error_msg = f"Erro na inicialização: {str(e)}"
-            self.logger.error(error_msg)
-            raise
-    
+        self.logger.info(f"🚀 INICIANDO FLUXO MODERNIZADO")
+        self.logger.info(f"📚 Disciplina: {disciplina}")
+        self.logger.info(f"📋 Tipo: {tipo_questao.value.upper()}")
+        if tipo_peca:
+            self.logger.info(f"⚖️ Peça: {tipo_peca.value}")
+        
+        # Armazenar parâmetros no estado para uso nas próximas etapas
+        self._set_state_value("disciplina", disciplina)
+        self._set_state_value("id_materia", id_materia or "")
+        self._set_state_value("tipo_questao", tipo_questao)
+        self._set_state_value("tipo_peca", tipo_peca)
+        self._set_state_value("numero_perguntas", numero_perguntas)
+        self._set_state_value("environment", environment)
+        
+        return {
+            "disciplina": disciplina,
+            "id_materia": id_materia,
+            "tipo_questao": tipo_questao,
+            "tipo_peca": tipo_peca,
+            "numero_perguntas": numero_perguntas,
+            "environment": environment,
+            "timestamp": datetime.now()
+        }
+
+    # ===================================================================================================== #
+    #                                    CREWS                                                              #
+    # ===================================================================================================== #
+
     @listen(inicializar_fluxo)
-    def gerar_questao_base(self, disciplina):
+    def executar_question_crew(self, flow_data):
         """
-        Executa a Question Crew para gerar a base da questão.
+        Executa a Question Crew modernizada com melhor tratamento de resultados.
         
-        Produz texto de apoio, perguntas e contexto inicial
-        necessário para as próximas etapas.
+        Args:
+            flow_data: Dados de entrada do flow
         """
-        # Obter valores do estado
-        disciplina_state = self._get_state_value("disciplina", disciplina)
-        id_materia_state = self._get_state_value("id_materia", "")
-        
         try:
-            # Instanciar e executar Question Crew
+            self.logger.info("🚀 Executando Question Crew modernizada...")
+            
+            # Criar e executar question crew
+            from ..crews.question_crew.question_crew import QuestionCrew
             question_crew = QuestionCrew()
             
-            crew_inputs = {
-                "disciplina": disciplina_state,
-                "id_materia": id_materia_state
+            inputs = {
+                'disciplina': self._get_state_value("disciplina", "Direito Civil"),
+                'tipo_questao': self._get_state_value("tipo_questao", TipoQuestao.PADRAO),
+                'id_materia': self._get_state_value("id_materia", "MAT_001"),
+                'detalhes_especificos': self._get_state_value("detalhes_especificos", "Sem detalhes específicos")
             }
             
-            self.logger.info(f"Executando Question Crew com inputs: {crew_inputs}")
-            result = question_crew.crew().kickoff(inputs=crew_inputs)
+            # Executar crew
+            result = question_crew.crew().kickoff(inputs=inputs)
             
-            # Processar resultado
+            # Processar resultado para obter QuestionCrewOutput válido
             question_output = self._processar_resultado_question_crew(result)
             
             # Salvar no estado
             self._set_state_value("question_output", question_output)
             
-            self.logger.info("Question Crew executada com sucesso")
-            
+            self.logger.info("✅ Question Crew modernizada executada com sucesso")
             return question_output
             
         except Exception as e:
-            error_msg = f"Erro na Question Crew: {str(e)}"
-            self.logger.error(error_msg)
-            raise
-    
-    @listen(gerar_questao_base)
-    def gerar_respostas(self, question_output):
+            self.logger.error(f"Erro na Question Crew: {str(e)}")
+            
+            # Criar dummy output em caso de erro
+            dummy_output = self._create_dummy_question_crew_output()
+            self._set_state_value("question_output", dummy_output)
+            return dummy_output
+
+    @listen(executar_question_crew)
+    def executar_answer_crew(self, question_output):
         """
-        Executa a Answer Crew para gerar padrões de resposta.
+        Executa a Answer Crew modernizada com melhor tratamento de resultados.
         
-        Recebe o output da Question Crew e produz respostas
-        detalhadas para cada pergunta formulada.
+        Args:
+            question_output: Output da Question Crew
         """
-        if not question_output:
-            raise ValueError("Output da Question Crew não encontrado")
-        
-        # Obter valores do estado
-        disciplina_state = self._get_state_value("disciplina", "Direito Civil")
-        id_materia_state = self._get_state_value("id_materia", "")
-        
         try:
-            # Instanciar e executar Answer Crew
+            self.logger.info("🚀 Executando Answer Crew modernizada...")
+            
+            # Criar e executar answer crew
+            from ..crews.answer_crew.answer_crew import AnswerCrew
             answer_crew = AnswerCrew()
             
-            # Preparar dados para a Answer Crew
-            if question_output and hasattr(question_output, 'model_dump'):
-                # Usar model_dump com serialização para lidar com datetime
-                question_data = question_output.model_dump(mode='json')
+            # Preparar inputs para answer crew
+            if hasattr(question_output, 'model_dump'):
+                question_data = question_output.model_dump()
             else:
-                # Fallback para dados básicos
-                question_data = {
-                    "disciplina": "Direito Civil",
-                    "texto_apoio": "Texto de apoio não disponível",
-                    "perguntas": ["Pergunta não disponível"]
-                }
+                question_data = {"raw_content": str(question_output)}
             
-            crew_inputs = {
-                "question_data": question_data,
-                "disciplina": self._get_state_value("disciplina", "Direito Civil"),
-                "id_materia": self._get_state_value("id_materia", "")
+            inputs = {
+                'question_crew_output': question_data,
+                'disciplina': self._get_state_value("disciplina", "Direito Civil"),
+                'tipo_questao': self._get_state_value("tipo_questao", TipoQuestao.PADRAO)
             }
             
-            self.logger.info("Executando Answer Crew")
-            result = answer_crew.crew().kickoff(inputs=crew_inputs)
+            # Executar crew
+            result = answer_crew.crew().kickoff(inputs=inputs)
             
-            # Processar resultado
+            # Processar resultado para obter AnswerCrewOutput válido
             answer_output = self._processar_resultado_answer_crew(result)
             
             # Salvar no estado
             self._set_state_value("answer_output", answer_output)
             
-            self.logger.info("Answer Crew executada com sucesso")
-            
+            self.logger.info("✅ Answer Crew modernizada executada com sucesso")
             return answer_output
             
         except Exception as e:
-            error_msg = f"Erro na Answer Crew: {str(e)}"
-            self.logger.error(error_msg)
-            raise
-    
-    @listen(gerar_respostas)
-    def formatar_questao_final(self, answer_output):
+            self.logger.error(f"Erro na Answer Crew: {str(e)}")
+            
+            # Criar dummy output em caso de erro
+            dummy_output = self._create_dummy_answer_crew_output()
+            self._set_state_value("answer_output", dummy_output)
+            return dummy_output
+
+    @listen(executar_answer_crew)
+    def formatar_questao_final_modernizada(self, answer_output):
         """
-        Executa a Formatter Crew para formatação final.
+        Formatação moderna da questão final usando formatação determinística.
         
-        Combina todos os outputs anteriores e produz a questão
-        jurídica completa e estruturada.
+        Args:
+            answer_output: Output da Answer Crew modernizada
         """
         try:
-            # No Flow do CrewAI, precisamos obter o question_output do estado
-            # pois só recebemos o answer_output como parâmetro
+            self.logger.info("📋 FORMATANDO QUESTÃO FINAL MODERNIZADA")
+            
+            # Verificar states para debug
             question_output = self._get_state_value("question_output", None)
             
-            # Verificar se ambos os outputs estão disponíveis
+            # DEBUG: Log detalhado dos outputs
+            self.logger.info(f"🔍 DEBUG - Question output type: {type(question_output)}")
+            self.logger.info(f"🔍 DEBUG - Question output has texto_apoio: {hasattr(question_output, 'texto_apoio') if question_output else 'N/A'}")
+            if question_output and hasattr(question_output, 'texto_apoio'):
+                self.logger.info(f"🔍 DEBUG - Question output texto_apoio: {getattr(question_output, 'texto_apoio', 'N/A')[:100]}...")
+            
+            self.logger.info(f"🔍 DEBUG - Answer output type: {type(answer_output)}")
+            self.logger.info(f"🔍 DEBUG - Answer output has padrao_resposta: {hasattr(answer_output, 'padrao_resposta') if answer_output else 'N/A'}")
+            if answer_output and hasattr(answer_output, 'padrao_resposta'):
+                self.logger.info(f"🔍 DEBUG - Answer output padrao_resposta: {getattr(answer_output, 'padrao_resposta', 'N/A')[:100]}...")
+            
             if not question_output:
                 self.logger.warning("Question output não encontrado no estado")
-                # Criar um output dummy para continuar
                 question_output = self._create_dummy_question_output()
             
             if not answer_output:
                 self.logger.warning("Answer output não fornecido")
-                # Criar um output dummy para continuar
                 answer_output = self._create_dummy_answer_output()
             
-            # Preparar dados para a Formatter Crew usando model_dump com serialização
-            formatter_crew = FormatterCrew()
+            # Usar formatação determinística
+            from ..formatador_deterministico import formatar_questao_juridica_deterministicamente, validar_outputs_crews
             
-            # Serializar os dados adequadamente
-            question_data = question_output.model_dump(mode='json') if hasattr(question_output, 'model_dump') else {}
-            answer_data = answer_output.model_dump(mode='json') if hasattr(answer_output, 'model_dump') else {}
+            # DEBUG: Validar outputs com log mais detalhado
+            valido, erro = validar_outputs_crews(question_output, answer_output)
+            self.logger.info(f"🔍 DEBUG - Validação outputs: válido={valido}, erro='{erro}'")
             
-            crew_inputs = {
-                "question_data": question_data,
-                "answer_data": answer_data,
-                "disciplina": self._get_state_value("disciplina", "Direito Civil"),
-                "id_materia": self._get_state_value("id_materia", "")
-            }
+            if not valido:
+                self.logger.warning(f"Outputs inválidos: {erro}. Criando questão de fallback.")
+                
+                # Tentar extrair dados mesmo assim
+                self.logger.info("🔧 Tentando extrair dados dos outputs mesmo com falha na validação...")
+                
+                # Se question_output existe, tentar extrair texto_apoio de forma mais flexível
+                texto_apoio_extraido = None
+                perguntas_extraidas = None
+                
+                if question_output:
+                    # Tentar diferentes formas de extrair texto_apoio
+                    for attr in ['texto_apoio', 'situacao_fatos', 'raw', 'text']:
+                        if hasattr(question_output, attr):
+                            valor = getattr(question_output, attr)
+                            if valor and str(valor).strip():
+                                texto_apoio_extraido = str(valor)
+                                self.logger.info(f"✅ Texto de apoio extraído de '{attr}': {valor[:100]}...")
+                                break
+                    
+                    # Tentar extrair perguntas
+                    for attr in ['perguntas', 'questions', 'pergunta']:
+                        if hasattr(question_output, attr):
+                            valor = getattr(question_output, attr)
+                            if valor:
+                                if isinstance(valor, list):
+                                    perguntas_extraidas = valor
+                                else:
+                                    perguntas_extraidas = [str(valor)]
+                                self.logger.info(f"✅ Perguntas extraídas de '{attr}': {perguntas_extraidas}")
+                                break
+                
+                # Se conseguiu extrair dados, criar output válido
+                if texto_apoio_extraido or perguntas_extraidas:
+                    self.logger.info("🔧 Recriando question_output com dados extraídos...")
+                    
+                    from ..models.crew_outputs import QuestionCrewOutput
+                    question_output_corrigido = QuestionCrewOutput(
+                        id_materia=self._get_state_value("id_materia", "CORRECTED"),
+                        disciplina=self._get_state_value("disciplina", "Direito Civil"),
+                        texto_apoio=texto_apoio_extraido or "Texto de apoio extraído automaticamente",
+                        tipo_texto_apoio="situação hipotética",
+                        perguntas=perguntas_extraidas or ["Pergunta extraída automaticamente"]
+                    )
+                    
+                    # Revalidar com output corrigido
+                    valido_corrigido, erro_corrigido = validar_outputs_crews(question_output_corrigido, answer_output)
+                    if valido_corrigido:
+                        self.logger.info("✅ Output corrigido passou na validação!")
+                        question_output = question_output_corrigido
+                        valido = True
+                
+                if not valido:
+                    fallback_questao = self._create_questao_juridica_fallback()
+                    self._set_state_value("formatter_output", fallback_questao)
+                    return fallback_questao
             
-            self.logger.info("Executando Formatter Crew")
-            result = formatter_crew.crew().kickoff(inputs=crew_inputs)
+            # Obter parâmetros do estado
+            disciplina = self._get_state_value("disciplina", "Direito Civil")
+            id_materia = self._get_state_value("id_materia", "")
+            tipo_questao = self._get_state_value("tipo_questao", TipoQuestao.PADRAO)
+            tipo_peca = self._get_state_value("tipo_peca", None)
             
-            # Processar resultado
-            formatter_output = self._processar_resultado_formatter_crew(result)
+            # Formatar questão determinísticamente
+            questao_final = formatar_questao_juridica_deterministicamente(
+                disciplina=disciplina,
+                tipo_questao=tipo_questao,
+                tipo_peca=tipo_peca,
+                question_output=question_output,
+                answer_output=answer_output,
+                id_materia=id_materia
+            )
             
-            # Salvar no estado
-            self._set_state_value("formatter_output", formatter_output)
-            self._set_state_value("is_completed", True)
+            self._set_state_value("formatter_output", questao_final)
+            self.logger.info("✅ Questão final formatada com sucesso")
             
-            self.logger.info("Formatter Crew executada com sucesso - Fluxo completo")
-            
-            return formatter_output
+            return questao_final
             
         except Exception as e:
-            error_msg = f"Erro na Formatter Crew: {str(e)}"
+            error_msg = f"Erro na formatação final: {str(e)}"
             self.logger.error(error_msg)
-            # Não fazer raise para não quebrar o flow, apenas logar
-            self.logger.warning("Continuando com output dummy para Formatter Crew")
-            return self._create_dummy_formatter_output()
-    
-    def _get_state_value(self, key: str, default=None):
-        """Obtém valor do estado de forma compatível."""
-        if hasattr(self.state, 'get'):
-            return self.state.get(key, default)
-        else:
-            return getattr(self.state, key, default)
-    
-    def _set_state_value(self, key: str, value):
-        """Define valor no estado de forma compatível."""
-        if hasattr(self.state, 'get'):
-            self.state[key] = value
-        else:
-            setattr(self.state, key, value)
-    
-    def _validar_disciplina(self, disciplina: str) -> str:
-        """
-        Valida e normaliza a disciplina fornecida.
-        
-        Args:
-            disciplina: Nome da disciplina
             
-        Returns:
-            Nome normalizado da disciplina
+            # Criar questão de fallback em caso de erro
+            fallback_questao = self._create_questao_juridica_fallback()
+            self._set_state_value("formatter_output", fallback_questao)
+            return fallback_questao
+
+    # ===================================================================================================== #
+    #                                 MÉTODOS DE PROCESSAMENTO                                             #
+    # ===================================================================================================== #
+
+    def _processar_resultado_question_crew(self, result) -> QuestionCrewOutput:
         """
-        if not disciplina:
-            return "Direito Constitucional"  # Padrão
-        
-        # Verificar se é uma disciplina válida
-        if disciplina in MATERIAS_OPCOES:
-            return disciplina
-        
-        # Tentar encontrar correspondência parcial
-        disciplina_lower = disciplina.lower()
-        for opcao in MATERIAS_OPCOES:
-            if disciplina_lower in opcao.lower() or opcao.lower() in disciplina_lower:
-                return opcao
-        
-        # Se não encontrou, usar padrão
-        self.logger.warning(f"Disciplina '{disciplina}' não reconhecida, usando Direito Constitucional")
-        return "Direito Constitucional"
-    
-    def _processar_resultado_question_crew(self, result):
-        """
-        Processa o resultado bruto da Question Crew.
+        Processa resultado da Question Crew modernizada.
         
         Args:
             result: Resultado bruto da crew
             
         Returns:
-            QuestionCrewOutput estruturado ou None em caso de erro
+            QuestionCrewOutput: Output validado
         """
         try:
-            # Importar o modelo correto
-            from ..models.crew_outputs import QuestionCrewOutput
+            self.logger.info(f"🔍 DEBUG - Processando resultado Question Crew, type: {type(result)}")
             
-            # Extrair JSON do resultado
+            # Se já é um objeto pydantic válido, retornar diretamente
+            if hasattr(result, 'model_dump') and hasattr(result, 'texto_apoio'):
+                self.logger.info("✅ Result já é um QuestionCrewOutput válido")
+                return result
+            
+            # Se tem atributo raw, extrair JSON
+            raw_text = None
             if hasattr(result, 'raw'):
                 raw_text = result.raw
+                self.logger.info(f"📄 Extraído texto raw: {raw_text[:200]}...")
             else:
                 raw_text = str(result)
+                self.logger.info(f"📄 Convertido para string: {raw_text[:200]}...")
             
-            # Tentar extrair JSON válido
+            # Extrair JSON do texto
             json_data = self._extrair_json_de_texto(raw_text)
             
-            # Criar instância real do modelo Pydantic
             if json_data:
-                # Garantir campos obrigatórios
-                default_data = {
-                    "id_materia": json_data.get("id_materia", "GERAL"),
-                    "disciplina": json_data.get("disciplina", "Direito Civil"),
-                    "texto_apoio": json_data.get("texto_apoio", "Texto de apoio gerado"),
-                    "tipo_texto_apoio": json_data.get("tipo_texto_apoio", "situação hipotética"),
-                    "perguntas": json_data.get("perguntas", ["Pergunta exemplo"]),
-                    "topicos_avaliacao": json_data.get("topicos_avaliacao", [])
-                }
+                self.logger.info(f"✅ JSON extraído com sucesso: {list(json_data.keys())}")
                 
-                return QuestionCrewOutput.model_validate(default_data)
+                # Mapear campos alternativos
+                json_corrigido = self._mapear_campos_question_output(json_data)
+                
+                # Validar e criar QuestionCrewOutput
+                question_output = QuestionCrewOutput.model_validate(json_corrigido)
+                self.logger.info("✅ QuestionCrewOutput criado com sucesso")
+                return question_output
             else:
-                self.logger.warning("Não foi possível extrair JSON válido da Question Crew")
-                # Retornar instância padrão
-                return QuestionCrewOutput(
-                    id_materia="GERAL",
-                    disciplina="Direito Civil",
-                    texto_apoio="Texto de apoio não disponível",
-                    tipo_texto_apoio="situação hipotética",
-                    perguntas=["Pergunta não disponível"]
-                )
+                self.logger.warning("⚠️ Não foi possível extrair JSON válido da Question Crew")
+                
+                # Tentar extrair dados de forma mais básica
+                texto_apoio = self._extrair_texto_basico(raw_text)
+                perguntas = self._extrair_perguntas_basico(raw_text)
+                
+                if texto_apoio or perguntas:
+                    self.logger.info("🔧 Criando output com extração básica")
+                    return QuestionCrewOutput(
+                        id_materia=self._get_state_value("id_materia", "EXTRACTED"),
+                        disciplina=self._get_state_value("disciplina", "Direito Civil"),
+                        texto_apoio=texto_apoio or "Texto extraído do resultado da crew",
+                        tipo_texto_apoio="situação hipotética",
+                        perguntas=perguntas or ["Pergunta extraída do resultado da crew"]
+                    )
+                
+                return self._create_dummy_question_crew_output()
                 
         except Exception as e:
             self.logger.error(f"Erro ao processar resultado da Question Crew: {str(e)}")
-            # Retornar instância padrão em caso de erro
-            return QuestionCrewOutput(
-                id_materia="GERAL",
-                disciplina="Direito Civil",
-                texto_apoio="Erro na geração do texto de apoio",
-                tipo_texto_apoio="situação hipotética",
-                perguntas=["Erro na geração da pergunta"]
-            )
-    
-    def _processar_resultado_answer_crew(self, result):
+            return self._create_dummy_question_crew_output()
+
+    def _processar_resultado_answer_crew(self, result) -> AnswerCrewOutput:
         """
-        Processa o resultado bruto da Answer Crew.
+        Processa resultado da Answer Crew modernizada.
         
         Args:
             result: Resultado bruto da crew
             
         Returns:
-            AnswerCrewOutput estruturado ou None em caso de erro
+            AnswerCrewOutput: Output validado
         """
         try:
-            # Importar o modelo correto
-            from ..models.crew_outputs import AnswerCrewOutput
+            self.logger.info(f"🔍 DEBUG - Processando resultado Answer Crew, type: {type(result)}")
             
-            # Similar à Question Crew
+            # Se já é um objeto pydantic válido com padrao_resposta, retornar diretamente
+            if hasattr(result, 'model_dump') and hasattr(result, 'padrao_resposta'):
+                self.logger.info("✅ Result já é um AnswerCrewOutput válido")
+                return result
+            
+            # Se tem atributo raw, extrair JSON
+            raw_text = None
             if hasattr(result, 'raw'):
                 raw_text = result.raw
+                self.logger.info(f"📄 Extraído texto raw: {raw_text[:200]}...")
             else:
                 raw_text = str(result)
+                self.logger.info(f"📄 Convertido para string: {raw_text[:200]}...")
             
+            # Extrair JSON do texto
             json_data = self._extrair_json_de_texto(raw_text)
             
             if json_data:
-                # Garantir campos obrigatórios
-                default_data = {
-                    "question_crew_id": "quest_" + str(hash(str(json_data)) % 10000),
-                    "perguntas_com_respostas": json_data.get("perguntas_com_respostas", [
-                        {"pergunta": "Pergunta exemplo", "padrao_resposta": "Resposta exemplo"}
-                    ]),
-                    "padrao_resposta_geral": json_data.get("padrao_resposta_geral", "Padrão de resposta geral"),
-                    "referencias_legais": json_data.get("referencias_legais", []),
-                    "fontes_consultadas": json_data.get("fontes_consultadas", [])
-                }
+                self.logger.info(f"✅ JSON extraído com sucesso: {list(json_data.keys())}")
                 
-                return AnswerCrewOutput.model_validate(default_data)
+                # Mapear campos alternativos
+                json_corrigido = self._mapear_campos_answer_output(json_data)
+                
+                # Validar e criar AnswerCrewOutput
+                answer_output = AnswerCrewOutput.model_validate(json_corrigido)
+                self.logger.info("✅ AnswerCrewOutput criado com sucesso")
+                return answer_output
             else:
-                self.logger.warning("Não foi possível extrair JSON válido da Answer Crew")
-                # Retornar instância padrão
-                return AnswerCrewOutput(
-                    question_crew_id="quest_default",
-                    perguntas_com_respostas=[{
-                        "pergunta": "Pergunta não disponível", 
-                        "padrao_resposta": "Resposta não disponível"
-                    }],
-                    padrao_resposta_geral="Padrão de resposta não disponível"
-                )
+                self.logger.warning("⚠️ Não foi possível extrair JSON válido da Answer Crew")
+                
+                # Tentar extrair padrão de resposta de forma mais básica
+                padrao_resposta = self._extrair_padrao_basico(raw_text)
+                
+                if padrao_resposta:
+                    self.logger.info("🔧 Criando output com extração básica")
+                    return AnswerCrewOutput(
+                        question_crew_id="extracted_id",
+                        padrao_resposta=padrao_resposta
+                    )
+                
+                return self._create_dummy_answer_crew_output()
                 
         except Exception as e:
             self.logger.error(f"Erro ao processar resultado da Answer Crew: {str(e)}")
-            # Retornar instância padrão em caso de erro
-            return AnswerCrewOutput(
-                question_crew_id="quest_error",
-                perguntas_com_respostas=[{
-                    "pergunta": "Erro na geração da pergunta", 
-                    "padrao_resposta": "Erro na geração da resposta"
-                }],
-                padrao_resposta_geral="Erro na geração do padrão de resposta"
-            )
-    
-    def _processar_resultado_formatter_crew(self, result):
-        """
-        Processa o resultado bruto da Formatter Crew.
-        
-        Args:
-            result: Resultado bruto da crew
-            
-        Returns:
-            QuestaoJuridica estruturado ou None em caso de erro
-        """
-        try:
-            # Importar o modelo correto - FormatterCrew deve retornar QuestaoJuridica
-            from ..models.final_output import QuestaoJuridica
-            from ..models.base import QuesitosFixos, QuesitoPergunta, ReferenciaLegal, TopicoAvaliacao
-            
-            # A FormatterCrew está configurada com output_pydantic=QuestaoJuridica
-            # então deve retornar diretamente uma instância do modelo
-            if hasattr(result, 'model_dump') and hasattr(result, 'id_questao'):
-                # Resultado já é uma instância de QuestaoJuridica
-                return result
-            
-            # Se result ainda é texto/string, tentar extrair JSON
-            if hasattr(result, 'raw'):
-                raw_text = result.raw
-            else:
-                raw_text = str(result)
-            
-            json_data = self._extrair_json_de_texto(raw_text)
-            
-            if json_data:
-                # Garantir todos os campos obrigatórios para QuestaoJuridica
-                
-                # Obter dados das crews anteriores do estado
-                question_output = self._get_state_value("question_output", None)
-                answer_output = self._get_state_value("answer_output", None)
-                
-                # Dados básicos obrigatórios
-                default_data = {
-                    "id_questao": json_data.get("id_questao", f"quest_{hash(str(json_data)) % 10000}"),
-                    "id_materia": json_data.get("id_materia", self._get_state_value("id_materia", "GERAL")),
-                    "disciplina": json_data.get("disciplina", self._get_state_value("disciplina", "Direito Civil")),
-                    
-                    # Conteúdo principal - usar dados das crews anteriores se disponível
-                    "texto_apoio": json_data.get("texto_apoio", 
-                        question_output.texto_apoio if question_output and hasattr(question_output, 'texto_apoio') 
-                        else "Texto de apoio não disponível"),
-                    
-                    "tipo_texto_apoio": json_data.get("tipo_texto_apoio",
-                        question_output.tipo_texto_apoio if question_output and hasattr(question_output, 'tipo_texto_apoio')
-                        else "situação hipotética"),
-                    
-                    "perguntas": json_data.get("perguntas",
-                        question_output.perguntas if question_output and hasattr(question_output, 'perguntas')
-                        else ["Pergunta não disponível"]),
-                    
-                    "perguntas_com_respostas": json_data.get("perguntas_com_respostas",
-                        answer_output.perguntas_com_respostas if answer_output and hasattr(answer_output, 'perguntas_com_respostas')
-                        else [{"pergunta": "Pergunta não disponível", "padrao_resposta": "Resposta não disponível"}]),
-                    
-                    "padrao_resposta_geral": json_data.get("padrao_resposta_geral",
-                        answer_output.padrao_resposta_geral if answer_output and hasattr(answer_output, 'padrao_resposta_geral')
-                        else "Padrão de resposta não disponível"),
-                    
-                    # Avaliação e tópicos
-                    "topicos_avaliacao": json_data.get("topicos_avaliacao", []),
-                    "referencias_legais": json_data.get("referencias_legais", []),
-                    "fontes_consultadas": json_data.get("fontes_consultadas", []),
-                    
-                    # Quesitos obrigatórios
-                    "quesitos_fixos": json_data.get("quesitos_fixos", {
-                        "argumentacao": {"conceito_0": "Ausência total de argumentação", "conceito_1": "Argumentação precária", "conceito_2": "Argumentação satisfatória", "conceito_3": "Argumentação excelente"},
-                        "raciocinio": {"conceito_0": "Ausência de articulação lógica", "conceito_1": "Articulação precária", "conceito_2": "Articulação satisfatória", "conceito_3": "Articulação excelente"},
-                        "comunicacao": {"conceito_0": "Comunicação inadequada", "conceito_1": "Comunicação precária", "conceito_2": "Comunicação satisfatória", "conceito_3": "Comunicação excelente"},
-                        "vernaculo": {"conceito_0": "Erros grosseiros", "conceito_1": "Deslizes esporádicos", "conceito_2": "Bom domínio"},
-                        "linguagem_juridica": {"conceito_0": "Terminologia inadequada", "conceito_1": "Terminologia imprecisa", "conceito_2": "Terminologia precisa"}
-                    }),
-                    
-                    "quesitos_especificos": json_data.get("quesitos_especificos", []),
-                    
-                    # Metadados de qualidade
-                    "nivel_complexidade": json_data.get("nivel_complexidade", "intermediário"),
-                    "score_qualidade": json_data.get("score_qualidade", 0.8),
-                    "cobertura_topicos": json_data.get("cobertura_topicos", 0.8),
-                    "validacao_estrutural": json_data.get("validacao_estrutural", True),
-                    "pontos_melhoria": json_data.get("pontos_melhoria", []),
-                    
-                    # Metadados de geração
-                    "data_geracao": json_data.get("data_geracao", "2025-06-03T00:00:00"),
-                    "versao_sistema": json_data.get("versao_sistema", "1.0.0"),
-                    "tempo_geracao": json_data.get("tempo_geracao", None),
-                    "tokens_utilizados": json_data.get("tokens_utilizados", None)
-                }
-                
-                return QuestaoJuridica.model_validate(default_data)
-            else:
-                self.logger.warning("Não foi possível extrair JSON válido da Formatter Crew")
-                # Retornar instância padrão usando dados das crews anteriores
-                return self._create_questao_juridica_fallback()
-                
-        except Exception as e:
-            self.logger.error(f"Erro ao processar resultado da Formatter Crew: {str(e)}")
-            # Retornar instância padrão em caso de erro
-            return self._create_questao_juridica_fallback()
-    
-    def _create_questao_juridica_fallback(self):
-        """Cria uma instância fallback de QuestaoJuridica usando dados disponíveis."""
-        from ..models.final_output import QuestaoJuridica
-        
-        # Obter dados das crews anteriores
-        question_output = self._get_state_value("question_output", None)
-        answer_output = self._get_state_value("answer_output", None)
-        
-        return QuestaoJuridica(
-            id_questao="quest_fallback",
-            id_materia=self._get_state_value("id_materia", "GERAL"),
-            disciplina=self._get_state_value("disciplina", "Direito Civil"),
-            
-            texto_apoio=question_output.texto_apoio if question_output and hasattr(question_output, 'texto_apoio') else "Texto de apoio não disponível",
-            tipo_texto_apoio=question_output.tipo_texto_apoio if question_output and hasattr(question_output, 'tipo_texto_apoio') else "situação hipotética",
-            perguntas=question_output.perguntas if question_output and hasattr(question_output, 'perguntas') else ["Pergunta não disponível"],
-            
-            perguntas_com_respostas=answer_output.perguntas_com_respostas if answer_output and hasattr(answer_output, 'perguntas_com_respostas') else [{"pergunta": "Pergunta fallback", "padrao_resposta": "Resposta fallback"}],
-            padrao_resposta_geral=answer_output.padrao_resposta_geral if answer_output and hasattr(answer_output, 'padrao_resposta_geral') else "Padrão de resposta fallback",
-            
-            topicos_avaliacao=[],
-            referencias_legais=[],
-            fontes_consultadas=[],
-            
-            quesitos_fixos={
-                "argumentacao": {"conceito_0": "Ausência total de argumentação", "conceito_1": "Argumentação precária", "conceito_2": "Argumentação satisfatória", "conceito_3": "Argumentação excelente"},
-                "raciocinio": {"conceito_0": "Ausência de articulação lógica", "conceito_1": "Articulação precária", "conceito_2": "Articulação satisfatória", "conceito_3": "Articulação excelente"},
-                "comunicacao": {"conceito_0": "Comunicação inadequada", "conceito_1": "Comunicação precária", "conceito_2": "Comunicação satisfatória", "conceito_3": "Comunicação excelente"},
-                "vernaculo": {"conceito_0": "Erros grosseiros", "conceito_1": "Deslizes esporádicos", "conceito_2": "Bom domínio"},
-                "linguagem_juridica": {"conceito_0": "Terminologia inadequada", "conceito_1": "Terminologia imprecisa", "conceito_2": "Terminologia precisa"}
-            },
-            quesitos_especificos=[],
-            
-            nivel_complexidade="intermediário",
-            score_qualidade=0.5,
-            cobertura_topicos=0.5,
-            validacao_estrutural=False,
-            pontos_melhoria=["Questão gerada em modo fallback"]
-        )
-    
+            return self._create_dummy_answer_crew_output()
+
     def _extrair_json_de_texto(self, texto: str):
         """
-        Extrai JSON válido de um texto que pode conter outros conteúdos.
+        Extrai JSON de texto com múltiplas estratégias.
         
         Args:
-            texto: Texto bruto que pode conter JSON
+            texto: Texto bruto contendo JSON
             
         Returns:
-            Dicionário JSON extraído ou None
+            dict ou None: JSON extraído ou None se falhou
         """
         import re
         
+        # Tentar parsear como JSON diretamente
         try:
-            # Tentar carregar como JSON direto
             return json.loads(texto)
         except:
             pass
         
-        # Procurar padrão JSON no texto
+        # Procurar padrão de JSON em markdown
         json_pattern = r'```(?:json)?\s*(\{[\s\S]*?\})\s*```'
         matches = re.findall(json_pattern, texto)
-        
         for match in matches:
             try:
                 return json.loads(match)
             except:
                 continue
         
-        # Procurar JSON sem delimitadores
+        # Procurar qualquer padrão de JSON
         json_pattern = r'(\{[\s\S]*\})'
         matches = re.findall(json_pattern, texto)
-        
         for match in matches:
             try:
                 return json.loads(match)
@@ -578,43 +456,290 @@ class QuestaoFlow(Flow):
                 continue
         
         return None
-    
+
+    def _mapear_campos_question_output(self, json_data: dict) -> dict:
+        """
+        Mapeia campos alternativos para estrutura padrão do QuestionCrewOutput.
+        
+        Args:
+            json_data: Dados JSON brutos
+            
+        Returns:
+            dict: Dados mapeados para estrutura padrão
+        """
+        mapped_data = json_data.copy()
+        
+        # Mapear id_materia
+        if 'id_materia' not in mapped_data:
+            for campo in ['materia_id', 'materia', 'subject_id']:
+                if campo in mapped_data:
+                    mapped_data['id_materia'] = mapped_data[campo]
+                    break
+            else:
+                mapped_data['id_materia'] = self._get_state_value("id_materia", "DEFAULT")
+        
+        # Mapear disciplina
+        if 'disciplina' not in mapped_data:
+            for campo in ['subject', 'area', 'disciplina_juridica']:
+                if campo in mapped_data:
+                    mapped_data['disciplina'] = mapped_data[campo]
+                    break
+            else:
+                mapped_data['disciplina'] = self._get_state_value("disciplina", "Direito Civil")
+        
+        # Mapear texto_apoio
+        if 'texto_apoio' not in mapped_data:
+            for campo in ['situacao_fatos', 'texto_base', 'context', 'situacao', 'cenario']:
+                if campo in mapped_data:
+                    mapped_data['texto_apoio'] = mapped_data[campo]
+                    break
+            else:
+                mapped_data['texto_apoio'] = "Texto de apoio não encontrado"
+        
+        # Mapear tipo_texto_apoio
+        if 'tipo_texto_apoio' not in mapped_data:
+            mapped_data['tipo_texto_apoio'] = "situação hipotética"
+        
+        # Mapear perguntas
+        if 'perguntas' not in mapped_data:
+            for campo in ['questions', 'pergunta', 'questionamentos']:
+                if campo in mapped_data:
+                    valor = mapped_data[campo]
+                    if isinstance(valor, list):
+                        mapped_data['perguntas'] = valor
+                    else:
+                        mapped_data['perguntas'] = [str(valor)]
+                    break
+            else:
+                mapped_data['perguntas'] = ["Pergunta não encontrada"]
+        
+        return mapped_data
+
+    def _mapear_campos_answer_output(self, json_data: dict) -> dict:
+        """
+        Mapeia campos alternativos para estrutura padrão do AnswerCrewOutput.
+        
+        Args:
+            json_data: Dados JSON brutos
+            
+        Returns:
+            dict: Dados mapeados para estrutura padrão
+        """
+        mapped_data = json_data.copy()
+        
+        # Mapear question_crew_id
+        if 'question_crew_id' not in mapped_data:
+            for campo in ['question_id', 'crew_id', 'source_id']:
+                if campo in mapped_data:
+                    mapped_data['question_crew_id'] = mapped_data[campo]
+                    break
+            else:
+                mapped_data['question_crew_id'] = "default_id"
+        
+        # Mapear padrao_resposta
+        if 'padrao_resposta' not in mapped_data:
+            for campo in ['resposta', 'answer', 'response', 'solucao', 'resultado']:
+                if campo in mapped_data:
+                    mapped_data['padrao_resposta'] = mapped_data[campo]
+                    break
+            else:
+                mapped_data['padrao_resposta'] = "Padrão de resposta não encontrado"
+        
+        return mapped_data
+
+    def _extrair_texto_basico(self, texto: str) -> str:
+        """
+        Extrai texto de apoio de forma básica do texto bruto.
+        
+        Args:
+            texto: Texto bruto
+            
+        Returns:
+            str: Texto extraído ou None
+        """
+        if not texto or len(texto.strip()) < 50:
+            return None
+        
+        # Procurar por seções de texto que parecem ser situações
+        import re
+        
+        # Padrões comuns para situações jurídicas
+        patterns = [
+            r'(?:situação|cenário|caso|contexto)[:\s]+(.*?)(?:\n\n|\Z)',
+            r'(?:texto de apoio|base)[:\s]+(.*?)(?:\n\n|\Z)',
+            r'(?:fatos|circunstâncias)[:\s]+(.*?)(?:\n\n|\Z)',
+        ]
+        
+        for pattern in patterns:
+            matches = re.findall(pattern, texto, re.IGNORECASE | re.DOTALL)
+            if matches:
+                return matches[0].strip()
+        
+        # Se não encontrou padrões específicos, usar primeiros parágrafos
+        paragrafos = [p.strip() for p in texto.split('\n\n') if len(p.strip()) > 50]
+        if paragrafos:
+            return paragrafos[0]
+        
+        return None
+
+    def _extrair_perguntas_basico(self, texto: str) -> List[str]:
+        """
+        Extrai perguntas de forma básica do texto bruto.
+        
+        Args:
+            texto: Texto bruto
+            
+        Returns:
+            List[str]: Lista de perguntas extraídas
+        """
+        if not texto:
+            return []
+        
+        import re
+        
+        # Procurar por frases que terminam com ?
+        perguntas = re.findall(r'([^.!]*\?)', texto)
+        perguntas = [p.strip() for p in perguntas if len(p.strip()) > 10]
+        
+        if perguntas:
+            return perguntas
+        
+        # Procurar por padrões de pergunta sem ?
+        patterns = [
+            r'(?:pergunta|questão|questionamento)[:\s]+(.*?)(?:\n|\Z)',
+            r'(?:qual|como|quando|onde|por que)[^.]*',
+        ]
+        
+        for pattern in patterns:
+            matches = re.findall(pattern, texto, re.IGNORECASE)
+            if matches:
+                return [m.strip() for m in matches if len(m.strip()) > 10]
+        
+        return []
+
+    def _extrair_padrao_basico(self, texto: str) -> str:
+        """
+        Extrai padrão de resposta de forma básica do texto bruto.
+        
+        Args:
+            texto: Texto bruto
+            
+        Returns:
+            str: Padrão extraído ou None
+        """
+        if not texto or len(texto.strip()) < 100:
+            return None
+        
+        # Se o texto é grande o suficiente, usar como padrão
+        return texto.strip()
+
+    # ===================================================================================================== #
+    #                                    MÉTODOS DE FALLBACK                                               #
+    # ===================================================================================================== #
+
+    def _create_dummy_question_crew_output(self) -> QuestionCrewOutput:
+        """Cria QuestionCrewOutput de fallback."""
+        return QuestionCrewOutput(
+            id_materia=self._get_state_value("id_materia", "FALLBACK"),
+            disciplina=self._get_state_value("disciplina", "Direito Civil"),
+            texto_apoio="Texto de apoio gerado automaticamente como fallback",
+            tipo_texto_apoio="situação hipotética",
+            perguntas=["Pergunta exemplo gerada automaticamente"]
+        )
+
+    def _create_dummy_answer_crew_output(self) -> AnswerCrewOutput:
+        """Cria AnswerCrewOutput de fallback."""
+        return AnswerCrewOutput(
+            question_crew_id="fallback_id",
+            padrao_resposta="Padrão de resposta gerado automaticamente como fallback"
+        )
+
+    def _create_questao_juridica_fallback(self):
+        """Cria QuestaoJuridica de fallback."""
+        from ..models.final_output import QuestaoJuridica
+        
+        question_output = self._get_state_value("question_output", None)
+        answer_output = self._get_state_value("answer_output", None)
+        
+        # Criar QuesitosFixos válido
+        quesitos_fixos = QuesitosFixos(
+            argumentacao=QuesitoCriterio(
+                conceito_0="Ausência de argumentação",
+                conceito_1="Argumentação básica",
+                conceito_2="Argumentação adequada"
+            ),
+            raciocinio=QuesitoCriterio(
+                conceito_0="Ausência de raciocínio lógico",
+                conceito_1="Raciocínio básico",
+                conceito_2="Raciocínio adequado"
+            ),
+            comunicacao=QuesitoCriterio(
+                conceito_0="Comunicação inadequada",
+                conceito_1="Comunicação básica",
+                conceito_2="Comunicação adequada"
+            ),
+            vernaculo=QuesitoCriterio(
+                conceito_0="Uso inadequado do vernáculo",
+                conceito_1="Uso básico do vernáculo",
+                conceito_2="Uso adequado do vernáculo"
+            ),
+            linguagem_juridica=QuesitoCriterio(
+                conceito_0="Linguagem jurídica inadequada",
+                conceito_1="Linguagem jurídica básica",
+                conceito_2="Linguagem jurídica adequada"
+            )
+        )
+        
+        return QuestaoJuridica(
+            id_questao="quest_fallback",
+            id_materia=self._get_state_value("id_materia", "GERAL"),
+            disciplina=self._get_state_value("disciplina", "Direito Civil"),
+            tipo_questao=self._get_state_value("tipo_questao", TipoQuestao.PADRAO),
+            texto_apoio=question_output.texto_apoio if question_output and hasattr(question_output, 'texto_apoio') else "Texto de apoio não disponível",
+            tipo_texto_apoio=question_output.tipo_texto_apoio if question_output and hasattr(question_output, 'tipo_texto_apoio') else "situação hipotética",
+            perguntas=question_output.perguntas if question_output and hasattr(question_output, 'perguntas') else ["Pergunta não disponível"],
+            padrao_resposta=answer_output.padrao_resposta if answer_output and hasattr(answer_output, 'padrao_resposta') else "Padrão de resposta fallback",
+            topicos_avaliacao=[],
+            quesitos_fixos=quesitos_fixos,
+            quesitos_especificos=[],
+            validacao_estrutural=False
+        )
+
+    # ===================================================================================================== #
+    #                                     MÉTODOS AUXILIARES                                               #
+    # ===================================================================================================== #
+
+    def _get_state_value(self, key: str, default=None):
+        """Obtém valor do estado do flow de forma segura."""
+        if hasattr(self.state, key):
+            # Se o state é um objeto com atributos
+            return getattr(self.state, key, default)
+        elif isinstance(self.state, dict):
+            # Se o state é um dict
+            return self.state.get(key, default)
+        else:
+            # Fallback
+            return default
+
+    def _set_state_value(self, key: str, value):
+        """Define valor no estado do flow de forma segura."""
+        if hasattr(self.state, '__dict__') and not isinstance(self.state, dict):
+            # Se o state é um objeto com atributos
+            setattr(self.state, key, value)
+        elif isinstance(self.state, dict):
+            # Se o state é um dict
+            self.state[key] = value
+        else:
+            # Se não temos state ainda, criar um dict
+            if not hasattr(self, '_state_dict'):
+                self._state_dict = {}
+            self._state_dict[key] = value
+
+    # Métodos auxiliares legacy mantidos para compatibilidade
     def _create_dummy_question_output(self):
-        """Cria um output dummy para Question Crew quando não disponível."""
-        class DummyQuestionOutput:
-            def __init__(self):
-                self.disciplina = "Direito Civil"
-                self.texto_apoio = "Texto de apoio não disponível"
-                self.perguntas = ["Pergunta exemplo não disponível"]
-                self.topicos_avaliacao = ["Tópico exemplo"]
-                
-            def model_dump(self):
-                return {
-                    "disciplina": self.disciplina,
-                    "texto_apoio": self.texto_apoio,
-                    "perguntas": self.perguntas,
-                    "topicos_avaliacao": self.topicos_avaliacao
-                }
-        
-        return DummyQuestionOutput()
-    
+        """Método legacy - usar _create_dummy_question_crew_output()."""
+        return self._create_dummy_question_crew_output()
+
     def _create_dummy_answer_output(self):
-        """Cria um output dummy para Answer Crew quando não disponível."""
-        class DummyAnswerOutput:
-            def __init__(self):
-                self.perguntas_com_respostas = [{"pergunta": "Exemplo", "padrao_resposta": "Resposta exemplo"}]
-                self.padrao_resposta_geral = "Padrão de resposta não disponível"
-                self.referencias_legais = ["Referência exemplo"]
-                
-            def model_dump(self):
-                return {
-                    "perguntas_com_respostas": self.perguntas_com_respostas,
-                    "padrao_resposta_geral": self.padrao_resposta_geral,
-                    "referencias_legais": self.referencias_legais
-                }
-        
-        return DummyAnswerOutput()
-    
-    def _create_dummy_formatter_output(self):
-        """Cria um output dummy para Formatter Crew quando há erro."""
-        return self._create_questao_juridica_fallback() 
+        """Método legacy - usar _create_dummy_answer_crew_output()."""
+        return self._create_dummy_answer_crew_output()

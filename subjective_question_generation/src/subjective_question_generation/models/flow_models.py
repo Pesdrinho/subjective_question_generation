@@ -11,7 +11,9 @@ from datetime import datetime
 from enum import Enum
 import uuid
 
-from .crew_outputs import QuestionCrewOutput, AnswerCrewOutput, FormatterCrewOutput
+from .crew_outputs import QuestionCrewOutput, AnswerCrewOutput
+# FormatterCrewOutput REMOVIDO - substituído por formatação determinística
+from .base import TipoQuestao, TipoPeca
 
 class ExecutionStatus(str, Enum):
     """Status de execução das etapas do fluxo."""
@@ -140,30 +142,17 @@ class FlowMetadata(BaseModel):
 
 class FlowState(BaseModel):
     """
-    Estado completo do fluxo de geração de questões.
+    Estado SIMPLIFICADO do fluxo de geração de questões.
     
-    Mantém todos os dados intermediários e outputs de cada crew,
-    permitindo rastreamento completo da execução.
+    VERSÃO SIMPLIFICADA - mantém apenas dados essenciais.
     """
-    # Identificação e metadados
-    state_id: str = Field(
-        description="ID único do estado",
-        default_factory=lambda: str(uuid.uuid4())
-    )
-    metadata: FlowMetadata = Field(
-        description="Metadados da execução",
-        default_factory=FlowMetadata
-    )
-    
-    # Inputs iniciais
-    id_materia: str = Field(description="ID da matéria", default="")
+    # Dados essenciais
     disciplina: str = Field(description="Disciplina jurídica", default="")
-    custom_instructions: Optional[str] = Field(
-        description="Instruções customizadas",
-        default=None
-    )
+    tipo_questao: TipoQuestao = Field(description="Tipo de questão", default=TipoQuestao.PADRAO)
+    tipo_peca: Optional[TipoPeca] = Field(description="Tipo de peça, se aplicável", default=None)
+    id_materia: str = Field(description="ID da matéria", default="")
     
-    # Outputs das crews
+    # Outputs das crews (apenas o essencial)
     question_output: Optional[QuestionCrewOutput] = Field(
         description="Output da Question Crew",
         default=None
@@ -172,65 +161,18 @@ class FlowState(BaseModel):
         description="Output da Answer Crew", 
         default=None
     )
-    formatter_output: Optional[Union[FormatterCrewOutput, Any]] = Field(
-        description="Output da Formatter Crew (FormatterCrewOutput ou QuestaoJuridica)",
+    formatter_output: Optional[Any] = Field(
+        description="Questão formatada deterministicamente",
         default=None
     )
     
-    # Histórico de execução
-    execution_steps: List[ExecutionStep] = Field(
-        description="Lista de etapas executadas",
-        default_factory=list
-    )
-    
-    # Estado atual
-    current_step: Optional[CrewType] = Field(
-        description="Etapa atual em execução",
-        default=None
-    )
+    # Estado mínimo
     is_completed: bool = Field(
         description="Indica se o fluxo foi completado",
         default=False
     )
-    has_errors: bool = Field(
-        description="Indica se houve erros durante a execução",
-        default=False
-    )
     
-    def add_step(self, crew_type: CrewType, input_data: Dict[str, Any] = None) -> ExecutionStep:
-        """Adiciona uma nova etapa ao histórico de execução."""
-        step = ExecutionStep(
-            crew_type=crew_type,
-            input_data=input_data or {},
-            status=ExecutionStatus.PENDING
-        )
-        self.execution_steps.append(step)
-        self.current_step = crew_type
-        return step
-    
-    def complete_step(self, step_id: str, output_data: Dict[str, Any], tokens_used: int = None):
-        """Marca uma etapa como completada com seus dados de saída."""
-        for step in self.execution_steps:
-            if step.step_id == step_id:
-                step.status = ExecutionStatus.COMPLETED
-                step.end_time = datetime.now()
-                step.output_data = output_data
-                step.tokens_used = tokens_used
-                if step.start_time:
-                    step.duration_seconds = (step.end_time - step.start_time).total_seconds()
-                break
-    
-    def fail_step(self, step_id: str, error_message: str):
-        """Marca uma etapa como falhada com mensagem de erro."""
-        for step in self.execution_steps:
-            if step.step_id == step_id:
-                step.status = ExecutionStatus.FAILED
-                step.end_time = datetime.now()
-                step.error_message = error_message
-                if step.start_time:
-                    step.duration_seconds = (step.end_time - step.start_time).total_seconds()
-                break
-        self.has_errors = True
+    # Métodos de controle de execução removidos - estado agora é simples
 
 class FlowInput(BaseModel):
     """
@@ -242,15 +184,19 @@ class FlowInput(BaseModel):
     disciplina: str = Field(
         description="A disciplina jurídica para a qual gerar a questão"
     )
+    tipo_questao: TipoQuestao = Field(
+        description="Tipo de questão a ser gerada.",
+        default=TipoQuestao.PADRAO
+    )
+    tipo_peca: Optional[TipoPeca] = Field(
+        description="Tipo específico de peça processual, obrigatório se tipo_questao for 'PECA'.",
+        default=None
+    )
     
     # Campos fixos otimizados para produção
     numero_perguntas: int = Field(
         description="Número fixo de perguntas para produção",
         default=2
-    )
-    nivel_complexidade: str = Field(
-        description="Nível fixo de complexidade para produção",
-        default="intermediário"
     )
     environment: str = Field(
         description="Ambiente fixo para produção",

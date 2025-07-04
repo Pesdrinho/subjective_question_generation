@@ -1,18 +1,18 @@
 """
 Módulo de crews para o sistema de geração de questões jurídicas.
 
-Este módulo contém todas as crews especializadas:
+SISTEMA SIMPLIFICADO - apenas 2 crews essenciais:
 - QuestionCrew: Geração da questão base
 - AnswerCrew: Geração de padrões de resposta
-- FormatterCrew: Formatação final
+- FormatterCrew: REMOVIDA - substituída por formatação determinística
 """
 
 from .question_crew.question_crew import QuestionCrew
 from .answer_crew.answer_crew import AnswerCrew
-from .formatter_crew.formatter_crew import FormatterCrew
+# FormatterCrew REMOVIDA - formatação agora é determinística
 
 __all__ = [
     "QuestionCrew",
-    "AnswerCrew", 
-    "FormatterCrew"
+    "AnswerCrew"
+    # "FormatterCrew" REMOVIDA
 ] 

@@ -1,0 +1,145 @@
+{
+  "id_questao": "JURIDICA-20240427-001",
+  "id_materia": "DIR-CONST-ADM-CIV",
+  "disciplina": "Direito Constitucional e Administrativo",
+  "texto_apoio": "A Constituição Federal de 1988 estabelece a organização político-administrativa do Estado brasileiro, definindo as competências dos entes federativos e as garantias fundamentais dos cidadãos. No âmbito do Direito Administrativo, os princípios da legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE) são pilares que regem a atuação da Administração Pública, assegurando a probidade e a boa gestão dos recursos públicos. A intervenção estatal na propriedade privada, por sua vez, deve observar os preceitos constitucionais e legais, notadamente no que tange à função social da propriedade e ao devido processo legal para desapropriações ou limitações administrativas.",
+  "tipo_texto_apoio": "Contextualização Doutrinária e Legal",
+  "perguntas": [
+    "1. Discorra sobre os princípios constitucionais implícitos da administração pública, apresentando exemplos práticos de sua aplicação.",
+    "2. Analise a constitucionalidade de uma lei municipal que, sem prévia indenização, proíbe construções em determinado perímetro urbano sob a justificativa de preservação ambiental, considerando a função social da propriedade."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Discorra sobre os princípios constitucionais implícitos da administração pública, apresentando exemplos práticos de sua aplicação.",
+      "padrao_resposta": "A resposta deve abordar ao menos três princípios implícitos da administração pública (ex: razoabilidade/proporcionalidade, segurança jurídica, autotutela, motivação, supremacia do interesse público, indisponibilidade do interesse público) e apresentar exemplos claros e pertinentes para cada um, demonstrando a compreensão de sua aplicação prática no cotidiano administrativo. Deve haver fundamentação jurídica pertinente.",
+      "sugestao_resposta": "Inicie com uma breve introdução sobre a importância dos princípios no Direito Administrativo. Em seguida, selecione 3 ou 4 princípios implícitos, explicando-os detalhadamente com exemplos práticos, como a exigência de motivação para atos administrativos discricionários ou o princípio da segurança jurídica na revogação de atos. Cite doutrina se possível."
+    },
+    {
+      "pergunta": "Analise a constitucionalidade de uma lei municipal que, sem prévia indenização, proíbe construções em determinado perímetro urbano sob a justificativa de preservação ambiental, considerando a função social da propriedade.",
+      "padrao_resposta": "A resposta deve analisar a constitucionalidade da medida com base nos artigos da CF/88 relativos ao direito de propriedade, à função social da propriedade e à desapropriação. Deve diferenciar limitações administrativas de desapropriação indireta ou apossamento administrativo, argumentando a necessidade de indenização quando a restrição esvazia economicamente o direito de propriedade, mesmo sob o pretexto de interesse público ambiental. A exceção de limitação administrativa geral e abstrata que não esvazia o direito de propriedade deve ser considerada. A inconstitucionalidade por ausência de indenização prévia e justa será o foco principal.",
+      "sugestao_resposta": "Aborde inicialmente o direito de propriedade e sua função social. Distinga as formas de intervenção do Estado na propriedade (limitações administrativas, servidões, desapropriação). Argumente que uma proibição total de construção pode configurar desapropriação indireta, exigindo indenização, ou, no mínimo, uma limitação que excede o razoável. Mencione artigos 5º, XXII, XXIII, XXIV e 182 da CF/88. Infrinja a inconstitucionalidade da lei municipal sem previsão de indenização."
+    }
+  ],
+  "padrao_resposta_geral": "A questão exige análise e argumentação jurídica sobre princípios do Direito Administrativo e intervenção do Estado na propriedade, demonstrando conhecimento da Constituição Federal e de jurisprudência pertinente. A clareza, a coerência e a fundamentação legal são critérios essenciais para uma resposta completa e satisfatória.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Princípios do Direito Administrativo",
+      "subtopicos": [
+        "Princípios explícitos (LIMPE)",
+        "Princípios implícitos (razoabilidade, proporcionalidade, segurança jurídica, autotutela, motivação, supremacia do interesse público, indisponibilidade do interesse público)",
+        "Aplicação prática dos princípios"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Direito de Propriedade e Intervenção Estatal",
+      "subtopicos": [
+        "Função social da propriedade",
+        "Limitações administrativas",
+        "Desapropriação (gêneros e espécies)",
+        "Indenização prévia e justa",
+        "Conflito entre direito de propriedade e proteção ambiental"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fundamentação Constitucional",
+      "subtopicos": [
+        "Art. 5º, XXII, XXIII, XXIV da CF/88",
+        "Art. 182 da CF/88",
+        "Disposições sobre meio ambiente"
+      ],
+      "relevancia": "Média"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "Art. 5º, XXII, XXIII, XXIV",
+      "descricao": "Direito de propriedade, função social da propriedade, desapropriação.",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    },
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "Art. 37, 'caput'",
+      "descricao": "Princípios da Administração Pública (legalidade, impessoalidade, moralidade, publicidade e eficiência).",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    }
+  ],
+  "fontes_consultadas": [
+    "Doutrina de Direito Administrativo (ex: Hely Lopes Meirelles, Maria Sylvia Zanella Di Pietro, Celso Antônio Bandeira de Mello)",
+    "Jurisprudência do Supremo Tribunal Federal (STF) sobre intervenção estatal na propriedade e princípios administrativos."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência total de argumentação ou argumentação incoerente.",
+      "conceito_1": "Argumentação incipiente, com pouca clareza ou fundamentação frágil.",
+      "conceito_2": "Argumentação razoável, com alguma clareza e fundamentação, mas com lacunas ou inconsistências. Consegue minimamente estruturar o raciocínio e defender a posição.",
+      "conceito_3": "Argumentação clara, lógica e bem fundamentada, com bom desenvolvimento dos pontos. Demonstrar capacidade de persuasão e coerência na exposição das ideias, inclusive desenvolvendo o raciocínio dedutivo ou indutivo.",
+      "conceito_4": "Argumentação impecável, original, profundamente fundamentada e persuasiva. Apresenta profundidade analítica, concatenando princípios, doutrina e jurisprudência de forma exemplar."
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio inexistente ou completamente desorganizado e ilógico.",
+      "conceito_1": "Raciocínio rudimentar, com dificuldade em estabelecer conexões entre os conceitos.",
+      "conceito_2": "Raciocínio satisfatório, com encadeamento lógico das ideias, mas podendo apresentar algumas falhas ou saltos. Consegue identificar e aplicar os conceitos jurídicos básicos de forma adequada.",
+      "conceito_3": "Raciocínio apurado, com clareza na exposição das ideias e coerência lógica integral. Demonstrar a capacidade de analisar problemas complexos, identificar os elementos jurídicos relevantes e apresentar soluções consistentes e bem fundamentadas.",
+      "conceito_4": "Raciocínio excepcional, demonstrando acuidade analítica, profundidade na compreensão dos problemas e soluções inovadoras ou complexas, em uma narrativa fluida e precisa."
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação ininteligível ou com graves erros. Não expressa as ideias.",
+      "conceito_1": "Comunicação deficiente, com dificuldades na expressão das ideias e compreensão parcial.",
+      "conceito_2": "Comunicação adequada, clara e objetiva, permite a compreensão da tese apresentada. As ideias são expressas de forma compreensível, sem grandes prejuízos à fluidez. A comunicação é suficiente para transmitir a mensagem, contudo, é notável a possibilidade de melhorias.",
+      "conceito_3": "Comunicação excelente, expressa as ideias de forma clara, concisa e eficaz. Demonstrar a capacidade de estruturar o texto de forma coesa e coerente, utilizando a linguagem jurídica com precisão e clareza para transmitir as ideias.",
+      "conceito_4": "Comunicação primorosa, altamente persuasiva, elegante e com total domínio da didática e da retórica para transmitir as ideias de forma impactante."
+    },
+    "vernaculo": {
+      "conceito_0": "Graves erros de português em todos os níveis (ortografia, gramática, sintaxe).",
+      "conceito_1": "Frequentes erros de português que comprometem a compreensão do texto.",
+      "conceito_2": "Erros pontuais de português que não comprometem significativamente a compreensão do texto. A estrutura sintática e a pontuação são, em geral, corretas, mas há desvios gramaticais ou de grafia que fragilizam o texto.",
+      "conceito_3": "Domínio da norma culta da língua portuguesa, com poucos ou nenhum erro. O texto flui de forma natural e agradável, sem vícios de linguagem ou erros gramaticais/ortográficos.",
+      "conceito_4": "Perfeito domínio da norma culta, com riqueza vocabular e estilo impecável."
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso inadequado ou ausência de linguagem jurídica, com termos imprecisos.",
+      "conceito_1": "Uso incipiente da linguagem jurídica, com imprecisões ou inadequações terminológicas.",
+      "conceito_2": "Uso satisfatório da linguagem jurídica, com termos e conceitos utilizados de forma razoavelmente precisa. Consegue empregar os termos técnicos e conceitos de forma inteligível, porém, sem aprofundamento. Os jargões e citações latinas são utilizados de forma correta, mas de modo superficial.",
+      "conceito_3": "Uso preciso e adequado da linguagem jurídica, com domínio da terminologia e dos conceitos. Demonstrar a capacidade de aplicar corretamente os termos técnicos, brocardos e conceitos jurídicos, de forma a conferir autoridade e credibilidade às ideias.",
+      "conceito_4": "Dominio excepcional da linguagem jurídica, com uso sofisticado e preciso da terminologia, brocardos e conceitos para enriquecer a argumentação e a exposição das ideias."
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Análise dos princípios implícitos",
+      "criterios": {
+        "conceito_0": "Não identifica ou confunde princípios implícitos com explícitos.",
+        "conceito_1": "Identifica um ou dois princípios, mas com pouco ou nenhum desenvolvimento.",
+        "conceito_2": "Identifica e explica satisfatoriamente a maioria dos princípios solicitados, com exemplos razoáveis. Consegue aplicar os princípios implícitos à situação prática, mas pode haver simplificações ou generalizações.",
+        "conceito_3": "Identifica e explica com propriedade todos os princípios solicitados, com exemplos claros e relevantes, demonstrando compreensão aprofundada. Apresenta distinções e nuances, mostrando um domínio seguro sobre o tema.",
+        "conceito_4": "Analisa de forma exaustiva e original a aplicação de diversos princípios implícitos, com exemplos contundentes e insights relevantes, demonstrando maestria sobre o assunto e indo além do esperado."
+      }
+    },
+    {
+      "quesito_variavel": "Constitucionalidade da lei municipal e intervenção na propriedade",
+      "criterios": {
+        "conceito_0": "Não analisa a constitucionalidade ou a análise é superficial e equivocada.",
+        "conceito_1": "Análise superficial ou com graves equívocos sobre a constitucionalidade da lei municipal e seu impacto na propriedade privada.",
+        "conceito_2": "Análise satisfatória da constitucionalidade da lei, reconhecendo a necessidade de indenização em caso de esvaziamento econômico da propriedade, mas com argumentação pouco elaborada. Consegue abordar os fundamentos constitucionais e as formas de intervenção, mas com falhas na sutileza ou profundidade.",
+        "conceito_3": "Análise profunda e bem fundamentada da constitucionalidade, distinguindo Limitação Administrativa de Desapropriação Indireta, com base na jurisprudência e doutrina. A argumentação é sólida e a conclusão, bem defendida. Aborda os artigos constitucionais pertinentes (Art. 5º, XXII, XXIII, XXIV) com propriedade, inclusive citando a função social da propriedade.",
+        "conceito_4": "Análise crítica e inovadora da constitucionalidade, explorando nuances jurídicas complexas, apresentando soluções criativas ou alternativas, com domínio de vasta doutrina e jurisprudência, inclusive de casos complexos sobre o tema. Demonstra um profundo entendimento da matéria."
+      }
+    }
+  ],
+  "nivel_complexidade": "Difícil",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 0.98,
+  "data_geracao": "2024-04-27 10:00:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

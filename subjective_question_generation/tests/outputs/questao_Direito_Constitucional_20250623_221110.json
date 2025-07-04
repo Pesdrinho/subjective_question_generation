@@ -1,0 +1,177 @@
+{
+  "id_questao": "JURIDICA-20231118-001",
+  "id_materia": "DIR-CONST",
+  "disciplina": "Direito Constitucional",
+  "texto_apoio": "Documento de apoio contendo a fundamentação jurídica, jurisprudencial e doutrinária relacionada ao tema da questão, incluindo conceitos-chave, legislação pertinente, decisões judiciais de referência e comentários acadêmicos. Este material visa subsidiar uma análise aprofundada sobre a aplicação do princípio da proporcionalidade em face de restrições de direitos fundamentais, abordando as diferentes teorias e a sua recepção pelos tribunais superiores brasileiros, especialmente o Supremo Tribunal Federal. Serão explorados casos paradigmáticos que ilustram os critérios de adequação, necessidade e proporcionalidade em sentido estrito, bem como a distinção entre ponderação de princípios e subsunção de regras.",
+  "tipo_texto_apoio": "Fundamentação Jurídica Abrangente",
+  "perguntas": [
+    "Qual é o entendimento atual da jurisprudência sobre o tema da proporcionalidade e restrições de direitos fundamentais?",
+    "Quais dispositivos legais e princípios constitucionais são aplicáveis ao caso de restrições de direitos fundamentais sob a ótica da proporcionalidade?",
+    "Existem precedentes importantes do Supremo Tribunal Federal (STF) que influenciam a análise da aplicação do princípio da proporcionalidade?",
+    "Quais argumentos doutrinários sustentam a posição adotada em relação à aplicação do princípio da proporcionalidade e quais as principais divergências teóricas?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Qual é o entendimento atual da jurisprudência sobre o tema da proporcionalidade e restrições de direitos fundamentais?",
+      "padrao_resposta": "O entendimento jurisprudencial atual, especialmente do STF, é que o princípio da proporcionalidade é fundamental para legitimar restrições a direitos fundamentais. A Corte aplica os subprincípios da adequação (a medida deve ser apta a atingir o fim), da necessidade (a medida deve ser a menos gravosa para atingir o fim) e da proporcionalidade em sentido estrito (o benefício da medida deve superar o ônus imposto), exigindo que qualquer restrição seja razoável e não sufoque o núcleo essencial do direito. Destaca-se a importância da ponderação de valores quando há colisão de direitos e princípios.",
+      "sugestao_resposta": "Verificar a conformidade com o entendimento vigente na jurisprudência do STF sobre os três subprincípios da proporcionalidade e citar exemplos de decisões recentes (e.g., ADPFs ou ADIs que tratem de restrições em saúde pública ou liberdade de expressão)."
+    },
+    {
+      "pergunta": "Quais dispositivos legais e princípios constitucionais são aplicáveis ao caso de restrições de direitos fundamentais sob a ótica da proporcionalidade?",
+      "padrao_resposta": "A aplicação envolve principalmente o Art. 5º da Constituição Federal, que elenca os direitos e garantias fundamentais, bem como os princípios implícitos da razoabilidade e proporcionalidade. Outros dispositivos constitucionais, dependendo do direito em questão (e.g., saúde, segurança, liberdade), também serão aplicáveis. É crucial a menção a normas infraconstitucionais que especifiquem ou detalhem as restrições permitidas, sempre em conformidade com os parâmetros constitucionais.",
+      "sugestao_resposta": "Utilizar linguagem técnica adequada e destacar os artigos constitucionais diretamente relacionados, como o inciso II do Art. 5º (princípio da legalidade) e outros que estabeleçam limites à atuação estatal."
+    },
+    {
+      "pergunta": "Existem precedentes importantes do Supremo Tribunal Federal (STF) que influenciam a análise da aplicação do princípio da proporcionalidade?",
+      "padrao_resposta": "Sim, diversos precedentes do STF são cruciais. Podem ser citados casos como os relativos à restrição de direitos durante pandemias (e.g., COVID-19), debates sobre liberdade de expressão (e.g., censura, discurso de ódio), e intervenções estatais em propriedades privadas. Decisões como o julgamento da ADI 4277 (União Homoafetiva) e ADPF 130 (Lei de Imprensa - embora superada, representa um marco na aplicação da proporcionalidade) demonstram a centralidade do princípio na jurisprudência do STF.",
+      "sugestao_resposta": "Indicar precedentes e doutrina relevante para fundamentar a resposta, com menção específica ao número da ADI/ADPF quando possível, e seu impacto na aplicação do princípio."
+    },
+    {
+      "pergunta": "Quais argumentos doutrinários sustentam a posição adotada em relação à aplicação do princípio da proporcionalidade e quais as principais divergências teóricas?",
+      "padrao_resposta": "A doutrina majoritária, influenciada por autores como Robert Alexy e Canotilho, sustenta que o princípio da proporcionalidade é um dos pilares do controle de constitucionalidade de restrições a direitos fundamentais, sendo um mandamento de otimização. No entanto, existem divergências sobre a aplicabilidade exata de cada subprincípio, a intensidade do controle judicial e a distinção entre regras e princípios. Há debates sobre se a proporcionalidade é um instrumento de controle de mérito de atos administrativos ou legislativos, ou apenas um limite à discricionariedade.",
+      "sugestao_resposta": "Destacar pontos críticos e aspectos essenciais do tema, conciliando teoria e prática na fundamentação ao discutir as contribuições de diferentes doutrinadores e suas críticas."
+    }
+  ],
+  "padrao_resposta_geral": "Resposta estruturada com introdução, desenvolvimento e conclusão. Utilização de conceitos jurídicos-chave e embasamento em legislação e jurisprudência. Clareza na exposição do raciocínio e coesão lógica. Indicação de precedentes e doutrina relevante para fundamentar a resposta e discutir as nuances do tema.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Compreensão do Princípio da Proporcionalidade",
+      "subtopicos": [
+        "Definição e natureza do princípio da proporcionalidade.",
+        "Identificação dos subprincípios (adequação, necessidade, proporcionalidade em sentido estrito).",
+        "Distinção entre regras e princípios jurídicos."
+      ],
+      "relevancia": "Essencial"
+    },
+    {
+      "topico_principal": "Aplicação Jurisprudencial pelo STF",
+      "subtopicos": [
+        "Análise de casos concretos em que o STF aplicou o princípio da proporcionalidade.",
+        "Identificação de parâmetros e critérios utilizados pela Corte.",
+        "Discussão da evolução do entendimento jurisprudencial."
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fundamentação Legal e Constitucional",
+      "subtopicos": [
+        "Citação dos artigos e incisos pertinentes da Constituição Federal.",
+        "Menção a marcos legais que regulam direitos fundamentais e suas restrições.",
+        "Elaboração de argumentos baseados em princípios constitucionais."
+      ],
+      "relevancia": "Média"
+    },
+    {
+      "topico_principal": "Fundamentação Doutrinária",
+      "subtopicos": [
+        "Referência a autores clássicos e contemporâneos que tratam do tema.",
+        "Discussão de teorias e divergências doutrinárias sobre a proporcionalidade.",
+        "Relação entre proporcionalidade, razoabilidade e dignidade da pessoa humana."
+      ],
+      "relevancia": "Média"
+    },
+    {
+      "topico_principal": "Coerência e Clareza da Argumentação",
+      "subtopicos": [
+        "Argumentação lógica e bem encadeada.",
+        "Uso de linguagem técnica precisa.",
+        "Capacidade de síntese e objetividade."
+      ],
+      "relevancia": "Essencial"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Constituição Federal",
+      "numero": "1988",
+      "ano": null,
+      "artigo": "Art. 5º, inc. II, IV, VI, VII, VIII, IX, XIII, XV, XVI, XVII, XX, XXIII, XXIV, XXXIII, XXXIV, XXXV, XXXVI, XXXVII, XXXVIII, XLII, XLIII, XLIV, XLV, XLVI, XLIX, LVI, LIX, LX, LXXIV, LXXVII",
+      "descricao": "Direitos e Deveres Individuais e Coletivos",
+      "url": "http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    }
+  ],
+  "fontes_consultadas": [
+    "ALEXY, Robert. Teoria dos Direitos Fundamentais. Trad. Virgílio Afonso da Silva. 2. ed. São Paulo: Malheiros, 2015.",
+    "SARLET, Ingo Wolfgang. A Eficácia dos Direitos Fundamentais: uma teoria geral dos direitos fundamentais na perspectiva da Constituição. 13. ed. Porto Alegre: Livraria do Advogado Editora, 2017.",
+    "CANOTILHO, J. J. Gomes. Direito Constitucional e Teoria da Constituição. 7. ed. Coimbra: Almedina, 2003.",
+    "Jurisprudência do Supremo Tribunal Federal (STF) - Pesquisas em ADIs, ADPFs e Recurso Extraordinários sobre direitos fundamentais e proporcionalidade (e.g., casos de COVID-19, liberdade de expressão, etc.)."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência ou precariedade de argumentação jurídica e lógica, dificultando ou impedindo a compreensão.",
+      "conceito_1": "Argumentação incipiente ou confusa, com falhas na construção lógica e coesão.",
+      "conceito_2": "Argumentação razoável, com presença de coesão lógica e alguma fundamentação, mas com pontos passíveis de melhora.",
+      "conceito_3": "Argumentação bem estruturada e consistente, com uso adequado de fundamentos e encadeamento lógico claro.",
+      "conceito_4": "Argumentação impecável, com profundidade analítica, originalidade e solidez irrefutável dos argumentos."
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio jurídico ausente ou totalmente desconexo do problema proposto.",
+      "conceito_1": "Raciocínio incipiente, com dificuldades na identificação e aplicação de conceitos jurídicos ao caso.",
+      "conceito_2": "Raciocínio jurídico coerente, mas com superficialidade ou lacunas na análise dos elementos do problema.",
+      "conceito_3": "Excelente demonstração de raciocínio jurídico, com capacidade de análise crítica e solução adequada do problema.",
+      "conceito_4": "Raciocínio jurídico brilhante, com inovação, perspicácia na identificação de nuances e resolução completa do problema."
+    },
+    "comunicacao": {
+      "conceito_0": "Graves problemas de comunicação escrita, tornando o texto incompreensível ou inadequado.",
+      "conceito_1": "Comunicação deficiente, com clareza comprometida e organização textual precária.",
+      "conceito_2": "Comunicação clara e compreensível, mas com alguns vícios de linguagem ou organização que poderiam ser aprimorados.",
+      "conceito_3": "Comunicação eficaz, com clareza, concisão e organização textual que facilitam a compreensão.",
+      "conceito_4": "Comunicação excepcional, com fluidez, elegância e precisão textual que elevam a qualidade do conteúdo."
+    },
+    "vernaculo": {
+      "conceito_0": "Erros graves e recorrentes de português (gramática, ortografia, concordância, regência).",
+      "conceito_1": "Muitos erros de português que comprometem a leitura e a credibilidade do texto.",
+      "conceito_2": "Alguns erros de português, mas que não comprometem significativamente a compreensão do texto.",
+      "conceito_3": "Domínio da norma culta da língua portuguesa, com poucos ou nenhum erro.",
+      "conceito_4": "Domínio absoluto da norma culta, com estilo impecável e riqueza vocabular."
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Ausência ou uso inadequado de terminologia jurídica.",
+      "conceito_1": "Uso inconsistente ou incorreto de termos jurídicos, denotando falta de familiaridade.",
+      "conceito_2": "Uso adequado de termos jurídicos, embora sem a profundidade ou precisão esperada para o nível da questão.",
+      "conceito_3": "Domínio da linguagem jurídica, com uso preciso e pertinente da terminologia.",
+      "conceito_4": "Excelente domínio da linguagem jurídica, com elegância e precisão terminológica que enriquecem o texto."
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Estrutura do Parecer Jurídico",
+      "criterios": {
+        "conceito_0": "Não apresenta ou apresenta estrutura de parecer de forma caótica.",
+        "conceito_1": "Apresenta estrutura de parecer com graves falhas de organização e elementos ausentes.",
+        "conceito_2": "Estrutura do parecer reconhecível, mas com inconsistências ou falta de formalidade em algumas seções (Relatório, Fundamentação, Conclusão).",
+        "conceito_3": "Estrutura formal completa e organizada do parecer (ementa, relatório, fundamentação, conclusão, parecer final).",
+        "conceito_4": "Estrutura impecável, com todos os elementos formais do parecer presentes e articulados de forma fluida e profissional."
+      }
+    },
+    {
+      "quesito_variavel": "Análise da Proporcionalidade Aplicada",
+      "criterios": {
+        "conceito_0": "Não realiza ou realiza análise equivocada dos subprincípios da proporcionalidade.",
+        "conceito_1": "Análise superficial ou incompleta dos subprincípios da proporcionalidade (adequação, necessidade, proporcionalidade em sentido estrito).",
+        "conceito_2": "Análise razoável dos subprincípios, mas sem aprofundamento na sua aplicação ao caso concreto.",
+        "conceito_3": "Análise detalhada e contextualizada dos subprincípios da proporcionalidade, demonstrando sua correta aplicação.",
+        "conceito_4": "Análise crítica e aprofundada da proporcionalidade, com distinções teóricas e jurisprudenciais relevantes, e aplicação exemplar ao caso."
+      }
+    },
+    {
+      "quesito_variavel": "Coerência entre Fundamentação e Conclusão",
+      "criterios": {
+        "conceito_0": "Conclusão contraditória ou não decorrente da fundamentação apresentada.",
+        "conceito_1": "Conclusão com falhas de coerência em relação à fundamentação.",
+        "conceito_2": "Conclusão coerente com a fundamentação, mas com pontos que poderiam ser mais bem articulados.",
+        "conceito_3": "Apresenta uma conclusão lógica e coerente, diretamente derivada da fundamentação jurídica apresentada.",
+        "conceito_4": "Conclusão impecável, sendo a síntese perfeita e irrefutável da fundamentação, com propostas bem definidas."
+      }
+    }
+  ],
+  "nivel_complexidade": "Alta",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2023-11-18 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 2500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

@@ -126,96 +126,42 @@ analisar_jurisprudencia:
 
 elaborar_respostas_estruturadas:
   description: |
-    Elabore padrões de resposta completos e estruturados seguindo rigorosamente 
-    o modelo AnswerCrewOutput, com base na pesquisa e análise realizadas anteriormente.
-
+    TASK BASE PARA ELABORAÇÃO DE PADRÕES DE RESPOSTA
+    
+    Esta task receberá instruções dinâmicas específicas baseadas no tipo de questão.
+    
     **INFORMAÇÕES DISPONÍVEIS:**
     - Dados da questão jurídica em {disciplina}
     - Pesquisa de fundamentos jurídicos
     - Análise doutrinária e jurisprudencial
-
-    **ESTRUTURA OBRIGATÓRIA PARA CADA RESPOSTA:**
-
-    1. **Reiteração da Pergunta** (50-100 palavras)
-       - Reproduza claramente a pergunta formulada
-       - Contextualize a relevância da questão
-
-    2. **Introdução Contextual** (200-300 palavras)
-       - Situe o tema no contexto da disciplina jurídica
-       - Apresente os principais institutos envolvidos
-       - Destaque a importância prática e teórica
-
-    3. **Fundamentação Legal** (300-500 palavras)
-       - Cite dispositivos constitucionais e legais pertinentes
-       - Explique o conteúdo e alcance das normas
-       - Estabeleça conexões sistemáticas
-
-    4. **Análise Jurisprudencial** (300-500 palavras)
-       - Apresente decisões relevantes dos tribunais superiores
-       - Explique a ratio decidendi dos precedentes
-       - Demonstre a evolução dos entendimentos
-
-    5. **Argumentação Crítica** (300-400 palavras)
-       - Analise controvérsias e pontos sensíveis
-       - Apresente diferentes perspectivas
-       - Avalie solidez dos argumentos
-
-    6. **Conclusão** (150-200 palavras)
-       - Responda objetivamente à pergunta
-       - Sintetize os principais fundamentos
-       - Ofereça perspectivas práticas
-
-    **REQUISITOS TÉCNICOS:**
-    - Cada resposta deve ter 1000-1500 palavras
-    - Linguagem técnica apropriada ao nível do concurso
-    - Didática clara sem presumir conhecimento prévio
-    - Referências precisas a dispositivos e precedentes
-
-    **ATENÇÃO: FORMATO DE SAÍDA OBRIGATÓRIO**
     
-    Você DEVE retornar EXCLUSIVAMENTE um JSON válido seguindo esta estrutura EXATA:
-
+    **INSTRUÇÕES DINÂMICAS:**
+    As instruções detalhadas de estrutura, foco e formato são definidas 
+    dinamicamente pelo sistema de prompt_selector conforme o tipo de questão.
+    
+    **FORMATO DE SAÍDA OBRIGATÓRIO:**
+    Sempre retornar JSON válido seguindo o modelo AnswerCrewOutput:
+    
     ```json
     {
-      "question_crew_id": "string - ID da questão original",
-      "perguntas_com_respostas": [
-        {
-          "pergunta": "string - texto da pergunta exata",
-          "padrao_resposta": "string - resposta estruturada completa seguindo as 6 seções"
-        }
-      ],
-      "padrao_resposta_geral": "string - síntese integradora de todas as respostas",
-      "referencias_legais": [
-        {
-          "tipo": "string - lei/constituição/decreto/súmula",
-          "numero": "string - número do dispositivo",
-          "artigo": "string - artigo específico se aplicável",
-          "descricao": "string - descrição ou ementa"
-        }
-      ],
-      "fontes_consultadas": [
-        "string - lista de fontes utilizadas"
-      ],
-      "nivel_complexidade": "intermediário",
-      "cobertura_topicos": 0.85
+      "padrao_resposta": "string - padrão de resposta conforme instruções dinâmicas"
     }
     ```
-
+    
     **REGRAS CRÍTICAS:**
-    1. Use SEMPRE "padrao_resposta" (nunca "resposta")
+    1. Use SEMPRE "padrao_resposta" (campo único e unificado)
     2. Retorne APENAS o JSON válido
     3. Não inclua markdown, comentários ou texto extra
-    4. Escape adequadamente caracteres especiais no JSON
-    5. Garanta que todas as aspas estejam fechadas corretamente
+    4. Siga rigorosamente as instruções dinâmicas fornecidas
 
   expected_output: |
     Um objeto JSON válido seguindo EXATAMENTE o modelo AnswerCrewOutput.
     
     CRÍTICO: 
     - Retorne APENAS o JSON, sem formatação markdown ou texto adicional
-    - Use "padrao_resposta" como nome do campo (NUNCA "resposta")
-    - Cada padrão de resposta deve seguir a estrutura de 6 seções
-    - Ter entre 1000-1500 palavras por pergunta
+    - Use "padrao_resposta" como campo único e unificado
+    - O padrão de resposta deve seguir a estrutura de 6 seções
+    - Ter entre 1500-2000 palavras integrando todas as perguntas
     - Incluir fundamentação legal precisa
     - Apresentar jurisprudência relevante
     - Oferecer análise crítica equilibrada

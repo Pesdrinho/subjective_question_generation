@@ -1,0 +1,190 @@
+{
+  "id_questao": "JURIDICA-2023-Q001",
+  "id_materia": "DIRPROCCIVIL-005",
+  "disciplina": "Direito Processual Civil",
+  "texto_apoio": "A Lei n. 13.105/2015 (Código de Processo Civil - CPC) instituiu uma série de inovações no sistema processual brasileiro, buscando conferir maior celeridade e efetividade à prestação jurisdicional. Dentre essas inovações, destacam-se a ordem cronológica de julgamento dos processos, a fundamentação das decisões judiciais e a primazia do julgamento de mérito.  Considere que, em um caso concreto, o juiz de primeira instância profere uma sentença sem observar a ordem cronológica de julgamento e, ao fundamentar sua decisão, apenas faz menção genérica a artigos de lei, sem especificar a aplicação ao caso. Além disso, a sentença não aborda todos os pedidos formulados pela parte autora. Diante desse cenário hipotético, analise as condutas do juiz à luz do CPC.",
+  "tipo_texto_apoio": "Caso Hipotético com Fundamentação Legal",
+  "perguntas": [
+    "1. Quais os princípios processuais violados pela conduta do juiz ao não observar a ordem cronológica de julgamento?",
+    "2. A fundamentação genérica e a falta de abordagem de todos os pedidos configuram vícios na sentença? Se sim, quais os artigos do CPC que amparam sua resposta?",
+    "3. Quais as medidas cabíveis para a parte prejudicada diante dos vícios apresentados na sentença?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "1. Quais os princípios processuais violados pela conduta do juiz ao não observar a ordem cronológica de julgamento?",
+      "padrao_resposta": "O juiz violou o princípio da ordem cronológica de julgamento, previsto no art. 12 do CPC, que visa garantir a isonomia entre as partes e a previsibilidade na movimentação dos processos, contribuindo para a celeridade e a razoável duração do processo.",
+      "sugestao_resposta": "Incluir a menção explícita ao art. 12 do CPC e correlacionar a violação com os princípios da isonomia e da razoável duração do processo."
+    },
+    {
+      "pergunta": "2. A fundamentação genérica e a falta de abordagem de todos os pedidos configuram vícios na sentença? Se sim, quais os artigos do CPC que amparam sua resposta?",
+      "padrao_resposta": "Sim, a fundamentação genérica configura vício de nulidade por ausência de fundamentação, conforme o art. 489, § 1º, inc. I, II e IV do CPC. A falta de abordagem de todos os pedidos (sentença citra petita ou infra petita) viola o princípio da adstrição ou congruência, previsto no art. 492 do CPC, e também pode ser enquadrada como ausência de fundamentação válida, na forma do art. 489, § 1º, inc. III do CPC, tornando a sentença nula.",
+      "sugestao_resposta": "Especificar os incisos do § 1º do art. 489 do CPC e diferenciar a sentença citra petita da infra petita, se pertinente, sempre referenciando o art. 492 do CPC."
+    },
+    {
+      "pergunta": "3. Quais as medidas cabíveis para a parte prejudicada diante dos vícios apresentados na sentença?",
+      "padrao_resposta": "Diante da sentença nula por ausência de fundamentação (art. 489, §1º, CPC) e por ser citra petita (art. 492, CPC), a parte prejudicada poderá interpor Recurso de Apelação (art. 1.009 do CPC), pleiteando a nulidade da sentença e o retorno dos autos para novo julgamento, ou, se o processo estiver em condições de imediato julgamento, o Tribunal poderá proferir nova decisão, nos termos do art. 1.013, § 3º, inc. II do CPC. Também pode ser cabível Embargos de Declaração, caso haja omissão (art. 1.022, inc. II do CPC) ou para fins de prequestionamento, embora o uso mais adequado para nulidade seja a apelação.",
+      "sugestao_resposta": "Priorizar o Recurso de Apelação como medida principal e mencionar os Embargos de Declaração como alternativa para omissão, mas com ressalvas quanto à sua eficácia para vícios mais graves de nulidade."
+    }
+  ],
+  "padrao_resposta_geral": "A questão exige a análise da conformidade da conduta do juiz com o Código de Processo Civil, especificamente em relação à ordem cronológica de julgamento, à fundamentação das decisões e ao princípio da adstrição. Os candidatos devem demonstrar conhecimento dos artigos 12, 489 e 492 do CPC, bem como das medidas recursais cabíveis, como Apelação e Embargos de Declaração.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Princípio da Ordem Cronológica de Julgamento",
+      "subtopicos": [
+        "Art. 12 do CPC",
+        "Finalidade do princípio",
+        "Consequências da não observância"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fundamentação das Decisões Judiciais",
+      "subtopicos": [
+        "Requisitos da fundamentação (art. 489, § 1º, CPC)",
+        "Critérios para não considerar fundamentada (inc. I a VI)",
+        "Nulidade por ausência ou deficiência de fundamentação"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Princípio da Congruência/Adstrição",
+      "subtopicos": [
+        "Art. 492 do CPC",
+        "Sentença citra petita e infra petita",
+        "Consequências processuais"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Recursos Cabíveis",
+      "subtopicos": [
+        "Apelação (art. 1.009 CPC)",
+        "Embargos de Declaração (art. 1.022 CPC)",
+        "Efeitos e finalidades dos recursos diante dos vícios"
+      ],
+      "relevancia": "Média"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "13105",
+      "ano": "2015",
+      "artigo": "12",
+      "descricao": "Código de Processo Civil - Ordem cronológica de julgamento.",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "13105",
+      "ano": "2015",
+      "artigo": "489",
+      "descricao": "Código de Processo Civil - Elementos essenciais da sentença e fundamentação.",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "13105",
+      "ano": "2015",
+      "artigo": "492",
+      "descricao": "Código de Processo Civil - Princípio da adstrição/congruência.",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "13105",
+      "ano": "2015",
+      "artigo": "1009",
+      "descricao": "Código de Processo Civil - Recurso de Apelação.",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "13105",
+      "ano": "2015",
+      "artigo": "1013, §3º, II",
+      "descricao": "Código de Processo Civil - Teoria da Causa Madura no Recurso de Apelação.",
+      "url": null
+    },
+    {
+      "tipo": "Lei",
+      "numero": "13105",
+      "ano": "2015",
+      "artigo": "1022",
+      "descricao": "Código de Processo Civil - Embargos de Declaração.",
+      "url": null
+    }
+  ],
+  "fontes_consultadas": [
+    "DIDIER JR., Fredie. Curso de Direito Processual Civil. v. 1. Salvador: JusPodivm.",
+    "MARINONI, Luiz Guilherme; ARENHART, Sérgio Cruz; MITIDIERO, Daniel. Novo Código de Processo Civil Comentado. São Paulo: Revista dos Tribunais."
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de desenvolver raciocínio lógico-jurídico coerente.",
+      "conceito_1": "Utilização precisa de conceitos e terminologias jurídicas.",
+      "conceito_2": "Articulação de ideias de forma clara e fluida.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Identificação e análise correta dos problemas jurídicos apresentados.",
+      "conceito_1": "Capacidade de aplicar os dispositivos legais pertinentes ao caso concreto.",
+      "conceito_2": "Coerência e consistência na construção da tese apresentada.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Clareza e objetividade na exposição das ideias.",
+      "conceito_1": "Capacidade de síntese e concisão.",
+      "conceito_2": "Estruturação lógica e sequencial da resposta.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Observância das normas da gramática padrão (concordância, regência, crase, pontuação).",
+      "conceito_1": "Adequação do vocabulário ao contexto jurídico.",
+      "conceito_2": "Ausência de vícios de linguagem.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Emprego correto de termos e brocardos jurídicos.",
+      "conceito_1": "Referência precisa a artigos, leis e súmulas.",
+      "conceito_2": "Fluência na utilização do jargão técnico-jurídico.",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Conhecimento do CPC/2015",
+      "criterios": {
+        "conceito_0": "Identificação correta dos artigos e princípios violados.",
+        "conceito_1": "Habilidade em relacionar os vícios da sentença com as normas processuais.",
+        "conceito_2": "Correção na indicação das medidas recursais cabíveis.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Análise Crítica da Decisão Judicial",
+      "criterios": {
+        "conceito_0": "Capacidade de identificar as falhas na fundamentação da sentença.",
+        "conceito_1": "Compreensão das implicações da sentença citra petita.",
+        "conceito_2": "Proposição de soluções processuais adequadas à situação hipotética.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2023-10-27 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

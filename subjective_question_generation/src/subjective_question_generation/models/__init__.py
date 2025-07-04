@@ -9,18 +9,19 @@ Este módulo contém todos os modelos Pydantic organizados por responsabilidade:
 """
 
 from .base import (
+    TipoQuestao,
+    TipoPeca,
     QuesitoCriterio,
     QuesitosFixos,
     QuesitoPergunta,
-    PerguntaComResposta,
     ReferenciaLegal,
     TopicoAvaliacao
 )
 
 from .crew_outputs import (
     QuestionCrewOutput,
-    AnswerCrewOutput,
-    FormatterCrewOutput
+    AnswerCrewOutput
+    # FormatterCrewOutput REMOVIDO - substituído por formatação determinística
 )
 
 from .flow_models import (
@@ -32,22 +33,24 @@ from .flow_models import (
 )
 
 from .final_output import (
-    QuestaoJuridica
+    QuestaoJuridica,
+    gerar_id_questao_deterministico
 )
 
 __all__ = [
     # Base models
+    "TipoQuestao",
+    "TipoPeca",
     "QuesitoCriterio",
     "QuesitosFixos", 
     "QuesitoPergunta",
-    "PerguntaComResposta",
     "ReferenciaLegal",
     "TopicoAvaliacao",
     
-    # Crew outputs
+        # Crew outputs
     "QuestionCrewOutput",
-    "AnswerCrewOutput", 
-    "FormatterCrewOutput",
+    "AnswerCrewOutput",
+    # "FormatterCrewOutput", # REMOVIDO - formatação determinística
     
     # Flow models
     "FlowState",
@@ -57,5 +60,6 @@ __all__ = [
     "ExecutionStep",
     
     # Final output
-    "QuestaoJuridica"
+    "QuestaoJuridica",
+    "gerar_id_questao_deterministico"
 ] 

@@ -1,0 +1,188 @@
+{
+  "id_questao": "JUR-20231101-001",
+  "id_materia": "DIR001",
+  "disciplina": "Direito Civil",
+  "texto_apoio": "Em 20 de outubro de 2023, João, proprietário de um imóvel residencial, celebrou contrato de locação com Maria por 30 (trinta) meses, com valor mensal de aluguel fixado em R$ 2.000,00 (dois mil reais). O contrato previa cláusula de reajuste anual pelo IGP-M e garantia de fiança prestada por Pedro, conforme previsto no art. 818 do Código Civil. Após 10 meses de locação, Maria começou a atrasar o pagamento do aluguel e dos encargos (IPTU e condomínio) por três meses consecutivos. Diante da inadimplência, João notificou Maria para purgar a mora no prazo legal, mas esta permaneceu inerte. Pedro, o fiador, foi devidamente notificado por João, em 01 de julho de 2024, sobre a inadimplência de Maria e a necessidade de cumprimento da fiança, no entanto, Pedro alegou que sua responsabilidade estaria limitada ao período inicial do contrato, não abrangendo prorrogações ou períodos de inadimplência posterior, e que Maria não o havia comunicado sobre os atrasos. João procura um advogado para saber quais medidas judiciais podem ser tomadas para reaver o imóvel e os valores devidos, bem como a responsabilidade de Pedro.",
+  "tipo_texto_apoio": "Caso Concreto",
+  "perguntas": [
+    "Quais são as medidas judiciais cabíveis para João reaver o imóvel e os valores devidos, considerando a inadimplência de Maria?",
+    "A alegação de Pedro, o fiador, de que sua responsabilidade estaria limitada ao período inicial do contrato de locação procede, e qual a extensão de sua responsabilidade na presente situação?",
+    "Quais conceitos jurídicos e dispositivos legais são essenciais para fundamentar as respostas aos quesitos anteriores?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Quais são as medidas judiciais cabíveis para João reaver o imóvel e os valores devidos, considerando a inadimplência de Maria?",
+      "padrao_resposta": "A medida judicial cabível para João reaver o imóvel é a Ação de Despejo por Falta de Pagamento, conforme a Lei nº 8.245/91 (Lei do Inquilinato). Paralelamente, para a cobrança dos valores devidos (aluguéis e encargos), a ação pode cumular o pedido de cobrança, nos termos do art. 62, I, da mesma lei. Caso não haja purgação da mora, o despejo será decretado e a cobrança seguirá seu curso, inclusive com a possibilidade de execução da fiança.",
+      "sugestao_resposta": "Ao abordar esta questão, o examinando deve iniciar mencionando a Ação de Despejo por Falta de Pagamento como a via judicial adequada para a retomada do imóvel, explicitando o fundamento legal (Lei nº 8.245/91). Em seguida, deve detalhar a possibilidade de cumulação do pedido de cobrança dos aluguéis e encargos em atraso na mesma ação, ressaltando a previsão legal para essa cumulação. Também é relevante mencionar a notificação prévia de Maria e a inércia da locatária como pressupostos para a ação."
+    },
+    {
+      "pergunta": "A alegação de Pedro, o fiador, de que sua responsabilidade estaria limitada ao período inicial do contrato de locação procede, e qual a extensão de sua responsabilidade na presente situação?",
+      "padrao_resposta": "A alegação de Pedro não procede. Conforme entendimento consolidado do Superior Tribunal de Justiça (Súmula 268 do STJ e Tema 1.129 do STJ), a fiança se estende até a efetiva entrega das chaves do imóvel, salvo disposição contratual em contrário (art. 39 da Lei nº 8.245/91, com redação dada pela Lei nº 12.112/2009). A mera ausência de comunicação de Maria a Pedro sobre os atrasos não exime a responsabilidade do fiador, pois a fiança é um contrato acessório e a notificação de João sobre a inadimplência e a necessidade de cumprimento da fiança foi devidamente realizada.",
+      "sugestao_resposta": "Para responder a este quesito, o candidato deve refutar a alegação do fiador com base na legislação específica (Lei do Inquilinato, art. 39) e na jurisprudência do STJ, citando a Súmula 268 e o Tema 1.129, se possível. É crucial explicar que a responsabilidade do fiador perdura até a entrega das chaves, mesmo em caso de prorrogação do contrato por prazo indeterminado, a menos que haja cláusula expressa em contrário no contrato. Deve-se também abordar a irrelevância da falta de comunicação entre locatário e fiador para a validade da garantia em face do locador, desde que este tenha notificado o fiador."
+    },
+    {
+      "pergunta": "Quais conceitos jurídicos e dispositivos legais são essenciais para fundamentar as respostas aos quesitos anteriores?",
+      "padrao_resposta": "Os conceitos jurídicos essenciais são: contrato de locação, fiança, inadimplemento contratual, purgação da mora, responsabilidade solidária/subsidiária do fiador. Os dispositivos legais fundamentais incluem: Lei nº 8.245/91 (Lei do Inquilinato), especialmente os artigos 9º, III (para rescisão do contrato), 23, I (pagamento do aluguel), 39 (extensão da fiança) e 62 (ação de despejo cumulada com cobrança); Código Civil, artigos 818 a 839 (natureza e efeitos da fiança); Súmula 268 do STJ; e o entendimento do STJ sobre a extensão da fiança em contratos de locação (Tema 1.129 do STJ).",
+      "sugestao_resposta": "Neste quesito, o examinando deve organizar os conceitos e dispositivos de forma clara e concisa. Sugere-se iniciar pelos conceitos (locação, fiança, inadimplemento, etc.) e depois listar os artigos de lei pertinentes, especificando a relevância de cada um (ex: art. 9º, III da LI para inadimplemento, art. 39 da LI para fiança). A citação de súmulas e teses firmadas por tribunais superiores (STJ) demonstra conhecimento aprofundado e é um diferencial."
+    }
+  ],
+  "padrao_resposta_geral": "A resposta deve demonstrar conhecimento aprofundado sobre a Lei do Inquilinato (Lei nº 8.245/91) e o Código Civil (em relação à fiança), bem como sobre a jurisprudência dominante do Superior Tribunal de Justiça. É fundamental que a solução apresentada seja completa, abrangendo tanto a retomada do imóvel quanto a cobrança dos débitos e a responsabilização do fiador. A argumentação deve ser coesa, lógica e bem concatenada, com citações precisas dos fundamentos legais e jurisprudenciais.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Ação de Despejo por Falta de Pagamento",
+      "subtopicos": [
+        "Fundamentação legal (art. 9º, III e 62 da Lei nº 8.245/91)",
+        "Requisitos para propositura da ação",
+        "Cumulação com pedido de cobrança"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fiança em Contratos de Locação",
+      "subtopicos": [
+        "Natureza jurídica da fiança",
+        "Extensão da responsabilidade do fiador (art. 39 da Lei nº 8.245/91)",
+        "Jurisprudência do STJ (Súmula 268 e Tema 1.129)",
+        "Irrelevância da ausência de comunicação entre locatário e fiador"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Inadimplemento Contratual",
+      "subtopicos": [
+        "Conceito de mora e seus efeitos",
+        "Notificação para purgação da mora"
+      ],
+      "relevancia": "Média"
+    },
+    {
+      "topico_principal": "Legislação Aplicável",
+      "subtopicos": [
+        "Lei nº 8.245/91 (Lei do Inquilinato)",
+        "Código Civil (arts. 818 e ss. sobre fiança)"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "8245",
+      "ano": "1991",
+      "artigo": "9, III; 23, I; 39; 62",
+      "descricao": "Lei do Inquilinato",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/L8245.htm"
+    },
+    {
+      "tipo": "Súmula",
+      "numero": "268",
+      "ano": null,
+      "artigo": null,
+      "descricao": "A fiança na locação se estende até a entrega das chaves, se não houver ressalva no contrato.",
+      "url": "https://www.stj.jus.br/docs_internet/S_268.doc"
+    },
+    {
+      "tipo": "Código",
+      "numero": "Lei 10.406",
+      "ano": "2002",
+      "artigo": "818-839",
+      "descricao": "Código Civil - Da Fiança",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/L10406.htm"
+    },
+    {
+      "tipo": "Tema de Recurso Repetitivo",
+      "numero": "1129",
+      "ano": null,
+      "artigo": null,
+      "descricao": "A prorrogação do contrato de locação por prazo indeterminado, mesmo que tácita, mantém a responsabilidade do fiador nos termos do art. 39 da Lei do Inquilinato, se não houver exoneração expressa.",
+      "url": "https://www.stj.jus.br/repetitivos/temas_repetitivos/detalhe/5312"
+    }
+  ],
+  "fontes_consultadas": [
+    "Lei nº 8.245/91 (Lei do Inquilinato)",
+    "Código Civil (Lei nº 10.406/2002)",
+    "Jurisprudência do Superior Tribunal de Justiça (STJ) - Súmula 268 e Tema 1.129",
+    "Doutrina sobre Direito Civil e Processual Civil"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de apresentar fundamentos jurídicos para as soluções propostas.",
+      "conceito_1": "Coerência lógica entre os argumentos e as conclusões.",
+      "conceito_2": "Estrutura argumentativa clara e bem desenvolvida.",
+      "conceito_3": "Utilização precisa de conceitos e terminologia jurídica.",
+      "conceito_4": "Demonstração de domínio sobre o tema abordado."
+    },
+    "raciocinio": {
+      "conceito_0": "Identificação correta dos problemas jurídicos apresentados no caso.",
+      "conceito_1": "Aplicação adequada das normas e princípios ao caso concreto.",
+      "conceito_2": "Capacidade de inferir soluções a partir dos fatos e do direito.",
+      "conceito_3": "Elaboração de nexo causal entre os eventos e as consequências jurídicas.",
+      "conceito_4": "Visão crítica e analítica sobre a situação fática."
+    },
+    "comunicacao": {
+      "conceito_0": "Clareza e concisão na expressão das ideias.",
+      "conceito_1": "Organização textual lógica e sequencial.",
+      "conceito_2": "Adequação da linguagem ao público-alvo (jurídico).",
+      "conceito_3": "Uso de conectivos e elementos de coesão textual.",
+      "conceito_4": "Construção de frases e parágrafos bem estruturados."
+    },
+    "vernaculo": {
+      "conceito_0": "Domínio da norma culta da língua portuguesa.",
+      "conceito_1": "Correção gramatical (ortografia, concordância, regência, crase).",
+      "conceito_2": "Pontuação adequada.",
+      "conceito_3": "Vocabulário preciso e diversificado.",
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Emprego correto de termos e expressões técnico-jurídicas.",
+      "conceito_1": "Precisão conceitual dos institutos jurídicos.",
+      "conceito_2": "Citação apropriada de artigos de lei, súmulas e jurisprudência.",
+      "conceito_3": "Adequação do estilo à formalidade exigida pelo Direito.",
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Identificação das Medidas Judiciais Cabíveis",
+      "criterios": {
+        "conceito_0": "Indicar Ação de Despejo por Falta de Pagamento.",
+        "conceito_1": "Mencionar a possibilidade de cumulação com cobrança de aluguéis e encargos.",
+        "conceito_2": "Citar os artigos pertinentes da Lei do Inquilinato (art. 9º, III e art. 62).",
+        "conceito_3": "Abordar a notificação prévia e a inércia da locatária.",
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Análise da Responsabilidade do Fiador",
+      "criterios": {
+        "conceito_0": "Refutar a alegação do fiador sobre a limitação de sua responsabilidade.",
+        "conceito_1": "Fundamentar a extensão da fiança até a entrega das chaves (art. 39, LI).",
+        "conceito_2": "Citar súmula e/ou entendimento do STJ (Súmula 268 / Tema 1.129).",
+        "conceito_3": "Explicar que a falta de comunicação entre locatário e fiador não exime o fiador da responsabilidade perante o locador, se notificado.",
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação Jurídica Completa",
+      "criterios": {
+        "conceito_0": "Apresentar os conceitos jurídicos relevantes (locação, fiança, inadimplemento).",
+        "conceito_1": "Listar todos os dispositivos legais e jurisprudenciais aplicáveis.",
+        "conceito_2": "Demonstrar a correlação entre os fatos narrados e as normas jurídicas.",
+        "conceito_3": "Coerência na aplicação dos fundamentos ao caso concreto.",
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2023-11-01 10:30:00+00:00",
+  "versao_sistema": "FormatadorV2.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": [
+    "Aprofundar exemplos práticos de cumulação de ações, se necessário em futuras versões.",
+    "Avaliar a possibilidade de inclusão de casuística jurisprudencial mais recente, além das súmulas."
+  ]
+}

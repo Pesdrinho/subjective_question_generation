@@ -1,258 +1,243 @@
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 import os
-import json
 import yaml
-from ...llms import deepseek_chat, gemini_pro, gemini_flash, gpt4_1_nano
-from ...models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
-from ...models.base import PerguntaComResposta
+from pathlib import Path
+from typing import Optional
+
+from ...llms import gemini_flash_thinking, gemini_flash, gpt4_1_nano
+from ...models.crew_outputs import AnswerCrewOutput
+from ...models.base import TipoQuestao, TipoPeca
 from ...tools import WebSearchTool, QdrantVectorTool
-from typing import Dict, Any, List, Optional
+from ...question_config.prompt_selector import prompt_selector
+
+# Constantes para modelos LLM
+PESQUISADOR_MODEL = gemini_flash
+ANALISTA_MODEL = gemini_flash_thinking
+ESPECIALISTA_MODEL = gemini_flash_thinking
+
+# Constantes para configuração
+CONFIG_DIR = Path(__file__).parent / "config"
+AGENTS_CONFIG = CONFIG_DIR / "agents.yaml"
+TASKS_CONFIG = CONFIG_DIR / "tasks.yaml"
+
+# Fontes jurídicas confiáveis para pesquisa
+FONTES_JURIDICAS = [
+    "stf.jus.br", "stj.jus.br", "tst.jus.br",
+    "planalto.gov.br", "senado.leg.br", "conjur.com.br"
+]
 
 @CrewBase
 class AnswerCrew:
     """
-    Crew responsável pela geração de padrões de resposta para questões jurídicas.
+    Crew para geração de padrões de resposta jurídica.
     
-    Utiliza ferramentas de pesquisa web e vetorial para produzir respostas
-    fundamentadas e atualizadas, seguindo os novos modelos estruturados.
+    VERSÃO MODULAR: Usa sistema de seleção condicional de prompts
+    baseado no tipo de questão e peça, eliminando ConditionalTasks.
     """
-    
-    # Configurações dos agentes e tarefas via YAML
-    agents_config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config/agents.yaml')
-    tasks_config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config/tasks.yaml')
-    
+
     def __init__(self):
-        """Inicializa a AnswerCrew com ferramentas configuradas."""
+        """Inicializa a AnswerCrew com configurações simplificadas."""
         super().__init__()
         
-        # Carregar configurações YAML
-        self.agents_config = self._load_yaml_config(self.agents_config_path)
-        self.tasks_config = self._load_yaml_config(self.tasks_config_path)
+        # Carregar configurações básicas
+        self.agents_config = self._load_yaml(AGENTS_CONFIG)
+        self.tasks_config = self._load_yaml(TASKS_CONFIG)
         
-        # Inicializar ferramentas modulares
+        # Inicializar ferramentas de busca
+        self.web_search_tool = self._init_web_search_tool()
+        self.vector_search_tool = self._init_vector_search_tool()
+        
+        # Armazenar inputs dinâmicos para geração de prompts
+        self.disciplina = ""
+        self.tipo_questao = TipoQuestao.PADRAO
+        self.tipo_peca = None
+
+    def _load_yaml(self, file_path: Path) -> dict:
+        """Carrega arquivo YAML de forma simplificada."""
         try:
-            self.web_search_tool = WebSearchTool(
+            with open(file_path, 'r', encoding='utf-8') as file:
+                return yaml.safe_load(file) or {}
+        except (FileNotFoundError, yaml.YAMLError):
+            return {}
+
+    def _init_web_search_tool(self) -> Optional[WebSearchTool]:
+        """Inicializa ferramenta de busca web de forma simplificada."""
+        try:
+            return WebSearchTool(
                 max_results=10,
-                include_sources=[
-                    "stf.jus.br", "stj.jus.br", "tst.jus.br",
-                    "planalto.gov.br", "senado.leg.br", "conjur.com.br"
-                ]
+                include_sources=FONTES_JURIDICAS
             )
-        except Exception as e:
-            print(f"Aviso: Ferramenta de busca web não disponível: {e}")
-            self.web_search_tool = None
-        
+        except Exception:
+            return None
+
+    def _init_vector_search_tool(self) -> Optional[QdrantVectorTool]:
+        """Inicializa ferramenta de busca vetorial de forma simplificada."""
         try:
-            self.vector_search_tool = QdrantVectorTool(
+            return QdrantVectorTool(
                 collection_name="juridical_documents",
                 max_results=8,
                 min_similarity=0.7
             )
-        except Exception as e:
-            print(f"Aviso: Ferramenta de busca vetorial não disponível: {e}")
-            self.vector_search_tool = None
-    
-    def _load_yaml_config(self, config_path: str) -> Dict[str, Any]:
+        except Exception:
+            return None
+
+    def configurar_inputs(self, disciplina: str, tipo_questao: TipoQuestao, tipo_peca: Optional[TipoPeca] = None):
         """
-        Carrega configuração YAML de forma segura.
+        Configura os inputs dinâmicos para geração de prompts.
         
         Args:
-            config_path: Caminho para o arquivo YAML
+            disciplina: Disciplina jurídica
+            tipo_questao: Tipo da questão
+            tipo_peca: Tipo específico de peça (se aplicável)
+        """
+        self.disciplina = disciplina
+        self.tipo_questao = tipo_questao
+        self.tipo_peca = tipo_peca
+
+    def obter_prompt_dinamico(self, task_name: str) -> str:
+        """
+        Obtém prompt dinâmico baseado no tipo de questão e peça.
+        
+        Args:
+            task_name: Nome da task (gerar_padrao_resposta)
             
         Returns:
-            Dicionário com a configuração ou configuração padrão
+            Prompt completo formatado
         """
-        try:
-            if os.path.exists(config_path):
-                with open(config_path, 'r', encoding='utf-8') as file:
-                    return yaml.safe_load(file)
-            else:
-                print(f"Aviso: Arquivo de configuração não encontrado: {config_path}")
-                return {}
-        except Exception as e:
-            print(f"Erro ao carregar configuração YAML de {config_path}: {e}")
-            return {}
-    
+        return prompt_selector.obter_prompt_usuario(
+            disciplina=self.disciplina,
+            tipo_questao=self.tipo_questao,
+            tipo_peca=self.tipo_peca,
+            task_name=task_name
+        )
+
     # ===================================================================================================== #
-    #                                         DEFINIÇÃO DOS AGENTES                                        #
+    #                                         AGENTES                                                      #
     # ===================================================================================================== #
-    
+
     @agent
     def pesquisador_juridico(self) -> Agent:
-        """
-        Agente responsável por pesquisar informações jurídicas atualizadas.
-        Especialista em busca de doutrina, jurisprudência e legislação.
-        """
+        """Agente especialista em pesquisa de fundamentos jurídicos."""
         tools = []
         if self.web_search_tool:
             tools.append(self.web_search_tool)
         if self.vector_search_tool:
             tools.append(self.vector_search_tool)
         
-        # Configuração do agente
-        if self.agents_config and 'pesquisador_juridico' in self.agents_config:
-            config_source = self.agents_config['pesquisador_juridico']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'role': 'Pesquisador Jurídico Especializado',
-                'goal': 'Pesquisar fundamentos jurídicos atualizados para sustentar padrões de resposta precisos e contemporâneos.',
-                'backstory': 'Você é um pesquisador jurídico altamente especializado com experiência em bases de dados jurídicas.'
-            }
-        
         return Agent(
-            config=config_source,
-            llm=gpt4_1_nano,
+            config=self.agents_config.get('pesquisador_juridico', {}),
+            llm=PESQUISADOR_MODEL,
             tools=tools,
             verbose=True,
             allow_delegation=False,
         )
-    
+
     @agent
     def analista_doutrina(self) -> Agent:
-        """
-        Agente especialista em análise doutrinária e jurisprudencial.
-        Responsável por analisar e sintetizar informações jurídicas.
-        """
+        """Agente especialista em análise de doutrina e jurisprudência."""
         tools = []
         if self.web_search_tool:
             tools.append(self.web_search_tool)
         
-        # Configuração do agente
-        if self.agents_config and 'analista_doutrina' in self.agents_config:
-            config_source = self.agents_config['analista_doutrina']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'role': 'Analista de Doutrina e Jurisprudência',
-                'goal': 'Analisar e sintetizar informações jurídicas para fundamentar tecnicamente os padrões de resposta.',
-                'backstory': 'Você é um analista jurídico experiente com profundo conhecimento e capacidade de síntese.'
-            }
-        
         return Agent(
-            config=config_source,
-            llm=deepseek_chat,
+            config=self.agents_config.get('analista_doutrina', {}),
+            llm=ANALISTA_MODEL,
             tools=tools,
             verbose=True,
             allow_delegation=False,
         )
-    
+
     @agent
-    def redator_respostas(self) -> Agent:
-        """
-        Agente responsável por elaborar padrões de resposta estruturados.
-        Especialista em redação técnica e didática jurídica.
-        """
-        # Configuração do agente
-        if self.agents_config and 'redator_respostas' in self.agents_config:
-            config_source = self.agents_config['redator_respostas']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'role': 'Redator de Padrões de Resposta Jurídica',
-                'goal': 'Elaborar padrões de resposta estruturados, didáticos e tecnicamente precisos.',
-                'backstory': 'Você é um especialista em redação jurídica com vasta experiência na elaboração de padrões de resposta.'
-            }
-        
+    def especialista_resposta(self) -> Agent:
+        """Agente único especialista em elaboração de padrões de resposta com prompts dinâmicos."""
         return Agent(
-            config=config_source,
-            llm=gemini_flash,
+            config=self.agents_config.get('redator_respostas', {}),
+            llm=ESPECIALISTA_MODEL,
             verbose=True,
             allow_delegation=False,
         )
-    
+
     # ===================================================================================================== #
-    #                                         DEFINIÇÃO DAS TAREFAS                                        #
+    #                                         TASKS                                                        #
     # ===================================================================================================== #
-    
+
     @task
     def pesquisar_fundamentos(self) -> Task:
-        """
-        Tarefa de pesquisa de fundamentos jurídicos atualizados.
-        """
-        # Configuração da tarefa
-        if self.tasks_config and 'pesquisar_fundamentos' in self.tasks_config:
-            config_source = self.tasks_config['pesquisar_fundamentos']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'description': 'Pesquisar fundamentos jurídicos atualizados com base nas questões fornecidas.',
-                'expected_output': 'Relatório detalhado com fundamentos jurídicos encontrados.'
-            }
-        
+        """Task para pesquisa de fundamentos jurídicos (mantida como está)."""
         return Task(
-            config=config_source,
+            config=self.tasks_config.get('pesquisar_fundamentos', {}),
             agent=self.pesquisador_juridico()
         )
-    
+
     @task
     def analisar_jurisprudencia(self) -> Task:
-        """
-        Tarefa de análise doutrinária e jurisprudencial.
-        """
-        # Configuração da tarefa
-        if self.tasks_config and 'analisar_jurisprudencia' in self.tasks_config:
-            config_source = self.tasks_config['analisar_jurisprudencia']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'description': 'Analisar a jurisprudência e doutrina relacionada às questões.',
-                'expected_output': 'Análise estruturada da jurisprudência pertinente.'
-            }
-        
+        """Task para análise de doutrina e jurisprudência (mantida como está)."""
         return Task(
-            config=config_source,
+            config=self.tasks_config.get('analisar_jurisprudencia', {}),
             agent=self.analista_doutrina(),
             context=[self.pesquisar_fundamentos()]
         )
-    
+
     @task
-    def elaborar_respostas_estruturadas(self) -> Task:
-        """
-        Tarefa de elaboração dos padrões de resposta completos e estruturados.
-        """
-        # Configuração da tarefa
-        if self.tasks_config and 'elaborar_respostas_estruturadas' in self.tasks_config:
-            config_source = self.tasks_config['elaborar_respostas_estruturadas']
-        else:
-            # Configuração manual de fallback
-            config_source = {
-                'description': 'Elaborar padrões de resposta estruturados com base nas análises anteriores.',
-                'expected_output': 'Padrões de resposta completos no formato AnswerCrewOutput.'
-            }
+    def gerar_padrao_resposta(self) -> Task:
+        """Task para elaboração do padrão de resposta com prompt dinâmico."""
+        # Obter prompt dinâmico baseado no tipo de questão
+        prompt_dinamico = self.obter_prompt_dinamico("gerar_padrao_resposta")
+        
+        # Usar configuração base da task mas com prompt dinâmico
+        task_config = self.tasks_config.get('elaborar_respostas_estruturadas', {}).copy()
+        task_config['description'] = prompt_dinamico
         
         return Task(
-            config=config_source,
-            agent=self.redator_respostas(),
+            config=task_config,
+            agent=self.especialista_resposta(),
             context=[self.pesquisar_fundamentos(), self.analisar_jurisprudencia()],
             output_pydantic=AnswerCrewOutput
         )
-    
+
     # ===================================================================================================== #
-    #                                       CONFIGURAÇÃO DO CREW                                           #
+    #                                         CREW                                                         #
     # ===================================================================================================== #
-    
+
     @crew
     def crew(self) -> Crew:
-        """
-        Cria e retorna a crew para geração de padrões de resposta.
-        """
-        # Obter agentes e tarefas
-        agents_list = self.agents
-        tasks_list = self.tasks
-        
-        # Verificar se os agentes foram criados corretamente
-        if not agents_list or any(agent is None for agent in agents_list):
-            raise ValueError("Um ou mais agentes não foram inicializados corretamente")
-        
-        # Verificar se as tarefas foram criadas corretamente
-        if not tasks_list or any(task is None for task in tasks_list):
-            raise ValueError("Uma ou mais tarefas não foram inicializadas corretamente")
-        
+        """Cria e retorna a crew configurada."""
         return Crew(
-            agents=agents_list,
-            tasks=tasks_list,
+            agents=self.agents,
+            tasks=self.tasks,
             verbose=True,
             process=Process.sequential,
-        ) 
+        )
+
+    # ===================================================================================================== #
+    #                                    MÉTODO DE EXECUÇÃO                                                #
+    # ===================================================================================================== #
+
+    def executar_com_inputs(self, disciplina: str, tipo_questao: TipoQuestao, 
+                           tipo_peca: Optional[TipoPeca] = None, **kwargs):
+        """
+        Executa a crew com inputs específicos, configurando prompts dinâmicos.
+        
+        Args:
+            disciplina: Disciplina jurídica
+            tipo_questao: Tipo da questão
+            tipo_peca: Tipo específico de peça (se aplicável)
+            **kwargs: Outros inputs para a crew (question_crew_output, etc.)
+            
+        Returns:
+            Resultado da execução da crew
+        """
+        # Configurar inputs dinâmicos
+        self.configurar_inputs(disciplina, tipo_questao, tipo_peca)
+        
+        # Preparar inputs para crew
+        crew_inputs = {
+            "disciplina": disciplina,
+            "tipo_questao": tipo_questao.value,
+            "tipo_peca": tipo_peca.value if tipo_peca else None,
+            **kwargs
+        }
+        
+        # Executar crew
+        return self.crew().kickoff(inputs=crew_inputs) 

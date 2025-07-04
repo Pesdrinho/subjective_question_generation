@@ -1,0 +1,147 @@
+{
+  "id_questao": "JUR103-20240427-001",
+  "id_materia": "DIR005",
+  "disciplina": "Direito Civil",
+  "texto_apoio": "Texto de apoio 1 detalhando conceitos jurídicos essenciais.\nTexto de apoio 2 explicando jurisprudência relevante.\nTexto de apoio 3 abordando normas específicas aplicáveis ao tema.",
+  "tipo_texto_apoio": "Analítico e Normativo",
+  "perguntas": [
+    "Pergunta 1: Qual a interpretação correta da norma X no contexto Y?",
+    "Pergunta 2: Quais são os principais argumentos jurídicos relacionados ao tema?",
+    "Pergunta 3: Como se aplica a jurisprudência Z ao caso hipotético apresentado?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Pergunta 1: Qual a interpretação correta da norma X no contexto Y?",
+      "padrao_resposta": "Resposta padrão 1: fundamentação nas normas X e Y, com citação de jurisprudência Z.",
+      "sugestao_resposta": "Sugestão 1: inserir precedentes recentes de tribunais superiores."
+    },
+    {
+      "pergunta": "Pergunta 2: Quais são os principais argumentos jurídicos relacionados ao tema?",
+      "padrao_resposta": "Resposta padrão 2: abordagem analítica com enfoque na jurisprudência dominante.",
+      "sugestao_resposta": "Sugestão 2: evidenciar elementos que reforçam a tese de defesa ou argumentação."
+    },
+    {
+      "pergunta": "Pergunta 3: Como se aplica a jurisprudência Z ao caso hipotético apresentado?",
+      "padrao_resposta": "Resposta padrão 3: argumentos estratégicos voltados à defesa de ponto de vista específico.",
+      "sugestao_resposta": "Sugestão 3: utilizar linguagem clara e objetiva, alinhada ao padrão para concursos."
+    }
+  ],
+  "padrao_resposta_geral": "A resposta deve demonstrar conhecimento aprofundado dos institutos jurídicos aplicáveis, com fundamentação legal e jurisprudencial consistente, utilizando linguagem técnica apropriada e apresentando raciocínio lógico e coerente.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Interpretação Normativa",
+      "subtopicos": [
+        "Capacidade de interpretar corretamente a norma X",
+        "Contextualização da norma no cenário jurídico pertinente"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Argumentação Jurídica",
+      "subtopicos": [
+        "Identificação e desenvolvimento dos principais argumentos pro e contra",
+        "Coerência lógica dos argumentos"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Aplicação de Jurisprudência",
+      "subtopicos": [
+        "Correta aplicação da jurisprudência Z ao caso",
+        "Habilidade de distinguir e harmonizar precedentes"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "X",
+      "ano": null,
+      "artigo": "Todos os relevantes",
+      "descricao": "Norma principal abordada na questão.",
+      "url": null
+    },
+    {
+      "tipo": "Jurisprudência",
+      "numero": "Z",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Precedente relevante para a aplicação do direito.",
+      "url": null
+    }
+  ],
+  "fontes_consultadas": [
+    "Legislação vigente até 2023",
+    "Jurisprudência consolidada",
+    "Doutrina especializada"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Não apresentou clareza na exposição dos argumentos ou estes são desconexos.",
+      "conceito_1": "Argumentos apresentados de forma precária ou com contradições.",
+      "conceito_2": "Apresentou argumentos relevantes, mas com pouca profundidade ou coesão.",
+      "conceito_3": "Apresentou argumentos sólidos e pertinentes, demonstrando bom raciocínio.",
+      "conceito_4": "Demonstrou excelente capacidade de argumentação, com clareza, profundidade e persuasão."
+    },
+    "raciocinio": {
+      "conceito_0": "Não demonstrou lógica ou coerência no desenvolvimento das ideias.",
+      "conceito_1": "Raciocínio confuso ou inconsistente em pontos cruciais.",
+      "conceito_2": "Raciocínio perceptível, mas com falhas pontuais ou falta de linearidade.",
+      "conceito_3": "Raciocínio claro e lógico, com adequado encadeamento das ideias.",
+      "conceito_4": "Raciocínio impecável, demonstrando alta capacidade analítica e de síntese."
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação ineficaz, com graves problemas de clareza e organização.",
+      "conceito_1": "Dificuldade na comunicação das ideias, tornando a leitura confusa.",
+      "conceito_2": "Comunicação razoável, mas que poderia ser mais clara e objetiva.",
+      "conceito_3": "Comunicação clara e eficiente, bem estruturada e compreensível.",
+      "conceito_4": "Comunicação excelente, com fluidez, precisão e elegância na exposição."
+    },
+    "vernaculo": {
+      "conceito_0": "Gravíssimos erros gramaticais e de pontuação, comprometendo a compreensão.",
+      "conceito_1": "Erros gramaticais e de pontuação frequentes, prejudicando a leitura.",
+      "conceito_2": "Erros pontuais de vernáculo, que não comprometem gravemente o entendimento.",
+      "conceito_3": "Domínio adequado da norma culta da língua portuguesa, com poucos erros.",
+      "conceito_4": "Exímio domínio do vernáculo, sem erros gramaticais ou de pontuação."
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso incorreto ou ausência de terminologia jurídica apropriada.",
+      "conceito_1": "Uso insuficiente ou inadequado da linguagem jurídica.",
+      "conceito_2": "Uso satisfatório da linguagem jurídica, mas com imprecisões ou informalidades.",
+      "conceito_3": "Uso correto e preciso da linguagem jurídica, com fluência.",
+      "conceito_4": "Excelente domínio da linguagem jurídica, com precisão terminológica e adequação ao contexto."
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Identificação dos elementos essenciais do caso",
+      "criterios": {
+        "conceito_0": "Não identificou os elementos chave do caso hipotético.",
+        "conceito_1": "Identificou parcialmente os elementos, com falhas significativas.",
+        "conceito_2": "Identificou a maioria dos elementos, mas com algumas omissões.",
+        "conceito_3": "Identificou corretamente todos os elementos essenciais do caso.",
+        "conceito_4": "Identificou e analisou criticamente todos os elementos, demonstrando visão aprofundada."
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação legal e jurisprudencial",
+      "criterios": {
+        "conceito_0": "Ausência total de fundamentação legal e jurisprudencial.",
+        "conceito_1": "Fundamentação genérica ou com erros graves e imprecisões.",
+        "conceito_2": "Fundamentação superficial ou com lacunas relevantes.",
+        "conceito_3": "Fundamentação sólida, com citações pertinentes e corretas.",
+        "conceito_4": "Fundamentação exaustiva e irretocável, com análise crítica das fontes."
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2024-04-27 10:00:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 5.0,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

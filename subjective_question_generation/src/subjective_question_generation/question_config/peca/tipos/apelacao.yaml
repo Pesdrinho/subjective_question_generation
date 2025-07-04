@@ -1,0 +1,70 @@
+# ===================================================================================================== #
+#                            CONFIGURAÇÃO ESPECÍFICA - APELAÇÃO                                        #
+# ===================================================================================================== #
+
+# Herda configurações base de peça e especializa para apelação
+tipo_peca: "apelacao"
+herda_base: true
+
+# Prompt específico para apelação
+prompt_especifico: |
+  **INSTRUÇÕES ESPECÍFICAS PARA APELAÇÃO:**
+  - Gere uma situação onde houve sentença de primeiro grau
+  - Apresente a sentença com seus fundamentos e dispositivo
+  - Inclua elementos que permitam recurso por vício processual ou de mérito
+  - Foque em: erro de julgamento, omissão, contradição, nulidade processual
+  - Situação deve permitir argumentação técnica sobre reforma/anulação
+
+  **ELEMENTOS ESPECÍFICOS DA APELAÇÃO:**
+  - Sentença de primeiro grau com fundamentos questionáveis
+  - Pontos específicos passíveis de reforma
+  - Questões de direito material ou processual
+  - Jurisprudência dos tribunais superiores
+
+  **COMANDO SUGERIDO:**
+  "Elabore a apelação mais eficaz possível, demonstrando os vícios da sentença 
+  e fundamentando o pedido de reforma ou anulação."
+
+# Quesitos específicos adicionais para apelação
+quesitos_adicionais:
+  - quesito_variavel: "Análise dos Vícios da Sentença"
+    criterios:
+      conceito_0: "Não identifica vícios ou fundamentos apeláveis"
+      conceito_1: "Identifica poucos vícios com argumentação superficial"
+      conceito_2: "Identifica vícios principais com argumentação razoável"
+      conceito_3: "Análise completa dos vícios com boa fundamentação técnica"
+      conceito_4: "Análise exemplar e sistemática de todos os vícios identificáveis"
+
+  - quesito_variavel: "Técnica Recursal e Fundamentação"
+    criterios:
+      conceito_0: "Técnica recursal inadequada ou ausente"
+      conceito_1: "Técnica básica com falhas na estruturação do recurso"
+      conceito_2: "Técnica adequada mas com algumas lacunas"
+      conceito_3: "Boa técnica recursal com fundamentação consistente"
+      conceito_4: "Técnica exemplar demonstrando domínio completo do recurso"
+
+# Prompt específico para geração de padrão de resposta de APELAÇÃO
+gerar_padrao_resposta_especifico: |
+  **ESPECIALIZAÇÃO PARA APELAÇÃO:**
+  
+  - Foque na ANÁLISE CRÍTICA DA SENTENÇA com identificação precisa dos vícios
+  - Desenvolva estratégia recursal que demonstre erro de julgamento
+  - Priorize: omissão, contradição, erro de fato/direito, nulidade processual
+  - Estruture fundamentação que sustente pedido de reforma ou anulação
+  - Utilize jurisprudência dos tribunais superiores como precedentes
+  - Demonstre técnica específica de recurso de apelação
+  - Articule argumentos persuasivos para o tribunal ad quem
+
+  **ESTRUTURA ADICIONAL PARA APELAÇÃO:**
+  - Análise minuciosa dos vícios da sentença
+  - Fundamentação recursal sólida
+  - Precedentes jurisprudenciais favoráveis
+  - Pedido específico de reforma/anulação
+
+# Tópicos de avaliação específicos
+topicos_especificos:
+  - "Análise de vícios da sentença"
+  - "Técnica de recurso de apelação"
+  - "Fundamentação recursal"
+  - "Estratégia de reforma/anulação"
+  - "Jurisprudência dos tribunais" 

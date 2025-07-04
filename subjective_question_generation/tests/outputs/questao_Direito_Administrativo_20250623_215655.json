@@ -1,0 +1,229 @@
+{
+  "id_questao": "QA-20240427-001",
+  "id_materia": "MD001",
+  "disciplina": "Direito Administrativo",
+  "texto_apoio": "A empresa 'Construções Rápidas S.A.' sagrou-se vencedora em um processo licitatório para a construção de uma nova sede administrativa para um órgão federal. O contrato foi devidamente assinado, prevendo o prazo de 12 meses para a conclusão das obras. Contudo, devido a atrasos na liberação de licenças ambientais por parte de outra Autarquia Federal (IBAMA) — fato imprevisível e alheio à vontade da empresa —, houve um atraso substancial no início das obras, que se estendeu por 6 meses. A 'Construções Rápidas S.A.' notificou formalmente o órgão contratante sobre os entraves, solicitando a prorrogação do prazo contratual por igual período (6 meses) e o reequilíbrio econômico-financeiro do contrato, considerando os custos adicionais decorrentes da paralisação e da manutenção do canteiro de obras. O órgão contratante indeferiu o pedido de reequilíbrio, alegando que o atraso na liberação das licenças ambientais não configura caso fortuito ou força maior para fins de revisão contratual, e que a empresa deveria ter previsto tais riscos.\n\nDiante da situação hipotética, prepare uma manifestação jurídica em favor da 'Construções Rápidas S.A.', abordando os fundamentos jurídicos para a prorrogação de prazo e o reequilíbrio econômico-financeiro do contrato administrativo, com base na legislação aplicável e na jurisprudência pátria.",
+  "tipo_texto_apoio": "Problema Jurídico - Estudo de Caso",
+  "perguntas": [
+    "Qual a natureza jurídica do atraso na liberação de licenças ambientais por órgão público distinto do contratante no contexto de um contrato administrativo?",
+    "Quais são os fundamentos legais para a prorrogação de prazo em contratos administrativos?",
+    "Quais são os fundamentos legais e princípios que justificam o reequilíbrio econômico-financeiro dos contratos administrativos diante de eventos supervenientes e extraordinários?",
+    "Como a jurisprudência brasileira aborda situações como a descrita, envolvendo atrasos de órgãos públicos e seus impactos em contratos administrativos?",
+    "Quais as consequências para a Administração Pública caso não promova o reequilíbrio econômico-financeiro do contrato no caso apresentado?"
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Qual a natureza jurídica do atraso na liberação de licenças ambientais por órgão público distinto do contratante no contexto de um contrato administrativo?",
+      "padrao_resposta": "O atraso na liberação de licenças ambientais, quando originado por órgão público estranho à relação contratual principal e sendo imprevisível e inevitável à contratada, configura hipótese de Fato do Príncipe ou, a depender da interpretação, 'Fato da Administração' de caráter geral, superveniente e extraordinário, passível de ensejar a revisão do contrato. Não se confunde com 'caso fortuito' ou 'força maior', que se referem a eventos naturais ou atos humanos de terceiros não estatais. Pode também ser enquadrado como álea econômica extraordinária e extracontratual.",
+      "sugestao_resposta": "O examinando deve demonstrar conhecimento sobre as figuras da Teoria da Imprevisão no Direito Administrativo Contratual, distinguindo Fato do Príncipe, Fato da Administração e álea econômica extraordinária. A clareza na distinção e a correta qualificação jurídica do evento são cruciais."
+    },
+    {
+      "pergunta": "Quais são os fundamentos legais para a prorrogação de prazo em contratos administrativos?",
+      "padrao_resposta": "A prorrogação de prazo em contratos administrativos é fundamentada na necessidade de manutenção do equilíbrio econômico-financeiro do contrato, na inexecução por culpa da Administração (art. 78, XIV, da Lei nº 8.666/93 - ANTERIOR à Lei 14133/21, mas ainda aplicável a contratos antigos; e art. 136, § 5º da Lei nº 14.133/21), ou em eventos alheios à vontade das partes que impactam a execução original. A Lei nº 14.133/21 (Nova Lei de Licitações e Contratos Administrativos), em seu art. 136, § 5º, prevê expressamente a possibilidade de alteração de prazos e valores em caso de fatos supervenientes que alterem o equilíbrio inicial. O art. 124, § 2º, XIII e XIV da Lei 14.133/21 também são relevantes.",
+      "sugestao_resposta": "Mencionar as bases legais para alteração de prazos (Lei nº 8.666/93 e Lei nº 14.133/21, conforme aplicabilidade ao caso concreto), bem como a súmula 256 do TCU (aplicável a reajustes, mas o princípio do equilíbrio é geral). Destacar a necessidade de comprovação do nexo causal e da imprevisibilidade ou imprevisão."
+    },
+    {
+      "pergunta": "Quais são os fundamentos legais e princípios que justificam o reequilíbrio econômico-financeiro dos contratos administrativos diante de eventos supervenientes e extraordinários?",
+      "padrao_resposta": "O reequilíbrio econômico-financeiro (ou teoria da imprevisão) é garantia constitucional implícita, derivada do princípio da comutatividade dos contratos e da indisponibilidade do interesse público, e está expresso no art. 65, II, d da Lei nº 8.666/93 (ANTERIOR à Lei 14.133/21) e art. 131 e ss. da Lei nº 14.133/21. Fundamenta-se na manutenção da equação econômico-financeira original da proposta, garantindo que o contratado não seja onerado por fatos imprevisíveis, supervenientes, extraordinários e extracontratuais que tornem a execução excessivamente onerosa. Princípios como a segurança jurídica, boa-fé, e supremacia do interesse público (que exige a continuidade da prestação do serviço) também o justificam.",
+      "sugestao_resposta": "O examinando deve demonstrar conhecimento sobre a Teoria da Imprevisão aplicada aos contratos administrativos, citando os requisitos (imprevisibilidade ou imprevisão, superveniência, extraordinariedade e extracontratualidade do evento, e onerosidade excessiva). É vital citar as bases legais e os princípios constitucionais implícitos."
+    },
+    {
+      "pergunta": "Como a jurisprudência brasileira aborda situações como a descrita, envolvendo atrasos de órgãos públicos e seus impactos em contratos administrativos?",
+      "padrao_resposta": "A jurisprudência do Superior Tribunal de Justiça (STJ) e do Tribunal de Contas da União (TCU) reconhece a possibilidade de reequilíbrio econômico-financeiro de contratos administrativos em situações de Fato do Príncipe ou Fato da Administração. O entendimento predominante é que o atraso provocado por um órgão governamental, mesmo que distinto do contratante, desde que alheio à vontade e previsibilidade da contratada e que gere desequilíbrio, deve ser compensado para manter a equação inicial do contrato. Exemplos incluem atrasos em licenciamento ambiental ou desapropriações.', além de decisões que enfatizam a álea extraordinária e extracontratual.",
+      "sugestao_resposta": "Citar súmulas ou enunciados de tribunais superiores e do TCU que tratem do tema (ex: Súmula 256/TCU - embora sobre reajuste, o princípio é extensível; ou decisões do STJ/TCU que reconheçam Fato do Príncipe/Fato da Administração). O importante é demonstrar que a questão não é apenas legal, mas de consolidação jurisprudencial."
+    },
+    {
+      "pergunta": "Quais as consequências para a Administração Pública caso não promova o reequilíbrio econômico-financeiro do contrato no caso apresentado?",
+      "padrao_resposta": "A não promoção do reequilíbrio econômico-financeiro, diante da caracterização dos requisitos legais e fáticos, pode acarretar diversas consequências para a Administração Pública, tais como: (i) enriquecimento ilícito da Administração; (ii) paralisação ou abandono da obra/serviço pela contratada; (iii) judicialização do litígio, com a possibilidade de condenação da Administração ao ressarcimento dos prejuízos e custos processuais; (iv) dificuldades em futuras contratações devido à insegurança jurídica; e (v) violação aos princípios da legalidade, moralidade e eficiência administrativa. O contrato pode ser rescindido por culpa da Administração, com as penalidades cabíveis à contratante.",
+      "sugestao_resposta": "Abordar as consequências não só para a contratada (prejuízos), mas principalmente para a Administração Pública, que pode ser responsabilizada judicialmente e ter sua imagem e credibilidade afetadas no mercado de contratações. A interrupção da obra e o subsequente prejuízo ao interesse público são pontos chave."
+    }
+  ],
+  "padrao_resposta_geral": "O parecer deve desenvolver a argumentação jurídica em favor da 'Construções Rápidas S.A.', focando na demonstração de que o atraso na liberação das licenças ambientais caracteriza um evento extraordinário e imprevisível (Fato do Príncipe ou Fato da Administração/Álea Extraordinária), que rompeu o equilíbrio econômico-financeiro do contrato. Deve-se fundamentar a resposta nas disposições da Lei nº 8.666/93 e/ou Lei nº 14.133/21 (conforme aplicabilidade ao contrato específico, mas é importante citar a mais atual), nos princípios de Direito Administrativo (equilíbrio econômico-financeiro, boa-fé, indisponibilidade do interesse público, comutatividade dos contratos) e na jurisprudência consolidada sobre o tema. A estrutura deve contemplar uma introdução (síntese do problema), desenvolvimento (análise dos fundamentos jurídicos para prorrogação de prazo e reequilíbrio) e conclusão (recomendação de deferimento do pleito da empresa).",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Qualificação jurídica do evento",
+      "subtopicos": [
+        "Fato do Príncipe",
+        "Fato da Administração",
+        "Álea Econômica Extraordinária"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fundamentos legais para prorrogação de prazo",
+      "subtopicos": [
+        "Lei nº 8.666/93 (art. 78, XIV)",
+        "Lei nº 14.133/21 (art. 136, § 5º, art. 124, § 2º, XIII e XIV)"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Fundamentos legais e princípios para reequilíbrio econômico-financeiro",
+      "subtopicos": [
+        "Lei nº 8.666/93 (art. 65, II, d)",
+        "Lei nº 14.133/21 (art. 131 e ss.)",
+        "Teoria da Imprevisão",
+        "Princípio da comutatividade",
+        "Boa-fé",
+        "Indisponibilidade do interesse público"
+      ],
+      "relevancia": "Muito Alta"
+    },
+    {
+      "topico_principal": "Abordagem jurisprudencial sobre o tema",
+      "subtopicos": [
+        "Entendimento do STJ",
+        "Entendimento do TCU",
+        "Reconhecimento do Fato do Príncipe/Fato da Administração"
+      ],
+      "relevancia": "Média"
+    },
+    {
+      "topico_principal": "Coerência e clareza da argumentação",
+      "subtopicos": [
+        "Nexo causal entre evento e desequilíbrio",
+        "Lógica jurídica da manifestação"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "8.666",
+      "ano": "1993",
+      "artigo": "arts. 65, II, 'd', 78, XIV",
+      "descricao": "Lei de Licitações e Contratos Administrativos (aplicável a contratos anteriores à Lei nº 14.133/21)",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/L8666compilado.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "14.133",
+      "ano": "2021",
+      "artigo": "arts. 124, § 2º, XIII e XIV, 131, 136, § 5º",
+      "descricao": "Nova Lei de Licitações e Contratos Administrativos",
+      "url": "http://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2021/Lei/L14133.htm"
+    },
+    {
+      "tipo": "Súmula",
+      "numero": "256",
+      "ano": null,
+      "artigo": null,
+      "descricao": "Súmula do Tribunal de Contas da União (TCU) sobre reajustamento de preços e recomposição do equilíbrio econômico-financeiro dos contratos.",
+      "url": "https://portal.tcu.gov.br/jurisprudencia/sumulas/sumula-tcu-n-256/"
+    }
+  ],
+  "fontes_consultadas": [
+    "Doutrina de Direito Administrativo (Marçal Justen Filho, Hely Lopes Meirelles, Maria Sylvia Zanella Di Pietro)",
+    "Jurisprudência do Superior Tribunal de Justiça (STJ) e Tribunal de Contas da União (TCU)",
+    "Legislação Federal vigente (Leis 8.666/93 e 14.133/21)"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Capacidade de desenvolver raciocínio lógico e coerente na defesa da tese.",
+      "conceito_1": "Utilização de premissas e conclusões claras e bem encadeadas.",
+      "conceito_2": "Estruturação dos argumentos de forma persuasiva e tecnicamente correta.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "raciocinio": {
+      "conceito_0": "Aptidão para identificar o cerne do problema jurídico.",
+      "conceito_1": "Capacidade de aplicar os fundamentos teóricos ao caso concreto.",
+      "conceito_2": "Habilidade em propor soluções juridicamente válidas e adequadas.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "comunicacao": {
+      "conceito_0": "Clareza e objetividade na exposição das ideias.",
+      "conceito_1": "Coerência e coesão textual.",
+      "conceito_2": "Adequação da linguagem ao gênero textual (Parecer Jurídico).",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "vernaculo": {
+      "conceito_0": "Correção gramatical (ortografia, concordância, regência, crase).",
+      "conceito_1": "Adequação vocabular.",
+      "conceito_2": "Pontuação adequada.",
+      "conceito_3": null,
+      "conceito_4": null
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso preciso e correto da terminologia jurídica.",
+      "conceito_1": "Citação apropriada de artigos e súmulas.",
+      "conceito_2": "Demonstração de conhecimento de princípios e institutos do Direito.",
+      "conceito_3": null,
+      "conceito_4": null
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Estrutura e formalidade do parecer",
+      "criterios": {
+        "conceito_0": "Identificação das partes (Ementa, Relatório, Fundamentação, Conclusão).",
+        "conceito_1": "Organização lógica dos tópicos.",
+        "conceito_2": "Citação de dispositivos legais e jurisprudenciais de forma correta e contextualizada.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Identificação e contextualização do 'Fato do Príncipe' / 'Fato da Administração'",
+      "criterios": {
+        "conceito_0": "Correta classificação do evento (atraso na licença).",
+        "conceito_1": "Justificativa da imprevisibilidade e extracontratualidade.",
+        "conceito_2": "Demonstração do nexo causal com o desequilíbrio contratual.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação do reequilíbrio econômico-financeiro",
+      "criterios": {
+        "conceito_0": "Citação e aplicação dos artigos 65, II, 'd', da Lei nº 8.666/93 e/ou arts. 131 e ss. da Lei nº 14.133/21.",
+        "conceito_1": "Menção aos princípios da comutatividade, boa-fé e manutenção da equação econômico-financeira inicial.",
+        "conceito_2": "Argumentos consistentes sobre a onerosidade excessiva para a contratada.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Fundamentação da prorrogação de prazo",
+      "criterios": {
+        "conceito_0": "Citação e aplicação dos artigos 78, XIV, da Lei nº 8.666/93 e/ou 136, § 5º, ou 124, § 2º, XIII/XIV da Lei nº 14.133/21.",
+        "conceito_1": "Relação entre o evento superveniente e a necessidade de prorrogação.",
+        "conceito_2": "Justificativa para o período pleiteado (6 meses).",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Análise da jurisprudência e doutrina",
+      "criterios": {
+        "conceito_0": "Menção a julgados relevantes do STJ ou TCU.",
+        "conceito_1": "Articulação da teoria da imprevisão e da álea contratual.",
+        "conceito_2": "Demonstração de que o posicionamento adotado está em consonância com o entendimento majoritário.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Recomendação final e suas implicações",
+      "criterios": {
+        "conceito_0": "Proposição de conclusão clara e articulada.",
+        "conceito_1": "Indicação das consequências jurídicas do deferimento/indeferimento do pedido.",
+        "conceito_2": "Sugestão de medidas práticas para a 'Construções Rápidas S.A.'.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Alta",
+  "score_qualidade": 0.98,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2024-05-18 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

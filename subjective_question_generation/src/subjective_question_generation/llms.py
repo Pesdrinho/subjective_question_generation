@@ -27,6 +27,12 @@ gemini_flash = LLM(
     api_key=os.getenv("OPENROUTER_API_KEY")
 )
 
+gemini_flash_thinking = LLM(
+    model="openrouter/google/gemini-2.5-flash-preview-05-20:thinking",
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.getenv("OPENROUTER_API_KEY")
+)
+
 gpt4_1_nano = LLM(
     model="openrouter/openai/gpt-4.1-nano",
     base_url="https://openrouter.ai/api/v1",

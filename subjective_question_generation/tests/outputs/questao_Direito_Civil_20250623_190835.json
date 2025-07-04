@@ -1,0 +1,151 @@
+{
+  "id_questao": "RESPCIV-INTNORMA-001",
+  "id_materia": "DIRCIV-007",
+  "disciplina": "Direito Civil",
+  "texto_apoio": "As informações fornecidas indicam que a questão aborda aspectos jurídicos relacionados à eventualidade de prejuízo na aplicação de uma norma ou princípio jurídico, incluindo referências a conceitos de responsabilidade, natureza da norma, e contextos de aplicação prática. Para a análise, considere os princípios da responsabilidade civil e a interpretação da norma em questão.",
+  "tipo_texto_apoio": "Caso hipotético/Contextualização jurídica",
+  "perguntas": [
+    "Com base na leitura do texto e nos conceitos jurídicos aplicáveis, analise a questão apresentada considerando os princípios da responsabilidade civil e a interpretação da norma em questão."
+  ],
+  "perguntas_com_respostas": [
+    {
+      "pergunta": "Com base na leitura do texto e nos conceitos jurídicos aplicáveis, analise a questão apresentada considerando os princípios da responsabilidade civil e a interpretação da norma em questão.",
+      "padrao_resposta": "A resposta deve destacar a relevância do princípio da responsabilidade civil na análise do caso, reforçando a necessidade de verificar os elementos de culpa, dano e nexo causal. Deve-se adotar uma abordagem técnica, com referências às normas específicas do ordenamento jurídico aplicável, como o Código Civil. A orientação inclui a apresentação de argumentos fundamentados, considerando possíveis hipóteses de aplicação e limites do princípio em questão. É fundamental a clareza e objetividade, priorizando os fatores de relevância jurídica e os fundamentos normativos.",
+      "sugestao_resposta": "Utilizar exemplos práticos para ilustrar a aplicação do princípio. Referenciar jurisprudências relevantes que reforcem a interpretação da norma. Estruturar a resposta de forma lógica, com introdução, desenvolvimento e conclusão claramente delineados. Evitar redundâncias, mantendo a argumentação focalizada e precisa."
+    }
+  ],
+  "padrao_resposta_geral": "A questão exige uma análise aprofundada dos elementos da responsabilidade civil (culpa, dano, nexo causal) no contexto da aplicação e interpretação de uma norma jurídica. A resposta deve demonstrar conhecimento da legislação pertinente, como o Código Civil (arts. 927 a 954), e capacidade de aplicar esses conceitos a situações hipotéticas, identificando se a aplicação ou interpretação errônea de uma norma pode gerar dever de indenizar. É crucial que a resposta seja clara, bem fundamentada e utilize linguagem jurídica adequada.",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Responsabilidade Civil",
+      "subtopicos": [
+        "Conceito e elementos (culpa, dano, nexo causal)",
+        "Normas Legais (Código Civil - art. 927 a 954)",
+        "Bases doutrinárias e jurisprudenciais"
+      ],
+      "relevancia": "Alta"
+    },
+    {
+      "topico_principal": "Norma Jurídica",
+      "subtopicos": [
+        "Natureza da norma de conduta e suas aplicações práticas",
+        "Métodos e limites da interpretação normativa",
+        "Casos de aplicação e prejuízos decorrentes"
+      ],
+      "relevancia": "Alta"
+    }
+  ],
+  "referencias_legais": [
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "927",
+      "descricao": "Código Civil Brasileiro - Dos Atos Ilícitos",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    },
+    {
+      "tipo": "Lei",
+      "numero": "10406",
+      "ano": "2002",
+      "artigo": "954",
+      "descricao": "Código Civil Brasileiro - Da Indenização",
+      "url": "http://www.planalto.gov.br/ccivil_03/leis/2002/l10406.htm"
+    }
+  ],
+  "fontes_consultadas": [
+    "Question Crew",
+    "Answer Crew",
+    "Legislação vigente (Código Civil)",
+    "Jurisprudência atualizada (STJ, STF)",
+    "Doutrina jurídica (Responsabilidade Civil)"
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Estruturação lógica das ideias, com introdução, desenvolvimento e conclusão.",
+      "conceito_1": "Coerência e coesão textual, conectando os argumentos de forma fluida.",
+      "conceito_2": "Profundidade e solidez na exposição dos fundamentos jurídicos.",
+      "conceito_3": "Capacidade de sustentar a tese principal com base em premissas válidas.",
+      "conceito_4": "Habilidade em refutar possíveis contra-argumentos ou teses opostas."
+    },
+    "raciocinio": {
+      "conceito_0": "Identificação e análise crítica dos elementos do problema jurídico.",
+      "conceito_1": "Aplicação correta dos conceitos jurídicos ao caso concreto.",
+      "conceito_2": "Capacidade de inferir conclusões lógicas a partir dos dados apresentados.",
+      "conceito_3": "Habilidade em solucionar dilemas jurídicos complexos de forma inovadora.",
+      "conceito_4": "Demonstração de pensamento crítico e estratégico na abordagem do tema."
+    },
+    "comunicacao": {
+      "conceito_0": "Clareza e objetividade na expressão das ideias.",
+      "conceito_1": "Concisão, evitando redundâncias e informações desnecessárias.",
+      "conceito_2": "Adequação da linguagem ao público-alvo e ao contexto jurídico.",
+      "conceito_3": "Domínio da modalidade escrita formal da língua portuguesa.",
+      "conceito_4": "Capacidade de sintetizar informações complexas em termos acessíveis."
+    },
+    "vernaculo": {
+      "conceito_0": "Gramática e ortografia impecáveis.",
+      "conceito_1": "Concordância nominal e verbal correta.",
+      "conceito_2": "Uso adequado da pontuação e acentuação.",
+      "conceito_3": "Coesão e coerência textual.",
+      "conceito_4": "Fluência sintática e riqueza vocabular."
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso preciso dos termos e conceitos jurídicos.",
+      "conceito_1": "Adequação às normas da terminologia jurídica.",
+      "conceito_2": "Citação correta de leis, artigos e jurisprudências.",
+      "conceito_3": "Proficiência na redação de peças e documentos jurídicos.",
+      "conceito_4": "Habilidade em articular argumentos baseados em princípios e teorias do direito."
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Identificação dos elementos da Responsabilidade Civil",
+      "criterios": {
+        "conceito_0": "Identificou corretamente dolo/culpa, dano e nexo causal.",
+        "conceito_1": "Fundamentou a existência ou ausência de cada elemento no caso.",
+        "conceito_2": "Diferenciou a responsabilidade subjetiva da objetiva.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Análise da Interpretação da Norma Jurídica",
+      "criterios": {
+        "conceito_0": "Discorreu sobre os métodos de interpretação (gramatical, histórico, teleológico, sistemático).",
+        "conceito_1": "Avaliou se a interpretação equivocada da norma causou prejuízo.",
+        "conceito_2": "Citou doutrina ou jurisprudência relevante sobre interpretação.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Conexão entre Norma e Responsabilidade",
+      "criterios": {
+        "conceito_0": "Estabeleceu a relação causal entre a aplicação/interpretação da norma e o dano.",
+        "conceito_1": "Avaliou se a aplicação incorreta da norma configura ato ilícito.",
+        "conceito_2": "Propinou uma conclusão que integra os dois conceitos.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    },
+    {
+      "quesito_variavel": "Referências Legais e Jurisprudenciais",
+      "criterios": {
+        "conceito_0": "Citou os artigos pertinentes do Código Civil.",
+        "conceito_1": "Mencionou súmulas ou julgados relevantes sobre o tema.",
+        "conceito_2": "Aplicou corretamente as referências ao contexto da questão.",
+        "conceito_3": null,
+        "conceito_4": null
+      }
+    }
+  ],
+  "nivel_complexidade": "Médio-Alto",
+  "score_qualidade": 0.95,
+  "cobertura_topicos": 1.0,
+  "data_geracao": "2024-05-18 10:30:00+00:00",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": 2.5,
+  "tokens_utilizados": 1500,
+  "validacao_estrutural": true,
+  "pontos_melhoria": []
+}

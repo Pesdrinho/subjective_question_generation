@@ -1,91 +1,147 @@
-# Subjective Question Generation
+# Sistema de Geração de Questões Jurídicas para Concursos
 
-Sistema de geração de questões subjetivas utilizando IA para auxiliar em avaliações e estudos.
+Um sistema de IA baseado em CrewAI para geração automática de questões jurídicas para provas orais de concursos públicos.
 
-## 🚀 Git Aliases PowerShell
+## Funcionalidades
 
-Este projeto inclui um sistema completo de aliases Git baseado em **funções PowerShell** para máxima produtividade no desenvolvimento.
+- Geração de questões jurídicas para 14 disciplinas do Direito
+- Produção automática de padrões de resposta
+- Formatação em JSON padronizado
+- API REST para integração com outros sistemas
+- Interface de linha de comando para uso interativo
+- Suporte a execução como módulo Python
 
-### 📥 Instalação Rápida dos Aliases
+## Requisitos
 
-```powershell
-.\scripts\setup-git-aliases.ps1
-```
+- Python 3.9+
+- Docker (opcional, para execução conteinerizada)
+- Chaves de API para:
+  - OpenRouter
+  - Google AI (Gemini)
+  - DeepSeek AI
 
-**Importante:** Após a instalação, **reinicie o PowerShell** para usar os aliases.
+## Instalação
 
-### 🎯 Como Funciona
-
-O sistema funciona através de funções PowerShell que são carregadas automaticamente no seu perfil. Cada "alias" é uma função que executa comandos Git específicos.
-
-**Exemplo:** `gaa` executa `function gaa { git add --all $args }`
-
-### 🎮 Aliases Mais Úteis
-
-**Básicos:**
-- `gst` - Status do repositório (`git status`)
-- `gaa` - Adicionar todos os arquivos (`git add --all`)
-- `gcc "mensagem"` - Commit com mensagem (`git commit -m`)
-- `gps` - Push (`git push`)
-
-**Workflows Avançados:**
-- `gfeature <nome>` - Criar branch de feature (GitFlow)
-- `gsync` - Sincronizar branches main e develop
-- `gcleanup` - Limpar branches já merged
-- `glg` - Log visual com gráfico
-
-### 📚 Documentação Completa
-
-Para ver todos os 70+ aliases disponíveis: **[README-git-aliases.md](README-git-aliases.md)**
-
-### 🔧 Opções do Sistema
-
-```powershell
-# Instalar aliases
-.\scripts\setup-git-aliases.ps1
-
-# Reinstalar (atualizar)
-.\scripts\setup-git-aliases.ps1 -Reinstall
-
-# Remover aliases
-.\scripts\setup-git-aliases.ps1 -Uninstall
-
-# Ver lista completa (após instalação)
-git-aliases
-```
-
-### 💡 Vantagens sobre Git Config Aliases
-
-- **Inteligência:** Funções com lógica e validações
-- **Flexibilidade:** Parâmetros dinâmicos com `$args`
-- **Feedback Visual:** Mensagens coloridas e informativas
-- **Workflows Completos:** Automação de GitFlow
-- **Resolução de Conflitos:** Evita conflitos com comandos PowerShell nativos
-
-## 🛠️ Configuração do Projeto
-
-### Requisitos
-- PowerShell 5.0+ (Windows)
-- Git configurado
-- Python 3.8+
-
-### Instalação
+1. Clone o repositório:
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/seu-usuario/subjective_question_generation.git
+cd subjective_question_generation
 ```
 
-## 📖 Uso
+2. Configure o ambiente virtual e instale as dependências:
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Linux/Mac
+# ou
+.venv\Scripts\activate  # Windows
 
-Detalhes sobre como usar o sistema de geração de questões serão documentados aqui.
+pip install -e .
+```
 
-## 🤝 Contribuição
+3. Configure as variáveis de ambiente:
+```bash
+cp .env.example .env
+# Edite o arquivo .env com suas chaves de API
+```
 
-1. Faça um fork do projeto
-2. Crie uma branch para sua feature: `gfeature nova-funcionalidade`
-3. Commit suas mudanças: `gcc "Adiciona nova funcionalidade"`
-4. Push para a branch: `gps`
-5. Abra um Pull Request
+## Uso
 
-## 📄 Licença
+### Modo interativo via linha de comando
 
-Este projeto está sob a licença MIT.
+```bash
+python -m subjective_question_generation.run interativo
+```
+
+### API REST
+
+```bash
+python -m subjective_question_generation.run api
+```
+
+A API estará disponível em http://localhost:8000.
+
+### Como módulo Python
+
+```python
+from subjective_question_generation import FlowInput, run_flow
+
+# Criar objeto de entrada
+input_data = FlowInput(disciplina="Direito Constitucional")
+
+# Executar o fluxo
+resultado = run_flow(input_data)
+
+# Acessar o resultado
+print(f"Status: {resultado.status}")
+print(f"Arquivo salvo: {resultado.arquivo_salvo}")
+```
+
+## Exemplos
+
+O diretório `examples/` contém scripts de exemplo para usar o sistema:
+
+- `exemplo_uso_direto.py`: Exemplo de uso como módulo Python
+- `exemplo_api.py`: Exemplo de uso da API REST
+
+## Estrutura do Projeto
+
+```
+subjective_question_generation/
+├── Dockerfile
+├── LICENSE
+├── README.md
+├── examples/
+│   ├── exemplo_api.py
+├── pyproject.toml
+├── setup.py
+└── src/
+    └── subjective_question_generation/
+        ├── __init__.py
+        ├── api.py
+        ├── constants.py
+        ├── crews/
+        │   ├── answer_crew/
+        │   └── question_crew/
+        ├── llms.py
+        ├── main.py
+        ├── models.py
+        ├── run.py
+        ├── tools/
+        └── utils/
+```
+
+## Fluxo de Funcionamento
+
+1. **QuestionCrew**: Gera a questão jurídica inicial
+   - Professor: Elabora a questão
+   - Especialista: Aprimora a questão
+   - Revisor: Revisa tecnicamente
+
+2. **AnswerCrew**: Cria o padrão de resposta
+   - Pesquisador: Busca informações atualizadas
+   - Especialista: Elabora fundamentação técnica
+   - Professor: Produz resposta didática
+
+3. **Formatação Determinística**: Formatação direta sem LLM (quesitos padronizados)
+   - Formatador: Estrutura todos os componentes
+
+## Disciplinas Suportadas
+
+- Direito Constitucional
+- Direito Administrativo
+- Direito Civil
+- Direito Processual Civil
+- Direito Penal
+- Direito Processual Penal
+- Direito Tributário
+- Direito Empresarial
+- Direito do Trabalho
+- Direito Ambiental
+- Direito Internacional
+- Direito Financeiro
+- Direito Previdenciário
+- Direito Eleitoral
+
+## Licença
+
+Este projeto está licenciado sob a licença MIT - veja o arquivo LICENSE para detalhes.

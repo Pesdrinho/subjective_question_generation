@@ -1,0 +1,131 @@
+{
+  "id_questao": "Q-A0ACA816-PAD-2025",
+  "id_materia": "0b27066cdb963e07f3138b9f88ae2a22",
+  "disciplina": "Direito Civil",
+  "tipo_questao": "padrao",
+  "tipo_peca": null,
+  "texto_apoio": "Em um cenário urbano, a empresa \"Construções Rápidas Ltda.\" firmou um contrato de empreitada com o município de \"Cidade Verde\" para a construção de uma nova praça pública, com prazo de entrega de seis meses. Durante a execução da obra, a empresa descobre um duto de gás que não estava mapeado nos projetos fornecidos pela prefeitura. Motivada pela necessidade de resolver a situação, a empresa decide interromper a obra, ocasionando o atraso na entrega e o aumento dos custos operacionais. O município, por sua vez, busca responsabilizar a empresa por não ter concluído a obra no prazo estipulado, alegando que os atrasos causaram insatisfação na população e danos à imagem da administração pública.\n\nNeste contexto, surgem diversas questões jurídicas pertinentes, como a responsabilidade civil da construtora por danos causados ao município, à luz dos artigos 186 e 927 do Código Civil, que tratam da indenização por atos ilícitos. Também se verifica a necessidade de análise da validade dos projetos apresentados pela prefeitura, em conformidade com o dever de informação e o princípio da segurança jurídica, previsto no Código de Defesa do Consumidor, já que a empresa deve receber informações precisas para a execução do contrato.\n\nAlém disso, a situação permite discutir a cláusula contratual referente à força maior e suas implicações, visto que a descoberta do duto de gás pode ser considerada um evento imprevisível que afeta o cumprimento do contrato. Assim, questões ligadas ao direito administrativo sobre a responsabilidade do município em fornecer informações completas e precisas sobre o local da obra também se revelam pertinentes.\n\nPor fim, a situação levanta a possibilidade de discussão sobre eventual rescisão contratual ou revisão das condições do contrato, conforme prevê a Lei de Licitações e Contratos Administrativos (Lei nº 8.666/1993), que estabelece as diretrizes para a execução de obras públicas e as soluções para imprevistos, assegurando direitos para ambas as partes.\n\nEsta situação concreta permite múltiplas análises e questionamentos sobre a responsabilidade civil, contratos, e a relação entre as partes envolvidas no processo administrativo.",
+  "tipo_texto_apoio": "situação hipotética ou texto doutrinário",
+  "perguntas": [
+    "Considerando a situação descrita, apresente os elementos essenciais para a configuração da responsabilidade civil da empresa \"Construções Rápidas Ltda.\" pelos atrasos e custos adicionais da obra, de acordo com o Código Civil. Discorra sobre como a descoberta do duto de gás não mapeado pode impactar a análise do nexo causal e da culpabilidade.",
+    "Analise a possibilidade jurídica de a descoberta do duto de gás ser enquadrada como força maior no contrato de empreitada, sob a ótica do Direito Civil. Discorra sobre as implicações de tal enquadramento na responsabilidade da \"Construções Rápidas Ltda.\" e sobre as possíveis soluções contratuais, como a revisão ou a resolução do contrato, à luz dos princípios gerais aplicáveis aos contratos civis."
+  ],
+  "padrao_resposta": "```json\n{\n  \"question_crew_id\": \"questao_padrao_responsabilidade_civil_digital\",\n  \"padrao_resposta\": \"## 1. Reiteração da Pergunta \\n\\nA presente questão de estudo convida à profunda reflexão e análise sobre os complexos contornos da responsabilidade civil no ambiente digital e a proteção de dados pessoais no cenário jurídico brasileiro. Busca-se compreender como o ordenamento jurídico, por meio de diplomas legais específicos e normativas gerais, endereça os desafios impostos pela era da informação, equilibrando direitos fundamentais como a liberdade de expressão, a privacidade, a intimidade e a proteção de dados. A relevância dessas questões reside na necessidade premente de garantir a segurança jurídica e a tutela dos indivíduos em um espaço cada vez mais presente na vida cotidiana, regido por tecnologias disruptivas e fluxos contínuos de informações.\\n\\n## 2. Introdução Contextual \\n\\nA transição para a sociedade da informação e a proliferação do ambiente digital redefiniram as relações sociais, econômicas e, consequentemente, as jurídicas. Nesse novo paradigma, a responsabilidade civil e a proteção de dados pessoais emergem como temas centrais, desafiando os arcabouços legais tradicionais e demandando um olhar multidisciplinar. O Direito Civil, pilar fundamental de nossa codificação, encontra-se em diálogo constante com leis mais recentes e específicas, como o Marco Civil da Internet (Lei nº 12.965/2014) e a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), em uma busca incessante por harmonização e efetividade na tutela de direitos. \\n\\nO foco principal reside na proteção de direitos da personalidade, como a intimidade, a vida privada, a honra e a imagem, agora intensificados e vulnerabilizados pela ubiquidade das redes. A Emenda Constitucional nº 115/2022 elevou a proteção de dados pessoais ao patamar de direito fundamental (Art. 5º, LXXIX, CF/88), conferindo-lhe uma dignidade jurídica sem precedentes e solidificando a autodeterminação informativa como um pilar da cidadania digital. A importância teórica e prática desses temas reside na necessidade de compreender os limites da liberdade de expressão e da inovação tecnológica frente à indispensável proteção dos indivíduos contra abusos e violações, garantindo um ambiente digital mais seguro e equitativo para todos os usuários.\\n\\n## 3. Fundamentação Legal \\n\\nO regime jurídico da responsabilidade civil no ambiente digital e da proteção de dados pessoais no Brasil é composto por um complexo ecossistema normativo, cujas bases repousam em princípios constitucionais e são detalhadas por leis infraconstitucionais específicas e gerais. \\n\\nEm sua essência, a **Constituição Federal de 1988** serve como o pilar fundamental. O Art. 5º, inciso X, garante a inviolabilidade da intimidade, vida privada, honra e imagem, assegurando o direito à indenização por eventuais violações. O inciso XII protege o sigilo da correspondência e das comunicações, com exceções para fins de investigação criminal. Notavelmente, a **Emenda Constitucional nº 115/2022** adicionou o inciso LXXIX ao Art. 5º, elevando o direito à proteção dos dados pessoais ao status de direito fundamental, inclusive nos meios digitais. Isso reforça a centralidade desse direito e sua posição privilegiada na hierarquia normativa. Além disso, a Carta Magna estabelece as competências legislativas em matéria de informática e proteção de dados (Arts. 21, XXVII; 22, XXX; e 24, XVI), demonstrando a importância dada ao tema pelo constituinte. \\n\\nO **Código Civil (Lei nº 10.406/2002)** atua como norma geral e subsidiária. Seus Arts. 186 e 187 definem o ato ilícito (por ação ou omissão, negligência ou imprudência que cause dano a outrem) e o abuso de direito, respectivamente, como fundamentos da responsabilidade. O Art. 927 e seus parágrafos estabelecem a regra geral da responsabilidade civil subjetiva (que exige comprovação de culpa) e as hipóteses de responsabilidade objetiva (independentemente de culpa). Embora a responsabilidade civil tradicionalmente exija a prova de culpa, no ambiente digital, a tendência é a mitigação desse requisito, como veremos nas leis especiais. \\n\\nO **Marco Civil da Internet (MCI - Lei nº 12.965/2014)** é considerado um \"Constituição Brasileira da Internet\", estabelecendo princípios, garantias, direitos e deveres para o uso da rede. Ele é crucial para a responsabilização de provedores de internet. O **Art. 18** isenta os provedores de conexão (aqueles que oferecem acesso à internet, como as operadoras de telefonia) de responsabilidade por danos decorrentes de conteúdo gerado por terceiros, salvo se, após ordem judicial, não tomarem as devidas providências para identificação do usuário. O **Art. 19** é a pedra angular da responsabilidade dos provedores de aplicações de internet (plataformas de redes sociais, buscadores, etc.), ao determinar que só poderão ser responsabilizados civilmente por danos decorrentes de conteúdo gerado por terceiros se, após ordem judicial específica, não promoverem a remoção do conteúdo. A regra é, portanto, a necessidade de ordem judicial. O **Art. 21** introduz uma notável exceção a essa regra, permitindo a remoção de conteúdo que contenha cenas de nudez ou de atos sexuais de caráter privado sem a necessidade de ordem judicial prévia, mediante simples notificação da vítima. \\n\\nFinalmente, a **Lei Geral de Proteção de Dados Pessoais (LGPD - Lei nº 13.709/2018)** é o diploma especial e mais abrangente sobre o tratamento de dados pessoais. Seu Art. 1º deixa claro o objetivo de proteger os direitos fundamentais de liberdade, privacidade e o livre desenvolvimento da personalidade, inclusive nos meios digitais. O Art. 6º detalha os princípios que devem nortear qualquer tratamento de dados, como finalidade, adequação, transparência, segurança e não discriminação. O ponto mais relevante para a responsabilidade civil é o **Art. 42**, que estabelece a **responsabilidade objetiva** para o controlador e o operador de dados por danos patrimoniais, morais, individuais ou coletivos causados pelo tratamento de dados pessoais. Isso significa que, em casos de vazamento ou tratamento indevido de dados, a culpa da empresa ou indivíduo que os tratou é irrelevante para fins de responsabilização, bastando a constatação do dano. A LGPD, portanto, eleva o patamar de proteção e a facilidade de reparação de danos relacionados a dados pessoais.\\n\\n## 4. Análise Jurisprudencial \\n\\nA jurisprudência dos Tribunais Superiores tem sido essencial para balizar a aplicação das normas relativas à responsabilidade civil na era digital e à proteção de dados, interpretando e consolidando entendimentos. \\n\\nO **Supremo Tribunal Federal (STF)** tem se posicionado reiteradamente em defesa dos direitos fundamentais da personalidade e da proteção de dados. A consolidação da proteção de dados pessoais como um direito fundamental pela **Emenda Constitucional nº 115/2022** é um marco que reflete o posicionamento da Corte. Embora o **RE 1.037.396**, que tratou do \"Direito ao Esquecimento\", tenha definido que \"é incompatível com a Constituição a ideia de um direito ao esquecimento, assim compreendido como o poder de obstar, em razão da passagem do tempo, a divulgação de fatos ou dados verídicos e licitamente obtidos e publicados\", essa decisão, paradoxalmente, reforça a interligação com a liberdade de expressão, ao mesmo tempo em que indiretamente impulsiona a discussão sobre a autogestão da própria informação, que é o cerne da autodeterminação informativa. As ações como a **ADI 5529, ADI 5530 e ADPF 403** discutem a constitucionalidade do Marco Civil da Internet e a necessidade de ordem judicial para a remoção de conteúdo, resguardando a liberdade de expressão. \\n\\nO **Superior Tribunal de Justiça (STJ)**, por sua vez, é o principal guardião da legislação infraconstitucional e tem construído uma vasta jurisprudência sobre o tema. Em relação à responsabilidade dos provedores, o **REsp 1.914.596/DF** pacificou o entendimento de que provedores de conexão à internet não são responsáveis pelo conteúdo gerado por terceiros, a menos que se omitam após ordem judicial para identificação do usuário. Isso reitera a distinção entre provedores de conexão (mero tráfego de dados) e de aplicações (hospedagem de conteúdo). O **REsp 1.921.848/SP** (Terceira Turma, j. 2021) é um precedente fundamental ao entender que a divulgação indevida de mensagens privadas em redes sociais ou aplicativos de mensagens (e.g., WhatsApp), sem consentimento, configura violação ao direito à privacidade e intimidade, gerando obrigação de indenizar por danos morais. \\n\\nCom a vigência da LGPD, o STJ tem emitido diversos precedentes aplicando seus princípios, especialmente a **responsabilidade objetiva para controladores e operadores de dados** por danos decorrentes de tratamento indevido ou vazamentos. Notícias do STJ de outubro de 2024 (\"Os precedentes do STJ em quatro anos de vigência da LGPD\") sublinham a fixação de entendimentos sobre a responsabilidade de provedores e o direito do titular de dados. Recentemente, em novembro de 2024, o STJ noticiou que \"Provedor não precisa de ordem judicial para remover conteúdo contrário aos seus termos de uso\". Este entendimento esclarece que a autonomia dos provedores em gerenciar suas plataformas, com base em suas políticas de uso, é distinta da exigência de ordem judicial para remoção de conteúdo *ilícito* nos termos do MCI, permitindo-lhes agir proativamente contra condutas que violem suas próprias regras de conduta sem necessidade de intervenção judicial, a menos que isso configure censura indireta. \\n\\nA evolução jurisprudencial demonstra uma crescente preocupação com a proteção dos direitos da personalidade e dos dados na era digital, acompanhando as inovações legislativas (MCI e LGPD) e elevando o nível de exigência quanto à salvaguarda dos direitos dos usuários da internet.\\n\\n## 5. Argumentação Didática \\n\\nPara compreender a responsabilidade civil no ambiente digital, é fundamental assimilar alguns conceitos-chave e a forma como as leis interagem. \\n\\nPrimeiramente, a distinção entre **provedores de conexão e provedores de aplicação** é crucial. Imagine a internet como uma grande rodovia. O provedor de conexão é a concessionária que constrói e mantém a estrada (a infraestrutura de acesso à internet). Ele não se responsabiliza pelo que os veículos (usuários) transportam, a menos que receba uma ordem judicial para identificar um veículo específico que cometeu uma infração. Já o provedor de aplicação é como um shopping center construído à beira dessa rodovia (plataformas como Facebook, Google, Instagram). O shopping (provedor de aplicação) não é inicialmente responsável pelo conteúdo que as lojas (usuários) expõem, mas se uma loja exibir algo ilegal, o shopping só será obrigado a remover esse conteúdo *após* uma ordem judicial específica, geralmente em casos de difamação, calúnia, ou violação de direitos autorais. Como exceção, no caso de \"pornografia de vingança\" (Art. 21 do MCI), a vítima pode notificar diretamente o provedor para remover o conteúdo, dispensando a ordem judicial devido à gravidade e celeridade necessária. \\n\\nEssa regra da **ordem judicial prévia (Art. 19 do MCI)** visa proteger a liberdade de expressão, evitando que os provedores atuem como \"censor\" de forma arbitrária e sem o devido processo legal. A ideia é que a decisão sobre a ilicitude de um conteúdo deva partir do Poder Judiciário. \\n\\nNo entanto, a chegada da **LGPD** alterou significativamente o panorama para a **proteção de dados pessoais**, que agora gozam de proteção fundamental. A LGPD inova ao estabelecer a **responsabilidade objetiva** para controladores e operadores de dados (Art. 42). Isso significa que, diferentemente da regra geral do Código Civil, para indenizar um dano decorrente do tratamento de dados pessoais (e.g., um vazamento de dados de um cadastro de clientes), não é necessário provar que a empresa agiu com culpa (negligência, imprudência ou imperícia). Basta que o dano tenha ocorrido em razão do tratamento dos dados. A justificativa por trás disso é a **teoria do risco da atividade**: quem se beneficia do tratamento de dados, deve arcar com os riscos inerentes a essa atividade. \\n\\nEssa coexistência e interação entre as leis é conhecida como **\"Diálogo das Fontes\"**. O Código Civil é a base, o MCI trata da responsabilidade dos provedores por conteúdo de terceiros e a LGPD se especializa na proteção de dados pessoais. Eles se complementam e, por vezes, uma lei pode ter uma aplicação mais específica e rigorosa em determinada situação. Por exemplo, se há um vazamento de dados pessoais de uma conta de rede social, a responsabilidade do provedor será regida pela LGPD (objetiva), e não se aplicará a exigência de ordem judicial prévia do MCI para a responsabilização por dano *decorrente do vazamento de dados*, embora o MCI continue a reger a remoção de conteúdo ilícito postado por terceiros. A doutrina, como a de Cláudia Lima Marques, enfatiza que a violação ao direito de proteção de dados pessoais gera uma pretensão que faculta o exercício do direito à indenização, independentemente de dano patrimonial direto, reforçando a ideia de dano moral *in re ipsa* (que decorre da própria violação do direito). \\n\\n## 6. Conclusão Educativa \\n\\nEm síntese, o panorama da responsabilidade civil na era digital e da proteção de dados pessoais no Brasil é um campo dinâmico e em constante evolução, firmemente ancorado na Constituição Federal e detalhado por legislações específicas. As questões propostas permitem compreender que a responsabilidade civil no ambiente digital não se limita ao Código Civil, sendo moldada por diplomas especializados como o Marco Civil da Internet (MCI) e, de forma preeminente, pela Lei Geral de Proteção de Dados Pessoais (LGPD). \\n\\nO MCI estabelece a regra da necessidade de ordem judicial para a responsabilização de provedores de aplicação por conteúdo de terceiros (Art. 19), visando equilibrar a proteção de direitos com a liberdade de expressão na internet. Contudo, exceções importantes, como a remoção de \"pornografia de vingança\" sem ordem judicial (Art. 21 do MCI), demonstram a flexibilidade do sistema diante de violações graves à dignidade da pessoa humana. A LGPD, por sua vez, revoluciona a proteção de dados ao instituir a responsabilidade objetiva (Art. 42) de controladores e operadores por danos decorrentes do tratamento de dados pessoais, elevando o patamar de segurança e garantindo maior efetividade na reparação para os titulares de dados, independentemente da comprovação de culpa. \\n\\nPara aprofundamento, recomenda-se que o estudante foque na distinção entre provedores de conexão e aplicação, na aplicabilidade da regra da ordem judicial do MCI e na excepcionalidade do seu Art. 21, e, sobretudo, na compreensão da responsabilidade objetiva da LGPD, que se tornou a chave para a reparação de danos relacionados a dados. O \"diálogo das fontes\" entre o Código Civil, o MCI e a LGPD é um conceito fundamental para uma interpretação sistêmica e coerente. A evolução jurisprudencial, com destaque para as decisões do STF e STJ, reforça a tendência de maior proteção aos direitos da personalidade e à privacidade em um ambiente digital cada vez mais complexo.\"\n}\n```",
+  "topicos_avaliacao": [
+    {
+      "topico_principal": "Conhecimentos de Direito Civil",
+      "subtopicos": [
+        "Conceitos fundamentais",
+        "Aplicação prática",
+        "Legislação aplicável",
+        "Jurisprudência relevante"
+      ],
+      "relevancia": "alta"
+    },
+    {
+      "topico_principal": "Conhecimento Técnico e Aplicação",
+      "subtopicos": [
+        "Domínio do conhecimento técnico",
+        "Aplicação prática dos conceitos",
+        "Clareza didática na exposição",
+        "Cobertura temática da disciplina",
+        "Atualização e relevância jurídica"
+      ],
+      "relevancia": "alta"
+    }
+  ],
+  "quesitos_fixos": {
+    "argumentacao": {
+      "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+      "conceito_1": "Argumentação precária com falhas lógicas significativas",
+      "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+      "conceito_3": "Argumentação consistente e bem estruturada",
+      "conceito_4": "Argumentação impecável com profundidade analítica"
+    },
+    "raciocinio": {
+      "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+      "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+      "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+      "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+      "conceito_4": "Raciocínio brilhante com articulação perfeita"
+    },
+    "comunicacao": {
+      "conceito_0": "Comunicação incompreensível ou com graves erros",
+      "conceito_1": "Comunicação deficiente que dificulta compreensão",
+      "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+      "conceito_3": "Comunicação clara e eficaz",
+      "conceito_4": "Comunicação impecável com fluidez e precisão"
+    },
+    "vernaculo": {
+      "conceito_0": "Erros graves que comprometem a compreensão",
+      "conceito_1": "Múltiplos erros que prejudicam a leitura",
+      "conceito_2": "Alguns erros que não prejudicam significativamente",
+      "conceito_3": "Uso correto com eventuais deslizes menores",
+      "conceito_4": "Domínio exemplar da língua portuguesa"
+    },
+    "linguagem_juridica": {
+      "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+      "conceito_1": "Terminologia básica com imprecisões significativas",
+      "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+      "conceito_3": "Terminologia precisa e adequada ao contexto",
+      "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+    }
+  },
+  "quesitos_especificos": [
+    {
+      "quesito_variavel": "Domínio do Conhecimento Técnico",
+      "criterios": {
+        "conceito_0": "Não demonstra conhecimento",
+        "conceito_1": "Conhecimento básico com lacunas",
+        "conceito_2": "Conhecimento razoável sem aprofundamento",
+        "conceito_3": "Bom domínio técnico com conceitos precisos",
+        "conceito_4": "Domínio exemplar e atualizado"
+      }
+    },
+    {
+      "quesito_variavel": "Aplicação Prática dos Conceitos",
+      "criterios": {
+        "conceito_0": "Não consegue aplicar conceitos teóricos à prática ou aplica incorretamente",
+        "conceito_1": "Aplicação prática básica com dificuldades na conexão teoria-prática",
+        "conceito_2": "Aplicação prática razoável mas com algumas inadequações pontuais",
+        "conceito_3": "Boa aplicação prática demonstrando compreensão da conexão teoria-prática",
+        "conceito_4": "Aplicação prática exemplar com perfeita articulação entre teoria e casos concretos"
+      }
+    },
+    {
+      "quesito_variavel": "Clareza Didática na Exposição",
+      "criterios": {
+        "conceito_0": "Exposição confusa que não permite compreensão adequada do conteúdo",
+        "conceito_1": "Exposição básica mas com dificuldades de compreensão em pontos importantes",
+        "conceito_2": "Exposição razoável mas que poderia ser mais clara ou organizada",
+        "conceito_3": "Exposição clara e didática que facilita a compreensão do conteúdo",
+        "conceito_4": "Exposição exemplar, didática e que torna complexo em simples"
+      }
+    },
+    {
+      "quesito_variavel": "Cobertura Temática da Disciplina",
+      "criterios": {
+        "conceito_0": "Não aborda ou aborda inadequadamente os tópicos essenciais da disciplina",
+        "conceito_1": "Cobertura mínima dos tópicos com omissões significativas",
+        "conceito_2": "Cobertura razoável mas com algumas lacunas em tópicos importantes",
+        "conceito_3": "Cobertura abrangente dos tópicos essenciais da disciplina",
+        "conceito_4": "Cobertura exemplar e sistemática de todos os aspectos relevantes da disciplina"
+      }
+    },
+    {
+      "quesito_variavel": "Atualização e Relevância Jurídica",
+      "criterios": {
+        "conceito_0": "Não demonstra conhecimento de atualizações ou utiliza informações desatualizadas",
+        "conceito_1": "Conhecimento básico de atualizações com algumas imprecisões ou lacunas",
+        "conceito_2": "Conhecimento razoável de atualizações mas sem aprofundamento adequado",
+        "conceito_3": "Bom conhecimento de atualizações jurisprudenciais e legislativas",
+        "conceito_4": "Conhecimento exemplar e atualizado incluindo mudanças e tendências recentes"
+      }
+    }
+  ],
+  "data_geracao": "2025-07-04T14:09:04.803744",
+  "versao_sistema": "1.0.0",
+  "tempo_geracao": null,
+  "tokens_utilizados": null,
+  "validacao_estrutural": true
+}
