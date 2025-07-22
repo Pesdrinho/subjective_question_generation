@@ -7,6 +7,9 @@ para eliminar duplicação de código e centralizar lógica comum.
 
 import os
 import yaml
+import json
+from pathlib import Path
+from datetime import datetime
 from typing import Dict, Any, List, Optional
 import logging
 
@@ -218,3 +221,45 @@ def get_crew_input_safely(inputs: Dict[str, Any], key: str, default: Any = None)
     except (AttributeError, TypeError):
         logger.warning(f"Erro ao acessar input '{key}', usando valor padrão")
         return default 
+
+def salvar_questao_em_arquivo(questao, disciplina: str) -> str:
+    """
+    Salva uma questão jurídica em arquivo JSON.
+    
+    Args:
+        questao: Objeto QuestaoJuridica ou dict com a questão
+        disciplina: Nome da disciplina para o arquivo
+        
+    Returns:
+        str: Caminho do arquivo salvo
+    """
+    try:
+        # Determinar diretório de saída
+        current_dir = Path(__file__).parent.parent
+        output_dir = current_dir / "outputs"
+        output_dir.mkdir(exist_ok=True)
+        
+        # Gerar nome do arquivo
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        disciplina_safe = disciplina.replace(" ", "_").replace(",", "")
+        filename = f"questao_{disciplina_safe}_{timestamp}.json"
+        filepath = output_dir / filename
+        
+        # Converter questão para dict se necessário
+        if hasattr(questao, 'model_dump'):
+            questao_dict = questao.model_dump(mode='json')
+        elif isinstance(questao, dict):
+            questao_dict = questao
+        else:
+            questao_dict = {"questao": str(questao)}
+        
+        # Salvar arquivo
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(questao_dict, f, indent=2, ensure_ascii=False, default=str)
+        
+        logger.info(f"Questão salva em: {filepath}")
+        return str(filepath)
+        
+    except Exception as e:
+        logger.error(f"Erro ao salvar questão: {str(e)}")
+        return f"erro_ao_salvar_{timestamp}.json" 
