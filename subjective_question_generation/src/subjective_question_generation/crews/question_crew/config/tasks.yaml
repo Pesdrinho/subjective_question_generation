@@ -3,34 +3,56 @@
 # ===================================================================================================== #
 
 gerar_texto_apoio:
-  description: |
-    Gerar conteúdo base contextualizado para questão jurídica de acordo com o tipo especificado:
-    PARECER (parecer jurídico estruturado), PEÇA (situação fática processual) ou PADRÃO (texto de apoio).
-    
-    Disciplina: '{disciplina}'
-    Tipo: '{tipo_questao}'
-    Peça: '{tipo_peca}' (se aplicável)
+  description: >
+    INSTRUÇÕES:
+    {prompt_dinamico}
+
+    CONTEXTO:
+    Disciplina: {disciplina}
+    Tipo de Questão: {tipo_questao}
+    Tipo de Peça: {tipo_peca} (se aplicável)
+    ID Matéria: {id_materia}
     
     Utilize ferramentas de pesquisa para garantir atualidade e precisão jurídica.
-
-  expected_output: |
-    Conteúdo base estruturado conforme o tipo de questão solicitado, 
-    incluindo elementos jurídicos relevantes para a disciplina especificada.
-
-gerar_perguntas_estruturadas:
-  description: |
-    Elaborar estrutura completa da questão seguindo o modelo QuestionCrewOutput.
     
-    Com base no conteúdo gerado anteriormente e tipo '{tipo_questao}':
-    - PARECER: 3 perguntas sobre os questionamentos do parecer
-    - PEÇA: 1 comando de defesa/interpretação processual  
-    - PADRÃO: 3 perguntas graduadas (básico → intermediário → avançado)
+    **FORMATO DE SAÍDA OBRIGATÓRIO:**
+    ```json
+    {{
+      "id_materia": "string - ID único da matéria",
+      "disciplina": "string - disciplina jurídica",
+      "texto_apoio": "string - conteúdo contextual (800-1200 palavras)",
+      "tipo_texto_apoio": "string - tipo do conteúdo gerado",
+      "perguntas": ["array de strings - perguntas estruturadas"],
+      "topicos_avaliacao": ["array de strings - tópicos para avaliação"]
+    }}
+    ```
     
-    Incluir tópicos de avaliação apropriados para '{disciplina}'.
+    IMPORTANTE: Retorne APENAS o JSON, sem formatação markdown ou texto extra.
+  expected_output: >
+    JSON válido contendo id_materia, disciplina, texto_apoio detalhado, 
+    tipo_texto_apoio, perguntas estruturadas e tópicos_avaliacao.
 
-  expected_output: |
-    Objeto JSON válido seguindo exatamente o modelo QuestionCrewOutput.
-    IMPORTANTE: Retornar APENAS o JSON, sem texto adicional ou formatação markdown.
+gerar_perguntas_especificas:
+  description: >
+    Com base no texto de apoio gerado, criar perguntas específicas e bem estruturadas 
+    para a disciplina de {disciplina}.
+    
+    Disciplina: {disciplina}
+    
+    Incluir tópicos de avaliação apropriados para a disciplina.
+    
+    **FORMATO DE SAÍDA OBRIGATÓRIO:**
+    ```json
+    {{
+      "perguntas": ["array de strings - perguntas detalhadas"],
+      "topicos_avaliacao": ["array de strings - tópicos específicos"]
+    }}
+    ```
+    
+    IMPORTANTE: Retorne APENAS o JSON, sem formatação markdown ou texto extra.
+  expected_output: >
+    JSON válido contendo perguntas específicas bem estruturadas e 
+    tópicos de avaliação detalhados para a disciplina.
 
 # revisar_questao:
 #   description: >

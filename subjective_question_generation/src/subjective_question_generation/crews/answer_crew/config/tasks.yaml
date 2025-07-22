@@ -1,168 +1,22 @@
 # ===================================================================================================== #
-#                                ANSWER CREW - TASKS REFATORADAS                                       #
+#                                ANSWER CREW - TASKS SIMPLIFICADAS                                       #
 # ===================================================================================================== #
 
-pesquisar_fundamentos:
-  description: |
-    Com base nas informações da questão jurídica ({disciplina}), realize uma pesquisa abrangente 
-    para coletar fundamentos jurídicos atualizados que sustentem padrões de resposta precisos.
-
-    **ESCOPO DA PESQUISA:**
-
-    1. **Legislação Aplicável:**
-       - Dispositivos constitucionais pertinentes
-       - Leis ordinárias e complementares relevantes
-       - Atos normativos administrativos aplicáveis
-       - Tratados internacionais, se aplicável
-
-    2. **Jurisprudência Atualizada:**
-       - Decisões recentes do STF, STJ, TST
-       - Precedentes vinculantes e súmulas
-       - Teses fixadas em recursos repetitivos
-       - Entendimentos consolidados
-
-    3. **Doutrina Especializada:**
-       - Posicionamentos de juristas renomados
-       - Debates e controvérsias acadêmicas
-       - Tendências doutrinárias contemporâneas
-       - Análises críticas da legislação
-
-    4. **Contexto Prático:**
-       - Aplicação prática dos institutos jurídicos
-       - Casos concretos relevantes
-       - Impactos sociais e econômicos
-       - Evolução histórica dos entendimentos
-
-    **INSTRUÇÕES DE PESQUISA:**
-    - Utilize suas ferramentas de busca web e vetorial
-    - Priorize fontes oficiais e reconhecidas
-    - Foque em informações dos últimos 5 anos
-    - Organize os achados por relevância e aplicabilidade
-    - Identifique controvérsias e pontos de divergência
-
-    **ORGANIZAÇÃO DO OUTPUT:**
-    Estruture suas descobertas de forma clara e sistemática para facilitar
-    a análise posterior pelos outros agentes da crew.
-
-  expected_output: |
-    Um relatório estruturado de pesquisa contendo:
-
-    **FUNDAMENTOS NORMATIVOS**
-    - [Lista de dispositivos legais aplicáveis com citações precisas]
-
-    **JURISPRUDÊNCIA RELEVANTE**
-    - [Decisões importantes com identificação do tribunal, data e ementa]
-
-    **POSICIONAMENTOS DOUTRINÁRIOS**
-    - [Síntese dos principais entendimentos acadêmicos]
-
-    **CONTROVÉRSIAS IDENTIFICADAS**
-    - [Pontos de divergência e debates em curso]
-
-    **APLICAÇÃO PRÁTICA**
-    - [Exemplos de aplicação dos institutos na prática]
-
-    **FONTES CONSULTADAS**
-    - [Lista completa das fontes pesquisadas]
-
-analisar_jurisprudencia:
-  description: |
-    Com base nos fundamentos coletados na pesquisa, realize uma análise crítica e sistemática
-    das informações jurídicas para preparar a fundamentação técnica dos padrões de resposta.
-
-    **ANÁLISE REQUERIDA:**
-
-    1. **Correlação Normativa:**
-       - Relacione dispositivos legais com os temas da questão
-       - Identifique hierarquia e aplicabilidade das normas
-       - Analise possíveis conflitos normativos
-
-    2. **Síntese Jurisprudencial:**
-       - Identifique tendências e evoluções de entendimento
-       - Classifique precedentes por relevância e atualidade
-       - Analise ratio decidendi das decisões importantes
-
-    3. **Avaliação Doutrinária:**
-       - Compare diferentes correntes de pensamento
-       - Identifique consensos e divergências
-       - Avalie solidez dos argumentos apresentados
-
-    4. **Integração Sistemática:**
-       - Conecte teoria e prática jurídica
-       - Identifique implicações práticas dos entendimentos
-       - Prepare argumentos estruturados para as respostas
-
-    **CRITÉRIOS DE ANÁLISE:**
-    - Precisão técnica e atualidade
-    - Relevância para o nível de concurso público
-    - Aplicabilidade aos temas específicos da questão
-    - Potencial pedagógico para candidatos
-
-    **OBJETIVO:**
-    Preparar uma fundamentação sólida que permita ao redator elaborar
-    padrões de resposta tecnicamente precisos e didaticamente eficazes.
-
-  expected_output: |
-    Uma análise estruturada contendo:
-
-    **SÍNTESE NORMATIVA**
-    - [Dispositivos aplicáveis organizados por relevância]
-    - [Interpretações consolidadas e controvérsias]
-
-    **ANÁLISE JURISPRUDENCIAL**
-    - [Precedentes classificados por importância]
-    - [Evolução dos entendimentos ao longo do tempo]
-    - [Teses fixadas e orientações vinculantes]
-
-    **AVALIAÇÃO DOUTRINÁRIA**
-    - [Correntes principais e suas características]
-    - [Pontos de convergência e divergência]
-    - [Argumentos mais sólidos para cada posição]
-
-    **RECOMENDAÇÕES PARA RESPOSTA**
-    - [Estrutura argumentativa sugerida]
-    - [Pontos críticos a serem abordados]
-    - [Nível de profundidade adequado]
-
 elaborar_respostas_estruturadas:
-  description: |
-    TASK BASE PARA ELABORAÇÃO DE PADRÕES DE RESPOSTA
-    
-    Esta task receberá instruções dinâmicas específicas baseadas no tipo de questão.
-    
-    **INFORMAÇÕES DISPONÍVEIS:**
-    - Dados da questão jurídica em {disciplina}
-    - Pesquisa de fundamentos jurídicos
-    - Análise doutrinária e jurisprudencial
-    
-    **INSTRUÇÕES DINÂMICAS:**
-    As instruções detalhadas de estrutura, foco e formato são definidas 
-    dinamicamente pelo sistema de prompt_selector conforme o tipo de questão.
-    
-    **FORMATO DE SAÍDA OBRIGATÓRIO:**
-    Sempre retornar JSON válido seguindo o modelo AnswerCrewOutput:
-    
-    ```json
-    {
-      "padrao_resposta": "string - padrão de resposta conforme instruções dinâmicas"
-    }
-    ```
-    
-    **REGRAS CRÍTICAS:**
-    1. Use SEMPRE "padrao_resposta" (campo único e unificado)
-    2. Retorne APENAS o JSON válido
-    3. Não inclua markdown, comentários ou texto extra
-    4. Siga rigorosamente as instruções dinâmicas fornecidas
+  description: >
+    INSTRUÇÕES:
+    {prompt_dinamico}
 
-  expected_output: |
-    Um objeto JSON válido seguindo EXATAMENTE o modelo AnswerCrewOutput.
+    CONTEXTO:
+    Disciplina: {disciplina}
+    Tipo de Questão: {tipo_questao}
+    Questão Gerada: {question_crew_output}
     
-    CRÍTICO: 
-    - Retorne APENAS o JSON, sem formatação markdown ou texto adicional
-    - Use "padrao_resposta" como campo único e unificado
-    - O padrão de resposta deve seguir a estrutura de 6 seções
-    - Ter entre 1500-2000 palavras integrando todas as perguntas
-    - Incluir fundamentação legal precisa
-    - Apresentar jurisprudência relevante
-    - Oferecer análise crítica equilibrada
-    - Concluir de forma objetiva e fundamentada
+    **FORMATO DE SAÍDA:**
+    {{
+      "padrao_resposta": "string - padrão de resposta técnico (1500-2000 palavras)"
+    }}
+
+    IMPORTANTE: Retorne APENAS o JSON, sem formatação markdown ou texto extra.
+  expected_output: >
+    JSON válido contendo um padrão de resposta técnico e detalhado para a questão jurídica fornecida.
