@@ -3,68 +3,127 @@
 # ===================================================================================================== #
 
 # Herda configurações base de peça e especializa para apelação
-tipo_peca: "apelacao"
-herda_base: true
+tipo: "apelacao"
+nome: "Apelação"
+subtipo: "peca"
 
-# Prompt específico para apelação
-prompt_especifico: |
-  **INSTRUÇÕES ESPECÍFICAS PARA APELAÇÃO:**
-  - Gere uma situação onde houve sentença de primeiro grau
-  - Apresente a sentença com seus fundamentos e dispositivo
-  - Inclua elementos que permitam recurso por vício processual ou de mérito
-  - Foque em: erro de julgamento, omissão, contradição, nulidade processual
-  - Situação deve permitir argumentação técnica sobre reforma/anulação
+# Quesitos formais (fixos) - 15 quesitos com conceitos dúbios (0 ou 100)
+quesitos_formais:
+  - nome: "Petição de Interposição"
+    conceito_0: "Não apresenta petição de interposição específica"
+    conceito_100: "Apresenta petição de interposição correta"
+    
+  - nome: "Endereçamento/Cabeçalho (Interposição)"
+    conceito_0: "Não apresenta endereçamento adequado para o juízo a quo"
+    conceito_100: "Apresenta endereçamento correto para o juízo a quo"
+    
+  - nome: "Qualificação"
+    conceito_0: "Não apresenta qualificação adequada das partes"
+    conceito_100: "Apresenta qualificação completa das partes"
+    
+  - nome: "Identificação da Peça"
+    conceito_0: "Não identifica a peça como apelação"
+    conceito_100: "Identifica claramente a peça como apelação"
+    
+  - nome: "Retratação"
+    conceito_0: "Não solicita retratação quando cabível"
+    conceito_100: "Solicita retratação quando cabível"
+    condicional: true
+    
+  - nome: "Intimação para Contrarrazões"
+    conceito_0: "Não solicita intimação do apelado para contrarrazões"
+    conceito_100: "Solicita intimação do apelado para contrarrazões"
+    
+  - nome: "Remessa dos Autos"
+    conceito_0: "Não requer remessa dos autos ao tribunal"
+    conceito_100: "Requer remessa dos autos ao tribunal"
+    
+  - nome: "Fechamento (Interposição)"
+    conceito_0: "Não apresenta fechamento adequado da petição de interposição"
+    conceito_100: "Apresenta fechamento correto da petição de interposição"
+    
+  - nome: "Razões Recursais"
+    conceito_0: "Não apresenta razões recursais específicas"
+    conceito_100: "Apresenta razões recursais adequadas"
+    
+  - nome: "Endereçamento/Cabeçalho (Razões)"
+    conceito_0: "Não apresenta endereçamento adequado para o tribunal"
+    conceito_100: "Apresenta endereçamento correto para o tribunal"
+    
+  - nome: "Fatos"
+    conceito_0: "Não apresenta relatório dos fatos"
+    conceito_100: "Apresenta relatório adequado dos fatos"
+    
+  - nome: "Cabimento, Tempestividade, Preparo, Interesse, Legitimidade"
+    conceito_0: "Não demonstra ou demonstra incorretamente os requisitos de admissibilidade"
+    conceito_100: "Demonstra adequadamente todos os requisitos de admissibilidade"
+    
+  - nome: "Do Direito (Preliminares, Prejudiciais, Mérito, Efeito Suspensivo)"
+    conceito_0: "Não desenvolve ou desenvolve inadequadamente as teses jurídicas"
+    conceito_100: "Desenvolve adequadamente as teses jurídicas"
+    
+  - nome: "Pedidos"
+    conceito_0: "Não apresenta pedidos ou apresenta de forma inadequada"
+    conceito_100: "Apresenta pedidos claros e completos"
+    
+  - nome: "Fechamento (Razões)"
+    conceito_0: "Não apresenta fechamento adequado das razões recursais"
+    conceito_100: "Apresenta fechamento correto das razões recursais"
 
-  **ELEMENTOS ESPECÍFICOS DA APELAÇÃO:**
-  - Sentença de primeiro grau com fundamentos questionáveis
-  - Pontos específicos passíveis de reforma
-  - Questões de direito material ou processual
-  - Jurisprudência dos tribunais superiores
-
-  **COMANDO SUGERIDO:**
-  "Elabore a apelação mais eficaz possível, demonstrando os vícios da sentença 
-  e fundamentando o pedido de reforma ou anulação."
-
-# Quesitos específicos adicionais para apelação
-quesitos_adicionais:
-  - quesito_variavel: "Análise dos Vícios da Sentença"
-    criterios:
-      conceito_0: "Não identifica vícios ou fundamentos apeláveis"
-      conceito_1: "Identifica poucos vícios com argumentação superficial"
-      conceito_2: "Identifica vícios principais com argumentação razoável"
-      conceito_3: "Análise completa dos vícios com boa fundamentação técnica"
-      conceito_4: "Análise exemplar e sistemática de todos os vícios identificáveis"
-
-  - quesito_variavel: "Técnica Recursal e Fundamentação"
-    criterios:
-      conceito_0: "Técnica recursal inadequada ou ausente"
-      conceito_1: "Técnica básica com falhas na estruturação do recurso"
-      conceito_2: "Técnica adequada mas com algumas lacunas"
-      conceito_3: "Boa técnica recursal com fundamentação consistente"
-      conceito_4: "Técnica exemplar demonstrando domínio completo do recurso"
-
-# Prompt específico para geração de padrão de resposta de APELAÇÃO
-gerar_padrao_resposta_especifico: |
-  **ESPECIALIZAÇÃO PARA APELAÇÃO:**
-  
-  - Foque na ANÁLISE CRÍTICA DA SENTENÇA com identificação precisa dos vícios
-  - Desenvolva estratégia recursal que demonstre erro de julgamento
-  - Priorize: omissão, contradição, erro de fato/direito, nulidade processual
-  - Estruture fundamentação que sustente pedido de reforma ou anulação
-  - Utilize jurisprudência dos tribunais superiores como precedentes
-  - Demonstre técnica específica de recurso de apelação
-  - Articule argumentos persuasivos para o tribunal ad quem
-
-  **ESTRUTURA ADICIONAL PARA APELAÇÃO:**
-  - Análise minuciosa dos vícios da sentença
-  - Fundamentação recursal sólida
-  - Precedentes jurisprudenciais favoráveis
-  - Pedido específico de reforma/anulação
-
-# Tópicos de avaliação específicos
-topicos_especificos:
-  - "Análise de vícios da sentença"
-  - "Técnica de recurso de apelação"
-  - "Fundamentação recursal"
-  - "Estratégia de reforma/anulação"
-  - "Jurisprudência dos tribunais" 
+# Quesitos jurídicos (variáveis) - 8 quesitos com conceitos de 0 a 4
+quesitos_juridicos:
+  - nome: "Estrutura Dual da Apelação"
+    conceito_0: "Não compreende ou não aplica a estrutura dual da apelação"
+    conceito_1: "Compreende parcialmente a estrutura dual mas com falhas na aplicação"
+    conceito_2: "Aplica a estrutura dual adequadamente mas com algumas imprecisões"
+    conceito_3: "Aplica corretamente a estrutura dual com distinção clara entre interposição e razões"
+    conceito_4: "Aplica exemplarmente a estrutura dual com endereçamentos perfeitos e funções distintas"
+    
+  - nome: "Análise dos Requisitos de Admissibilidade"
+    conceito_0: "Não analisa ou analisa incorretamente os requisitos de admissibilidade"
+    conceito_1: "Análise básica mas com omissões significativas nos requisitos"
+    conceito_2: "Análise adequada mas com algumas lacunas nos requisitos"
+    conceito_3: "Análise completa e tecnicamente correta dos requisitos"
+    conceito_4: "Análise exemplar com fundamentação jurídica aprofundada dos requisitos"
+    
+  - nome: "Técnica Recursal e Teoria dos Vícios"
+    conceito_0: "Não distingue ou distingue incorretamente error in procedendo e error in judicando"
+    conceito_1: "Distingue parcialmente os tipos de erro mas com falhas na aplicação"
+    conceito_2: "Distingue adequadamente os tipos de erro mas com algumas imprecisões"
+    conceito_3: "Aplica corretamente a teoria dos vícios com distinção clara dos erros"
+    conceito_4: "Aplica exemplarmente a teoria dos vícios com análise sofisticada"
+    
+  - nome: "Manejo de Preliminares Recursais"
+    conceito_0: "Não identifica ou identifica incorretamente as preliminares cabíveis"
+    conceito_1: "Identifica poucas preliminares com fundamentação deficiente"
+    conceito_2: "Identifica preliminares adequadas mas com algumas lacunas"
+    conceito_3: "Maneja corretamente as preliminares com boa fundamentação"
+    conceito_4: "Maneja exemplarmente as preliminares com estratégia processual sofisticada"
+    
+  - nome: "Análise de Prejudiciais de Mérito"
+    conceito_0: "Não analisa prejudiciais quando cabíveis ou analisa incorretamente"
+    conceito_1: "Análise básica mas superficial das prejudiciais"
+    conceito_2: "Análise adequada mas com algumas lacunas nas prejudiciais"
+    conceito_3: "Análise completa e tecnicamente correta das prejudiciais"
+    conceito_4: "Análise exemplar com fundamentação jurisprudencial e estratégica"
+    
+  - nome: "Discussão de Mérito e Impugnação da Sentença"
+    conceito_0: "Não impugna ou impugna inadequadamente os fundamentos da sentença"
+    conceito_1: "Impugnação básica mas superficial dos pontos de mérito"
+    conceito_2: "Impugnação adequada mas com algumas lacunas na cobertura"
+    conceito_3: "Impugnação completa e bem fundamentada de todos os pontos"
+    conceito_4: "Impugnação exemplar com argumentação jurídica sofisticada"
+    
+  - nome: "Pedidos de Tutela de Urgência e Efeito Suspensivo"
+    conceito_0: "Não analisa ou analisa incorretamente a necessidade de tutela de urgência"
+    conceito_1: "Análise básica mas sem fundamentação adequada dos requisitos"
+    conceito_2: "Análise adequada mas com algumas lacunas nos requisitos"
+    conceito_3: "Análise completa dos requisitos com boa fundamentação"
+    conceito_4: "Análise exemplar com fundamentação jurisprudencial e estratégica"
+    
+  - nome: "Estratégia Recursal e Teoria da Causa Madura"
+    conceito_0: "Não demonstra estratégia recursal ou conhecimento da causa madura"
+    conceito_1: "Estratégia básica mas sem aplicação da teoria da causa madura"
+    conceito_2: "Estratégia adequada mas com algumas falhas na aplicação"
+    conceito_3: "Estratégia bem definida com boa aplicação da causa madura"
+    conceito_4: "Estratégia exemplar com perfeita aplicação da teoria da causa madura" 

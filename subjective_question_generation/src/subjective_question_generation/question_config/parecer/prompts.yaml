@@ -142,7 +142,6 @@ gerar_padrao_resposta: |
   **FORMATO DE SAÍDA OBRIGATÓRIO:**
   ```json
   {
-    "question_crew_id": "string - ID da questão original",
     "padrao_resposta": "string - padrão de resposta técnico unificado (1700-2200 palavras)"
   }
   ```

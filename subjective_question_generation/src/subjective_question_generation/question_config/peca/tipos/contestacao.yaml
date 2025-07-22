@@ -2,69 +2,271 @@
 #                            CONFIGURAÇÃO ESPECÍFICA - CONTESTAÇÃO                                     #
 # ===================================================================================================== #
 
-# Herda configurações base de peça e especializa para contestação
+# Tipo específico de peça processual
 tipo_peca: "contestacao"
-herda_base: true
+herda_base: false  # Contestação tem estrutura muito específica
+
+# Descrição do tipo de peça
+descricao: |
+  A contestação é a peça de defesa por excelência onde o ente público apresenta sua defesa
+  em processo já existente. O enunciado deve narrar um processo onde o ente público foi
+  processado e é a ocasião para a Administração Pública apresentar sua defesa completa.
+  SEMPRE deve incluir elementos para alegação de preliminares (art. 337 do CPC).
 
 # Prompt específico para contestação
 prompt_especifico: |
   **INSTRUÇÕES ESPECÍFICAS PARA CONTESTAÇÃO:**
-  - Gere uma situação onde o candidato atuará como ADVOGADO DO RÉU
-  - Apresente a petição inicial do autor com seus fundamentos
-  - Inclua elementos que permitam contestação por negativa geral e específica
-  - Foque em: vícios processuais, prescrição, decadência, incompetência, ilegitimidade
-  - Situação deve permitir argumentação tanto processual quanto de mérito
+  - Gere uma situação onde o ente público JÁ FOI PROCESSADO e precisa apresentar defesa
+  - Narre um processo existente com dados processuais (vara, número, etc.)
+  - OBRIGATORIAMENTE inclua elementos que permitam alegar PELO MENOS UMA PRELIMINAR
+  - Permita alegar TODAS as teses de defesa cabíveis (processuais e de mérito)
+  - Foque em: defesa processual completa, impugnação específica, preliminares
+  - Inclua detalhes que permitam contestar aspectos procedimentais da inicial
+  - Situação deve permitir arguição de vícios processuais ou nulidades
+  - Comando expresso: alegar TODA a matéria de defesa cabível
 
-  **ELEMENTOS ESPECÍFICOS DA CONTESTAÇÃO:**
-  - Questões preliminares (vícios, incompetência, etc.)
-  - Defesa de mérito (negativa dos fatos, direito do réu)
-  - Documentos que possam instruir a contestação
-  - Eventual pedido contraposto
+  **ELEMENTOS OBRIGATÓRIOS PARA CONTESTAÇÃO:**
+  - Processo já existente com dados processuais
+  - Petição inicial com vícios ou elementos impugnáveis
+  - Elementos para pelo menos uma preliminar (art. 337 CPC)
+  - Questões de mérito para defesa específica
+  - Possibilidade de prejudiciais de mérito (prescrição, decadência)
+  - Aspectos procedimentais impugnáveis
+
+  **PRELIMINARES MAIS COMUNS PARA INCLUIR:**
+  - Inexistência ou nulidade da citação
+  - Incompetência absoluta ou relativa
+  - Indevida concessão do benefício de gratuidade
+  - Ausência de legitimidade ou interesse processual
+  - Inépcia da inicial
+  - Litispendência ou coisa julgada
+  - Defeito de representação
+  - Impugnação ao valor da causa
 
   **COMANDO SUGERIDO:**
-  "Elabore a contestação mais completa possível, abordando tanto as preliminares 
-  quanto o mérito da demanda apresentada."
+  "Elabore a peça processual mais adequada à ampla defesa do ente, por meio da
+  abordagem de todas as matérias possíveis, a partir do problema proposto."
 
-# Quesitos específicos adicionais para contestação
-quesitos_adicionais:
-  - quesito_variavel: "Análise das Preliminares Processuais"
+# ===================================================================================================== #
+#                                    QUESITOS FORMAIS (FIXOS)                                          #
+# ===================================================================================================== #
+
+# Quesitos FORMAIS = Quesitos FIXOS para contestação
+# Baseados na estrutura formal obrigatória das contestações
+quesitos_formais:
+  enderecamento:
+    nome: "Endereçamento"
+    conceito_0: "Não apresenta endereçamento ou está completamente inadequado"
+    conceito_1: "Endereçamento básico mas com falhas significativas"
+    conceito_2: "Endereçamento adequado mas com algumas imprecisões"
+    conceito_3: "Endereçamento correto e completo"
+    conceito_4: "Endereçamento impecável e tecnicamente perfeito"
+
+  qualificacao:
+    nome: "Qualificação"
+    conceito_0: "Não apresenta qualificação adequada das partes"
+    conceito_1: "Qualificação básica mas com omissões importantes"
+    conceito_2: "Qualificação adequada mas com algumas lacunas"
+    conceito_3: "Qualificação completa e precisa"
+    conceito_4: "Qualificação exemplar com todos os dados necessários"
+
+  identificacao_peca:
+    nome: "Identificação da Peça"
+    conceito_0: "Não identifica a peça ou identifica incorretamente"
+    conceito_1: "Identificação básica mas imprecisa"
+    conceito_2: "Identificação adequada mas poderia ser mais específica"
+    conceito_3: "Identificação clara e precisa da peça"
+    conceito_4: "Identificação impecável e tecnicamente perfeita"
+
+  relatorio:
+    nome: "Relatório (Dos Fatos)"
+    conceito_0: "Não apresenta relatório ou está completamente inadequado"
+    conceito_1: "Relatório básico mas confuso ou incompleto"
+    conceito_2: "Relatório adequado mas com algumas lacunas"
+    conceito_3: "Relatório claro e completo"
+    conceito_4: "Relatório exemplar, objetivo e preciso"
+
+  tempestividade:
+    nome: "Tempestividade"
+    conceito_0: "Não aborda tempestividade ou aborda incorretamente"
+    conceito_1: "Abordagem básica mas superficial"
+    conceito_2: "Abordagem adequada mas com algumas imprecisões"
+    conceito_3: "Análise completa e tecnicamente correta"
+    conceito_4: "Análise exemplar com cálculo perfeito do prazo"
+
+  preliminares:
+    nome: "Preliminares Processuais"
+    conceito_0: "Não apresenta preliminares ou apresenta incorretamente"
+    conceito_1: "Preliminares básicas mas mal fundamentadas"
+    conceito_2: "Preliminares adequadas mas com algumas lacunas"
+    conceito_3: "Preliminares completas e bem fundamentadas"
+    conceito_4: "Preliminares exemplares e estratégicas"
+
+  prejudiciais_merito:
+    nome: "Prejudiciais de Mérito"
+    conceito_0: "Não apresenta prejudiciais quando cabíveis"
+    conceito_1: "Prejudiciais básicas mas mal fundamentadas"
+    conceito_2: "Prejudiciais adequadas mas com algumas lacunas"
+    conceito_3: "Prejudiciais completas e bem fundamentadas"
+    conceito_4: "Prejudiciais exemplares e tecnicamente perfeitas"
+
+  defesa_merito:
+    nome: "Defesa de Mérito"
+    conceito_0: "Não apresenta defesa de mérito ou está inadequada"
+    conceito_1: "Defesa básica mas superficial"
+    conceito_2: "Defesa adequada mas com algumas lacunas"
+    conceito_3: "Defesa completa e bem fundamentada"
+    conceito_4: "Defesa exemplar e estratégica"
+
+  pedidos:
+    nome: "Pedidos"
+    conceito_0: "Não apresenta pedidos ou estão completamente inadequados"
+    conceito_1: "Pedidos básicos mas imprecisos ou incompletos"
+    conceito_2: "Pedidos adequados mas com algumas imprecisões"
+    conceito_3: "Pedidos claros, específicos e tecnicamente corretos"
+    conceito_4: "Pedidos exemplares, estratégicos e perfeitamente formulados"
+
+  fechamento:
+    nome: "Fechamento"
+    conceito_0: "Não apresenta fechamento adequado"
+    conceito_1: "Fechamento básico mas inadequado"
+    conceito_2: "Fechamento adequado mas simples"
+    conceito_3: "Fechamento correto e completo"
+    conceito_4: "Fechamento impecável e tecnicamente perfeito"
+
+# ===================================================================================================== #
+#                                    QUESITOS JURÍDICOS (VARIÁVEIS)                                    #
+# ===================================================================================================== #
+
+# Quesitos JURÍDICOS = Quesitos VARIÁVEIS para contestação
+# 8 aspectos jurídicos avaliados conforme instruções
+quesitos_juridicos:
+  - quesito_variavel: "Análise e Arguição de Preliminares Processuais"
     criterios:
-      conceito_0: "Não identifica ou aborda preliminares cabíveis"
+      conceito_0: "Não identifica ou argui preliminares cabíveis"
       conceito_1: "Identifica poucas preliminares com fundamentação deficiente"
       conceito_2: "Identifica preliminares principais com fundamentação razoável"
       conceito_3: "Análise completa das preliminares com boa fundamentação"
       conceito_4: "Análise exemplar e estratégica de todas as preliminares possíveis"
 
-  - quesito_variavel: "Defesa de Mérito e Contraposição"
+  - quesito_variavel: "Técnica de Contestação e Impugnação Específica"
     criterios:
-      conceito_0: "Defesa de mérito inexistente ou inadequada"
-      conceito_1: "Defesa básica sem estratégia clara"
-      conceito_2: "Defesa razoável mas com lacunas importantes"
-      conceito_3: "Defesa completa e bem fundamentada"
-      conceito_4: "Defesa exemplar com contraposição estratégica"
+      conceito_0: "Não demonstra técnica de contestação adequada"
+      conceito_1: "Técnica básica com falhas na estruturação da defesa"
+      conceito_2: "Técnica adequada mas com algumas lacunas"
+      conceito_3: "Boa técnica com impugnação específica adequada"
+      conceito_4: "Técnica exemplar demonstrando domínio completo da contestação"
 
-# Prompt específico para geração de padrão de resposta de CONTESTAÇÃO
+  - quesito_variavel: "Cobertura Completa da Matéria de Defesa"
+    criterios:
+      conceito_0: "Não aborda ou aborda inadequadamente os pontos de defesa"
+      conceito_1: "Cobertura mínima com omissões significativas"
+      conceito_2: "Cobertura razoável mas com algumas omissões importantes"
+      conceito_3: "Cobertura abrangente de todos os pontos essenciais"
+      conceito_4: "Cobertura exemplar e sistemática de toda matéria defensiva"
+
+  - quesito_variavel: "Fundamentação Processual e Aplicação do CPC"
+    criterios:
+      conceito_0: "Não apresenta fundamentação processual ou está inadequada"
+      conceito_1: "Fundamentação básica mas superficial"
+      conceito_2: "Fundamentação adequada mas com algumas lacunas"
+      conceito_3: "Fundamentação sólida com base processual adequada"
+      conceito_4: "Fundamentação exemplar com domínio completo do direito processual"
+
+  - quesito_variavel: "Análise de Prescrição e Decadência"
+    criterios:
+      conceito_0: "Não analisa prescrição/decadência quando cabível"
+      conceito_1: "Análise básica mas superficial"
+      conceito_2: "Análise adequada mas com algumas imprecisões"
+      conceito_3: "Análise completa e tecnicamente correta"
+      conceito_4: "Análise exemplar com cálculo perfeito e fundamentação sólida"
+
+  - quesito_variavel: "Estratégia Defensiva e Princípio da Eventualidade"
+    criterios:
+      conceito_0: "Não demonstra estratégia defensiva adequada"
+      conceito_1: "Estratégia básica mas sem aplicação do princípio da eventualidade"
+      conceito_2: "Estratégia adequada mas com algumas falhas"
+      conceito_3: "Estratégia bem definida com boa aplicação da eventualidade"
+      conceito_4: "Estratégia exemplar com perfeita aplicação do princípio da eventualidade"
+
+  - quesito_variavel: "Defesa Específica dos Interesses da Fazenda Pública"
+    criterios:
+      conceito_0: "Não demonstra conhecimento das prerrogativas da Fazenda Pública"
+      conceito_1: "Conhecimento básico mas superficial"
+      conceito_2: "Conhecimento adequado mas com algumas lacunas"
+      conceito_3: "Boa aplicação das prerrogativas da Fazenda Pública"
+      conceito_4: "Aplicação exemplar com domínio completo das prerrogativas"
+
+  - quesito_variavel: "Organização Lógica e Persuasão Jurídica"
+    criterios:
+      conceito_0: "Não apresenta organização lógica ou capacidade persuasiva"
+      conceito_1: "Organização básica mas sem força persuasiva"
+      conceito_2: "Organização adequada mas com algumas falhas"
+      conceito_3: "Boa organização com argumentação persuasiva"
+      conceito_4: "Organização exemplar com alta capacidade persuasiva"
+
+# ===================================================================================================== #
+#                                    CONFIGURAÇÕES ESPECÍFICAS                                         #
+# ===================================================================================================== #
+
+# Prompt específico para geração de padrão de resposta
 gerar_padrao_resposta_especifico: |
   **ESPECIALIZAÇÃO PARA CONTESTAÇÃO:**
   
-  - Foque na DEFESA DO RÉU com análise completa das preliminares
-  - Desenvolva estratégia que combine questões processuais e de mérito
-  - Priorize: incompetência, ilegitimidade, prescrição, decadência
-  - Estruture defesa de mérito robusta com negativa dos fatos
-  - Considere possibilidade de pedido contraposto quando cabível
-  - Utilize documentos e provas que fortaleçam a defesa
-  - Demonstre técnica específica de contestação cível
+  - Foque na DEFESA COMPLETA do ente público em processo já existente
+  - Desenvolva estratégia defensiva que combine preliminares e mérito
+  - Priorize: preliminares (sempre), prejudiciais de mérito, defesa específica
+  - Estruture defesa aplicando o princípio da eventualidade
+  - Utilize prerrogativas da Fazenda Pública adequadamente
+  - Demonstre técnica específica de contestação
+  - Organize defesa de forma lógica e persuasiva
 
-  **ESTRUTURA ADICIONAL PARA CONTESTAÇÃO:**
-  - Preliminares processuais (prioridade máxima)
-  - Defesa de mérito fundamentada
-  - Impugnação específica dos fatos
-  - Documentos e requerimentos probatórios
+  **ESTRUTURA OBRIGATÓRIA PARA CONTESTAÇÃO:**
+  1. Endereçamento ao juízo correto
+  2. Qualificação completa das partes
+  3. Identificação da peça como contestação
+  4. Relatório dos fatos (quando não dispensado)
+  5. Análise da tempestividade
+  6. Preliminares processuais (SEMPRE)
+  7. Prejudiciais de mérito (quando cabíveis)
+  8. Defesa de mérito específica
+  9. Pedidos organizados e estratégicos
+  10. Fechamento técnico adequado
+
+  **ELEMENTOS ESPECÍFICOS DA CONTESTAÇÃO:**
+  - Impugnação específica ponto a ponto
+  - Aplicação do princípio da eventualidade
+  - Uso das prerrogativas da Fazenda Pública
+  - Preliminares fundamentadas no art. 337 do CPC
+  - Defesa de mérito robusta e específica
 
 # Tópicos de avaliação específicos
 topicos_especificos:
-  - "Análise de preliminares processuais"
+  - "Análise e arguição de preliminares"
   - "Técnica de contestação"
-  - "Defesa de mérito"
+  - "Cobertura da matéria de defesa"
+  - "Fundamentação processual"
+  - "Prescrição e decadência"
   - "Estratégia defensiva"
-  - "Uso de documentos e provas" 
+  - "Prerrogativas da Fazenda Pública"
+  - "Organização e persuasão"
+
+# Exemplos de situações que devem sempre gerar preliminares
+exemplos_preliminares:
+  - "Citação inadequada da Fazenda Pública"
+  - "Incompetência do juízo"
+  - "Indevida concessão de gratuidade"
+  - "Ilegitimidade ativa ou passiva"
+  - "Inépcia da inicial"
+  - "Litispendência"
+  - "Defeito de representação"
+  - "Impugnação ao valor da causa"
+
+# Estrutura do guia de contestação
+estrutura_guia_contestacao: |
+  1. Identificação e fundamentação da peça
+  2. Estrutura formal (endereçamento, qualificação, relatório, tempestividade)
+  3. Defesas processuais (preliminares) - SEMPRE presentes
+  4. Prejudiciais de mérito (prescrição, decadência)
+  5. Defesa de mérito específica
+  6. Pedidos organizados e fechamento técnico 

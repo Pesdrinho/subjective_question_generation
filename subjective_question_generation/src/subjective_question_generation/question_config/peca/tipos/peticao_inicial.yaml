@@ -1,0 +1,222 @@
+# ===================================================================================================== #
+#                            CONFIGURAÇÃO ESPECÍFICA - PETIÇÃO INICIAL                                 #
+# ===================================================================================================== #
+
+# Tipo específico de peça processual
+tipo_peca: "peticao_inicial"
+herda_base: false  # Petições iniciais têm estrutura específica
+
+# Descrição do tipo de peça
+descricao: |
+  Petição inicial é o ato que inaugura a formação do processo judicial (art. 2º do CPC).
+  Deve conter situação fática que prejudica o órgão público e enseja atuação judicial.
+  Exemplos: Ação civil pública, Ação rescisória, Mandado de segurança, Embargos à execução,
+  Iniciais de ações do controle de constitucionalidade, Ações possessórias, Cautelar fiscal.
+
+# Prompt específico para petição inicial
+prompt_especifico: |
+  **INSTRUÇÕES ESPECÍFICAS PARA PETIÇÃO INICIAL:**
+  - Gere uma situação fática que PREJUDICA o órgão público de alguma maneira
+  - A situação deve NECESSARIAMENTE ensejar atuação em processo judicial
+  - Apresente problema fático e peça para elaborar a petição inicial adequada
+  - Inclua elementos que permitam identificar a ação judicial correta
+  - Foque em: competência, legitimidade, interesse processual
+  - Situação deve permitir argumentação tanto processual quanto de mérito
+  - Detalhe adequadamente os fatos para fundamentar a demanda
+  - Inclua elementos de urgência quando for o caso (tutela antecipada)
+
+  **ELEMENTOS ESSENCIAIS DA PETIÇÃO INICIAL:**
+  - Situação fática clara que prejudica o órgão público
+  - Elementos processuais que justifiquem a via judicial
+  - Fundamentos legais e jurisprudenciais
+  - Pedidos específicos e valor da causa
+  - Provas que instruam a inicial
+
+  **COMANDO SUGERIDO:**
+  "Elabore a petição inicial adequada para defender os interesses do órgão público,
+  demonstrando a estratégia processual mais eficaz para o caso apresentado."
+
+# ===================================================================================================== #
+#                                    QUESITOS FORMAIS (FIXOS)                                          #
+# ===================================================================================================== #
+
+# Quesitos FORMAIS = Quesitos FIXOS para petições iniciais
+# Baseados na estrutura formal obrigatória das petições iniciais
+quesitos_formais:
+  enderecamento:
+    nome: "Endereçamento"
+    conceito_0: "Não apresenta endereçamento ou está completamente inadequado"
+    conceito_100: "Apresenta endereçamento adequado e correto"
+
+  qualificacao:
+    nome: "Qualificação"
+    conceito_0: "Não apresenta qualificação adequada das partes"
+    conceito_100: "Apresenta qualificação adequada das partes"
+
+  identificacao_peca:
+    nome: "Identificação da Peça"
+    conceito_0: "Não identifica a peça ou identifica incorretamente"
+    conceito_100: "Identifica corretamente a peça processual"
+
+  fatos:
+    nome: "Fatos"
+    conceito_0: "Não apresenta os fatos ou apresenta de forma incoerente"
+    conceito_100: "Apresenta narrativa clara e adequada dos fatos"
+
+  interesse_legitimidade:
+    nome: "Interesse, Legitimidade e Desnecessidade de Custas"
+    conceito_0: "Não aborda ou aborda inadequadamente estes institutos"
+    conceito_100: "Aborda corretamente interesse, legitimidade e desnecessidade de custas"
+
+  especificidades:
+    nome: "Especificidades"
+    conceito_0: "Não apresenta especificidades quando necessárias"
+    conceito_100: "Apresenta as especificidades necessárias de acordo com o caso"
+
+  direito:
+    nome: "Do Direito (Antecipação de Tutela e Audiência de Conciliação)"
+    conceito_0: "Não apresenta fundamentação jurídica ou está inadequada"
+    conceito_100: "Apresenta fundamentação jurídica adequada, incluindo antecipação de tutela e audiência de conciliação quando cabível"
+
+  pedidos:
+    nome: "Pedidos"
+    conceito_0: "Não apresenta pedidos ou estão completamente inadequados"
+    conceito_100: "Apresenta pedidos adequados e corretos"
+
+  valor_causa:
+    nome: "Valor da Causa"
+    conceito_0: "Não apresenta valor da causa ou está inadequado"
+    conceito_100: "Apresenta valor da causa adequado"
+
+  protesto_provas:
+    nome: "Protesto por Provas"
+    conceito_0: "Não apresenta protesto por provas ou está inadequado"
+    conceito_100: "Apresenta protesto por provas adequado"
+
+  fechamento:
+    nome: "Fechamento"
+    conceito_0: "Não apresenta fechamento adequado"
+    conceito_100: "Apresenta fechamento adequado"
+
+# ===================================================================================================== #
+#                                    QUESITOS JURÍDICOS (VARIÁVEIS)                                    #
+# ===================================================================================================== #
+
+# Quesitos JURÍDICOS = Quesitos VARIÁVEIS para petições iniciais
+# 8 aspectos jurídicos avaliados conforme instruções
+quesitos_juridicos:
+  - quesito_variavel: "Identificação da Ação Judicial Adequada"
+    criterios:
+      conceito_0: "Não identifica a ação adequada ou identifica incorretamente"
+      conceito_1: "Identificação básica mas com falhas na escolha da via processual"
+      conceito_2: "Identificação adequada mas com algumas imprecisões técnicas"
+      conceito_3: "Identificação correta e bem fundamentada da ação cabível"
+      conceito_4: "Identificação exemplar com análise completa das alternativas processuais"
+
+  - quesito_variavel: "Análise de Competência Jurisdicional"
+    criterios:
+      conceito_0: "Não analisa competência ou analisa incorretamente"
+      conceito_1: "Análise básica mas superficial da competência"
+      conceito_2: "Análise adequada mas com algumas lacunas"
+      conceito_3: "Análise completa e tecnicamente correta da competência"
+      conceito_4: "Análise exemplar com fundamentação jurisprudencial e legal"
+
+  - quesito_variavel: "Fundamentação Jurídica e Precedentes"
+    criterios:
+      conceito_0: "Não apresenta fundamentação jurídica ou está inadequada"
+      conceito_1: "Fundamentação básica mas superficial"
+      conceito_2: "Fundamentação adequada mas com algumas lacunas"
+      conceito_3: "Fundamentação sólida com base legal e jurisprudencial"
+      conceito_4: "Fundamentação exemplar com precedentes atualizados e análise aprofundada"
+
+  - quesito_variavel: "Estratégia Processual e Timing"
+    criterios:
+      conceito_0: "Não demonstra estratégia processual adequada"
+      conceito_1: "Estratégia básica mas sem considerações táticas"
+      conceito_2: "Estratégia adequada mas com algumas falhas"
+      conceito_3: "Estratégia bem definida e tecnicamente correta"
+      conceito_4: "Estratégia exemplar com visão tática e timing perfeito"
+
+  - quesito_variavel: "Análise de Legitimidade e Interesse"
+    criterios:
+      conceito_0: "Não analisa legitimidade e interesse ou analisa incorretamente"
+      conceito_1: "Análise básica mas superficial"
+      conceito_2: "Análise adequada mas com algumas imprecisões"
+      conceito_3: "Análise completa e tecnicamente correta"
+      conceito_4: "Análise exemplar com fundamentação doutrinária e jurisprudencial"
+
+  - quesito_variavel: "Formulação de Pedidos e Causa de Pedir"
+    criterios:
+      conceito_0: "Pedidos inadequados ou causa de pedir mal formulada"
+      conceito_1: "Pedidos básicos mas imprecisos"
+      conceito_2: "Pedidos adequados mas com algumas falhas técnicas"
+      conceito_3: "Pedidos claros e causa de pedir bem estruturada"
+      conceito_4: "Pedidos exemplares e causa de pedir tecnicamente perfeita"
+
+  - quesito_variavel: "Análise de Tutela de Urgência"
+    criterios:
+      conceito_0: "Não analisa tutela de urgência quando necessária ou analisa incorretamente"
+      conceito_1: "Análise básica mas superficial dos requisitos"
+      conceito_2: "Análise adequada mas com algumas lacunas"
+      conceito_3: "Análise completa dos requisitos de urgência"
+      conceito_4: "Análise exemplar com fundamentação jurisprudencial e estratégica"
+
+  - quesito_variavel: "Técnica de Peticionamento e Persuasão"
+    criterios:
+      conceito_0: "Não demonstra técnica de peticionamento adequada"
+      conceito_1: "Técnica básica mas sem força persuasiva"
+      conceito_2: "Técnica adequada mas com algumas falhas"
+      conceito_3: "Boa técnica com argumentação persuasiva"
+      conceito_4: "Técnica exemplar com alta capacidade persuasiva"
+
+# ===================================================================================================== #
+#                                    CONFIGURAÇÕES ESPECÍFICAS                                         #
+# ===================================================================================================== #
+
+# Prompt específico para geração de padrão de resposta
+gerar_padrao_resposta_especifico: |
+  **ESPECIALIZAÇÃO PARA PETIÇÃO INICIAL:**
+  
+  - Foque na INAUGURAÇÃO DO PROCESSO JUDICIAL com identificação correta da ação
+  - Desenvolva estratégia que demonstre a via processual adequada
+  - Priorize: competência, legitimidade, interesse processual, urgência
+  - Estruture inicial completa com todos os 11 requisitos formais
+  - Considere necessidade de tutela antecipada quando cabível
+  - Utilize fundamentação jurídica sólida e precedentes atualizados
+  - Demonstre técnica específica de peticionamento inicial
+
+  **ESTRUTURA OBRIGATÓRIA PARA PETIÇÃO INICIAL:**
+  1. Endereçamento correto
+  2. Qualificação completa das partes
+  3. Identificação precisa da peça
+  4. Narrativa clara dos fatos
+  5. Análise de interesse e legitimidade
+  6. Especificidades quando necessárias
+  7. Fundamentação jurídica (Do Direito)
+  8. Pedidos específicos e adequados
+  9. Valor da causa fundamentado
+  10. Protesto por provas estratégico
+  11. Fechamento técnico
+
+# Tópicos de avaliação específicos
+topicos_especificos:
+  - "Identificação da ação adequada"
+  - "Análise de competência"
+  - "Fundamentação jurídica"
+  - "Estratégia processual"
+  - "Legitimidade e interesse"
+  - "Formulação de pedidos"
+  - "Tutela de urgência"
+  - "Técnica de peticionamento"
+
+# Exemplos de tipos de petições iniciais
+exemplos_tipos:
+  - "Ação civil pública"
+  - "Ação rescisória"
+  - "Mandado de segurança"
+  - "Embargos à execução"
+  - "Iniciais de ações do controle de constitucionalidade"
+  - "Ações possessórias"
+  - "Cautelar fiscal"
+  - "Ação cível originária"
+  - "Ação de regresso" 
