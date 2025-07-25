@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """
-API modernizada para o gerador de questões jurídicas.
+API  para o gerador de questões jurídicas.
 
-Este módulo fornece uma API unificada que usa EXATAMENTE o mesmo
+Este módulo fornece uma API que usa EXATAMENTE o mesmo
 processo que run.py para garantir correspondência total.
 
-VERSÃO MODERNIZADA FASE 3: Interface unificada com run.py
+VERSÃO  FASE 3: Interface API com run.py
 """
 
 from fastapi import FastAPI, HTTPException, BackgroundTasks
@@ -18,7 +18,8 @@ from datetime import datetime
 
 from .models import FlowInput, FlowOutput
 from .main import executar_fluxo_por_payload
-from .constants import MATERIAS, MATERIAS_OPCOES
+from .flow.flow_manager import FlowManager
+from .utils.constants import MATERIAS, MATERIAS_OPCOES
 from .models.base import TipoQuestao, TipoPeca
 
 # Configurar logging específico para API
@@ -26,11 +27,11 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-api_logger = logging.getLogger("api_unificada")
+api_logger = logging.getLogger("api")
 
 app = FastAPI(
-    title="API Unificada de Geração de Questões Subjetivas",
-    description="API modernizada com correspondência total entre execução local e API",
+    title="API de Geração de Questões Subjetivas",
+    description="API RESTful para geração de questões jurídicas orais",
     version="2.3"
 )
 
@@ -42,36 +43,32 @@ tarefas_em_andamento = {}
 # ===================================================================================================== #
 
 class PayloadEntrada(BaseModel):
-    """Modelo de entrada unificado para a API."""
+    """
+    Payload de entrada para a API.
+    """
     disciplina: str = Field(
-        description="Disciplina jurídica para geração da questão",
-        example="Direito Constitucional"
+        default="Direito Civil",
+        description="Disciplina jurídica para a questão"
     )
     tipo_questao: TipoQuestao = Field(
-        description="Tipo de questão a ser gerada",
         default=TipoQuestao.PADRAO,
-        example="padrao"
+        description="Tipo da questão a ser gerada"
     )
     tipo_peca: Optional[TipoPeca] = Field(
-        description="Tipo específico de peça processual (obrigatório se tipo_questao for 'peca')",
         default=None,
-        example="contestacao"
+        description="Tipo de peça processual (apenas para questões tipo PECA)"
     )
     numero_perguntas: int = Field(
-        description="Número de perguntas a serem geradas",
         default=2,
-        ge=1,
-        le=5,
-        example=2
+        description="Número de perguntas a serem geradas"
     )
     environment: str = Field(
-        description="Ambiente de execução",
         default="prod",
-        example="prod"
+        description="Ambiente de execução"
     )
 
 class RespostaAPI(BaseModel):
-    """Modelo de resposta unificado da API."""
+    """Modelo de resposta da API."""
     status: str = Field(description="Status da execução")
     mensagem: str = Field(description="Mensagem descritiva")
     questao: Optional[Dict[str, Any]] = Field(description="Questão gerada (se sucesso)")
@@ -81,7 +78,7 @@ class RespostaAPI(BaseModel):
     metadata: Dict[str, Any] = Field(description="Metadados da execução")
 
 # ===================================================================================================== #
-#                                      ENDPOINTS UNIFICADOS                                            #
+#                                      ENDPOINTS                                            #
 # ===================================================================================================== #
 
 @app.post("/gerar-questao", response_model=RespostaAPI)
@@ -171,7 +168,7 @@ async def gerar_questao(payload: PayloadEntrada):
 @app.post("/gerar-questao-async", response_model=Dict[str, str])
 async def gerar_questao_async(payload: PayloadEntrada, background_tasks: BackgroundTasks):
     """
-    Gera questão de forma assíncrona usando interface unificada.
+    Gera questão de forma assíncrona usando interface.
     
     Args:
         payload: Dados de entrada padronizados
@@ -225,7 +222,7 @@ async def verificar_status_tarefa(task_id: str):
 
 async def executar_tarefa_background(task_id: str, payload: PayloadEntrada):
     """
-    Executa tarefa em background usando interface unificada.
+    Executa tarefa em background usando interface.
     
     Args:
         task_id: ID da tarefa
@@ -245,7 +242,7 @@ async def executar_tarefa_background(task_id: str, payload: PayloadEntrada):
             "environment": payload.environment
         }
         
-        # Executar usando interface unificada
+        # Executar usando interface
         resultado = await executar_fluxo_por_payload(payload_dict)
         
         # Atualizar com resultado
@@ -282,7 +279,7 @@ async def root():
     return {
         "nome": "API de Geração de Questões Jurídicas",
         "versao": "2.3",
-        "descricao": "API modernizada com correspondência total entre execução local e API",
+        "descricao": "API  com correspondência total entre execução local e API",
         "correspondencia": "run.py ↔️ api.py",
         "endpoints": {
             "gerar_questao": "/gerar-questao",
@@ -349,7 +346,7 @@ async def testar_correspondencia_run_api():
             "numero_perguntas": 2
         }
         
-        # Executar via interface unificada
+        # Executar via interface
         start_time = time.time()
         resultado = await executar_fluxo_por_payload(payload_teste)
         execution_time = time.time() - start_time
@@ -402,7 +399,7 @@ def iniciar_api(host: str = "0.0.0.0", port: int = 8000):
 # ===================================================================================================== #
 
 if __name__ == "__main__":
-    # Exemplo de uso unificado
+    # Exemplo de uso
     import asyncio
     from pprint import pprint
     
@@ -416,14 +413,15 @@ if __name__ == "__main__":
         "numero_perguntas": 3
     }
     
-    async def exemplo_unificado():
+    async def exemplo():
         print(f"📋 Testando interface...")
         print(f"   Disciplina: {payload_exemplo['disciplina']}")
         print(f"   Tipo: {payload_exemplo['tipo_questao'].value}")
         
         try:
             # Usar EXATAMENTE a mesma função que run.py
-            resultado = await executar_fluxo_por_payload(payload_exemplo)
+            flow_manager = FlowManager()
+            resultado = flow_manager.executar_fluxo(payload_exemplo)
             
             print(f"\n✅ RESULTADO:")
             print(f"   Status: {resultado.status}")
@@ -438,7 +436,7 @@ if __name__ == "__main__":
             print(f"❌ Erro: {e}")
     
     # Executar exemplo
-    asyncio.run(exemplo_unificado())
+    asyncio.run(exemplo())
     
     print(f"\n🚀 Iniciando API...")
     iniciar_api() 

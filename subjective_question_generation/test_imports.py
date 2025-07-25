@@ -53,28 +53,28 @@ def test_project_imports():
     print("\n🔍 Testando importações do projeto...")
     
     try:
-        from subjective_question_generation.models.base import QuesitoCriterio
+        from src.subjective_question_generation.models.base import QuesitoCriterio
         print("  ✅ models.base")
     except ImportError as e:
         print(f"  ❌ models.base: {e}")
         return False
     
     try:
-        from subjective_question_generation.models.flow_models import FlowState
+        from src.subjective_question_generation.models.flow_models import FlowState
         print("  ✅ models.flow_models")
     except ImportError as e:
         print(f"  ❌ models.flow_models: {e}")
         return False
     
     try:
-        from subjective_question_generation.logging import FlowLogger
+        from src.subjective_question_generation.logging import FlowLogger
         print("  ✅ logging")
     except ImportError as e:
         print(f"  ❌ logging: {e}")
         return False
     
     try:
-        from subjective_question_generation.llms import gpt4o_mini
+        from src.subjective_question_generation.utils.llms import gpt4o_mini
         print("  ✅ llms")
     except ImportError as e:
         print(f"  ❌ llms: {e}")
@@ -87,7 +87,7 @@ def test_tools_imports():
     print("\n🔍 Testando importações das ferramentas...")
     
     try:
-        from subjective_question_generation.tools import get_tools_status, print_tools_status
+        from src.subjective_question_generation.tools import get_tools_status, print_tools_status
         print("  ✅ tools.__init__")
         
         # Mostrar status das ferramentas
@@ -107,14 +107,14 @@ def test_crews_imports():
     print("\n🔍 Testando importações das crews...")
     
     try:
-        from subjective_question_generation.crews.question_crew.question_crew import QuestionCrew
+        from src.subjective_question_generation.crews.question_crew.question_crew import QuestionCrew
         print("  ✅ QuestionCrew")
     except ImportError as e:
         print(f"  ❌ QuestionCrew: {e}")
         return False
     
     try:
-        from subjective_question_generation.crews.answer_crew.answer_crew import AnswerCrew
+        from src.subjective_question_generation.crews.answer_crew.answer_crew import AnswerCrew
         print("  ✅ AnswerCrew")
     except ImportError as e:
         print(f"  ❌ AnswerCrew: {e}")
@@ -130,7 +130,7 @@ def test_flow_imports():
     print("\n🔍 Testando importações do flow...")
     
     try:
-        from subjective_question_generation.flow import QuestaoFlow, FlowManager
+        from src.subjective_question_generation.flow import QuestaoFlow, FlowManager
         print("  ✅ flow")
     except ImportError as e:
         print(f"  ❌ flow: {e}")

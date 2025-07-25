@@ -48,18 +48,17 @@ async def executar_fluxo_principal(flow_input: FlowInput) -> FlowOutput:
         flow_manager = FlowManager()
         
         # Converter FlowInput para payload unificado
-        payload_unificado = {
+        payload = {
             "disciplina": flow_input.disciplina,
             "tipo_questao": flow_input.tipo_questao,
             "tipo_peca": flow_input.tipo_peca,
             "numero_perguntas": flow_input.numero_perguntas,
-            "environment": flow_input.environment,
-            "id_materia": flow_input.id_materia
+            "environment": flow_input.environment
         }
         
         # Executar usando interface unificada
         logger.info("🔗 Executando via FlowManager...")
-        resultado = await flow_manager.executar_fluxo_unificado(payload_unificado)
+        resultado = await flow_manager.executar_fluxo(payload)
         
         # Log final
         execution_time = (datetime.now() - start_time).total_seconds()
@@ -98,7 +97,7 @@ async def executar_fluxo_por_payload(payload: Dict[str, Any]) -> FlowOutput:
         flow_manager = FlowManager()
         
         # Executar diretamente usando interface unificada
-        return await flow_manager.executar_fluxo_unificado(payload)
+        return await flow_manager.executar_fluxo(payload)
         
     except Exception as e:
         error_msg = f"Erro na execução por payload: {str(e)}"

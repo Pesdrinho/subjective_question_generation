@@ -177,5 +177,11 @@ TASKS.md
 
 .git/
 
+# ==================
+# LOCAL FILES      
+# ==================
+
 debug_logs/
 subjective_question_generation/debug_logs/
+
+subjective_question_generation/src/subjective_question_generation/outputs/
