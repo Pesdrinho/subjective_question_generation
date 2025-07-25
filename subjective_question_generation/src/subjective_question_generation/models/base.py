@@ -18,12 +18,12 @@ class TipoQuestao(str, Enum):
 
 class TipoPeca(str, Enum):
     """Define os tipos de peças processuais que podem ser geradas."""
+    PETICAO_INICIAL = "peticao_inicial"
     CONTESTACAO = "contestacao"
     APELACAO = "apelacao"
     AGRAVO_DE_INSTRUMENTO = "agravo_de_instrumento"
     RECURSO_ESPECIAL = "recurso_especial"
     RECURSO_EXTRAORDINARIO = "recurso_extraordinario"
-    PETICAO_INICIAL = "peticao_inicial"
 
 class QuesitoCriterio(BaseModel):
     """

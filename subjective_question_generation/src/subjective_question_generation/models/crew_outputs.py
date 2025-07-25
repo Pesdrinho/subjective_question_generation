@@ -19,9 +19,6 @@ class QuestionCrewOutput(BaseModel):
     necessário para as próximas etapas do fluxo.
     """
     # Identificação e contexto
-    id_materia: str = Field(
-        description="ID da matéria jurídica abordada na questão"
-    )
     disciplina: str = Field(
         description="A disciplina jurídica abordada na questão"
     )
@@ -55,29 +52,12 @@ class QuestionCrewOutput(BaseModel):
 
 class AnswerCrewOutput(BaseModel):
     """
-    Output da Answer Crew - responsável pela geração de respostas.
+    Output da Answer Crew - responsável pela geração do padrão de resposta.
     
-    Esta crew recebe o output da Question Crew e produz o padrão
-    de resposta integrado para todas as perguntas.
+    Esta crew produz o padrão de resposta técnico e detalhado para a questão.
     """
-    # Referência ao input
-    question_crew_id: str = Field(
-        description="ID único do output da Question Crew que originou este resultado"
-    )
-    
-    # Conteúdo principal
     padrao_resposta: str = Field(
-        description="Padrão de resposta completo que integra todas as perguntas"
-    )
-    
-    # Metadados de execução
-    timestamp: datetime = Field(
-        description="Timestamp de quando o output foi gerado",
-        default_factory=datetime.now
-    )
-    tokens_utilizados: Optional[int] = Field(
-        description="Número de tokens utilizados na geração",
-        default=None
+        description="Padrão de resposta técnico e detalhado para a questão"
     )
 
 # FormatterCrewOutput REMOVIDO - substituído por formatação determinística

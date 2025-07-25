@@ -1,65 +1,55 @@
 """
-Módulo de modelos organizados para o sistema de geração de questões jurídicas.
+Modelos principais do sistema de geração de questões jurídicas.
 
-Este módulo contém todos os modelos Pydantic organizados por responsabilidade:
-- base: Modelos fundamentais e quesitos
-- crew_outputs: Outputs específicos de cada crew
-- flow_models: Modelos para controle de fluxo e estado
-- final_output: Modelo de saída final do sistema
+Este módulo centraliza todos os modelos de dados usados no sistema,
+incluindo inputs, outputs, estados e estruturas de dados finais.
 """
 
+# Modelos base e enums
 from .base import (
     TipoQuestao,
     TipoPeca,
+    TopicoAvaliacao,
     QuesitoCriterio,
-    QuesitosFixos,
-    QuesitoPergunta,
-    ReferenciaLegal,
-    TopicoAvaliacao
+    QuesitosFixos
 )
 
+# Outputs das crews
 from .crew_outputs import (
     QuestionCrewOutput,
     AnswerCrewOutput
-    # FormatterCrewOutput REMOVIDO - substituído por formatação determinística
 )
 
+# Flow models simplificados
 from .flow_models import (
-    FlowState,
     FlowInput,
-    FlowOutput,
-    FlowMetadata,
-    ExecutionStep
+    FlowOutput
 )
 
+# Final output
 from .final_output import (
     QuestaoJuridica,
     gerar_id_questao_deterministico
 )
 
+# Exports principais
 __all__ = [
-    # Base models
-    "TipoQuestao",
-    "TipoPeca",
-    "QuesitoCriterio",
-    "QuesitosFixos", 
-    "QuesitoPergunta",
-    "ReferenciaLegal",
-    "TopicoAvaliacao",
+    # Base
+    'TipoQuestao',
+    'TipoPeca', 
+    'TopicoAvaliacao',
+    'QuesitoCriterio',
+    'QuesitosFixos',
     
-        # Crew outputs
-    "QuestionCrewOutput",
-    "AnswerCrewOutput",
-    # "FormatterCrewOutput", # REMOVIDO - formatação determinística
+    # Crew outputs
+    'QuestionCrewOutput',
+    'AnswerCrewOutput',
     
     # Flow models
-    "FlowState",
-    "FlowInput",
-    "FlowOutput",
-    "FlowMetadata",
-    "ExecutionStep",
+    'FlowInput',
+    'FlowOutput',
     
     # Final output
-    "QuestaoJuridica",
-    "gerar_id_questao_deterministico"
+    'QuestaoJuridica',
+    'gerar_id_questao_deterministico'
 ] 
