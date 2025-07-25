@@ -41,44 +41,4 @@ quesitos_fixos:
     conceito_3: "Terminologia precisa e adequada ao contexto"
     conceito_4: "Domínio exemplar da linguagem jurídica técnica"
 
-# Quesitos específicos BASE para questões PEÇA PROCESSUAL
-quesitos_especificos:
-  - quesito_variavel: "Estratégia Processual Adequada"
-    criterios:
-      conceito_0: "Estratégia inexistente ou inadequada"
-      conceito_1: "Estratégia básica com falhas"
-      conceito_2: "Estratégia razoável com inadequações"
-      conceito_3: "Estratégia bem definida e adequada"
-      conceito_4: "Estratégia exemplar e perfeita"
-
-  - quesito_variavel: "Técnica de Peticionamento"
-    criterios:
-      conceito_0: "Não demonstra domínio da técnica de peticionamento ou aplica incorretamente"
-      conceito_1: "Técnica básica com falhas significativas na estruturação da peça processual"
-      conceito_2: "Técnica adequada mas com algumas falhas na organização ou apresentação"
-      conceito_3: "Boa técnica de peticionamento com estrutura adequada e clara"
-      conceito_4: "Técnica exemplar demonstrando total domínio da arte do peticionamento"
-
-  - quesito_variavel: "Cobertura dos Pontos de Defesa"
-    criterios:
-      conceito_0: "Não aborda ou aborda inadequadamente os pontos essenciais de defesa"
-      conceito_1: "Cobertura mínima dos pontos de defesa com omissões significativas"
-      conceito_2: "Cobertura razoável mas com algumas omissões em pontos importantes de defesa"
-      conceito_3: "Cobertura abrangente de todos os pontos essenciais de defesa"
-      conceito_4: "Cobertura exemplar e estratégica de todos os aspectos defensivos possíveis"
-
-  - quesito_variavel: "Fundamentação Processual e Material"
-    criterios:
-      conceito_0: "Fundamentação ausente ou completamente inadequada"
-      conceito_1: "Fundamentação precária com base legal insuficiente para a defesa"
-      conceito_2: "Fundamentação razoável mas com algumas lacunas processuais ou materiais"
-      conceito_3: "Fundamentação sólida com base legal e processual adequada"
-      conceito_4: "Fundamentação exemplar com ampla base normativa e processual"
-
-  - quesito_variavel: "Eficácia da Defesa Proposta"
-    criterios:
-      conceito_0: "Defesa ineficaz ou que não atende aos objetivos processuais"
-      conceito_1: "Defesa básica com baixa probabilidade de êxito processual"
-      conceito_2: "Defesa razoável com chances moderadas de êxito"
-      conceito_3: "Defesa eficaz com boa fundamentação e chances reais de êxito"
-      conceito_4: "Defesa exemplar com alta probabilidade de êxito e estratégia sofisticada" 
+ 

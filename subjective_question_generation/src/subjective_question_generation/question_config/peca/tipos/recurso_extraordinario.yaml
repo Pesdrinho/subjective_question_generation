@@ -90,76 +90,10 @@ quesitos_formais:
     conceito_0: "Não apresenta fechamento adequado das razões recursais"
     conceito_100: "Apresenta fechamento correto das razões recursais"
 
-# Quesitos jurídicos (variáveis) - avaliados de 0 a 4
-quesitos_juridicos:
-  - nome: "Enquadramento Constitucional (Art. 102, III, CF)"
-    descricao: "Demonstra enquadramento correto nas alíneas do art. 102, III, da CF"
-    conceito_0: "Não demonstra ou demonstra incorretamente o enquadramento constitucional"
-    conceito_1: "Demonstração básica mas com falhas significativas no enquadramento"
-    conceito_2: "Demonstração adequada mas com algumas imprecisões no enquadramento"
-    conceito_3: "Demonstração completa e tecnicamente correta do enquadramento"
-    conceito_4: "Demonstração exemplar com análise aprofundada das hipóteses de cabimento"
-    
-  - nome: "Demonstração de Repercussão Geral"
-    descricao: "Comprova relevância econômica, política, social ou jurídica da questão"
-    conceito_0: "Não demonstra ou demonstra incorretamente a repercussão geral"
-    conceito_1: "Demonstração básica mas superficial da repercussão geral"
-    conceito_2: "Demonstração adequada mas com algumas lacunas"
-    conceito_3: "Demonstração completa com boa fundamentação da relevância"
-    conceito_4: "Demonstração exemplar com análise aprofundada do impacto social/jurídico"
-    
-  - nome: "Análise de Prequestionamento Constitucional"
-    descricao: "Comprova que a questão constitucional foi debatida pelo tribunal a quo"
-    conceito_0: "Não demonstra ou demonstra incorretamente o prequestionamento constitucional"
-    conceito_1: "Demonstração básica mas superficial do prequestionamento"
-    conceito_2: "Demonstração adequada mas com algumas lacunas"
-    conceito_3: "Demonstração completa e tecnicamente correta"
-    conceito_4: "Demonstração exemplar com citação precisa dos dispositivos constitucionais"
-    
-  - nome: "Violação Direta à Constituição Federal"
-    descricao: "Demonstra violação específica e direta a dispositivos constitucionais"
-    conceito_0: "Não demonstra ou alega violação meramente reflexa"
-    conceito_1: "Demonstração básica mas com confusão entre violação direta e reflexa"
-    conceito_2: "Demonstração adequada mas com algumas imprecisões"
-    conceito_3: "Demonstração completa de violação direta e específica"
-    conceito_4: "Demonstração exemplar com análise técnica perfeita da violação constitucional"
-    
-  - nome: "Aplicação da Súmula 279 do STF"
-    descricao: "Evita reexame de fatos e provas, focando em questões constitucionais"
-    conceito_0: "Viola a Súmula 279 do STF pedindo reexame de fatos e provas"
-    conceito_1: "Conhecimento básico mas com algumas violações à Súmula 279"
-    conceito_2: "Conhecimento adequado mas com algumas imprecisões"
-    conceito_3: "Aplicação correta da Súmula 279 com foco constitucional"
-    conceito_4: "Aplicação exemplar demonstrando total compreensão da limitação"
-    
-  - nome: "Análise de Cláusula de Reserva de Plenário"
-    descricao: "Aborda adequadamente violações ao art. 97 da CF quando aplicável"
-    conceito_0: "Não analisa cláusula de reserva de plenário quando cabível"
-    conceito_1: "Análise básica mas superficial da cláusula"
-    conceito_2: "Análise adequada mas com algumas lacunas"
-    conceito_3: "Análise completa e tecnicamente correta"
-    conceito_4: "Análise exemplar com domínio completo do controle de constitucionalidade"
-    
-  - nome: "Estrutura Dual e Técnica do RE"
-    descricao: "Aplica corretamente a estrutura dual específica do Recurso Extraordinário"
-    conceito_0: "Não compreende ou não aplica a estrutura dual do RE"
-    conceito_1: "Compreende parcialmente a estrutura dual mas com falhas"
-    conceito_2: "Aplica a estrutura dual adequadamente mas com algumas imprecisões"
-    conceito_3: "Aplica corretamente a estrutura dual com endereçamentos adequados"
-    conceito_4: "Aplica exemplarmente a estrutura dual com técnica perfeita"
-    
-  - nome: "Argumentação Constitucional e Guarda da Constituição"
-    descricao: "Demonstra compreensão da função do STF como guardião da Constituição"
-    conceito_0: "Não demonstra compreensão da função constitucional do STF"
-    conceito_1: "Compreensão básica mas superficial da função do STF"
-    conceito_2: "Compreensão adequada mas com algumas lacunas"
-    conceito_3: "Compreensão completa da função do STF com boa argumentação constitucional"
-    conceito_4: "Compreensão exemplar com argumentação sofisticada sobre supremacia constitucional"
-
 # Configurações específicas
 configuracoes:
   total_quesitos_formais: 17
-  total_quesitos_juridicos: 8
+
   total_quesitos: 25
   estrutura_dual: true
   endereçamento_interposicao: "tribunal_a_quo"

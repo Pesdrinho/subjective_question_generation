@@ -134,76 +134,7 @@ quesitos_formais:
     conceito_3: "Fechamento correto e completo"
     conceito_4: "Fechamento impecável e tecnicamente perfeito"
 
-# ===================================================================================================== #
-#                                    QUESITOS JURÍDICOS (VARIÁVEIS)                                    #
-# ===================================================================================================== #
 
-# Quesitos JURÍDICOS = Quesitos VARIÁVEIS para contestação
-# 8 aspectos jurídicos avaliados conforme instruções
-quesitos_juridicos:
-  - quesito_variavel: "Análise e Arguição de Preliminares Processuais"
-    criterios:
-      conceito_0: "Não identifica ou argui preliminares cabíveis"
-      conceito_1: "Identifica poucas preliminares com fundamentação deficiente"
-      conceito_2: "Identifica preliminares principais com fundamentação razoável"
-      conceito_3: "Análise completa das preliminares com boa fundamentação"
-      conceito_4: "Análise exemplar e estratégica de todas as preliminares possíveis"
-
-  - quesito_variavel: "Técnica de Contestação e Impugnação Específica"
-    criterios:
-      conceito_0: "Não demonstra técnica de contestação adequada"
-      conceito_1: "Técnica básica com falhas na estruturação da defesa"
-      conceito_2: "Técnica adequada mas com algumas lacunas"
-      conceito_3: "Boa técnica com impugnação específica adequada"
-      conceito_4: "Técnica exemplar demonstrando domínio completo da contestação"
-
-  - quesito_variavel: "Cobertura Completa da Matéria de Defesa"
-    criterios:
-      conceito_0: "Não aborda ou aborda inadequadamente os pontos de defesa"
-      conceito_1: "Cobertura mínima com omissões significativas"
-      conceito_2: "Cobertura razoável mas com algumas omissões importantes"
-      conceito_3: "Cobertura abrangente de todos os pontos essenciais"
-      conceito_4: "Cobertura exemplar e sistemática de toda matéria defensiva"
-
-  - quesito_variavel: "Fundamentação Processual e Aplicação do CPC"
-    criterios:
-      conceito_0: "Não apresenta fundamentação processual ou está inadequada"
-      conceito_1: "Fundamentação básica mas superficial"
-      conceito_2: "Fundamentação adequada mas com algumas lacunas"
-      conceito_3: "Fundamentação sólida com base processual adequada"
-      conceito_4: "Fundamentação exemplar com domínio completo do direito processual"
-
-  - quesito_variavel: "Análise de Prescrição e Decadência"
-    criterios:
-      conceito_0: "Não analisa prescrição/decadência quando cabível"
-      conceito_1: "Análise básica mas superficial"
-      conceito_2: "Análise adequada mas com algumas imprecisões"
-      conceito_3: "Análise completa e tecnicamente correta"
-      conceito_4: "Análise exemplar com cálculo perfeito e fundamentação sólida"
-
-  - quesito_variavel: "Estratégia Defensiva e Princípio da Eventualidade"
-    criterios:
-      conceito_0: "Não demonstra estratégia defensiva adequada"
-      conceito_1: "Estratégia básica mas sem aplicação do princípio da eventualidade"
-      conceito_2: "Estratégia adequada mas com algumas falhas"
-      conceito_3: "Estratégia bem definida com boa aplicação da eventualidade"
-      conceito_4: "Estratégia exemplar com perfeita aplicação do princípio da eventualidade"
-
-  - quesito_variavel: "Defesa Específica dos Interesses da Fazenda Pública"
-    criterios:
-      conceito_0: "Não demonstra conhecimento das prerrogativas da Fazenda Pública"
-      conceito_1: "Conhecimento básico mas superficial"
-      conceito_2: "Conhecimento adequado mas com algumas lacunas"
-      conceito_3: "Boa aplicação das prerrogativas da Fazenda Pública"
-      conceito_4: "Aplicação exemplar com domínio completo das prerrogativas"
-
-  - quesito_variavel: "Organização Lógica e Persuasão Jurídica"
-    criterios:
-      conceito_0: "Não apresenta organização lógica ou capacidade persuasiva"
-      conceito_1: "Organização básica mas sem força persuasiva"
-      conceito_2: "Organização adequada mas com algumas falhas"
-      conceito_3: "Boa organização com argumentação persuasiva"
-      conceito_4: "Organização exemplar com alta capacidade persuasiva"
 
 # ===================================================================================================== #
 #                                    CONFIGURAÇÕES ESPECÍFICAS                                         #

@@ -41,44 +41,4 @@ quesitos_fixos:
     conceito_3: "Terminologia precisa e adequada ao contexto"
     conceito_4: "Domínio exemplar da linguagem jurídica técnica"
 
-# Quesitos específicos para questões PADRÃO
-quesitos_especificos:
-  - quesito_variavel: "Domínio do Conhecimento Técnico"
-    criterios:
-      conceito_0: "Não demonstra conhecimento"
-      conceito_1: "Conhecimento básico com lacunas"
-      conceito_2: "Conhecimento razoável sem aprofundamento"
-      conceito_3: "Bom domínio técnico com conceitos precisos"
-      conceito_4: "Domínio exemplar e atualizado"
-
-  - quesito_variavel: "Aplicação Prática dos Conceitos"
-    criterios:
-      conceito_0: "Não consegue aplicar conceitos teóricos à prática ou aplica incorretamente"
-      conceito_1: "Aplicação prática básica com dificuldades na conexão teoria-prática"
-      conceito_2: "Aplicação prática razoável mas com algumas inadequações pontuais"
-      conceito_3: "Boa aplicação prática demonstrando compreensão da conexão teoria-prática"
-      conceito_4: "Aplicação prática exemplar com perfeita articulação entre teoria e casos concretos"
-
-  - quesito_variavel: "Clareza Didática na Exposição"
-    criterios:
-      conceito_0: "Exposição confusa que não permite compreensão adequada do conteúdo"
-      conceito_1: "Exposição básica mas com dificuldades de compreensão em pontos importantes"
-      conceito_2: "Exposição razoável mas que poderia ser mais clara ou organizada"
-      conceito_3: "Exposição clara e didática que facilita a compreensão do conteúdo"
-      conceito_4: "Exposição exemplar, didática e que torna complexo em simples"
-
-  - quesito_variavel: "Cobertura Temática da Disciplina"
-    criterios:
-      conceito_0: "Não aborda ou aborda inadequadamente os tópicos essenciais da disciplina"
-      conceito_1: "Cobertura mínima dos tópicos com omissões significativas"
-      conceito_2: "Cobertura razoável mas com algumas lacunas em tópicos importantes"
-      conceito_3: "Cobertura abrangente dos tópicos essenciais da disciplina"
-      conceito_4: "Cobertura exemplar e sistemática de todos os aspectos relevantes da disciplina"
-
-  - quesito_variavel: "Atualização e Relevância Jurídica"
-    criterios:
-      conceito_0: "Não demonstra conhecimento de atualizações ou utiliza informações desatualizadas"
-      conceito_1: "Conhecimento básico de atualizações com algumas imprecisões ou lacunas"
-      conceito_2: "Conhecimento razoável de atualizações mas sem aprofundamento adequado"
-      conceito_3: "Bom conhecimento de atualizações jurisprudenciais e legislativas"
-      conceito_4: "Conhecimento exemplar e atualizado incluindo mudanças e tendências recentes" 
+ 
