@@ -12,7 +12,7 @@ import yaml
 from pathlib import Path
 from typing import Optional
 
-from ...llms import gemini_flash, gpt4o_mini
+from ...utils.llms import gemini_flash, gpt4o_mini
 from ...models.crew_outputs import QuestionCrewOutput
 from ...models.base import TipoQuestao, TipoPeca
 from ...tools import WebSearchTool

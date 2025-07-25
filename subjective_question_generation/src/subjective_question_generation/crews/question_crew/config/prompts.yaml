@@ -78,7 +78,6 @@ gerar_perguntas_estruturadas:
     **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
     ```json
     {
-      "id_materia": "string - código identificador da matéria",
       "disciplina": "{disciplina}",
       "texto_apoio": "string - conteúdo completo da tarefa anterior",
       "tipo_texto_apoio": "string - 'Parecer', 'Peça Processual' ou tipo original",
