@@ -11,7 +11,7 @@ from datetime import datetime
 from ..models.flow_models import FlowState, FlowInput, FlowMetadata, ExecutionStep, ExecutionStatus
 from ..models.base import TipoQuestao, TipoPeca
 from ..models.final_output import QuestaoJuridica
-from ..constants import MATERIAS_OPCOES
+from .constants import MATERIAS_OPCOES
 
 class FlowStateValidator:
     """
