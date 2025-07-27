@@ -1,0 +1,141 @@
+{
+  "execution_start": "2025-07-27T13:01:04.925177",
+  "component": "questao_flow",
+  "execution_id": "20250727_130104_924786",
+  "entries": [
+    {
+      "timestamp": "2025-07-27T13:01:04.925440",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para questao_flow",
+      "data": null,
+      "execution_id": "20250727_130104_924786",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:04.954550",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "initialize_flow",
+      "message": "🚀 INICIANDO FLUXO COM PROMPTS DINÂMICOS",
+      "data": {
+        "disciplina": "Direito Penal",
+        "tipo_questao": "parecer",
+        "tipo_peca": null
+      },
+      "execution_id": "20250727_130104_924786",
+      "step_id": "initialize_flow_2"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:04.971398",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "question_crew_start",
+      "message": "Iniciando Question Agent via LangGraph",
+      "data": null,
+      "execution_id": "20250727_130104_924786",
+      "step_id": "question_crew_start_3"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:05.055307",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "question_crew_complete",
+      "message": "Question Agent concluído",
+      "data": {
+        "output_type": "QuestionCrewOutput",
+        "disciplina": "Direito Penal",
+        "perguntas_count": 1
+      },
+      "execution_id": "20250727_130104_924786",
+      "step_id": "question_crew_complete_4"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:05.061817",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_start",
+      "message": "Iniciando Answer Agent via LangGraph",
+      "data": null,
+      "execution_id": "20250727_130104_924786",
+      "step_id": "answer_crew_start_5"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:05.067032",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_complete",
+      "message": "Answer Agent concluído",
+      "data": {
+        "output_type": "AnswerCrewOutput",
+        "padrao_resposta_length": 60
+      },
+      "execution_id": "20250727_130104_924786",
+      "step_id": "answer_crew_complete_6"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:05.074901",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_start",
+      "message": "Iniciando geração de quesitos variáveis",
+      "data": null,
+      "execution_id": "20250727_130104_924786",
+      "step_id": "quesitos_start_7"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:17.255060",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_complete",
+      "message": "Quesitos variáveis gerados",
+      "data": {
+        "count": 8,
+        "tipo_questao": "parecer"
+      },
+      "execution_id": "20250727_130104_924786",
+      "step_id": "quesitos_complete_8"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:17.265165",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_start",
+      "message": "Iniciando formatação final",
+      "data": null,
+      "execution_id": "20250727_130104_924786",
+      "step_id": "format_start_9"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:17.282958",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_complete",
+      "message": "Questão formatada com sucesso",
+      "data": {
+        "tempo_total": 12.317684173583984,
+        "questao_id": "Q-162FD9E5-PAR-2025"
+      },
+      "execution_id": "20250727_130104_924786",
+      "step_id": "format_complete_10"
+    },
+    {
+      "timestamp": "2025-07-27T13:01:17.294239",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "error",
+        "tempo_execucao": 12.37276840209961,
+        "questao_gerada": true,
+        "arquivo_salvo": ""
+      },
+      "execution_id": "20250727_130104_901150",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2025-07-27T13:01:17.301054",
+  "total_steps": 11
+}
