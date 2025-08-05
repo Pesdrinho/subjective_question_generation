@@ -9,7 +9,7 @@ import logging
 from typing import Optional, Dict, Any
 from datetime import datetime
 
-from .models import FlowInput, FlowOutput
+from .models.schemas import FlowInput
 from .flow_executor import run_flow
 from .flow import FlowManager
 
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 #                                    INTERFACE UNIFICADA                                               #
 # ===================================================================================================== #
 
-def executar_fluxo_principal(flow_input: FlowInput) -> FlowOutput:
+def executar_fluxo_principal(flow_input: FlowInput) -> Dict[str, Any]:
     """
     Executa o fluxo principal de geração de questões jurídicas.
     
@@ -39,8 +39,6 @@ def executar_fluxo_principal(flow_input: FlowInput) -> FlowOutput:
     logger.info(f"📋 Tipo de questão: {flow_input.tipo_questao.value.upper()}")
     if flow_input.tipo_peca:
         logger.info(f"⚖️  Tipo de peça: {flow_input.tipo_peca.value}")
-    logger.info(f"🔢 Número de perguntas: {flow_input.numero_perguntas}")
-    logger.info(f"🏭 Ambiente: {flow_input.environment}")
     
     start_time = datetime.now()
     
@@ -62,19 +60,19 @@ def executar_fluxo_principal(flow_input: FlowInput) -> FlowOutput:
         logger.error(error_msg)
         
         # Criar output de erro
-        return FlowOutput(
-            questao_gerada={"erro": error_msg},
-            tempo_execucao=0.0,
-            status="error",
-            mensagem=error_msg,
-            arquivo_salvo=""
-        )
+        return {
+            "questao_gerada": {"erro": error_msg},
+            "tempo_execucao": 0.0,
+            "status": "error",
+            "mensagem": error_msg,
+            "arquivo_salvo": ""
+        }
 
 # ===================================================================================================== #
 #                              INTERFACE SIMPLIFICADA PARA PAYLOADS                                    #
 # ===================================================================================================== #
 
-def executar_fluxo_por_payload(payload: Dict[str, Any]) -> FlowOutput:
+def executar_fluxo_por_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     Executa o fluxo usando payload genérico (ideal para API).
     
@@ -95,10 +93,10 @@ def executar_fluxo_por_payload(payload: Dict[str, Any]) -> FlowOutput:
         logger.error(error_msg)
         
         # Criar output de erro
-        return FlowOutput(
-            questao_gerada={"erro": error_msg},
-            tempo_execucao=0.0,
-            status="error",
-            mensagem=error_msg,
-            arquivo_salvo=""
-        ) 
+        return {
+            "questao_gerada": {"erro": error_msg},
+            "tempo_execucao": 0.0,
+            "status": "error",
+            "mensagem": error_msg,
+            "arquivo_salvo": ""
+        } 

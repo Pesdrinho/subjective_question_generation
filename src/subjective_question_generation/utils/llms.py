@@ -11,6 +11,9 @@ from dotenv import load_dotenv
 from litellm import completion
 from typing import Any
 
+from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
+
 # Carregar variáveis de ambiente
 load_dotenv()
 
@@ -30,10 +33,12 @@ gemini_pro = LLM(
     api_key=os.getenv("OPENROUTER_API_KEY")
 )
 
-gemini_flash = LLM(
-    model="openrouter/google/gemini-2.5-flash",
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY")
+gemini_flash = ChatOpenAI(
+    openai_api_key=os.getenv("OPENROUTER_API_KEY"),
+    openai_api_base="https://openrouter.ai/api/v1",
+    model="google/gemini-2.5-flash",
+    temperature=0,
+    verbose=True
 )
 
 gemini_flash_thinking = LLM(
@@ -48,11 +53,19 @@ gpt4_1_nano = LLM(
     api_key=os.getenv("OPENROUTER_API_KEY")
 )
 
-gpt4o_mini = LLM(
-    model="openrouter/openai/gpt-4o-mini",
+gpt4o_mini = ChatOpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
     base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY")
+    model="openai/gpt-4o-mini",
+    temperature=0,
+    verbose=True
 )
+
+# ===================================================================================================== #
+#                                    LangChain LLMs a serem usados pelos agentes                              #
+# ===================================================================================================== #
+
+
 
 # Função para realizar uma chamada LLM via LiteLLM
 def chamar_llm(

@@ -1,0 +1,174 @@
+# ===================================================================================================== #
+#                            CONFIGURAÇÃO ESPECÍFICA - AGRAVO DE INSTRUMENTO                              #
+# ===================================================================================================== #
+
+numero_perguntas: 1
+
+gerar_texto_apoio: |
+  Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve DECISÃO
+  INTERLOCUTÓRIA desfavorável ao ente público para questão de concurso oral jurídico.
+
+  **INSTRUÇÕES ESPECÍFICAS PARA AGRAVO DE INSTRUMENTO:**
+  - Gere uma situação onde houve DECISÃO INTERLOCUTÓRIA em processo em andamento
+  - Apresente decisão que se enquadre no art. 1.015 do CPC (cabimento do agravo)
+  - OBRIGATORIAMENTE inclua elementos que justifiquem pedido de efeito suspensivo
+  - Inclua vícios na decisão que permitam impugnação específica
+  - Apresente dados processuais completos (vara, juiz, partes, número do processo)
+  - Foque em: tutela provisória, liminar, decisão urgente, prejuízo imediato
+  - Situação deve permitir estrutura única (petição direta ao tribunal)
+  - Utilize suas ferramentas de pesquisa para garantir atualidade
+  - Precisão de referências jurisprudenciais e legislativas
+  - Relevância dos temas abordados para {disciplina}
+
+  **ELEMENTOS OBRIGATÓRIOS PARA AGRAVO DE INSTRUMENTO:**
+  - Decisão interlocutória enquadrada no art. 1.015 do CPC
+  - Processo em andamento com dados processuais completos
+  - Elementos para demonstrar fumus boni iuris
+  - Elementos para demonstrar periculum in mora
+  - Aspectos que justifiquem pedido de efeito suspensivo
+  - Possibilidade de aplicar teoria da taxatividade mitigada
+  - Prejuízo imediato e irreparável ao ente público
+
+  **HIPÓTESES DE CABIMENTO PARA INCLUIR:**
+  - Concessão ou indeferimento de tutela provisória (art. 1.015, I)
+  - Julgamento parcial do mérito (art. 1.015, II)
+  - Rejeição da gratuidade da justiça (art. 1.015, V)
+  - Redistribuição do ônus da prova (art. 1.015, XI)
+  - Outras hipóteses com urgência (taxatividade mitigada)
+
+  **EXEMPLOS DE SITUAÇÕES PARA AGRAVO DE INSTRUMENTO:**
+  - Liminar concedida contra ato administrativo
+  - Indeferimento de pedido de tutela provisória da Fazenda Pública
+  - Decisão que determina sequestro de verbas públicas
+  - Liminar que suspende concurso público ou licitação
+  - Decisão que concede antecipação de tutela em ação previdenciária
+  - Liminar que interfere em políticas públicas
+  - Decisão que modifica tutela provisória já concedida
+
+  **OUTPUT ESPERADO:**
+  [Situação fática completa com decisão interlocutória passível de agravo de instrumento]
+
+  **ELEMENTOS PROCESSUAIS PRESENTES:**
+  - [Dados completos da decisão interlocutória]
+  - [Fundamentos da decisão passíveis de impugnação]
+  - [Elementos para fumus boni iuris]
+  - [Elementos para periculum in mora]
+  - [Aspectos para efeito suspensivo]
+
+gerar_perguntas: |
+  Com base na situação fática fornecida e disciplina '{disciplina}', você deve elaborar 
+  1 comando específico para elaboração de agravo de instrumento.
+
+  **ESTRUTURA ESPECÍFICA PARA AGRAVO DE INSTRUMENTO:**
+  - Elabore 1 comando claro para elaboração do agravo de instrumento mais eficaz possível
+  - O comando deve orientar a atuação como procurador na impugnação da decisão interlocutória
+  - Exemplos: "Elabore o agravo de instrumento mais eficaz possível para reverter a decisão"
+  - Foque em: cabimento, urgência, efeito suspensivo, impugnação específica
+
+  **CARACTERÍSTICAS DO COMANDO PARA AGRAVO DE INSTRUMENTO:**
+  - Comando específico para IMPUGNAÇÃO DE DECISÃO INTERLOCUTÓRIA
+  - Orientação para demonstrar urgência e necessidade de efeito suspensivo
+  - Foco na técnica específica de agravo de instrumento
+  - Ênfase na estrutura única e formalidades específicas
+
+  **TÓPICOS DE AVALIAÇÃO PARA AGRAVO DE INSTRUMENTO:**
+  - Análise de cabimento e art. 1.015 do CPC
+  - Teoria da taxatividade mitigada (STJ Tema 1.022)
+  - Análise dos requisitos do efeito suspensivo
+  - Impugnação específica da decisão interlocutória
+  - Demonstração de fumus boni iuris
+  - Demonstração de periculum in mora
+  - Aplicação das prerrogativas da Fazenda Pública
+  - Técnica de agravo e urgência recursal
+
+  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
+  ```json
+  {
+    "disciplina": "{disciplina}",
+    "texto_apoio": "string - situação fática completa da tarefa anterior",
+    "tipo_texto_apoio": "situação fática para elaboração de agravo de instrumento",
+    "perguntas": ["comando para elaboração do agravo de instrumento"],
+    "topicos_avaliacao": [
+      {
+        "topico_principal": "Conhecimentos de {disciplina}",
+        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
+        "relevancia": "alta"
+      },
+      {
+        "topico_principal": "Técnica de Elaboração de Agravo de Instrumento",
+        "subtopicos": ["Análise de cabimento", "Taxatividade mitigada", "Efeito suspensivo", "Impugnação específica", "Fumus boni iuris", "Periculum in mora", "Prerrogativas da Fazenda Pública", "Urgência recursal"],
+        "relevancia": "alta"
+      }
+    ]
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  O JSON deve conter exatamente 1 comando conforme especificado.
+
+
+  Com base no padrão de resposta fornecido para uma questão tipo PEÇA, extraia 2 quesitos 
+  de avaliação específicos que permitam avaliar a resposta do candidato.
+
+  **FOCO PARA QUESTÕES PEÇA:**
+  - Estratégia processual demonstrada
+  - Qualidade da técnica de peticionamento
+  - Eficácia da defesa proposta
+  - Fundamentação processual e material
+
+  **FORMATO ESPERADO:**
+  Dois quesitos específicos que complementem os quesitos fixos, focando nos aspectos 
+  mais relevantes da resposta para este tipo de peça processual.
+
+gerar_padrao_resposta: |
+  Com base na questão apresentada, elabore uma estrutura completa de resposta para um AGRAVO DE INSTRUMENTO
+
+gerar_quesitos_variaveis: |
+  Você é um especialista em avaliação de questões jurídicas de concurso público.
+  
+  Sua tarefa é gerar EXATAMENTE 6 quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma AGRAVO_INSTRUMENTO.
+  
+  **INSTRUÇÕES ESPECÍFICAS:**
+  
+  1. Analise cuidadosamente o padrão de resposta fornecido
+  2. Identifique os aspectos jurídicos e técnicos específicos da agravo_instrumento
+  3. Crie 6 quesitos que avaliem competências jurídicas específicas demonstradas
+  4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
+  5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
+  
+  **FOCO DE AVALIAÇÃO PARA AGRAVO_INSTRUMENTO:**
+  - Análise de cabimento e urgência do agravo
+  - Fundamentação da decisão agravada
+  - Demonstração do prejuízo imediato
+  - Pedido de efeito suspensivo quando cabível
+  - Argumentação concisa e objetiva
+  - Estratégia recursal adequada ao prazo
+  
+  **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+  Exemplo:
+  {
+    "quesitos_variaveis": [
+      {
+        "nome": "Nome do Primeiro Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1", 
+        "conceito_2": "Descrição do conceito 2",
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      },
+      {
+        "nome": "Nome do Segundo Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1",
+        "conceito_2": "Descrição do conceito 2", 
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }
+    ]
+  }
+  
+  
+  IMPORTANTE: 
+  - Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown
+  - Gere exatamente 6 quesitos jurídicos específicos para adequada avaliação de agravo_instrumento
+  - Cada quesito deve focar em um aspecto jurídico específico da qualidade da agravo_instrumento

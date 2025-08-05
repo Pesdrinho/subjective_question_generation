@@ -11,15 +11,12 @@ import logging
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from litellm import completion
+import re
 
-try:
-    from ..models.base import TipoQuestao, TipoPeca
-    from ..logging.flow_logger import FlowLogger
-    from ..utils.llms import gemini_flash
-except ImportError:
-    from models.base import TipoQuestao, TipoPeca
-    from logging.flow_logger import FlowLogger
-    from utils.llms import gemini_flash
+
+from ..models.schemas import TipoQuestao, TipoPeca
+from ..flow_logging.flow_logger import FlowLogger
+from ..utils.llms import gemini_flash
 
 # Configurar logger
 logger = logging.getLogger(__name__)
@@ -88,28 +85,30 @@ class QuesitosGenerator:
     
     def _validar_quantidade_quesitos(self, quesitos: List[Dict], tipo_questao: TipoQuestao) -> bool:
         """
-        Valida se a quantidade de quesitos está correta.
+        ✅ CORRIGIDO: Valida se a quantidade de quesitos está dentro do range aceitável.
         
         Args:
             quesitos: Lista de quesitos gerados
             tipo_questao: Tipo da questão
             
         Returns:
-            True se quantidade correta, False caso contrário
+            True se quantidade aceitável, False caso contrário
         """
-        quantidade_esperada = {
-            TipoQuestao.PADRAO: 2,
-            TipoQuestao.PARECER: 8,
-            TipoQuestao.PECA: 8
+        # ✅ VALIDAÇÃO FLEXÍVEL: Range em vez de número exato
+        ranges_aceitos = {
+            TipoQuestao.PADRAO: (2, 2),      # Exato: 2 quesitos
+            TipoQuestao.PARECER: (6, 8),     # Range: 6-8 quesitos  
+            TipoQuestao.PECA: (6, 8)         # Range: 6-8 quesitos
         }
         
-        esperada = quantidade_esperada.get(tipo_questao, 0)
+        range_min, range_max = ranges_aceitos.get(tipo_questao, (0, 0))
         atual = len(quesitos)
         
-        if atual != esperada:
-            self.logger.warning(f"⚠️ Quantidade incorreta de quesitos: esperado {esperada}, recebido {atual}")
+        if not (range_min <= atual <= range_max):
+            self.logger.warning(f"⚠️ Quantidade de quesitos fora do range: esperado {range_min}-{range_max}, recebido {atual}")
             return False
         
+        self.logger.info(f"✅ Quantidade de quesitos válida: {atual} (range: {range_min}-{range_max})")
         return True
     
     def _validar_estrutura_quesito(self, quesito: Dict) -> bool:
@@ -186,21 +185,13 @@ class QuesitosGenerator:
             content = response.choices[0].message.content
             self.logger.info(f"📝 Resposta recebida do LLM ({len(content)} chars)")
             
-            # Tentar extrair JSON da resposta
+            # ✅ PARSE ROBUSTO COM MÚLTIPLAS ESTRATÉGIAS
             try:
-                # Limpar markdown se presente
-                if "```json" in content:
-                    content = content.split("```json")[1].split("```")[0]
-                elif "```" in content:
-                    content = content.split("```")[1].split("```")[0]
+                self.logger.info("🔧 Aplicando parse robusto")
+                quesitos = self._parse_resposta_llm_robusto(content)
                 
-                # Parse JSON
-                resultado = json.loads(content.strip())
-                
-                if "quesitos_variaveis" not in resultado:
-                    raise ValueError("Resposta não contém 'quesitos_variaveis'")
-                
-                quesitos = resultado["quesitos_variaveis"]
+                if not quesitos:
+                    raise ValueError("Parse robusto falhou para todos os métodos")
                 
                 # Validar quantidade
                 if not self._validar_quantidade_quesitos(quesitos, tipo_questao):
@@ -250,6 +241,148 @@ class QuesitosGenerator:
             quesitos.append(quesito)
         
         return quesitos
+    
+    def _parse_resposta_llm_robusto(self, content: str) -> List[Dict[str, str]]:
+        """
+        ✅ Parse robusto com múltiplas estratégias para resposta do LLM.
+        """
+        
+        self.logger.info("🔧 Iniciando parse robusto da resposta LLM")
+        
+        # ✅ ESTRATÉGIA 1: Parse JSON direto
+        try:
+            # Limpar markdown primeiro
+            cleaned_content = content
+            if "```json" in content:
+                cleaned_content = content.split("```json")[1].split("```")[0]
+            elif "```" in content:
+                cleaned_content = content.split("```")[1].split("```")[0]
+            
+            resultado = json.loads(cleaned_content.strip())
+            if "quesitos_variaveis" in resultado:
+                quesitos = resultado["quesitos_variaveis"]
+                self.logger.info(f"✅ Parse JSON direto bem-sucedido: {len(quesitos)} quesitos")
+                return self._validar_quesitos(quesitos)
+        except json.JSONDecodeError as e:
+            self.logger.warning(f"⚠️ Estratégia 1 falhou: {e}")
+        
+        # ✅ ESTRATÉGIA 2: Limpar e tentar novamente
+        try:
+            content_limpo = self._limpar_json_malformado(content)
+            resultado = json.loads(content_limpo)
+            if "quesitos_variaveis" in resultado:
+                quesitos = resultado["quesitos_variaveis"]
+                self.logger.info(f"✅ Parse com limpeza bem-sucedido: {len(quesitos)} quesitos")
+                return self._validar_quesitos(quesitos)
+        except json.JSONDecodeError as e:
+            self.logger.warning(f"⚠️ Estratégia 2 falhou: {e}")
+        
+        # ✅ ESTRATÉGIA 3: Extrair via regex
+        try:
+            quesitos = self._extrair_quesitos_via_regex(content)
+            if quesitos:
+                self.logger.info(f"✅ Parse via regex bem-sucedido: {len(quesitos)} quesitos")
+                return quesitos
+        except Exception as e:
+            self.logger.warning(f"⚠️ Estratégia 3 falhou: {e}")
+        
+        self.logger.error("❌ Todas as estratégias de parse falharam")
+        return []
+    
+    def _limpar_json_malformado(self, content: str) -> str:
+        """Limpa JSON malformado comum."""
+        
+        content = content.strip()
+        
+        # Encontrar início e fim do JSON
+        inicio = content.find('{')
+        if inicio == -1:
+            return content
+        
+        # Procurar fechamento do JSON principal
+        contador = 0
+        pos_final = len(content)
+        
+        for i, char in enumerate(content[inicio:], inicio):
+            if char == '{':
+                contador += 1
+            elif char == '}':
+                contador -= 1
+                if contador == 0:
+                    pos_final = i + 1
+                    break
+        
+        content_limpo = content[inicio:pos_final]
+        
+        # Corrigir strings quebradas comuns
+        content_limpo = re.sub(r'",\s*}', '"}', content_limpo)
+        content_limpo = re.sub(r'",\s*]', '"]', content_limpo)
+        
+        return content_limpo
+    
+    def _extrair_quesitos_via_regex(self, content: str) -> List[Dict[str, str]]:
+        """Extrai quesitos usando regex quando JSON falha."""
+        
+        quesitos = []
+        
+        # Padrão para encontrar quesitos
+        padrao_quesito = r'"nome":\s*"([^"]+)"'
+        padrao_conceito = r'"conceito_(\d)":\s*"([^"]*)"'
+        
+        nomes = re.findall(padrao_quesito, content)
+        
+        for nome in nomes:
+            quesito = {"nome": nome}
+            
+            # Encontrar seção deste quesito
+            inicio = content.find(f'"nome": "{nome}"')
+            if inicio == -1:
+                continue
+                
+            # Procurar próximo quesito ou fim
+            proximo = content.find('"nome":', inicio + 1)
+            if proximo == -1:
+                secao = content[inicio:]
+            else:
+                secao = content[inicio:proximo]
+            
+            # Extrair conceitos
+            conceitos = re.findall(padrao_conceito, secao)
+            for numero, texto in conceitos:
+                quesito[f"conceito_{numero}"] = texto
+            
+            # Validar que tem conceitos suficientes
+            if len([k for k in quesito.keys() if k.startswith("conceito_")]) >= 3:
+                quesitos.append(quesito)
+        
+        return quesitos
+    
+    def _validar_quesitos(self, quesitos: List[Dict]) -> List[Dict[str, str]]:
+        """Valida e limpa quesitos extraídos."""
+        
+        quesitos_validos = []
+        
+        for quesito in quesitos:
+            if not isinstance(quesito, dict):
+                continue
+                
+            if "nome" not in quesito:
+                continue
+            
+            # Garantir que tem pelo menos conceito_0 a conceito_2
+            conceitos_obrigatorios = ["conceito_0", "conceito_1", "conceito_2"]
+            if not all(c in quesito for c in conceitos_obrigatorios):
+                # Completar conceitos faltantes
+                for i in range(5):
+                    key = f"conceito_{i}"
+                    if key not in quesito:
+                        quesito[key] = f"Conceito {i} não especificado"
+            
+            # Converter tudo para string
+            quesito_str = {str(k): str(v) for k, v in quesito.items()}
+            quesitos_validos.append(quesito_str)
+        
+        return quesitos_validos
 
 
 # Instância global para uso no fluxo

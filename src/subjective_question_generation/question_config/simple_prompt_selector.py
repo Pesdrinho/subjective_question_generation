@@ -7,7 +7,7 @@ Sistema condicional simples para selecionar prompts baseado no tipo de questão.
 import yaml
 from pathlib import Path
 from typing import Dict, Any, Optional
-from ..models.base import TipoQuestao, TipoPeca
+from ..models.schemas import TipoQuestao, TipoPeca
 
 class SimplePromptSelector:
     """

@@ -8,11 +8,7 @@ de forma modular baseado nas configurações YAML por tipo de questão.
 from typing import List, Tuple
 import logging
 
-try:
-    from ..models.base import QuesitoCriterio, QuesitosFixos, QuesitoPergunta, TipoQuestao, TipoPeca
-except ImportError:
-    from models.base import QuesitoCriterio, QuesitosFixos, QuesitoPergunta, TipoQuestao, TipoPeca
-from .prompt_selector import prompt_selector
+from ..models.schemas import QuesitoCriterio, QuesitosFixos, QuesitoPergunta, TipoQuestao, TipoPeca
 
 # Configurar logger
 logger = logging.getLogger(__name__)

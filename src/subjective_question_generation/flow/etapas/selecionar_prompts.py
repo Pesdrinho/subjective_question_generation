@@ -1,0 +1,162 @@
+"""
+Etapa: Selecionar Prompts e Quesitos
+
+LÓGICA UNIFICADA E MODULAR para carregar:
+- Prompts (4 tipos: texto_apoio, perguntas, resposta, quesitos)
+- Quesitos fixos específicos
+- Baseado no tipo de questão (padrao, parecer, peca + tipo_peca)
+"""
+
+import yaml
+from pathlib import Path
+from loguru import logger
+from typing import Dict, Any, Tuple
+
+from ...models.schemas import FlowState, TipoQuestao, TipoPeca
+from ...question_config.prompt_selector import prompt_selector
+
+
+def selecionar_prompts(state: FlowState, log_results: bool = True) -> None:
+    """
+    FUNÇÃO UNIFICADA: Carrega TODOS os dados de configuração baseado no tipo de questão.
+    
+    Lógica simples:
+    1. Detecta tipo de questão (padrao, parecer, peca)
+    2. Usa PromptSelector para carregar prompts e quesitos
+    3. Salva tudo no state de forma organizada
+    
+    Args:
+        state: Estado do fluxo LangGraph
+        log_results: Se deve fazer log dos resultados
+    """
+    
+    if log_results:
+        logger.info("🔄 ETAPA: Selecionar Prompts e Quesitos")
+    
+    try:
+        # Obter dados da questão
+        tipo_questao = state.tipo_questao
+        tipo_peca = state.tipo_peca
+        
+        if log_results:
+            logger.info("📥 ENTRADA RECEBIDA:")
+            logger.info(f"  📋 Tipo Questão: {tipo_questao.value}")
+            if tipo_peca:
+                logger.info(f"  ⚖️ Tipo Peça: {tipo_peca.value}")
+            else:
+                logger.info(f"  ⚖️ Tipo Peça: N/A (questão genérica)")
+        
+        # 1. CARREGAR PROMPTS usando o PromptSelector reconstruído
+        if log_results:
+            logger.info("🔍 Carregando prompts...")
+        
+        prompts = prompt_selector.obter_prompts_completos(tipo_questao, tipo_peca)
+        
+        # 2. CARREGAR QUESITOS FIXOS usando o PromptSelector
+        if log_results:
+            logger.info("📋 Carregando quesitos fixos...")
+        
+        quesitos_fixos_dict, quesitos_especificos_list = prompt_selector.obter_quesitos_fixos(
+            tipo_questao, tipo_peca
+        )
+        
+        # 3. SALVAR TUDO NO STATE de forma organizada
+        state.prompts = prompts
+        state.quesitos_fixos_config = {"quesitos_fixos": quesitos_fixos_dict}
+        state.current_step = "prompts_selected"
+        
+        if log_results:
+            logger.info("✅ SAÍDA: Configuração carregada com sucesso")
+            logger.info("📋 PROMPTS CARREGADOS:")
+            for prompt_name, prompt_content in prompts.items():
+                preview = prompt_content[:100] + "..." if len(prompt_content) > 100 else prompt_content
+                logger.info(f"  • {prompt_name}: {len(prompt_content)} chars")
+                logger.debug(f"    Preview: {preview}")
+            
+            logger.info("📊 QUESITOS CARREGADOS:")
+            logger.info(f"  • Quesitos fixos: {len(quesitos_fixos_dict)} tipos")
+            logger.info(f"  • Quesitos específicos: {len(quesitos_especificos_list)} itens")
+            
+            logger.info("💾 STATE ATUALIZADO:")
+            logger.info("  ✅ prompts (dict com 4 tipos)")
+            logger.info("  ✅ quesitos_fixos_config (dados do YAML)")
+            logger.info("  ✅ current_step = prompts_selected")
+        
+        # ✅ FUNÇÃO NÃO RETORNA NADA - MODIFICA O STATE DIRETAMENTE
+        
+    except Exception as e:
+        logger.error(f"❌ Erro ao selecionar prompts: {e}")
+        raise
+
+
+def _validar_prompts_carregados(prompts: Dict[str, str]) -> bool:
+    """
+    Valida se todos os prompts essenciais foram carregados.
+    
+    Args:
+        prompts: Dicionário com prompts carregados
+        
+    Returns:
+        True se válidos, False caso contrário
+    """
+    prompts_essenciais = [
+        "gerar_texto_apoio",
+        "gerar_perguntas", 
+        "gerar_padrao_resposta",
+        "gerar_quesitos_variaveis"
+    ]
+    
+    for prompt_name in prompts_essenciais:
+        if prompt_name not in prompts or not prompts[prompt_name].strip():
+            logger.error(f"❌ Prompt essencial não encontrado ou vazio: {prompt_name}")
+            return False
+    
+    logger.info("✅ Todos os prompts essenciais foram validados")
+    return True
+
+
+def _validar_quesitos_carregados(quesitos_dict: Dict[str, Any]) -> bool:
+    """
+    Valida se os quesitos fixos foram carregados corretamente.
+    
+    Args:
+        quesitos_dict: Dicionário com quesitos carregados
+        
+    Returns:
+        True se válidos, False caso contrário
+    """
+    quesitos_essenciais = [
+        "argumentacao",
+        "raciocinio", 
+        "comunicacao",
+        "vernaculo",
+        "linguagem_juridica"
+    ]
+    
+    for quesito_name in quesitos_essenciais:
+        if quesito_name not in quesitos_dict:
+            logger.warning(f"⚠️ Quesito fixo não encontrado: {quesito_name}")
+            # Não é erro fatal - pode usar valores padrão
+    
+    logger.info("✅ Quesitos fixos validados")
+    return True
+
+
+def obter_prompt_para_etapa(state: FlowState, nome_etapa: str) -> str:
+    """
+    Função auxiliar para obter prompt específico de uma etapa.
+    
+    Args:
+        state: Estado do fluxo
+        nome_etapa: Nome da etapa (gerar_texto_apoio, etc.)
+        
+    Returns:
+        Prompt da etapa solicitada
+    """
+    prompts = state.prompts or {}
+    
+    if nome_etapa not in prompts:
+        logger.error(f"❌ Prompt não encontrado para etapa: {nome_etapa}")
+        raise ValueError(f"Prompt não configurado para: {nome_etapa}")
+    
+    return prompts[nome_etapa] 

@@ -11,12 +11,11 @@ import time
 import asyncio
 from datetime import datetime
 
-from .models.flow_models import FlowInput, FlowOutput
-from .flow.flow_manager import FlowManager
-from .logging.json_logger import JSONFlowLogger
-from .models.base import TipoQuestao, TipoPeca
+from .models.schemas import FlowInput, QuestaoJuridica, TipoQuestao, TipoPeca
+from .flow.questao_flow import run_flow as questao_flow_run_flow
+from .flow_logging.json_logger import JSONFlowLogger
 
-def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> FlowOutput:
+def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
     """
     FUNÇÃO ÚNICA para executar qualquer fluxo do sistema.
     
@@ -27,7 +26,7 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> FlowOutput:
         flow_input: FlowInput ou dict com parâmetros de entrada
         
     Returns:
-        FlowOutput: Resultado padronizado da execução
+        dict: Resultado padronizado da execução
         
     Examples:
         >>> # Via FlowInput
@@ -41,6 +40,7 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> FlowOutput:
     
     # Inicializar logger exclusivo para run_flow
     logger = JSONFlowLogger("run_flow")
+    start_time = time.time()
     
     try:
         logger.log_step("flow_start", "🚀 Iniciando execução via run_flow", {
@@ -51,55 +51,86 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> FlowOutput:
         
         # PADRONIZAÇÃO DE ENTRADA
         if isinstance(flow_input, dict):
-            # Validar e converter dict para FlowInput
-            flow_input_obj = _dict_to_flow_input(flow_input)
-            logger.log_step("input_conversion", "Dict convertido para FlowInput", {
-                "original_keys": list(flow_input.keys()),
-                "disciplina": flow_input_obj.disciplina,
-                "tipo_questao": flow_input_obj.tipo_questao.value
+            # Extrair parâmetros do dict
+            disciplina = flow_input.get("disciplina", "Direito Civil")
+            tipo_questao = flow_input.get("tipo_questao", "padrao")
+            tipo_peca = flow_input.get("tipo_peca")
+            
+            logger.log_step("input_conversion", "Dict extraído para parâmetros", {
+                "disciplina": disciplina,
+                "tipo_questao": tipo_questao,
+                "tipo_peca": tipo_peca,
             })
+            
         elif isinstance(flow_input, FlowInput):
-            flow_input_obj = flow_input
-            logger.log_step("input_validation", "FlowInput validado", {
-                "disciplina": flow_input_obj.disciplina,
-                "tipo_questao": flow_input_obj.tipo_questao.value
+            # Extrair parâmetros do FlowInput
+            disciplina = flow_input.disciplina
+            tipo_questao = flow_input.tipo_questao.value if hasattr(flow_input.tipo_questao, 'value') else str(flow_input.tipo_questao)
+            tipo_peca = flow_input.tipo_peca.value if flow_input.tipo_peca and hasattr(flow_input.tipo_peca, 'value') else str(flow_input.tipo_peca) if flow_input.tipo_peca else None
+            
+            logger.log_step("input_validation", "FlowInput extraído para parâmetros", {
+                "disciplina": disciplina,
+                "tipo_questao": tipo_questao,
+                "tipo_peca": tipo_peca,
             })
         else:
             raise ValueError(f"Tipo de entrada inválido: {type(flow_input)}. Esperado FlowInput ou dict.")
         
-        # EXECUÇÃO VIA FLOW MANAGER
-        logger.log_step("flow_manager_start", "Iniciando execução via FlowManager")
+        # EXECUÇÃO VIA NOVO FLUXO LANGGRAPH
+        logger.log_step("questao_flow_start", "Executando via LangGraph questao_flow")
         
-        flow_manager = FlowManager(logger=logger.get_legacy_logger())
-        resultado = flow_manager.executar_fluxo(flow_input_obj)
+        questao_final = questao_flow_run_flow(
+            disciplina=disciplina,
+            tipo_questao=tipo_questao,
+            tipo_peca=tipo_peca,
+        )
         
-        # VALIDAÇÃO DO RESULTADO
-        if not isinstance(resultado, FlowOutput):
-            raise ValueError(f"FlowManager retornou tipo inválido: {type(resultado)}. Esperado FlowOutput.")
+        # PADRONIZAÇÃO DE SAÍDA
+        tempo_execucao = time.time() - start_time
+        
+        # Converter QuestaoJuridica para dict compatível
+        resultado_dict = questao_final.model_dump() if hasattr(questao_final, 'model_dump') else questao_final.__dict__
+        
+        resultado_padronizado = {
+            "questao_gerada": resultado_dict,
+            "tempo_execucao": tempo_execucao,
+            "status": "success",
+            "mensagem": "Questão gerada com sucesso via LangGraph",
+            "arquivo_salvo": "",
+            "id_questao": getattr(questao_final, 'id_questao', 'N/A'),
+            "disciplina": getattr(questao_final, 'disciplina', disciplina),
+            "tipo_questao": getattr(questao_final, 'tipo_questao', tipo_questao)
+        }
         
         logger.log_step("flow_complete", "✅ Execução completa via run_flow", {
-            "status": resultado.status,
-            "tempo_execucao": resultado.tempo_execucao,
-            "questao_gerada": resultado.questao_gerada is not None,
-            "arquivo_salvo": resultado.arquivo_salvo
+            "status": "success",
+            "tempo_execucao": tempo_execucao,
+            "id_questao": resultado_padronizado["id_questao"],
+            "disciplina": resultado_padronizado["disciplina"]
         })
         
-        return resultado
+        return resultado_padronizado
         
     except Exception as e:
+        tempo_execucao = time.time() - start_time
+        
         logger.log_step("flow_error", f"❌ Erro na execução via run_flow: {str(e)}", {
             "error_type": type(e).__name__,
-            "error_message": str(e)
+            "error_message": str(e),
+            "tempo_execucao": tempo_execucao
         }, level="ERROR")
         
-        # Retornar FlowOutput de erro padronizado
-        return FlowOutput(
-            questao_gerada={"erro": str(e)},
-            tempo_execucao=0.0,
-            status="error",
-            mensagem=f"Erro na execução: {str(e)}",
-            arquivo_salvo=""
-        )
+        # Retornar resultado de erro padronizado
+        return {
+            "questao_gerada": {"erro": str(e)},
+            "tempo_execucao": tempo_execucao,
+            "status": "error",
+            "mensagem": f"Erro na execução: {str(e)}",
+            "arquivo_salvo": "",
+            "id_questao": "ERROR",
+            "disciplina": "N/A",
+            "tipo_questao": "N/A"
+        }
 
 def _dict_to_flow_input(data: Dict[str, Any]) -> FlowInput:
     """
@@ -122,7 +153,7 @@ def _dict_to_flow_input(data: Dict[str, Any]) -> FlowInput:
     return FlowInput(**data)
 
 # FUNÇÃO ASYNC PARA COMPATIBILIDADE
-async def run_flow_async(flow_input: Union[FlowInput, Dict[str, Any]]) -> FlowOutput:
+async def run_flow_async(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
     """
     Versão assíncrona da run_flow para compatibilidade com código async.
     
@@ -130,7 +161,7 @@ async def run_flow_async(flow_input: Union[FlowInput, Dict[str, Any]]) -> FlowOu
         flow_input: FlowInput ou dict com parâmetros
         
     Returns:
-        FlowOutput: Resultado da execução
+        dict: Resultado da execução
     """
     # Executar run_flow em thread separada para não bloquear event loop
     loop = asyncio.get_event_loop()

@@ -1,0 +1,73 @@
+# ===================================================================================================== #
+#                            CONFIGURAÇÃO ESPECÍFICA - APELAÇÃO                                        #
+# ===================================================================================================== #
+
+# Herda configurações base de peça e especializa para apelação
+tipo: "apelacao"
+nome: "Apelação"
+subtipo: "peca"
+
+# Quesitos formais (fixos) - 15 quesitos com conceitos dúbios (0 ou 100)
+quesitos_fixos:
+  - nome: "Petição de Interposição"
+    conceito_0: "Não apresenta petição de interposição específica"
+    conceito_100: "Apresenta petição de interposição correta"
+    
+  - nome: "Endereçamento/Cabeçalho (Interposição)"
+    conceito_0: "Não apresenta endereçamento adequado para o juízo a quo"
+    conceito_100: "Apresenta endereçamento correto para o juízo a quo"
+    
+  - nome: "Qualificação"
+    conceito_0: "Não apresenta qualificação adequada das partes"
+    conceito_100: "Apresenta qualificação completa das partes"
+    
+  - nome: "Identificação da Peça"
+    conceito_0: "Não identifica a peça como apelação"
+    conceito_100: "Identifica claramente a peça como apelação"
+    
+  - nome: "Retratação"
+    conceito_0: "Não solicita retratação quando cabível"
+    conceito_100: "Solicita retratação quando cabível"
+    condicional: true
+    
+  - nome: "Intimação para Contrarrazões"
+    conceito_0: "Não solicita intimação do apelado para contrarrazões"
+    conceito_100: "Solicita intimação do apelado para contrarrazões"
+    
+  - nome: "Remessa dos Autos"
+    conceito_0: "Não requer remessa dos autos ao tribunal"
+    conceito_100: "Requer remessa dos autos ao tribunal"
+    
+  - nome: "Fechamento (Interposição)"
+    conceito_0: "Não apresenta fechamento adequado da petição de interposição"
+    conceito_100: "Apresenta fechamento correto da petição de interposição"
+    
+  - nome: "Razões Recursais"
+    conceito_0: "Não apresenta razões recursais específicas"
+    conceito_100: "Apresenta razões recursais adequadas"
+    
+  - nome: "Endereçamento/Cabeçalho (Razões)"
+    conceito_0: "Não apresenta endereçamento adequado para o tribunal"
+    conceito_100: "Apresenta endereçamento correto para o tribunal"
+    
+  - nome: "Fatos"
+    conceito_0: "Não apresenta relatório dos fatos"
+    conceito_100: "Apresenta relatório adequado dos fatos"
+    
+  - nome: "Cabimento, Tempestividade, Preparo, Interesse, Legitimidade"
+    conceito_0: "Não demonstra ou demonstra incorretamente os requisitos de admissibilidade"
+    conceito_100: "Demonstra adequadamente todos os requisitos de admissibilidade"
+    
+  - nome: "Do Direito (Preliminares, Prejudiciais, Mérito, Efeito Suspensivo)"
+    conceito_0: "Não desenvolve ou desenvolve inadequadamente as teses jurídicas"
+    conceito_100: "Desenvolve adequadamente as teses jurídicas"
+    
+  - nome: "Pedidos"
+    conceito_0: "Não apresenta pedidos ou apresenta de forma inadequada"
+    conceito_100: "Apresenta pedidos claros e completos"
+    
+  - nome: "Fechamento (Razões)"
+    conceito_0: "Não apresenta fechamento adequado das razões recursais"
+    conceito_100: "Apresenta fechamento correto das razões recursais"
+
+ 

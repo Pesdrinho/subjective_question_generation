@@ -16,11 +16,11 @@ import time
 import logging
 from datetime import datetime
 
-from .models import FlowInput, FlowOutput
+from .models.schemas import FlowInput
+from .models.schemas import TipoQuestao, TipoPeca
 from .flow_executor import run_flow, run_flow_async
 from .flow.flow_manager import FlowManager
 from .utils.constants import MATERIAS, MATERIAS_OPCOES
-from .models.base import TipoQuestao, TipoPeca
 
 # Configurar logging específico para API
 logging.basicConfig(
@@ -57,14 +57,6 @@ class PayloadEntrada(BaseModel):
     tipo_peca: Optional[TipoPeca] = Field(
         default=None,
         description="Tipo de peça processual (apenas para questões tipo PECA)"
-    )
-    numero_perguntas: int = Field(
-        default=2,
-        description="Número de perguntas a serem geradas"
-    )
-    environment: str = Field(
-        default="prod",
-        description="Ambiente de execução"
     )
 
 class RespostaAPI(BaseModel):
@@ -110,9 +102,7 @@ async def gerar_questao(payload: PayloadEntrada):
         payload_dict = {
             "disciplina": payload.disciplina,
             "tipo_questao": payload.tipo_questao,
-            "tipo_peca": payload.tipo_peca,
-            "numero_perguntas": payload.numero_perguntas,
-            "environment": payload.environment
+            "tipo_peca": payload.tipo_peca
         }
         
         # Executar usando EXATAMENTE a mesma função que run.py
@@ -238,8 +228,6 @@ async def executar_tarefa_background(task_id: str, payload: PayloadEntrada):
             "disciplina": payload.disciplina,
             "tipo_questao": payload.tipo_questao,
             "tipo_peca": payload.tipo_peca,
-            "numero_perguntas": payload.numero_perguntas,
-            "environment": payload.environment
         }
         
         # Executar usando run_flow (função unificada)
@@ -299,7 +287,6 @@ async def health_check():
         payload_teste = {
             "disciplina": "Direito Constitucional",
             "tipo_questao": TipoQuestao.PADRAO,
-            "numero_perguntas": 1
         }
         
         # Não executar geração completa, apenas verificar imports
@@ -343,7 +330,6 @@ async def testar_correspondencia_run_api():
         payload_teste = {
             "disciplina": "Direito Constitucional",
             "tipo_questao": TipoQuestao.PADRAO,
-            "numero_perguntas": 2
         }
         
         # Executar via run_flow (função unificada)
@@ -410,7 +396,6 @@ if __name__ == "__main__":
     payload_exemplo = {
         "disciplina": "Direito Constitucional",
         "tipo_questao": TipoQuestao.PARECER,
-        "numero_perguntas": 3
     }
     
     async def exemplo():

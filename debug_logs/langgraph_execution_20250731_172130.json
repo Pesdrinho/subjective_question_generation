@@ -1,0 +1,77 @@
+{
+  "execution_start": "2025-07-31T17:21:30.761134",
+  "component": "run_flow",
+  "execution_id": "20250731_172130_760803",
+  "entries": [
+    {
+      "timestamp": "2025-07-31T17:21:30.761381",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20250731_172130_760803",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2025-07-31T17:21:30.767467",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Civil",
+          "tipo_questao": "padrao",
+          "numero_perguntas": 1,
+          "environment": "test"
+        },
+        "timestamp": "2025-07-31T17:21:30.767461"
+      },
+      "execution_id": "20250731_172130_760803",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2025-07-31T17:21:30.773149",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Civil",
+        "tipo_questao": "padrao",
+        "tipo_peca": null,
+        "numero_perguntas": 1
+      },
+      "execution_id": "20250731_172130_760803",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2025-07-31T17:21:30.779901",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20250731_172130_760803",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2025-07-31T17:22:03.957858",
+      "level": "ERROR",
+      "component": "run_flow",
+      "function": "flow_error",
+      "message": "❌ Erro na execução via run_flow: EnumType.__call__() got an unexpected keyword argument 'conceito_0'",
+      "data": {
+        "error_type": "TypeError",
+        "error_message": "EnumType.__call__() got an unexpected keyword argument 'conceito_0'",
+        "tempo_execucao": 33.1903932094574
+      },
+      "execution_id": "20250731_172130_760803",
+      "step_id": "flow_error_5"
+    }
+  ],
+  "last_updated": "2025-07-31T17:22:03.958294",
+  "total_steps": 5
+}

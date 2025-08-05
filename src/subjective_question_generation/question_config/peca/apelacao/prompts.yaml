@@ -1,0 +1,164 @@
+# ===================================================================================================== #
+#                                    CONFIGURAÇÕES ESPECÍFICAS                                         #
+# ===================================================================================================== #
+
+numero_perguntas: 1
+
+gerar_texto_apoio: |
+  Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve SENTENÇA
+  DE PRIMEIRO GRAU passível de recurso para questão de concurso oral jurídico.
+
+  **INSTRUÇÕES ESPECÍFICAS PARA APELAÇÃO:**
+  - Gere uma situação onde houve SENTENÇA DE PRIMEIRO GRAU (terminativa ou definitiva)
+  - Apresente a sentença com seus fundamentos e dispositivo completos
+  - OBRIGATORIAMENTE inclua elementos que permitam recurso por vício processual OU de mérito
+  - Inclua vícios que permitam error in procedendo (nulidade) E/OU error in judicando (reforma)
+  - Apresente dados processuais completos (vara, juiz, partes, número do processo)
+  - Foque em: vícios da sentença, fundamentação deficiente, erro de julgamento
+  - Situação deve permitir estrutura dual (interposição + razões recursais)
+  - Utilize suas ferramentas de pesquisa para garantir atualidade
+  - Precisão de referências jurisprudenciais e legislativas
+  - Relevância dos temas abordados para {disciplina}
+
+  **ELEMENTOS OBRIGATÓRIOS PARA APELAÇÃO:**
+  - Sentença de primeiro grau com vícios identificáveis
+  - Fundamentos da sentença passíveis de impugnação
+  - Elementos para preliminares recursais (error in procedendo)
+  - Questões de mérito para impugnação (error in judicando)
+  - Possibilidade de prejudiciais de mérito (prescrição, decadência)
+  - Aspectos que permitam pedido de efeito suspensivo
+  - Elementos para aplicação da teoria da causa madura
+
+  **TIPOS DE VÍCIOS PARA INCLUIR:**
+  - Sentença sem fundamentação ou com fundamentação deficiente
+  - Julgamento ultra, extra ou citra petita
+  - Cerceamento de defesa ou instrução deficiente
+  - Erro na análise de provas ou aplicação do direito
+  - Contradição entre fundamentação e dispositivo
+  - Omissão sobre pontos essenciais da lide
+  - Nulidade por incompetência ou suspeição
+  - Violação ao contraditório ou ampla defesa
+
+  **EXEMPLOS DE SITUAÇÕES PARA APELAÇÃO:**
+  - Sentença condenatória da Fazenda Pública com vícios
+  - Sentença que extingue processo sem resolução de mérito
+  - Decisão que defere tutela de urgência indevidamente
+  - Sentença que fixa honorários fora dos parâmetros legais
+  - Julgamento que desconsidera prerrogativas da Fazenda Pública
+  - Sentença omissa sobre preliminares ou prejudiciais
+  - Decisão que viola regime de precatórios
+
+  **OUTPUT ESPERADO:**
+  [Situação fática completa com sentença de primeiro grau passível de recurso]
+
+  **ELEMENTOS PROCESSUAIS PRESENTES:**
+  - [Dados completos da sentença recorrida]
+  - [Vícios processuais identificáveis]
+  - [Erros de julgamento passíveis de reforma]
+  - [Questões de prescrição ou decadência]
+  - [Pontos para efeito suspensivo ou tutela de urgência]
+
+gerar_perguntas: |
+  Com base na situação fática fornecida e disciplina '{disciplina}', você deve elaborar 
+  1 comando específico para elaboração de apelação.
+
+  **ESTRUTURA ESPECÍFICA PARA APELAÇÃO:**
+  - Elabore 1 comando claro para elaboração da apelação mais eficaz possível
+  - O comando deve orientar a atuação como procurador na impugnação da sentença
+  - Exemplos: "Elabore a apelação mais eficaz possível, demonstrando os vícios da sentença"
+  - Foque em: estrutura dual, impugnação de vícios, fundamentação recursal
+
+  **CARACTERÍSTICAS DO COMANDO PARA APELAÇÃO:**
+  - Comando específico para IMPUGNAÇÃO DE SENTENÇA
+  - Orientação para demonstrar vícios processuais e de mérito
+  - Foco na estratégia recursal e técnica de apelação
+  - Ênfase na estrutura dual (interposição + razões)
+
+  **TÓPICOS DE AVALIAÇÃO PARA APELAÇÃO:**
+  - Estrutura dual da apelação
+  - Análise dos requisitos de admissibilidade
+  - Técnica recursal e teoria dos vícios
+  - Manejo de preliminares recursais
+  - Análise de prejudiciais de mérito
+  - Discussão de mérito e impugnação da sentença
+  - Pedidos de tutela de urgência e efeito suspensivo
+  - Estratégia recursal e teoria da causa madura
+
+  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
+  ```json
+  {
+    "disciplina": "{disciplina}",
+    "texto_apoio": "string - situação fática completa da tarefa anterior",
+    "tipo_texto_apoio": "situação fática para elaboração de apelação",
+    "perguntas": ["comando para elaboração da apelação"],
+    "topicos_avaliacao": [
+      {
+        "topico_principal": "Conhecimentos de {disciplina}",
+        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
+        "relevancia": "alta"
+      },
+      {
+        "topico_principal": "Técnica de Elaboração de Apelação",
+        "subtopicos": ["Estrutura dual", "Requisitos de admissibilidade", "Teoria dos vícios", "Preliminares recursais", "Prejudiciais de mérito", "Impugnação da sentença", "Tutela de urgência", "Estratégia recursal"],
+        "relevancia": "alta"
+      }
+    ]
+  }
+  ```
+
+  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  O JSON deve conter exatamente 1 comando conforme especificado.
+
+gerar_padrao_resposta: |
+  Com base na questão apresentada, elabore uma estrutura completa de resposta para uma APELAÇÃO
+
+gerar_quesitos_variaveis: |
+  Você é um especialista em avaliação de questões jurídicas de concurso público.
+  
+  Sua tarefa é gerar EXATAMENTE 8 quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma APELACAO.
+  
+  **INSTRUÇÕES ESPECÍFICAS:**
+  
+  1. Analise cuidadosamente o padrão de resposta fornecido
+  2. Identifique os aspectos jurídicos e técnicos específicos da apelacao
+  3. Crie 8 quesitos que avaliem competências jurídicas específicas demonstradas
+  4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
+  5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
+  
+  **FOCO DE AVALIAÇÃO PARA APELACAO:**
+  - Análise de cabimento e tempestividade do recurso
+  - Fundamentação das razões recursais
+  - Técnica de impugnação da sentença
+  - Demonstração do erro de julgamento
+  - Pedido de reforma adequado e específico
+  - Uso de precedentes e jurisprudência
+  - Argumentação persuasiva e técnica
+  - Estratégia recursal e timing processual
+  
+  **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+  Exemplo:
+  {
+    "quesitos_variaveis": [
+      {
+        "nome": "Nome do Primeiro Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1", 
+        "conceito_2": "Descrição do conceito 2",
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      },
+      {
+        "nome": "Nome do Segundo Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1",
+        "conceito_2": "Descrição do conceito 2", 
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }
+    ]
+  }
+  
+  IMPORTANTE: 
+  - Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown
+  - Gere exatamente 8 quesitos jurídicos específicos para adequada avaliação de apelacao
+  - Cada quesito deve focar em um aspecto jurídico específico da qualidade da apelacao

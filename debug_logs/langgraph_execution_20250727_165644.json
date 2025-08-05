@@ -1,0 +1,83 @@
+{
+  "execution_start": "2025-07-27T16:56:44.052236",
+  "component": "answer_agent",
+  "execution_id": "20250727_165644_051944",
+  "entries": [
+    {
+      "timestamp": "2025-07-27T16:56:44.052468",
+      "level": "INFO",
+      "component": "answer_agent",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para answer_agent",
+      "data": null,
+      "execution_id": "20250727_165644_051944",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:44.059628",
+      "level": "INFO",
+      "component": "answer_agent",
+      "function": "workflow_start",
+      "message": "🚀 Enhanced LangGraph workflow started",
+      "data": {
+        "component": "answer_agent",
+        "execution_id": "20250727_165644_051944",
+        "enhanced_logging": true
+      },
+      "execution_id": "20250727_165644_051944",
+      "step_id": "workflow_start_2"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:44.068131",
+      "level": "INFO",
+      "component": "answer_agent",
+      "function": "AnswerAgent_start",
+      "message": "🤖 AnswerAgent execution started",
+      "data": {
+        "agent": "AnswerAgent",
+        "input_keys": [
+          "question_output_available",
+          "disciplina",
+          "tipo_questao",
+          "previous_step"
+        ],
+        "state_keys": [
+          "current_step",
+          "step_count",
+          "execution_id",
+          "question_generated",
+          "messages_count",
+          "disciplina",
+          "perguntas_count",
+          "texto_apoio_length",
+          "tipo_texto_apoio"
+        ],
+        "start_time": 1753646204.0655665
+      },
+      "execution_id": "20250727_165644_051944",
+      "step_id": "AnswerAgent_start_3"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:44.077544",
+      "level": "INFO",
+      "component": "answer_agent",
+      "function": "AnswerAgent_complete",
+      "message": "❌ AnswerAgent execution failed",
+      "data": {
+        "agent": "AnswerAgent",
+        "success": false,
+        "total_time": 0.008826971054077148,
+        "error": "Unsupported function\n\nname='Web Search Tool' description='Tool Name: Web Search Tool\\nTool Arguments: {\\'query\\': {\\'description\\': \\'Consulta de busca jurídica\\', \\'type\\': \\'str\\'}}\\nTool Description: \\n        Ferramenta de busca web especializada em conteúdo jurídico.\\n        Utilize para encontrar:\\n        - Legislação atual e atualizações\\n        - Jurisprudência de tribunais superiores\\n        - Doutrina jurídica especializada\\n        - Comentários e análises jurídicas\\n        \\n        Formato da consulta: Descreva o tema jurídico que deseja pesquisar\\n        Exemplo: \"jurisprudência STF sobre direito ao esquecimento\"\\n        ' env_vars=[] args_schema=<class 'src.subjective_question_generation.tools.web_search_tool.WebSearchToolInput'> description_updated=False cache_function=<function BaseTool.<lambda> at 0x000002958007B880> result_as_answer=False max_usage_count=None current_usage_count=0\n\nFunctions must be passed in as Dict, pydantic.BaseModel, or Callable. If they're a dict they must either be in OpenAI function format or valid JSON schema with top-level 'title' and 'description' keys.",
+        "output_keys": [
+          "answer_output",
+          "current_step",
+          "step_count"
+        ]
+      },
+      "execution_id": "20250727_165644_051944",
+      "step_id": "AnswerAgent_complete_4"
+    }
+  ],
+  "last_updated": "2025-07-27T16:56:44.084189",
+  "total_steps": 4
+}

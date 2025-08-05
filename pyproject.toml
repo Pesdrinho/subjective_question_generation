@@ -3,7 +3,7 @@ name = "subjective-question-generation"
 version = "1.0.0"
 description = "Sistema de geração de questões jurídicas com LangGraph"
 authors = [{ name = "Your Name", email = "you@example.com" }]
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10,<3.15"
 dependencies = [
     # CrewAI Flows (mantido para interface)
     "crewai[tools]>=0.118.0,<1.0.0",

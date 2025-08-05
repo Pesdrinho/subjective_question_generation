@@ -7,11 +7,11 @@ com tratamento robusto de dependências opcionais.
 
 # Importações com tratamento de erro para máxima compatibilidade
 try:
-    from .web_search_tool import WebSearchTool
+    from .web_search_tool import web_search_tool
     WEB_SEARCH_AVAILABLE = True
 except ImportError as e:
     print(f"⚠️ WebSearchTool não disponível: {e}")
-    WebSearchTool = None
+    web_search_tool = None
     WEB_SEARCH_AVAILABLE = False
 
 try:
@@ -58,8 +58,8 @@ def get_available_tools():
     """
     available = []
     
-    if WebSearchTool:
-        available.append(WebSearchTool)
+    if web_search_tool:
+        available.append(web_search_tool)
     if QdrantVectorTool:
         available.append(QdrantVectorTool)
     if CustomTool:

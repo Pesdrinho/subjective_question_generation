@@ -1,14 +1,17 @@
 """
-Sistema de Flows para geração de questões jurídicas.
+Sistema de Fluxo para geração de questões jurídicas.
 
-ATUALIZADO: Agora usa LangGraph agents internamente,
-mas mantém interface CrewAI Flows.
+VERSÃO 2.0 - LangGraph Puro
+- Removido CrewAI Flow
+- Implementação LangGraph simplificada e limpa
+- Função única run_flow em questao_flow.py
 """
 
+from .questao_flow import run_flow, get_questao_graph
 from .flow_manager import FlowManager
-from .questao_flow import QuestaoFlow
 
 __all__ = [
-    "FlowManager",
-    "QuestaoFlow"
+    "run_flow",          # FUNÇÃO PRINCIPAL (usar esta)
+    "get_questao_graph", # Para casos especiais
+    "FlowManager"        # Compatibilidade legada
 ]

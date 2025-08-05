@@ -1,354 +1,330 @@
 """
-Flow principal para geração de questões jurídicas seguindo documentação CrewAI.
+Fluxo LangGraph Limpo para Geração de Questões Jurídicas
 
-Usa FlowInput e FlowOutput como base conforme recomendado.
-Inclui seleção dinâmica de prompts baseada no tipo de questão.
+Implementação simplificada e manutenível usando LangGraph puro.
+Cada etapa é modular e independente para facilitar manutenção.
 """
 
+import os
 import json
-from typing import Optional, Dict, Any, List
 from datetime import datetime
+from dotenv import load_dotenv
+from loguru import logger
 import time
-import re
+from pathlib import Path
 
-from crewai.flow import Flow, listen, start
+from langgraph.graph import StateGraph, END
 
-from ..logging import FlowLogger
-from ..logging.json_logger import JSONFlowLogger
-from ..utils.constants import MATERIAS, MATERIAS_OPCOES
-from ..langgraph_agents.agent_factory import LangGraphAgentFactory
-from ..langgraph_agents.state_models import LangGraphState
-from ..langgraph_agents.answer_agent import AnswerAgent
-from ..models.base import TipoQuestao, TipoPeca, QuesitosFixos, QuesitoCriterio
-from ..models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
-from ..models.flow_models import FlowInput, FlowOutput
-from ..question_config.simple_prompt_selector import simple_prompt_selector
-from ..utils.quesitos_generator import quesitos_generator
-from ..utils.formatador_deterministico import formatar_questao_juridica_deterministicamente
-from pydantic import ValidationError
+from ..models.schemas import (
+    FlowState, FlowInput, QuestaoJuridica, TipoQuestao, TipoPeca,
+    FlowResult
+)
 
-def _serializar_para_crew(obj):
-    """Serializa objetos para tipos compatíveis com CrewAI."""
-    if hasattr(obj, 'model_dump'):
-        data = obj.model_dump()
-    else:
-        data = obj
+# Importar as funções das etapas
+from .etapas import (
+    carregar_inputs,
+    selecionar_prompts,
+    realizar_pesquisa,
+    gerar_questoes,
+    gerar_resposta,
+    gerar_quesitos,
+    formatar_questao
+)
+
+load_dotenv()
+
+# ===============================================
+# DEFINIÇÃO DOS NÓS DO GRAFO
+# ===============================================
+# Cada nó recebe o estado e deve retornar um dicionário com as chaves do estado que modificou.
+
+def run_carregar_inputs(state: FlowState):
+    logger.info("🔄 Nó: carregar_inputs")
+    carregar_inputs(state=state, log_results=True)
+    return {
+        "disciplina": state.disciplina,
+        "tipo_questao": state.tipo_questao,
+        "tipo_peca": state.tipo_peca,
+        "execution_id": state.execution_id,
+        "tempo_inicio": state.tempo_inicio,
+        "current_step": state.current_step
+    }
+
+def run_selecionar_prompts(state: FlowState):
+    logger.info("🔄 Nó: selecionar_prompts")
+    selecionar_prompts(state=state, log_results=True)
+    return {
+        "prompts": state.prompts,
+        "quesitos_fixos_config": state.quesitos_fixos_config,
+        "current_step": state.current_step
+    }
+
+def run_realizar_pesquisa(state: FlowState):
+    logger.info("🔄 Nó: realizar_pesquisa")
+    realizar_pesquisa(state=state, log_results=True)
+    return {
+        "contexto_pesquisa": getattr(state, 'contexto_pesquisa', ''),
+        "fontes_pesquisa": getattr(state, 'fontes_pesquisa', []),
+        "current_step": state.current_step
+    }
+
+def run_gerar_questoes(state: FlowState):
+    logger.info("🔄 Nó: gerar_questoes")
+    gerar_questoes(state=state, log_results=True)
+    return {
+        "texto_apoio": state.texto_apoio,
+        "tipo_texto_apoio": state.tipo_texto_apoio,
+        "perguntas": state.perguntas,
+        "current_step": state.current_step
+    }
+
+def run_gerar_resposta(state: FlowState):
+    logger.info("🔄 Nó: gerar_resposta")
+    gerar_resposta(state=state, log_results=True)
+    return {
+        "padrao_resposta": state.padrao_resposta,
+        "current_step": state.current_step
+    }
+
+def run_gerar_quesitos(state: FlowState):
+    logger.info("🔄 Nó: gerar_quesitos")
+    gerar_quesitos(state=state, log_results=True)
+    return {
+        "quesitos_variaveis": state.quesitos_variaveis,
+        "current_step": state.current_step
+    }
+
+def run_formatar_questao(state: FlowState):
+    logger.info("🔄 Nó: formatar_questao")
+    formatar_questao(state=state, log_results=True)
     
-    def converter_tipos(item):
-        if isinstance(item, datetime):
-            return item.isoformat()
-        elif isinstance(item, dict):
-            return {k: converter_tipos(v) for k, v in item.items()}
-        elif isinstance(item, list):
-            return [converter_tipos(v) for v in item]
-        else:
-            return item
+    questao_final = state.questao_final
+    logger.info(f"🔍 DEBUG run_formatar_questao - questao_final no state: {questao_final is not None}")
+    if questao_final:
+        logger.info(f"🔍 DEBUG - Tipo questao_final: {type(questao_final).__name__}")
+        logger.info(f"🔍 DEBUG - ID questao_final: {getattr(questao_final, 'id_questao', 'N/A')}")
     
-    return converter_tipos(data)
+    retorno = {
+        "questao_final": questao_final,
+        "current_step": state.current_step
+    }
+    
+    # ✅ DEBUG: Verificar o retorno
+    logger.info(f"🔍 DEBUG - Retornando para LangGraph: {list(retorno.keys())}")
+    logger.info(f"🔍 DEBUG - questao_final no retorno: {retorno['questao_final'] is not None}")
+    
+    return retorno
 
-class QuestaoFlow(Flow):
+# ===============================================
+# CONSTRUÇÃO E EXECUÇÃO DO GRAFO
+# ===============================================
+
+def get_questao_graph():
+    """Constrói e compila o grafo de geração de questões."""
+    workflow = StateGraph(FlowState)
+
+    # Adicionar os nós ao grafo
+    workflow.add_node("carregar_inputs", run_carregar_inputs)
+    workflow.add_node("selecionar_prompts", run_selecionar_prompts)
+    workflow.add_node("realizar_pesquisa", run_realizar_pesquisa)
+    workflow.add_node("gerar_questoes", run_gerar_questoes)
+    workflow.add_node("gerar_resposta", run_gerar_resposta)
+    workflow.add_node("gerar_quesitos", run_gerar_quesitos)
+    workflow.add_node("formatar_questao", run_formatar_questao)
+
+    # Definir as arestas (a sequência de execução)
+    workflow.set_entry_point("carregar_inputs")
+    workflow.add_edge("carregar_inputs", "selecionar_prompts")
+    workflow.add_edge("selecionar_prompts", "realizar_pesquisa")
+    workflow.add_edge("realizar_pesquisa", "gerar_questoes")
+    workflow.add_edge("gerar_questoes", "gerar_resposta")
+    workflow.add_edge("gerar_resposta", "gerar_quesitos")
+    workflow.add_edge("gerar_quesitos", "formatar_questao")
+    
+    # A formatação é o último passo
+    workflow.add_edge("formatar_questao", END)
+
+    # Compilar o grafo
+    return workflow.compile()
+
+def _salvar_output_json(questao_final: QuestaoJuridica, tempo_execucao: float) -> str:
     """
-    Flow principal MANTENDO interface CrewAI Flows,
-    mas usando LangGraph agents internamente.
+    Salva o output do fluxo em arquivo JSON para debug.
     
-    CRÍTICO: A interface externa deve permanecer IDÊNTICA,
-    apenas a implementação interna muda para LangGraph.
+    Args:
+        questao_final: Questão jurídica gerada
+        tempo_execucao: Tempo total de execução
+        
+    Returns:
+        str: Caminho do arquivo salvo
+    
+    Raises:
+        Exception: Se houver erro ao salvar
     """
     
-    def __init__(self, logger: Optional[FlowLogger] = None):
-        super().__init__()
-        # Manter logger legado para compatibilidade
-        self.logger = logger or FlowLogger()
-        # Adicionar novo logger JSON
-        self.json_logger = JSONFlowLogger("questao_flow")
+    try:
+        # ✅ CRIAR DIRETÓRIO DE OUTPUTS SE NÃO EXISTIR
+        outputs_dir = Path("outputs")
+        outputs_dir.mkdir(exist_ok=True)
         
-        self.start_time = None
-        self.prompts_selecionados = {}
+        # Gerar timestamp e nome do arquivo
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        nome_arquivo = f"questao_output_{timestamp}.json"
+        caminho_arquivo = outputs_dir / nome_arquivo
         
-        # NOVO: Workflow LangGraph (substitui crews)
-        self.langgraph_workflow = LangGraphAgentFactory.create_question_generation_workflow()
+        # Dados para salvar
+        output_data = {
+            "timestamp": timestamp,
+            "tempo_execucao": tempo_execucao,
+            "questao_juridica": questao_final.model_dump() if hasattr(questao_final, 'model_dump') else questao_final.__dict__,
+            "metadata": {
+                "sistema_versao": "2.0.0",
+                "fluxo": "questao_flow_langgraph",
+                "formatador": "deterministico_simplificado"
+            }
+        }
+        
+        # Salvar arquivo
+        with open(caminho_arquivo, 'w', encoding='utf-8') as f:
+            json.dump(output_data, f, ensure_ascii=False, indent=2, default=str)
+        
+        logger.info(f"💾 Output salvo em: {caminho_arquivo}")
+        return caminho_arquivo
+        
+    except Exception as e:
+        logger.error(f"❌ Erro ao salvar output JSON: {e}")
+        return ""
 
-    def _limpar_json(self, raw_json: str) -> str:
-        """
-        Limpa o JSON retornado pela LLM para garantir que é válido.
-        
-        Args:
-            raw_json: JSON bruto retornado pela LLM
-            
-        Returns:
-            JSON limpo e válido
-        """
-        # Remover markdown code blocks
-        json_str = re.sub(r'```json\s*|\s*```', '', raw_json)
-        
-        # Remover linhas em branco no início e fim
-        json_str = json_str.strip()
-        
-        # Remover caracteres invisíveis
-        json_str = json_str.replace('\u200b', '')
-        
-        # Remover BOM se presente
-        if json_str.startswith('\ufeff'):
-            json_str = json_str[1:]
-        
-        self.logger.debug(f"🔧 JSON limpo: {json_str[:200]}...")
-        return json_str
+# ===============================================
+# FUNÇÃO DE ENTRADA DO FLUXO
+# ===============================================
 
-    @start()
-    def inicializar_fluxo(self):
-        """
-        Ponto de entrada do fluxo.
+def run_flow(
+    disciplina: str = "Direito Civil",
+    tipo_questao: str = "padrao",
+    tipo_peca: str = None,
+) -> FlowResult:
+    """
+    Função única para execução do fluxo de geração de questões jurídicas.
+    
+    Esta é a ÚNICA função que deve ser usada em toda a aplicação:
+    - run.py
+    - api.py
+    - testes
+    - qualquer outro lugar que execute o fluxo
+    
+    Args:
+        disciplina: Disciplina jurídica (ex: "Direito Civil")
+        tipo_questao: Tipo da questão ("padrao", "parecer", "peca") 
+        tipo_peca: Tipo de peça processual (apenas para tipo_questao="peca")
+
+    Returns:
+        FlowResult: Resultado estruturado da execução (sucesso ou erro)
+    """
+    
+    tempo_inicio = time.time()
+    
+    # Log inicial com input detalhado
+    logger.info("🚀 EXECUTANDO FLUXO DE GERAÇÃO DE QUESTÕES")
+    logger.info("📋 PARÂMETROS DE ENTRADA:")
+    logger.info(f"  📚 Disciplina: {disciplina}")
+    logger.info(f"  📋 Tipo Questão: {tipo_questao}")
+    if tipo_peca:
+        logger.info(f"  ⚖️ Tipo Peça: {tipo_peca}")
+    
+    try:
         
-        O Flow vai automaticamente fornecer os inputs via self.state.
-        """
-        self.start_time = time.time()
-        
-        # Obter inputs do state
-        inputs = self.state
-        
-        self.logger.info(f"🚀 INICIANDO FLUXO COM PROMPTS DINÂMICOS")
-        self.json_logger.log_step("initialize_flow", "🚀 INICIANDO FLUXO COM PROMPTS DINÂMICOS", {
-            "disciplina": inputs.get('disciplina', 'N/A'),
-            "tipo_questao": inputs.get('tipo_questao', 'N/A'),
-            "tipo_peca": inputs.get('tipo_peca')
-        })
-        self.logger.info(f"📚 Disciplina: {inputs.get('disciplina', 'N/A')}")
-        self.logger.info(f"📋 Tipo: {inputs.get('tipo_questao', 'N/A')}")
-        tipo_peca = inputs.get('tipo_peca')
-        if tipo_peca:
-            self.logger.info(f"⚖️ Peça: {tipo_peca}")
-        
-        # SELECIONAR PROMPTS DINÂMICOS
-        tipo_questao = TipoQuestao(inputs.get('tipo_questao', 'padrao'))
+        tipo_questao_enum = TipoQuestao(tipo_questao)
         tipo_peca_enum = TipoPeca(tipo_peca) if tipo_peca else None
         
-        self.prompts_selecionados = simple_prompt_selector.obter_prompts_para_crews(
-            tipo_questao=tipo_questao,
-            tipo_peca=tipo_peca_enum
+        # Criar FlowInput
+        flow_input = FlowInput(
+            disciplina=disciplina,
+            tipo_questao=tipo_questao_enum,
+            tipo_peca=tipo_peca_enum,
         )
         
-        self.logger.info(f"✅ Prompts selecionados baseado no tipo: {tipo_questao.value}")
-        if tipo_peca_enum:
-            self.logger.info(f"📄 Peça específica: {tipo_peca_enum.value}")
+        logger.info("✅ FlowInput criado e validado com sucesso")
         
-        return inputs
-
-    @listen(inicializar_fluxo)  # ← MANTIDA INTERFACE CREWAI
-    def executar_question_crew(self, inputs: dict) -> dict:
-        """
-        ANTES: Executava QuestionCrew.crew().kickoff()
-        DEPOIS: Executa LangGraph workflow, mas mantém mesmo output.
-        """
+        # Obter e executar grafo
+        app = get_questao_graph()
         
-        self.json_logger.log_step("question_crew_start", "Iniciando Question Agent via LangGraph")
+        # Estado inicial com dados do FlowInput
+        initial_state = {
+            "disciplina": flow_input.disciplina,
+            "tipo_questao": flow_input.tipo_questao,
+            "tipo_peca": flow_input.tipo_peca,
+            
+            # Campos que serão preenchidos durante o fluxo
+            "prompts_selecionados": {},
+            "quesitos_fixos_config": {},  # ✅ NOVO: Para quesitos fixos do YAML
+            "prompt_quesitos_variaveis": "",  # ✅ NOVO: Para prompt de quesitos
+            "contexto_pesquisa": "",
+            "texto_apoio": "",
+            "tipo_texto_apoio": "",
+            "perguntas": [],
+            "padrao_resposta": "",
+            "quesitos_variaveis": [],
+            "questao_final": None,  # ✅ ADICIONADO: Campo para questão final
+            "current_step": "initialized",
+            "execution_id": "",
+            "tempo_inicio": tempo_inicio,
+            "messages": []
+        }
+
+        logger.info("⚡ Iniciando execução do grafo LangGraph...")
+        final_state = app.invoke(initial_state)
+
+        # Extrair questão final do estado
+        questao_final = final_state.get("questao_final")
+        logger.info(f"🔍 DEBUG - questao_final encontrada: {questao_final is not None}")
+        if not questao_final:
+            tempo_execucao = time.time() - tempo_inicio
+            return FlowResult(
+                status="error",
+                tempo_execucao=tempo_execucao,
+                error_message="Questão final não foi gerada pelo fluxo",
+                error_type="ValueError"
+            )
+
+        # Calcular tempo final
+        tempo_execucao = time.time() - tempo_inicio
+
+        # ✅ NOVO: Salvar output em JSON para debug
+        logger.info("💾 Salvando output em JSON para debug...")
+        arquivo_salvo = _salvar_output_json(questao_final, tempo_execucao)
+
+        # Log final com output detalhado
+        logger.info("✅ FLUXO EXECUTADO COM SUCESSO!")
+        logger.info("📊 RESULTADO FINAL:")
+        logger.info(f"  🆔 ID Questão: {questao_final.id_questao}")
+        logger.info(f"  📚 Disciplina: {questao_final.disciplina}")
+        logger.info(f"  📝 Texto Apoio: {len(questao_final.texto_apoio)} chars")
+        logger.info(f"  ❓ Perguntas: {len(questao_final.perguntas)}")
+        logger.info(f"  📋 Padrão Resposta: {len(questao_final.padrao_resposta)} chars")
+        logger.info(f"  📊 Quesitos: {len(questao_final.quesitos_especificos)}")
+        logger.info(f"  ⏱️ Tempo Total: {tempo_execucao:.2f}s")
+        if arquivo_salvo:
+            logger.info(f"  💾 Output salvo: {arquivo_salvo}")
         
-        try:
-            # CONVERSÃO: inputs → LangGraphState
-            langgraph_state = LangGraphAgentFactory.create_initial_state(
-                disciplina=inputs.get('disciplina', 'Direito Civil'),
-                tipo_questao=inputs.get('tipo_questao', 'padrao'),
-                tipo_peca=inputs.get('tipo_peca'),
-                numero_perguntas=inputs.get('numero_perguntas', 2),
-                environment=inputs.get('environment', 'prod'),
-                prompts_selecionados=self.prompts_selecionados,
-                execution_id=self.json_logger.execution_id
-            )
-            
-            # EXECUÇÃO: LangGraph ao invés de CrewAI
-            # NOTA: Executar apenas até question_agent (não o workflow completo)
-            question_result = self.langgraph_workflow.invoke(
-                langgraph_state,
-                config={"recursion_limit": 10}
-            )
-            
-            # CONVERSÃO: LangGraphState → formato original
-            question_output = question_result.get("question_output")
-            
-            if not question_output:
-                raise ValueError("Question Agent não retornou output válido")
-            
-            self.json_logger.log_step("question_crew_complete", "Question Agent concluído", {
-                "output_type": type(question_output).__name__,
-                "disciplina": question_output.disciplina,
-                "perguntas_count": len(question_output.perguntas)
-            })
-            
-            # RETORNO: EXATO MESMO FORMATO que antes
-            return {
-                "inputs": inputs,
-                "question_output": question_output  # ← QuestionCrewOutput MANTIDO
-            }
-            
-        except Exception as e:
-            self.json_logger.log_step("question_crew_error", f"Erro na Question Agent: {str(e)}", level="ERROR")
-            raise
-
-    @listen(executar_question_crew)  # ← MANTIDA INTERFACE CREWAI
-    def executar_answer_crew(self, flow_data: dict):
-        """
-        ANTES: Executava AnswerCrew.crew().kickoff()
-        DEPOIS: Executa Answer Agent via LangGraph, mantém mesmo output.
-        """
+        return FlowResult(
+            status="success",
+            questao_gerada=questao_final,
+            tempo_execucao=tempo_execucao,
+            arquivo_salvo=str(arquivo_salvo)  # ✅ FIXO: Converter Path para string
+        )
         
-        try:
-            self.json_logger.log_step("answer_crew_start", "Iniciando Answer Agent via LangGraph")
-            
-            # Extrair dados do flow (IGUAL ao antes)
-            inputs = flow_data["inputs"]
-            question_output = flow_data["question_output"]
-            
-            # CONVERSÃO: Criar estado para Answer Agent
-            langgraph_state = LangGraphAgentFactory.create_initial_state(
-                disciplina=inputs.get('disciplina', 'Direito Civil'),
-                tipo_questao=inputs.get('tipo_questao', 'padrao'),
-                tipo_peca=inputs.get('tipo_peca'),
-                numero_perguntas=inputs.get('numero_perguntas', 2),
-                environment=inputs.get('environment', 'prod'),
-                prompts_selecionados=self.prompts_selecionados,
-                execution_id=self.json_logger.execution_id
-            )
-            
-            # Adicionar question_output ao estado
-            langgraph_state["question_output"] = question_output
-            langgraph_state["current_step"] = "ready_for_answer"
-            
-            # EXECUÇÃO: Answer Agent
-            answer_agent = AnswerAgent()
-            answer_node = answer_agent.create_agent_node()
-            answer_result = answer_node(langgraph_state)
-            
-            # CONVERSÃO: Extrair answer_output
-            answer_output = answer_result.get("answer_output")
-            
-            if not answer_output:
-                raise ValueError("Answer Agent não retornou output válido")
-            
-            self.json_logger.log_step("answer_crew_complete", "Answer Agent concluído", {
-                "output_type": type(answer_output).__name__,
-                "padrao_resposta_length": len(answer_output.padrao_resposta)
-            })
-            
-            # RETORNO: EXATO MESMO FORMATO que antes
-            return {
-                "inputs": inputs,
-                "question_output": question_output,
-                "answer_output": answer_output  # ← AnswerCrewOutput MANTIDO
-            }
-            
-        except Exception as e:
-            self.json_logger.log_step("answer_crew_error", f"Erro na Answer Agent: {str(e)}", level="ERROR")
-            raise
-
-    @listen(executar_answer_crew)
-    def gerar_quesitos_variaveis(self, flow_data: dict):
-        """
-        Gera quesitos variáveis baseados no padrão de resposta.
-        """
-        try:
-            inputs = flow_data["inputs"]
-            question_output = flow_data["question_output"]
-            answer_output = flow_data["answer_output"]
-            
-            self.logger.info("🎯 Iniciando geração de quesitos variáveis")
-            self.json_logger.log_step("quesitos_start", "Iniciando geração de quesitos variáveis")
-            
-            # Converter strings para enums
-            tipo_questao = TipoQuestao(inputs.get('tipo_questao', 'padrao'))
-            tipo_peca = TipoPeca(inputs.get('tipo_peca')) if inputs.get('tipo_peca') else None
-            
-            self.logger.info(f"📋 Tipo: {tipo_questao.value}")
-            if tipo_peca:
-                self.logger.info(f"📄 Peça: {tipo_peca.value}")
-            
-            # Extrair padrão de resposta
-            padrao_resposta = ""
-            if answer_output and hasattr(answer_output, 'padrao_resposta'):
-                padrao_resposta = answer_output.padrao_resposta
-            elif answer_output and hasattr(answer_output, 'model_dump'):
-                answer_dict = answer_output.model_dump()
-                padrao_resposta = answer_dict.get('padrao_resposta', '')
-            
-            if not padrao_resposta:
-                self.logger.warning("⚠️ Padrão de resposta vazio, usando fallback")
-                # Usar quesitos de fallback
-                quesitos_variaveis = quesitos_generator.gerar_quesitos_fallback(tipo_questao)
-            else:
-                self.logger.info(f"📝 Padrão de resposta: {len(padrao_resposta)} chars")
-                
-                # Gerar quesitos variáveis via LLM
-                quesitos_variaveis = quesitos_generator.gerar_quesitos_variaveis(
-                    padrao_resposta=padrao_resposta,
-                    tipo_questao=tipo_questao,
-                    tipo_peca=tipo_peca
-                )
-            
-            self.logger.info(f"✅ {len(quesitos_variaveis)} quesitos variáveis gerados")
-            
-            self.json_logger.log_step("quesitos_complete", f"Quesitos variáveis gerados", {
-                "count": len(quesitos_variaveis),
-                "tipo_questao": tipo_questao.value
-            })
-            
-            # Retornar dados completos para formatação
-            return {
-                "inputs": inputs,
-                "question_output": question_output,
-                "answer_output": answer_output,
-                "quesitos_variaveis": quesitos_variaveis
-            }
-            
-        except Exception as e:
-            self.logger.error(f"❌ Erro na geração de quesitos variáveis: {e}")
-            raise
-
-    @listen(gerar_quesitos_variaveis)
-    def formatar_questao_final(self, flow_data: dict):
-        """
-        Formatação final da questão com quesitos variáveis gerados.
-        """
-        try:
-            inputs = flow_data["inputs"]
-            question_output = flow_data["question_output"]
-            answer_output = flow_data["answer_output"]
-            quesitos_variaveis = flow_data["quesitos_variaveis"]
-            
-            self.logger.info("📋 FORMATANDO QUESTÃO FINAL")
-            self.json_logger.log_step("format_start", "Iniciando formatação final")
-            
-            # Converter strings para enums
-            tipo_questao = TipoQuestao(inputs.get('tipo_questao', 'padrao'))
-            tipo_peca = TipoPeca(inputs.get('tipo_peca')) if inputs.get('tipo_peca') else None
-            
-            self.logger.info(f"🔧 Chamando formatador com:")
-            self.logger.info(f"   - disciplina: {inputs.get('disciplina', 'Direito Civil')}")
-            self.logger.info(f"   - tipo_questao: {tipo_questao}")
-            self.logger.info(f"   - tipo_peca: {tipo_peca}")
-            
-            # Calcular tempo de geração
-            tempo_geracao = time.time() - self.start_time
-            self.logger.info(f"⏱️ Tempo de geração: {tempo_geracao:.2f}s")
-            
-            # Formatar questão
-            questao_final = formatar_questao_juridica_deterministicamente(
-                disciplina=inputs.get('disciplina', 'Direito Civil'),
-                tipo_questao=tipo_questao,
-                tipo_peca=tipo_peca,
-                question_output=question_output,
-                answer_output=answer_output,
-                quesitos_variaveis=quesitos_variaveis,
-                tempo_geracao=tempo_geracao
-            )
-            
-            self.logger.info("✅ QUESTÃO FORMATADA COM SUCESSO")
-            
-            self.json_logger.log_step("format_complete", "Questão formatada com sucesso", {
-                "tempo_total": tempo_geracao,
-                "questao_id": questao_final.id_questao if hasattr(questao_final, 'id_questao') else 'N/A'
-            })
-            
-            # Retornar questão final
-            return questao_final
-            
-        except Exception as e:
-            self.logger.error(f"❌ Erro na formatação final da questão: {e}")
-            raise
+    except Exception as e:
+        tempo_execucao = time.time() - tempo_inicio
+        
+        logger.error(f"❌ ERRO NA EXECUÇÃO DO FLUXO: {e}")
+        logger.error(f"❌ Tipo do erro: {type(e).__name__}")
+        import traceback
+        logger.error(f"❌ Traceback: {traceback.format_exc()}")
+        
+        return FlowResult(
+            status="error",
+            tempo_execucao=tempo_execucao,
+            error_message=str(e),
+            error_type=type(e).__name__
+        ) 

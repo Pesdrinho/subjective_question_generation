@@ -1,55 +1,45 @@
 """
-Modelos principais do sistema de geração de questões jurídicas.
+Modelos do sistema de geração de questões jurídicas.
 
-Este módulo centraliza todos os modelos de dados usados no sistema,
-incluindo inputs, outputs, estados e estruturas de dados finais.
+ATUALIZAÇÃO IMPORTANTE:
+Todos os modelos foram UNIFICADOS em schemas.py na raiz do projeto.
+Este arquivo mantém apenas imports de compatibilidade.
+
+Para novos desenvolvimentos, use:
+from subjective_question_generation.schemas import FlowInput, QuestaoJuridica, etc.
 """
 
-# Modelos base e enums
-from .base import (
+# IMPORTS DE COMPATIBILIDADE - Redirecionando para schemas unificados
+from .schemas import (
     TipoQuestao,
     TipoPeca,
     TopicoAvaliacao,
     QuesitoCriterio,
-    QuesitosFixos
-)
-
-# Outputs das crews
-from .crew_outputs import (
-    QuestionCrewOutput,
-    AnswerCrewOutput
-)
-
-# Flow models simplificados
-from .flow_models import (
+    QuesitosFixos,
     FlowInput,
-    FlowOutput
-)
-
-# Final output
-from .final_output import (
     QuestaoJuridica,
     gerar_id_questao_deterministico
 )
 
-# Exports principais
+# Mantidos apenas para compatibilidade com código legado
+from .schemas import (
+    QuesitoPergunta
+)
+
+# Exports para compatibilidade
 __all__ = [
-    # Base
+    # Base (redirecionados para schemas)
     'TipoQuestao',
     'TipoPeca', 
     'TopicoAvaliacao',
     'QuesitoCriterio',
     'QuesitosFixos',
+    'QuesitoPergunta',
     
-    # Crew outputs
-    'QuestionCrewOutput',
-    'AnswerCrewOutput',
-    
-    # Flow models
+    # Flow models (redirecionados para schemas)
     'FlowInput',
-    'FlowOutput',
     
-    # Final output
+    # Final output (redirecionados para schemas)
     'QuestaoJuridica',
     'gerar_id_questao_deterministico'
 ] 

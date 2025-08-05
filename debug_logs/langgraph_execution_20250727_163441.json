@@ -1,0 +1,175 @@
+{
+  "execution_start": "2025-07-27T16:34:41.998021",
+  "component": "question_agent",
+  "execution_id": "20250727_163441_997715",
+  "entries": [
+    {
+      "timestamp": "2025-07-27T16:34:41.998248",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para question_agent",
+      "data": null,
+      "execution_id": "20250727_163441_997715",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:42.007423",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "workflow_start",
+      "message": "🚀 Enhanced LangGraph workflow started",
+      "data": {
+        "component": "question_agent",
+        "execution_id": "20250727_163441_997715",
+        "enhanced_logging": true
+      },
+      "execution_id": "20250727_163441_997715",
+      "step_id": "workflow_start_2"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:42.016633",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "QuestionAgent_start",
+      "message": "🤖 QuestionAgent execution started",
+      "data": {
+        "agent": "QuestionAgent",
+        "input_keys": [
+          "disciplina",
+          "tipo_questao",
+          "tipo_peca"
+        ],
+        "state_keys": [
+          "current_step",
+          "step_count",
+          "execution_id",
+          "messages_count"
+        ],
+        "start_time": 1753644882.0142298
+      },
+      "execution_id": "20250727_163441_997715",
+      "step_id": "QuestionAgent_start_3"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:42.027546",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "QuestionAgent_complete",
+      "message": "❌ QuestionAgent execution failed",
+      "data": {
+        "agent": "QuestionAgent",
+        "success": false,
+        "total_time": 0.011625051498413086,
+        "error": "'LLM' object has no attribute 'bind_tools'",
+        "output_keys": [
+          "question_output",
+          "current_step",
+          "step_count"
+        ]
+      },
+      "execution_id": "20250727_163441_997715",
+      "step_id": "QuestionAgent_complete_4"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:42.068921",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "question_crew_complete",
+      "message": "Question Agent concluído",
+      "data": {
+        "output_type": "QuestionCrewOutput",
+        "disciplina": "Direito Civil",
+        "perguntas_count": 1
+      },
+      "execution_id": "20250727_163441_954612",
+      "step_id": "question_crew_complete_4"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:42.076913",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_start",
+      "message": "Iniciando Answer Agent via LangGraph",
+      "data": null,
+      "execution_id": "20250727_163441_954612",
+      "step_id": "answer_crew_start_5"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:42.115157",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_complete",
+      "message": "Answer Agent concluído",
+      "data": {
+        "output_type": "AnswerCrewOutput",
+        "padrao_resposta_length": 60
+      },
+      "execution_id": "20250727_163441_954612",
+      "step_id": "answer_crew_complete_6"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:42.123179",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_start",
+      "message": "Iniciando geração de quesitos variáveis",
+      "data": null,
+      "execution_id": "20250727_163441_954612",
+      "step_id": "quesitos_start_7"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:48.307986",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_complete",
+      "message": "Quesitos variáveis gerados",
+      "data": {
+        "count": 2,
+        "tipo_questao": "padrao"
+      },
+      "execution_id": "20250727_163441_954612",
+      "step_id": "quesitos_complete_8"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:48.318174",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_start",
+      "message": "Iniciando formatação final",
+      "data": null,
+      "execution_id": "20250727_163441_954612",
+      "step_id": "format_start_9"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:48.330468",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_complete",
+      "message": "Questão formatada com sucesso",
+      "data": {
+        "tempo_total": 6.352877616882324,
+        "questao_id": "Q-5AF06FB4-PAD-2025"
+      },
+      "execution_id": "20250727_163441_954612",
+      "step_id": "format_complete_10"
+    },
+    {
+      "timestamp": "2025-07-27T16:34:48.342533",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "error",
+        "tempo_execucao": 6.390716552734375,
+        "questao_gerada": true,
+        "arquivo_salvo": ""
+      },
+      "execution_id": "20250727_163441_925922",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2025-07-27T16:34:48.351297",
+  "total_steps": 12
+}

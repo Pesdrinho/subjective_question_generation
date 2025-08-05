@@ -7,9 +7,9 @@ Coordena a execução do QuestaoFlow usando FlowInput e FlowOutput.
 import time
 from typing import Dict, Any
 
-from ..logging import FlowLogger
-from ..models.flow_models import FlowInput, FlowOutput
-from .questao_flow import QuestaoFlow
+from ..flow_logging import FlowLogger
+from ..models.schemas import FlowInput
+from .questao_flow import run_flow
 
 class FlowManager:
     """
@@ -19,7 +19,7 @@ class FlowManager:
     def __init__(self, logger: FlowLogger = None):
         self.logger = logger or FlowLogger()
     
-    def executar_fluxo(self, flow_input: FlowInput) -> FlowOutput:
+    def executar_fluxo(self, flow_input: FlowInput) -> Dict[str, Any]:
         """
         Executa o fluxo usando FlowInput e retornando FlowOutput.
         
@@ -27,7 +27,7 @@ class FlowManager:
             flow_input: Entrada do fluxo conforme documentação CrewAI
             
         Returns:
-            FlowOutput: Resultado da execução
+            dict: Resultado da execução
         """
         start_time = time.time()
         
@@ -38,38 +38,44 @@ class FlowManager:
             self.logger.info(f"⚖️ Peça: {flow_input.tipo_peca.value}")
         
         try:
-            # Criar e executar QuestaoFlow
-            questao_flow = QuestaoFlow(logger=self.logger)
+            # Executar usando função run_flow
+            self.logger.info("🔄 Executando via run_flow (LangGraph puro)")
             
-            # Executar flow com FlowInput
-            resultado = questao_flow.kickoff(inputs=flow_input.model_dump())
+            questao_final = run_flow(
+                disciplina=flow_input.disciplina,
+                tipo_questao=flow_input.tipo_questao.value if hasattr(flow_input.tipo_questao, 'value') else str(flow_input.tipo_questao),
+                tipo_peca=flow_input.tipo_peca.value if flow_input.tipo_peca and hasattr(flow_input.tipo_peca, 'value') else str(flow_input.tipo_peca) if flow_input.tipo_peca else None,
+            )
             
-            # O resultado já deve ser um FlowOutput
-            if isinstance(resultado, FlowOutput):
+            # Converter QuestaoJuridica para dict compatível
+            resultado = questao_final.model_dump() if hasattr(questao_final, 'model_dump') else questao_final.__dict__
+            
+            # O resultado deve ser um dict
+            if isinstance(resultado, dict):
                 tempo_total = time.time() - start_time
-                resultado.tempo_execucao = tempo_total
+                resultado["tempo_execucao"] = tempo_total
                 
                 self.logger.info(f"✅ FLUXO COMPLETO EM {tempo_total:.2f}s")
-                self.logger.info(f"📋 Status: {resultado.status}")
+                self.logger.info(f"📋 Status: {resultado.get('status', 'unknown')}")
                 
                 return resultado
             else:
-                # Fallback se resultado não for FlowOutput
+                # Fallback se resultado não for dict
                 tempo_total = time.time() - start_time
-                return FlowOutput(
-                    questao_gerada={"erro": "Resultado inválido"},
-                    tempo_execucao=tempo_total,
-                    status="error",
-                    arquivo_salvo=""
-                )
+                return {
+                    "questao_gerada": {"erro": "Resultado inválido"},
+                    "tempo_execucao": tempo_total,
+                    "status": "error",
+                    "arquivo_salvo": ""
+                }
                 
         except Exception as e:
             tempo_total = time.time() - start_time
             self.logger.error(f"❌ Erro no flow: {str(e)}")
             
-            return FlowOutput(
-                questao_gerada={"erro": str(e)},
-                tempo_execucao=tempo_total,
-                status="error",
-                arquivo_salvo=""
-            ) 
+            return {
+                "questao_gerada": {"erro": str(e)},
+                "tempo_execucao": tempo_total,
+                "status": "error",
+                "arquivo_salvo": ""
+            } 

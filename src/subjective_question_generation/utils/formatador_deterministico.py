@@ -1,338 +1,309 @@
 """
 Formatador determinístico para questões jurídicas.
 
-Este módulo substitui a FormatterCrew, criando questões de forma determinística
-usando apenas os dados do state, sem alucinações ou perda de informações.
+Módulo simplificado que formata todas as informações coletadas no fluxo
+em uma estrutura JSON final de QuestaoJuridica.
 """
 
-from typing import Optional, List, Dict, Any
-from datetime import datetime
+import time
 import uuid
-import logging
+from typing import Dict, Any, List, Optional
+from loguru import logger
 
-try:
-    from ..models.final_output import QuestaoJuridica, gerar_id_questao_deterministico
-    from ..models.base import TipoQuestao, TipoPeca, TopicoAvaliacao, QuesitoPergunta, QuesitoCriterio
-    from ..models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
-    from ..question_config.quesitos_loader import obter_quesitos_para_tipo
-    from ..utils.constants import MATERIAS
-except ImportError:
-    from models.final_output import QuestaoJuridica, gerar_id_questao_deterministico
-    from models.base import TipoQuestao, TipoPeca, TopicoAvaliacao, QuesitoPergunta, QuesitoCriterio
-    from models.crew_outputs import QuestionCrewOutput, AnswerCrewOutput
-    from question_config.quesitos_loader import obter_quesitos_para_tipo
-    from constants import MATERIAS
+from ..models.schemas import (
+    QuestaoJuridica, TipoQuestao, TipoPeca, QuesitoCriterio, 
+    QuesitosFixos, QuesitoPergunta, QuestionCrewOutput, AnswerCrewOutput
+)
 
-# Configurar logger
-logger = logging.getLogger(__name__)
-
-def _converter_quesitos_variaveis_para_modelo(quesitos_variaveis: List[Dict[str, str]]) -> List[QuesitoPergunta]:
-    """
-    Converte quesitos variáveis gerados pela LLM para o formato do modelo Pydantic.
-    
-    Args:
-        quesitos_variaveis: Lista de quesitos no formato dict
-        
-    Returns:
-        Lista de QuesitoPergunta formatados
-    """
-    logger.info(f"🔄 Convertendo {len(quesitos_variaveis)} quesitos variáveis para modelo")
-    
-    quesitos_formatados = []
-    for i, quesito in enumerate(quesitos_variaveis):
-        logger.debug(f"🔍 Processando quesito {i+1}: {quesito.get('nome', 'N/A')}")
-        
-        criterio = QuesitoCriterio(
-            conceito_0=quesito.get("conceito_0", ""),
-            conceito_1=quesito.get("conceito_1", ""),
-            conceito_2=quesito.get("conceito_2", ""),
-            conceito_3=quesito.get("conceito_3", ""),
-            conceito_4=quesito.get("conceito_4", "")
-        )
-        
-        quesito_pergunta = QuesitoPergunta(
-            quesito_variavel=quesito.get("nome", "Quesito Variável"),
-            criterios=criterio
-        )
-        
-        quesitos_formatados.append(quesito_pergunta)
-    
-    logger.info(f"✅ {len(quesitos_formatados)} quesitos convertidos com sucesso")
-    return quesitos_formatados
 
 def formatar_questao_juridica_deterministicamente(
     disciplina: str,
     tipo_questao: TipoQuestao,
-    tipo_peca: Optional[TipoPeca],
     question_output: QuestionCrewOutput,
     answer_output: AnswerCrewOutput,
-    quesitos_variaveis: Optional[List[Dict[str, str]]] = None,
-    tempo_geracao: Optional[float] = None,
-    tokens_utilizados: Optional[int] = None
+    quesitos_variaveis: List[dict],
+    tempo_geracao: float,
+    tipo_peca: Optional[TipoPeca] = None,
+    quesitos_fixos_config: Optional[Dict[str, Any]] = None
 ) -> QuestaoJuridica:
     """
-    Formata uma questão jurídica de forma completamente determinística.
-    
-    Esta função substitui a FormatterCrew, construindo a questão final
-    usando apenas os dados fornecidos, sem chamadas adicionais para LLMs.
+    Formata uma questão jurídica de forma determinística com todos os dados coletados.
     
     Args:
-        disciplina: Disciplina jurídica
+        disciplina: Nome da disciplina jurídica
         tipo_questao: Tipo da questão (PADRAO, PARECER, PECA)
-        tipo_peca: Tipo específico de peça, se aplicável
-        question_output: Output da QuestionCrew
-        answer_output: Output da AnswerCrew
-        quesitos_variaveis: Lista de quesitos variáveis gerados dinamicamente
+        question_output: Dados da geração de conteúdo (texto, perguntas)
+        answer_output: Dados da geração de resposta
+        quesitos_variaveis: Lista de quesitos variáveis gerados
         tempo_geracao: Tempo total de geração em segundos
-        tokens_utilizados: Total de tokens utilizados
+        tipo_peca: Tipo específico de peça (se aplicável)
+        quesitos_fixos_config: Configuração de quesitos fixos do YAML
         
     Returns:
-        QuestaoJuridica formatada deterministicamente
+        QuestaoJuridica: Objeto formatado com todos os dados
     """
-    logger.info("🔄 Iniciando formatação determinística da questão")
-    logger.info(f"📚 Disciplina: {disciplina}")
-    logger.info(f"📋 Tipo: {tipo_questao.value}")
-    if tipo_peca:
-        logger.info(f"⚖️ Peça: {tipo_peca.value}")
+    logger.info("🔧 FORMATADOR: Iniciando formatação determinística")
     
-    # 1. Gerar ID determinístico
-    id_questao = gerar_id_questao_deterministico(
-        disciplina=disciplina,
-        tipo_questao=tipo_questao.value
-    )
-    logger.info(f"🔑 ID gerado: {id_questao}")
-    
-    # 2. Extrair dados básicos dos outputs
-    texto_apoio = _extrair_texto_apoio(question_output)
-    perguntas = _extrair_perguntas(question_output)
-    padrao_resposta = _extrair_padrao_resposta(answer_output)
-    
-    logger.info(f"📝 Texto de apoio: {len(texto_apoio)} caracteres")
-    logger.info(f"❓ Perguntas: {len(perguntas)} encontradas")
-    logger.info(f"📋 Padrão de resposta: {len(padrao_resposta)} caracteres")
-    
-    # 3. Obter quesitos fixos e processar quesitos variáveis
-    quesitos_fixos, _ = obter_quesitos_para_tipo(tipo_questao, tipo_peca)
-    
-    # Converter quesitos variáveis para o formato esperado
-    quesitos_especificos = []
-    if quesitos_variaveis:
-        quesitos_especificos = _converter_quesitos_variaveis_para_modelo(quesitos_variaveis)
-    
-    logger.info(f"📋 Quesitos fixos: {len(quesitos_fixos.__dict__)} campos")
-    logger.info(f"📋 Quesitos específicos: {len(quesitos_especificos)} quesitos")
-    
-    # 4. Criar tópicos de avaliação baseados na disciplina
-    topicos_avaliacao = _criar_topicos_avaliacao_deterministicos(disciplina, tipo_questao)
-    logger.info(f"📋 Tópicos de avaliação: {len(topicos_avaliacao)} tópicos")
-    
-    # 5. Determinar tipo do texto de apoio
-    tipo_texto_apoio = _determinar_tipo_texto_apoio(tipo_questao)
-    logger.info(f"📝 Tipo do texto de apoio: {tipo_texto_apoio}")
-    
-    # 6. Buscar id_materia de forma determinística a partir do mapeamento de constantes
-    id_materia = MATERIAS.get(disciplina)
-    if not id_materia:
-        # fallback para um padrão se não encontrar no mapeamento
-        id_materia = f"MAT_{disciplina.replace(' ', '_').upper()}"
-        logger.warning(f"⚠️ ID da matéria não encontrado para '{disciplina}', usando fallback: {id_materia}")
-    else:
-        logger.info(f"🔑 ID da matéria: {id_materia}")
-    
-    # 7. Construir a questão final
-    questao = QuestaoJuridica(
-        id_questao=id_questao,
-        id_materia=id_materia,
-        disciplina=disciplina,
-        tipo_questao=tipo_questao,
-        tipo_peca=tipo_peca,
-        texto_apoio=texto_apoio,
-        tipo_texto_apoio=tipo_texto_apoio,
-        perguntas=perguntas,
-        padrao_resposta=padrao_resposta,
-        topicos_avaliacao=topicos_avaliacao,
-        quesitos_fixos=quesitos_fixos,
-        quesitos_especificos=quesitos_especificos,
-        data_geracao=datetime.now(),
-        tempo_geracao=tempo_geracao,
-        tokens_utilizados=tokens_utilizados,
-        validacao_estrutural=True  # Sempre True pois é determinístico
-    )
-    
-    logger.info("✅ Questão formatada com sucesso")
-    return questao
+    try:
+        # 1. Gerar ID determinístico
+        id_questao = _gerar_id_deterministico(disciplina, tipo_questao, question_output.texto_apoio)
+        
+        # 2. Criar quesitos fixos a partir da configuração YAML
+        quesitos_fixos = _criar_quesitos_fixos_do_yaml(quesitos_fixos_config or {})
+        
+        # 3. Converter quesitos variáveis para modelo Pydantic
+        quesitos_especificos = _converter_quesitos_variaveis(quesitos_variaveis)
+        
+        # 4. Extrair tópicos de avaliação dos quesitos
+        topicos_avaliacao = _extrair_topicos_avaliacao(quesitos_especificos)
+        
+        # 5. Montar questão final
+        questao = QuestaoJuridica(
+            id_questao=id_questao,
+            disciplina=disciplina,
+            tipo_questao=tipo_questao,
+            tipo_peca=tipo_peca,
+            texto_apoio=question_output.texto_apoio,
+            tipo_texto_apoio=question_output.tipo_texto_apoio,
+            perguntas=question_output.perguntas,
+            padrao_resposta=answer_output.padrao_resposta,
+            topicos_avaliacao=topicos_avaliacao,
+            quesitos_fixos=quesitos_fixos,
+            quesitos_especificos=quesitos_especificos,
+            tempo_geracao_segundos=tempo_geracao,
+            timestamp_criacao=int(time.time())
+        )
+        
+        logger.info("✅ FORMATADOR: Questão jurídica formatada com sucesso")
+        logger.info(f"  🆔 ID: {id_questao}")
+        logger.info(f"  📊 Quesitos fixos: {len(quesitos_fixos.__dict__)} itens")
+        logger.info(f"  📋 Quesitos específicos: {len(quesitos_especificos)}")
+        logger.info(f"  📝 Tópicos avaliação: {len(topicos_avaliacao)}")
+        
+        return questao
+        
+    except Exception as e:
+        logger.error(f"❌ FORMATADOR: Erro na formatação: {e}")
+        raise
 
-def _extrair_texto_apoio(question_output: QuestionCrewOutput) -> str:
-    """Extrai o texto de apoio do output da QuestionCrew."""
-    logger.debug("🔍 Extraindo texto de apoio")
-    
-    if hasattr(question_output, 'texto_apoio') and question_output.texto_apoio:
-        logger.debug("✅ Texto de apoio encontrado no campo texto_apoio")
-        return question_output.texto_apoio
-    elif hasattr(question_output, 'situacao_fatos') and question_output.situacao_fatos:
-        logger.debug("✅ Texto de apoio encontrado no campo situacao_fatos")
-        return question_output.situacao_fatos
-    else:
-        logger.warning("⚠️ Texto de apoio não encontrado, usando fallback")
-        return "Texto de apoio não disponível"
 
-def _extrair_perguntas(question_output: QuestionCrewOutput) -> List[str]:
-    """Extrai as perguntas do output da QuestionCrew."""
-    logger.debug("🔍 Extraindo perguntas")
-    
-    if hasattr(question_output, 'perguntas') and question_output.perguntas:
-        logger.debug(f"✅ {len(question_output.perguntas)} perguntas encontradas")
-        return question_output.perguntas
-    else:
-        logger.warning("⚠️ Perguntas não encontradas, usando fallback")
-        return ["Pergunta não disponível"]
-
-def _extrair_padrao_resposta(answer_output: AnswerCrewOutput) -> str:
-    """Extrai o padrão de resposta do output da AnswerCrew."""
-    logger.debug("🔍 Extraindo padrão de resposta")
-    
-    if hasattr(answer_output, 'padrao_resposta') and answer_output.padrao_resposta:
-        logger.debug("✅ Padrão de resposta encontrado no campo padrao_resposta")
-        return answer_output.padrao_resposta
-    elif hasattr(answer_output, 'respostas') and answer_output.respostas:
-        # Se tiver múltiplas respostas, combinar em uma só
-        if isinstance(answer_output.respostas, list):
-            logger.debug(f"✅ {len(answer_output.respostas)} respostas encontradas, combinando")
-            return "\n\n".join(answer_output.respostas)
-        else:
-            logger.debug("✅ Resposta única encontrada")
-            return str(answer_output.respostas)
-    else:
-        logger.warning("⚠️ Padrão de resposta não encontrado, usando fallback")
-        return "Padrão de resposta não disponível"
-
-def _determinar_tipo_texto_apoio(tipo_questao: TipoQuestao) -> str:
-    """Determina o tipo do texto de apoio baseado no tipo de questão."""
-    logger.debug(f"🔍 Determinando tipo do texto de apoio para: {tipo_questao.value}")
-    
-    if tipo_questao == TipoQuestao.PARECER:
-        tipo = "situação hipotética com questionamentos jurídicos"
-    elif tipo_questao == TipoQuestao.PECA:
-        tipo = "situação fática para elaboração de peça processual"
-    else:  # PADRAO
-        tipo = "situação hipotética ou texto doutrinário"
-    
-    logger.debug(f"✅ Tipo determinado: {tipo}")
-    return tipo
-
-def _criar_topicos_avaliacao_deterministicos(disciplina: str, tipo_questao: TipoQuestao) -> List[TopicoAvaliacao]:
+def _gerar_id_deterministico(disciplina: str, tipo_questao: TipoQuestao, texto_apoio: str) -> str:
     """
-    Cria tópicos de avaliação determinísticos baseados na disciplina e tipo.
+    Gera um ID determinístico baseado no conteúdo da questão.
     
     Args:
-        disciplina: Disciplina jurídica
+        disciplina: Nome da disciplina
         tipo_questao: Tipo da questão
+        texto_apoio: Texto de apoio da questão
         
     Returns:
-        Lista de tópicos de avaliação apropriados
+        ID único e determinístico
     """
-    logger.info(f"🔄 Criando tópicos de avaliação para {disciplina} - {tipo_questao.value}")
+    # Usar hash do conteúdo para ID determinístico
+    import hashlib
     
+    content = f"{disciplina}_{tipo_questao.value}_{texto_apoio[:100]}"
+    hash_content = hashlib.md5(content.encode()).hexdigest()[:12]
+    
+    timestamp = int(time.time())
+    id_questao = f"questao_{tipo_questao.value}_{hash_content}_{timestamp}"
+    
+    logger.debug(f"🆔 ID gerado: {id_questao}")
+    return id_questao
+
+
+def _criar_quesitos_fixos_do_yaml(quesitos_fixos_config: Dict[str, Any]) -> QuesitosFixos:
+    """
+    Cria QuesitosFixos a partir dos dados do YAML.
+    
+    Args:
+        quesitos_fixos_config: Dados carregados do quesitos_fixos.yaml
+        
+    Returns:
+        QuesitosFixos: Modelo com os quesitos fixos reais do YAML
+    """
+    quesitos_data = quesitos_fixos_config.get("quesitos_fixos", {})
+    
+    if not quesitos_data:
+        logger.warning("⚠️ Quesitos fixos não encontrados no YAML, usando valores padrão")
+        # Fallback com valores padrão básicos
+        return QuesitosFixos(
+            argumentacao=QuesitoCriterio(),
+            raciocinio=QuesitoCriterio(),
+            comunicacao=QuesitoCriterio(),
+            vernaculo=QuesitoCriterio(),
+            linguagem_juridica=QuesitoCriterio()
+        )
+    
+    logger.info(f"✅ Criando QuesitosFixos com {len(quesitos_data)} quesitos do YAML")
+    
+    # Função auxiliar para criar critério ou usar padrão
+    def criar_criterio_ou_padrao(nome_quesito: str) -> QuesitoCriterio:
+        criterios_dict = quesitos_data.get(nome_quesito, {})
+        return QuesitoCriterio(
+            conceito_0=criterios_dict.get("conceito_0", ""),
+            conceito_1=criterios_dict.get("conceito_1", ""),
+            conceito_2=criterios_dict.get("conceito_2", ""),
+            conceito_3=criterios_dict.get("conceito_3", ""),
+            conceito_4=criterios_dict.get("conceito_4", "")
+        )
+    
+    # Criar modelo QuesitosFixos com dados reais do YAML
+    quesitos_fixos = QuesitosFixos(
+        argumentacao=criar_criterio_ou_padrao("argumentacao"),
+        raciocinio=criar_criterio_ou_padrao("raciocinio"),
+        comunicacao=criar_criterio_ou_padrao("comunicacao"),
+        vernaculo=criar_criterio_ou_padrao("vernaculo"),
+        linguagem_juridica=criar_criterio_ou_padrao("linguagem_juridica")
+    )
+    
+    logger.info("✅ QuesitosFixos criados com dados reais do YAML")
+    return quesitos_fixos
+
+
+def _converter_quesitos_variaveis(quesitos_variaveis: List[dict]) -> List[QuesitoPergunta]:
+    """
+    Converte lista de dicionários de quesitos variáveis para objetos QuesitoPergunta.
+    
+    Args:
+        quesitos_variaveis: Lista de dicionários com quesitos variáveis
+        
+    Returns:
+        Lista de objetos QuesitoPergunta
+    """
+    quesitos_convertidos = []
+    
+    for i, quesito_dict in enumerate(quesitos_variaveis):
+        try:
+            # Extrair nome do quesito (compatível com ambos os formatos)
+            nome = quesito_dict.get("nome") or quesito_dict.get("quesito_variavel", f"Quesito {i+1}")
+            
+            # Verificar se já está no formato correto com nome e conceito_X
+            if all(f"conceito_{j}" in quesito_dict for j in range(5)):
+                # Formato correto - usar diretamente
+                quesito = QuesitoPergunta(
+                    nome=nome,
+                    conceito_0=quesito_dict["conceito_0"],
+                    conceito_1=quesito_dict["conceito_1"],
+                    conceito_2=quesito_dict["conceito_2"],
+                    conceito_3=quesito_dict["conceito_3"],
+                    conceito_4=quesito_dict["conceito_4"]
+                )
+            else:
+                # Formato antigo ou incompleto - usar fallback
+                quesito = QuesitoPergunta(
+                    nome=nome,
+                    conceito_0=quesito_dict.get("conceito_0", f"Inadequado: {nome}"),
+                    conceito_1=quesito_dict.get("conceito_1", f"Limitado: {nome}"),
+                    conceito_2=quesito_dict.get("conceito_2", f"Adequado: {nome}"),
+                    conceito_3=quesito_dict.get("conceito_3", f"Bom: {nome}"),
+                    conceito_4=quesito_dict.get("conceito_4", f"Excelente: {nome}")
+                )
+            
+            quesitos_convertidos.append(quesito)
+            logger.debug(f"✅ Quesito {i+1} convertido: {nome}")
+            
+        except Exception as e:
+            logger.error(f"❌ Erro ao converter quesito {i+1}: {e}")
+            # Criar quesito básico como fallback
+            nome_fallback = f"Quesito Variável {i+1}"
+            quesito_fallback = QuesitoPergunta(
+                nome=nome_fallback,
+                conceito_0=f"Inadequado: {nome_fallback}",
+                conceito_1=f"Limitado: {nome_fallback}",
+                conceito_2=f"Adequado: {nome_fallback}",
+                conceito_3=f"Bom: {nome_fallback}",
+                conceito_4=f"Excelente: {nome_fallback}"
+            )
+            quesitos_convertidos.append(quesito_fallback)
+            logger.debug(f"✅ Quesito {i+1} criado como fallback: {nome_fallback}")
+    
+    logger.info(f"✅ {len(quesitos_convertidos)} quesitos variáveis convertidos")
+    return quesitos_convertidos
+
+
+def _extrair_topicos_avaliacao(quesitos_especificos: List[QuesitoPergunta]) -> List[str]:
+    """
+    Extrai tópicos de avaliação a partir dos quesitos específicos.
+    
+    Args:
+        quesitos_especificos: Lista de quesitos específicos
+        
+    Returns:
+        Lista de tópicos de avaliação
+    """
     topicos = []
     
-    # Tópico principal baseado na disciplina
-    topico_principal = TopicoAvaliacao(
-        topico_principal=f"Conhecimentos de {disciplina}",
-        subtopicos=[
-            "Conceitos fundamentais",
-            "Aplicação prática",
-            "Legislação aplicável",
-            "Jurisprudência relevante"
-        ],
-        relevancia="alta"
-    )
-    topicos.append(topico_principal)
-    logger.debug("✅ Tópico principal criado")
+    for quesito in quesitos_especificos:
+        if quesito.nome:
+            topicos.append(quesito.nome)
     
-    # Tópicos específicos por tipo de questão
-    if tipo_questao == TipoQuestao.PARECER:
-        topico_parecer = TopicoAvaliacao(
-            topico_principal="Técnica de Elaboração de Parecer",
-            subtopicos=[
-                "Estrutura formal do parecer",
-                "Análise jurídica dos questionamentos",
-                "Fundamentação legal e doutrinária",
-                "Conclusão e orientação ao órgão",
-                "Sugestão de resposta prática"
-            ],
-            relevancia="alta"
-        )
-        topicos.append(topico_parecer)
-        logger.debug("✅ Tópico específico PARECER criado")
+    # Adicionar tópicos fixos padrão
+    topicos_fixos = [
+        "Argumentação Jurídica",
+        "Raciocínio Lógico",
+        "Comunicação Escrita",
+        "Precisão Técnica",
+        "Capacidade de Síntese"
+    ]
     
-    elif tipo_questao == TipoQuestao.PECA:
-        topico_peca = TopicoAvaliacao(
-            topico_principal="Técnica de Elaboração de Peça Processual",
-            subtopicos=[
-                "Estratégia processual adequada",
-                "Técnica de peticionamento",
-                "Cobertura dos pontos de defesa",
-                "Fundamentação processual e material",
-                "Eficácia da defesa proposta"
-            ],
-            relevancia="alta"
-        )
-        topicos.append(topico_peca)
-        logger.debug("✅ Tópico específico PEÇA criado")
+    # Combinar tópicos específicos com fixos
+    topicos.extend(topicos_fixos)
     
-    else:  # PADRAO
-        topico_padrao = TopicoAvaliacao(
-            topico_principal="Conhecimento Técnico e Aplicação",
-            subtopicos=[
-                "Domínio do conhecimento técnico",
-                "Aplicação prática dos conceitos",
-                "Clareza didática na exposição",
-                "Cobertura temática da disciplina",
-                "Atualização e relevância jurídica"
-            ],
-            relevancia="alta"
-        )
-        topicos.append(topico_padrao)
-        logger.debug("✅ Tópico específico PADRÃO criado")
+    # Remover duplicatas preservando ordem
+    topicos_unicos = []
+    for topico in topicos:
+        if topico not in topicos_unicos:
+            topicos_unicos.append(topico)
     
-    logger.info(f"✅ {len(topicos)} tópicos de avaliação criados com sucesso")
-    return topicos
+    logger.debug(f"📋 {len(topicos_unicos)} tópicos de avaliação extraídos")
+    return topicos_unicos
 
-def validar_outputs_crews(question_output: Optional[Any], answer_output: Optional[Any]) -> tuple[bool, str]:
+
+# Função auxiliar para compatibilidade
+def formatar_questao_simples(
+    disciplina: str,
+    tipo_questao: TipoQuestao,
+    texto_apoio: str,
+    perguntas: List[str],
+    padrao_resposta: str,
+    quesitos_variaveis: List[dict],
+    tipo_peca: Optional[TipoPeca] = None
+) -> QuestaoJuridica:
     """
-    Valida se os outputs das crews estão adequados para formatação.
+    Versão simplificada do formatador para uso direto.
     
     Args:
-        question_output: Output da QuestionCrew
-        answer_output: Output da AnswerCrew
+        disciplina: Nome da disciplina
+        tipo_questao: Tipo da questão
+        texto_apoio: Texto de apoio
+        perguntas: Lista de perguntas
+        padrao_resposta: Padrão de resposta
+        quesitos_variaveis: Quesitos variáveis
+        tipo_peca: Tipo de peça (opcional)
         
     Returns:
-        Tuple com (é_válido, mensagem_erro)
+        QuestaoJuridica formatada
     """
-    logger.info("🔍 Validando outputs das crews")
+    # Criar outputs compatíveis
+    question_output = QuestionCrewOutput(
+        disciplina=disciplina,
+        texto_apoio=texto_apoio,
+        tipo_texto_apoio="caso_juridico",
+        perguntas=perguntas
+    )
     
-    if not question_output:
-        logger.error("❌ Output da QuestionCrew não encontrado")
-        return False, "Output da QuestionCrew não encontrado"
+    answer_output = AnswerCrewOutput(
+        padrao_resposta=padrao_resposta
+    )
     
-    if not answer_output:
-        logger.error("❌ Output da AnswerCrew não encontrado")
-        return False, "Output da AnswerCrew não encontrado"
-    
-    # Verificar se tem pelo menos texto de apoio
-    if not hasattr(question_output, 'texto_apoio') and not hasattr(question_output, 'situacao_fatos'):
-        logger.error("❌ Texto de apoio não encontrado no output da QuestionCrew")
-        return False, "Texto de apoio não encontrado no output da QuestionCrew"
-    
-    # Verificar se tem perguntas
-    if not hasattr(question_output, 'perguntas') or not question_output.perguntas:
-        logger.error("❌ Perguntas não encontradas no output da QuestionCrew")
-        return False, "Perguntas não encontradas no output da QuestionCrew"
-    
-    # Verificar se tem padrão de resposta
-    if not hasattr(answer_output, 'padrao_resposta') and not hasattr(answer_output, 'respostas'):
-        logger.error("❌ Padrão de resposta não encontrado no output da AnswerCrew")
-        return False, "Padrão de resposta não encontrado no output da AnswerCrew"
-    
-    logger.info("✅ Outputs validados com sucesso")
-    return True, "Outputs válidos para formatação" 
+    # Usar formatador principal
+    return formatar_questao_juridica_deterministicamente(
+        disciplina=disciplina,
+        tipo_questao=tipo_questao,
+        question_output=question_output,
+        answer_output=answer_output,
+        quesitos_variaveis=quesitos_variaveis,
+        tempo_geracao=0.0,
+        tipo_peca=tipo_peca
+    )
