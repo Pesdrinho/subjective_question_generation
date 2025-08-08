@@ -8,106 +8,70 @@ subtipo: "peca"
 
 # Quesitos formais (fixos) - avaliados como 0 ou 100
 quesitos_fixos:
-  - nome: "Petição de Interposição"
-    descricao: "Apresenta petição de interposição específica"
+  peticao_interposicao:
     conceito_0: "Não apresenta petição de interposição específica"
-    conceito_100: "Apresenta petição de interposição específica"
+    conceito_1: "Apresenta petição de interposição específica"
     
-  - nome: "Endereçamento/Cabeçalho (Interposição)"
-    descricao: "Endereçamento correto ao Presidente do tribunal a quo"
+  enderecamento_interposicao:
     conceito_0: "Não apresenta endereçamento adequado ao Presidente do tribunal a quo"
-    conceito_100: "Apresenta endereçamento correto ao Presidente do tribunal a quo"
+    conceito_1: "Apresenta endereçamento correto ao Presidente do tribunal a quo"
     
-  - nome: "Qualificação"
-    descricao: "Qualificação completa das partes"
+  qualificacao:
     conceito_0: "Não apresenta qualificação adequada das partes"
-    conceito_100: "Apresenta qualificação completa das partes"
+    conceito_1: "Apresenta qualificação completa das partes"
     
-  - nome: "Identificação da Peça"
-    descricao: "Identifica claramente a peça como Recurso Especial"
+  identificacao_peca:
     conceito_0: "Não identifica a peça como Recurso Especial"
-    conceito_100: "Identifica claramente a peça como Recurso Especial"
+    conceito_1: "Identifica claramente a peça como Recurso Especial"
     
-  - nome: "Intimação para Contrarrazões"
-    descricao: "Solicita intimação da parte recorrida para contrarrazões"
+  intimacao_contrarrazoes:
     conceito_0: "Não solicita intimação da parte recorrida para contrarrazões"
-    conceito_100: "Solicita intimação da parte recorrida para contrarrazões"
+    conceito_1: "Solicita intimação da parte recorrida para contrarrazões"
     
-  - nome: "Juízo de Admissibilidade e Remessa"
-    descricao: "Requer duplo juízo de admissibilidade e remessa ao STJ"
+  juizo_admissibilidade_remessa:
     conceito_0: "Não requer duplo juízo de admissibilidade e remessa ao STJ"
-    conceito_100: "Requer duplo juízo de admissibilidade e remessa ao STJ"
+    conceito_1: "Requer duplo juízo de admissibilidade e remessa ao STJ"
     
-  - nome: "Retratação"
-    descricao: "Solicita retratação quando cabível"
+  retratacao:
     conceito_0: "Não solicita retratação quando cabível"
-    conceito_100: "Solicita retratação quando cabível"
+    conceito_1: "Solicita retratação quando cabível"
     
-  - nome: "Fechamento (Interposição)"
-    descricao: "Fechamento correto da petição de interposição"
+  fechamento_interposicao:
     conceito_0: "Não apresenta fechamento adequado da petição de interposição"
-    conceito_100: "Apresenta fechamento correto da petição de interposição"
+    conceito_1: "Apresenta fechamento correto da petição de interposição"
     
-  - nome: "Razões Recursais"
-    descricao: "Apresenta razões recursais específicas"
+  razoes_recursais:
     conceito_0: "Não apresenta razões recursais específicas"
-    conceito_100: "Apresenta razões recursais específicas"
+    conceito_1: "Apresenta razões recursais específicas"
     
-  - nome: "Endereçamento/Cabeçalho (Razões)"
-    descricao: "Endereçamento correto ao Superior Tribunal de Justiça"
+  enderecamento_razoes:
     conceito_0: "Não apresenta endereçamento adequado ao Superior Tribunal de Justiça"
-    conceito_100: "Apresenta endereçamento correto ao Superior Tribunal de Justiça"
+    conceito_1: "Apresenta endereçamento correto ao Superior Tribunal de Justiça"
     
-  - nome: "Fatos"
-    descricao: "Relatório adequado dos fatos"
+  fatos:
     conceito_0: "Não apresenta relatório dos fatos"
-    conceito_100: "Apresenta relatório adequado dos fatos"
+    conceito_1: "Apresenta relatório adequado dos fatos"
     
-  - nome: "Cabimento, Tempestividade, Preparo"
-    descricao: "Demonstra adequadamente os requisitos de admissibilidade"
+  cabimento_tempestividade_preparo:
     conceito_0: "Não demonstra ou demonstra incorretamente os requisitos de admissibilidade"
-    conceito_100: "Demonstra adequadamente todos os requisitos de admissibilidade"
+    conceito_1: "Demonstra adequadamente todos os requisitos de admissibilidade"
     
-  - nome: "Prequestionamento"
-    descricao: "Demonstra prequestionamento da matéria"
+  prequestionamento:
     conceito_0: "Não demonstra prequestionamento da matéria"
-    conceito_100: "Demonstra prequestionamento da matéria"
+    conceito_1: "Demonstra prequestionamento da matéria"
     
-  - nome: "Relevância"
-    descricao: "Demonstra relevância da questão federal (EC 125/2022)"
+  relevancia:
     conceito_0: "Não demonstra relevância da questão federal"
-    conceito_100: "Demonstra relevância da questão federal"
+    conceito_1: "Demonstra relevância da questão federal"
     
-  - nome: "Do Direito (Preliminares, Prejudiciais, Mérito e Efeito Suspensivo)"
-    descricao: "Desenvolve adequadamente as teses jurídicas"
+  direito:
     conceito_0: "Não desenvolve ou desenvolve inadequadamente as teses jurídicas"
-    conceito_100: "Desenvolve adequadamente as teses jurídicas"
+    conceito_1: "Desenvolve adequadamente as teses jurídicas"
     
-  - nome: "Pedidos"
-    descricao: "Apresenta pedidos claros e completos"
+  pedidos:
     conceito_0: "Não apresenta pedidos ou apresenta de forma inadequada"
-    conceito_100: "Apresenta pedidos claros e completos"
+    conceito_1: "Apresenta pedidos claros e completos"
     
-  - nome: "Fechamento (Razões)"
-    descricao: "Fechamento correto das razões recursais"
+  fechamento_razoes:
     conceito_0: "Não apresenta fechamento adequado das razões recursais"
-    conceito_100: "Apresenta fechamento correto das razões recursais"
-
-# Configurações específicas
-configuracoes:
-  total_quesitos_formais: 17
-  total_quesitos: 25
-  estrutura_dual: true
-  endereçamento_interposicao: "tribunal_a_quo"
-  endereçamento_razoes: "stj"
-  prazo_fazenda_publica: "30_dias_uteis"
-  preparo_fazenda_publica: "dispensado"
-  
-# Metadata
-metadata:
-  dificuldade: "muito_alta"
-  categoria: "recurso_excepcional"
-  tribunal_destinatario: "STJ"
-  fundamento_constitucional: "art_105_III_CF"
-  estrutura: "dual"
-  tipo_avaliacao: "tecnica_especializada" 
+    conceito_1: "Apresenta fechamento correto das razões recursais"

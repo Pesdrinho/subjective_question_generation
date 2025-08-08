@@ -15,57 +15,46 @@ subtipo: "peca"
 # Baseados na estrutura formal obrigatória das petições iniciais
 quesitos_fixos:
   enderecamento:
-    nome: "Endereçamento"
     conceito_0: "Não apresenta endereçamento ou está completamente inadequado"
-    conceito_100: "Apresenta endereçamento adequado e correto"
+    conceito_1: "Apresenta endereçamento adequado e correto"
 
   qualificacao:
-    nome: "Qualificação"
     conceito_0: "Não apresenta qualificação adequada das partes"
-    conceito_100: "Apresenta qualificação adequada das partes"
+    conceito_1: "Apresenta qualificação adequada das partes"
 
   identificacao_peca:
-    nome: "Identificação da Peça"
     conceito_0: "Não identifica a peça ou identifica incorretamente"
-    conceito_100: "Identifica corretamente a peça processual"
+    conceito_1: "Identifica corretamente a peça processual"
 
   fatos:
-    nome: "Fatos"
     conceito_0: "Não apresenta os fatos ou apresenta de forma incoerente"
-    conceito_100: "Apresenta narrativa clara e adequada dos fatos"
+    conceito_1: "Apresenta narrativa clara e adequada dos fatos"
 
   interesse_legitimidade:
-    nome: "Interesse, Legitimidade e Desnecessidade de Custas"
     conceito_0: "Não aborda ou aborda inadequadamente estes institutos"
-    conceito_100: "Aborda corretamente interesse, legitimidade e desnecessidade de custas"
+    conceito_1: "Aborda corretamente interesse, legitimidade e desnecessidade de custas"
 
   especificidades:
-    nome: "Especificidades"
     conceito_0: "Não apresenta especificidades quando necessárias"
-    conceito_100: "Apresenta as especificidades necessárias de acordo com o caso"
+    conceito_1: "Apresenta as especificidades necessárias de acordo com o caso"
 
   direito:
-    nome: "Do Direito (Antecipação de Tutela e Audiência de Conciliação)"
     conceito_0: "Não apresenta fundamentação jurídica ou está inadequada"
-    conceito_100: "Apresenta fundamentação jurídica adequada, incluindo antecipação de tutela e audiência de conciliação quando cabível"
+    conceito_1: "Apresenta fundamentação jurídica adequada, incluindo antecipação de tutela e audiência de conciliação quando cabível"
 
   pedidos:
-    nome: "Pedidos"
     conceito_0: "Não apresenta pedidos ou estão completamente inadequados"
-    conceito_100: "Apresenta pedidos adequados e corretos"
+    conceito_1: "Apresenta pedidos adequados e corretos"
 
   valor_causa:
-    nome: "Valor da Causa"
     conceito_0: "Não apresenta valor da causa ou está inadequado"
-    conceito_100: "Apresenta valor da causa adequado"
+    conceito_1: "Apresenta valor da causa adequado"
 
   protesto_provas:
-    nome: "Protesto por Provas"
     conceito_0: "Não apresenta protesto por provas ou está inadequado"
-    conceito_100: "Apresenta protesto por provas adequado"
+    conceito_1: "Apresenta protesto por provas adequado"
 
   fechamento:
-    nome: "Fechamento"
     conceito_0: "Não apresenta fechamento adequado"
-    conceito_100: "Apresenta fechamento adequado"
+    conceito_1: "Apresenta fechamento adequado"
 

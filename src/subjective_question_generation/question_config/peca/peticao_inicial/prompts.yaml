@@ -55,7 +55,10 @@ gerar_perguntas: |
   - Análise de viabilidade da demanda
   - Aspectos procedimentais específicos
 
-  Retorne as {numero_perguntas} perguntas em formato de lista numerada, focadas na elaboração técnica de petição inicial.
+  **ESTRUTURA DAS PERGUNTAS PARA PETIÇÃO INICIAL:**
+  {{pergunta: [pergunta]}}
+
+  Retorne {numero_perguntas} pergunta em formato de lista numerada, focadas na elaboração técnica de petição inicial.
 
 # Prompt para geração de padrão de resposta
 gerar_padrao_resposta: |

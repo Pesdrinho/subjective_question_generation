@@ -15,7 +15,6 @@ subtipo: "peca"
 # Baseados na estrutura formal obrigatória das contestações
 quesitos_fixos:
   enderecamento:
-    nome: "Endereçamento"
     conceito_0: "Não apresenta endereçamento ou está completamente inadequado"
     conceito_1: "Endereçamento básico mas com falhas significativas"
     conceito_2: "Endereçamento adequado mas com algumas imprecisões"
@@ -23,7 +22,6 @@ quesitos_fixos:
     conceito_4: "Endereçamento impecável e tecnicamente perfeito"
 
   qualificacao:
-    nome: "Qualificação"
     conceito_0: "Não apresenta qualificação adequada das partes"
     conceito_1: "Qualificação básica mas com omissões importantes"
     conceito_2: "Qualificação adequada mas com algumas lacunas"
@@ -31,7 +29,6 @@ quesitos_fixos:
     conceito_4: "Qualificação exemplar com todos os dados necessários"
 
   identificacao_peca:
-    nome: "Identificação da Peça"
     conceito_0: "Não identifica a peça ou identifica incorretamente"
     conceito_1: "Identificação básica mas imprecisa"
     conceito_2: "Identificação adequada mas poderia ser mais específica"
@@ -39,7 +36,6 @@ quesitos_fixos:
     conceito_4: "Identificação impecável e tecnicamente perfeita"
 
   relatorio:
-    nome: "Relatório (Dos Fatos)"
     conceito_0: "Não apresenta relatório ou está completamente inadequado"
     conceito_1: "Relatório básico mas confuso ou incompleto"
     conceito_2: "Relatório adequado mas com algumas lacunas"
@@ -47,7 +43,6 @@ quesitos_fixos:
     conceito_4: "Relatório exemplar, objetivo e preciso"
 
   tempestividade:
-    nome: "Tempestividade"
     conceito_0: "Não aborda tempestividade ou aborda incorretamente"
     conceito_1: "Abordagem básica mas superficial"
     conceito_2: "Abordagem adequada mas com algumas imprecisões"
@@ -55,7 +50,6 @@ quesitos_fixos:
     conceito_4: "Análise exemplar com cálculo perfeito do prazo"
 
   preliminares:
-    nome: "Preliminares Processuais"
     conceito_0: "Não apresenta preliminares ou apresenta incorretamente"
     conceito_1: "Preliminares básicas mas mal fundamentadas"
     conceito_2: "Preliminares adequadas mas com algumas lacunas"
@@ -63,7 +57,6 @@ quesitos_fixos:
     conceito_4: "Preliminares exemplares e estratégicas"
 
   prejudiciais_merito:
-    nome: "Prejudiciais de Mérito"
     conceito_0: "Não apresenta prejudiciais quando cabíveis"
     conceito_1: "Prejudiciais básicas mas mal fundamentadas"
     conceito_2: "Prejudiciais adequadas mas com algumas lacunas"
@@ -71,7 +64,6 @@ quesitos_fixos:
     conceito_4: "Prejudiciais exemplares e tecnicamente perfeitas"
 
   defesa_merito:
-    nome: "Defesa de Mérito"
     conceito_0: "Não apresenta defesa de mérito ou está inadequada"
     conceito_1: "Defesa básica mas superficial"
     conceito_2: "Defesa adequada mas com algumas lacunas"
@@ -79,7 +71,6 @@ quesitos_fixos:
     conceito_4: "Defesa exemplar e estratégica"
 
   pedidos:
-    nome: "Pedidos"
     conceito_0: "Não apresenta pedidos ou estão completamente inadequados"
     conceito_1: "Pedidos básicos mas imprecisos ou incompletos"
     conceito_2: "Pedidos adequados mas com algumas imprecisões"
@@ -87,7 +78,6 @@ quesitos_fixos:
     conceito_4: "Pedidos exemplares, estratégicos e perfeitamente formulados"
 
   fechamento:
-    nome: "Fechamento"
     conceito_0: "Não apresenta fechamento adequado"
     conceito_1: "Fechamento básico mas inadequado"
     conceito_2: "Fechamento adequado mas simples"

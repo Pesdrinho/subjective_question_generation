@@ -81,44 +81,11 @@ gerar_perguntas: |
   - Aplicação das prerrogativas da Fazenda Pública
   - Técnica de agravo e urgência recursal
 
-  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
-  ```json
-  {
-    "disciplina": "{disciplina}",
-    "texto_apoio": "string - situação fática completa da tarefa anterior",
-    "tipo_texto_apoio": "situação fática para elaboração de agravo de instrumento",
-    "perguntas": ["comando para elaboração do agravo de instrumento"],
-    "topicos_avaliacao": [
-      {
-        "topico_principal": "Conhecimentos de {disciplina}",
-        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
-        "relevancia": "alta"
-      },
-      {
-        "topico_principal": "Técnica de Elaboração de Agravo de Instrumento",
-        "subtopicos": ["Análise de cabimento", "Taxatividade mitigada", "Efeito suspensivo", "Impugnação específica", "Fumus boni iuris", "Periculum in mora", "Prerrogativas da Fazenda Pública", "Urgência recursal"],
-        "relevancia": "alta"
-      }
-    ]
-  }
-  ```
+  **ESTRUTURA DAS PERGUNTAS PARA AGRAVO DE INSTRUMENTO:**
+  {{pergunta: [pergunta]}}
 
   IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
   O JSON deve conter exatamente 1 comando conforme especificado.
-
-
-  Com base no padrão de resposta fornecido para uma questão tipo PEÇA, extraia 2 quesitos 
-  de avaliação específicos que permitam avaliar a resposta do candidato.
-
-  **FOCO PARA QUESTÕES PEÇA:**
-  - Estratégia processual demonstrada
-  - Qualidade da técnica de peticionamento
-  - Eficácia da defesa proposta
-  - Fundamentação processual e material
-
-  **FORMATO ESPERADO:**
-  Dois quesitos específicos que complementem os quesitos fixos, focando nos aspectos 
-  mais relevantes da resposta para este tipo de peça processual.
 
 gerar_padrao_resposta: |
   Com base na questão apresentada, elabore uma estrutura completa de resposta para um AGRAVO DE INSTRUMENTO

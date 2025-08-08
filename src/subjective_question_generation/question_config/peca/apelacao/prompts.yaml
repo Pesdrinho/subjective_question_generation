@@ -84,27 +84,8 @@ gerar_perguntas: |
   - Pedidos de tutela de urgência e efeito suspensivo
   - Estratégia recursal e teoria da causa madura
 
-  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
-  ```json
-  {
-    "disciplina": "{disciplina}",
-    "texto_apoio": "string - situação fática completa da tarefa anterior",
-    "tipo_texto_apoio": "situação fática para elaboração de apelação",
-    "perguntas": ["comando para elaboração da apelação"],
-    "topicos_avaliacao": [
-      {
-        "topico_principal": "Conhecimentos de {disciplina}",
-        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
-        "relevancia": "alta"
-      },
-      {
-        "topico_principal": "Técnica de Elaboração de Apelação",
-        "subtopicos": ["Estrutura dual", "Requisitos de admissibilidade", "Teoria dos vícios", "Preliminares recursais", "Prejudiciais de mérito", "Impugnação da sentença", "Tutela de urgência", "Estratégia recursal"],
-        "relevancia": "alta"
-      }
-    ]
-  }
-  ```
+  **ESTRUTURA DAS PERGUNTAS PARA APELACAO:**
+  {{pergunta: [pergunta]}}
 
   IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
   O JSON deve conter exatamente 1 comando conforme especificado.

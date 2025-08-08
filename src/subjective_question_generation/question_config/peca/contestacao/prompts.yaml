@@ -82,26 +82,8 @@ gerar_perguntas: |
   - Defesa específica dos interesses da Fazenda Pública
   - Organização lógica e persuasão jurídica
 
-  **ESTRUTURA OBRIGATÓRIA DO OUTPUT:**
-  Exemplo:
-  {
-    "disciplina": "{disciplina}",
-    "texto_apoio": "string - situação fática completa da tarefa anterior",
-    "tipo_texto_apoio": "situação fática para elaboração de contestação",
-    "perguntas": ["comando para elaboração da contestação"],
-    "topicos_avaliacao": [
-      {
-        "topico_principal": "Conhecimentos de {disciplina}",
-        "subtopicos": ["Conceitos fundamentais", "Aplicação prática", "Legislação aplicável", "Jurisprudência relevante"],
-        "relevancia": "alta"
-      },
-      {
-        "topico_principal": "Técnica de Elaboração de Contestação",
-        "subtopicos": ["Análise e arguição de preliminares", "Técnica de contestação", "Cobertura da matéria de defesa", "Fundamentação processual", "Prescrição e decadência", "Estratégia defensiva", "Prerrogativas da Fazenda Pública", "Organização e persuasão"],
-        "relevancia": "alta"
-      }
-    ]
-  }
+  **ESTRUTURA DAS PERGUNTAS PARA CONTESTAÇÃO:**
+  {{perguntas: [lista_de_perguntas]}}
 
   IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
   O JSON deve conter exatamente 1 comando conforme especificado.
