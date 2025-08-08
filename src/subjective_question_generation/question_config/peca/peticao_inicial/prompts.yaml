@@ -127,16 +127,26 @@ gerar_quesitos_variaveis: |
   7. Aspectos Procedimentais e de Competência
   8. Documentação e Aspectos Probatórios
   
-  **INSTRUÇÕES DE FORMATO:**
-  - Cada quesito deve ter conceitos de 0 a 4 (inadequado → excelente)
-  - Conceitos devem ser específicos e progressivos
-  - Use linguagem técnica jurídica apropriada
+  **FORMATO DE RESPOSTA OBRIGATÓRIO:**
+  {{
+    "quesitos_especificos": [
+      {{
+        "quesito_variavel": "Síntese da pergunta",
+        "criterios": {{
+          "conceito_0": "Nível mais baixo do quesito, apresentando falhas grotescas ou ausência total",
+          "conceito_1": "Nível intermediário, com falhas de estrutura ou lógica",
+          "conceito_2": "Nível médio, com falhas de estrutura ou lógica",
+          "conceito_3": "Nível alto, demonstrando excelente conhecimento e domínio técnico",
+          "conceito_4": "Nível excelente, demonstrando conhecimento avançado e domínio técnico"
+        }}
+      }}
+    ]
+  }}
   
   **IMPORTANTE:** 
   - Retorne SOMENTE um JSON válido 
-  - NÃO adicione texto, comentários ou formatação markdown
   - Use exatamente {numero_quesitos_variaveis} quesitos
-  - Format: {{"quesitos_variaveis": [lista_de_quesitos]}}
+  - Cada quesito deve ter uma síntese específica para petição inicial
   
   Retorne apenas JSON válido com os {numero_quesitos_variaveis} primeiros quesitos da lista acima.
 
