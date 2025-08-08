@@ -62,7 +62,11 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
         
         # Processar resposta usando modelo Pydantic
         quesitos_response = _processar_quesitos_pydantic(quesitos_raw, numero_quesitos_variaveis)
-        quesitos_variaveis = [quesito.model_dump() for quesito in quesitos_response.quesitos_variaveis]
+        # Se os itens já são dicts, não tente usar model_dump
+        if hasattr(quesitos_response.quesitos_especificos[0], "model_dump"):
+            quesitos_variaveis = [quesito.model_dump() for quesito in quesitos_response.quesitos_especificos]
+        else:
+            quesitos_variaveis = list(quesitos_response.quesitos_especificos)
         
         if log_results:
             logger.info(f"✅ {len(quesitos_variaveis)} quesitos variáveis gerados e validados")
@@ -111,10 +115,10 @@ def _obter_variaveis_yaml(tipo_questao, tipo_peca=None):
 
 def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> QuesitosVariaveisResponse:
     """
-    Processa a resposta usando modelo Pydantic para garantir consistência.
+    Processa quesitos usando Pydantic com fallbacks robustos.
     
     Args:
-        quesitos_raw: Resposta bruta do LLM
+        quesitos_raw: JSON bruto do LLM
         expected_count: Número esperado de quesitos
         
     Returns:
@@ -152,20 +156,20 @@ def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> Ques
         
         # 5. VALIDAÇÃO DE CONTAGEM
         if not quesitos_response.validate_count(expected_count):
-            logger.warning(f"⚠️ Número de quesitos incorreto: {len(quesitos_response.quesitos_variaveis)} != {expected_count}")
+            logger.warning(f"⚠️ Número de quesitos incorreto: {len(quesitos_response.quesitos_especificos)} != {expected_count}")
             # Ajustar para o número esperado
-            if len(quesitos_response.quesitos_variaveis) > expected_count:
-                quesitos_response.quesitos_variaveis = quesitos_response.quesitos_variaveis[:expected_count]
-            elif len(quesitos_response.quesitos_variaveis) < expected_count:
+            if len(quesitos_response.quesitos_especificos) > expected_count:
+                quesitos_response.quesitos_especificos = quesitos_response.quesitos_especificos[:expected_count]
+            elif len(quesitos_response.quesitos_especificos) < expected_count:
                 # Duplicar o último quesito se necessário (fallback)
-                while len(quesitos_response.quesitos_variaveis) < expected_count:
-                    if quesitos_response.quesitos_variaveis:
-                        ultimo = quesitos_response.quesitos_variaveis[-1]
-                        quesitos_response.quesitos_variaveis.append(ultimo)
+                while len(quesitos_response.quesitos_especificos) < expected_count:
+                    if quesitos_response.quesitos_especificos:
+                        ultimo = quesitos_response.quesitos_especificos[-1]
+                        quesitos_response.quesitos_especificos.append(ultimo)
                     else:
                         raise ValueError("Nenhum quesito foi gerado")
         
-        logger.info(f"✅ Quesitos validados: {len(quesitos_response.quesitos_variaveis)} itens")
+        logger.info(f"✅ Quesitos validados: {len(quesitos_response.quesitos_especificos)} itens")
         return quesitos_response
         
     except Exception as e:
@@ -178,86 +182,69 @@ def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> Ques
 def _normalizar_estrutura_quesitos(data: dict) -> dict:
     """
     Normaliza diferentes estruturas de JSON para o formato esperado.
-    
-    Args:
-        data: Dados JSON originais
-        
-    Returns:
-        Dados normalizados para o schema esperado
     """
-    if "quesitos_variaveis" not in data:
+    # Se já tem a estrutura correta, retornar
+    if "quesitos_especificos" in data:
         return data
     
-    quesitos_normalizados = []
+    # Se tem a estrutura antiga, converter
+    if "quesitos_variaveis" in data:
+        especificos = []
+        for quesito in data["quesitos_variaveis"]:
+            if isinstance(quesito, dict):
+                if "nome" in quesito:
+                    # Estrutura antiga QuesitoPergunta
+                    especifico = {
+                        "quesito_variavel": quesito.get("nome", ""),
+                        "criterios": {
+                            "conceito_0": quesito.get("conceito_0", ""),
+                            "conceito_1": quesito.get("conceito_1", ""),
+                            "conceito_2": quesito.get("conceito_2", ""),
+                            "conceito_3": quesito.get("conceito_3", ""),
+                            "conceito_4": quesito.get("conceito_4", "")
+                        }
+                    }
+                    especificos.append(especifico)
+        return {"quesitos_especificos": especificos}
     
-    for quesito in data["quesitos_variaveis"]:
-        quesito_normalizado = {}
-        
-        # Garantir campo 'nome'
-        quesito_normalizado["nome"] = quesito.get("nome", "Quesito Variável")
-        
-        # Lidar com diferentes estruturas de conceitos
-        if "conceito_0" in quesito:
-            # Estrutura já está correta
-            for i in range(5):
-                quesito_normalizado[f"conceito_{i}"] = quesito.get(f"conceito_{i}", f"Conceito {i}")
-        elif "conceitos" in quesito:
-            # Estrutura com array de conceitos
-            conceitos = quesito["conceitos"]
-            if isinstance(conceitos, list):
-                for i in range(5):
-                    if i < len(conceitos):
-                        if isinstance(conceitos[i], dict):
-                            quesito_normalizado[f"conceito_{i}"] = conceitos[i].get("descricao", f"Conceito {i}")
-                        else:
-                            quesito_normalizado[f"conceito_{i}"] = str(conceitos[i])
-                    else:
-                        quesito_normalizado[f"conceito_{i}"] = f"Conceito {i}"
-        else:
-            # Estrutura desconhecida - criar padrão
-            for i in range(5):
-                quesito_normalizado[f"conceito_{i}"] = f"Conceito {i} para {quesito_normalizado['nome']}"
-        
-        quesitos_normalizados.append(quesito_normalizado)
-    
-    return {"quesitos_variaveis": quesitos_normalizados}
+    # Se não tem estrutura reconhecida, retornar como está
+    return data
 
-def _criar_quesitos_fallback(count: int) -> dict:
+
+def _criar_quesitos_fallback(expected_count: int) -> dict:
     """
-    Cria estrutura básica de quesitos como fallback.
+    Cria estrutura de quesitos de fallback quando o parsing falha.
+    """
+    quesitos_especificos = []
     
-    Args:
-        count: Número de quesitos a criar
-        
-    Returns:
-        Estrutura básica de quesitos
-    """
-    quesitos_basicos = [
-        "Estratégia Processual e Timing Adequado",
-        "Análise de Legitimidade e Interesse Processual",
-        "Formulação Técnica de Pedidos e Causa de Pedir", 
-        "Fundamentação Legal e Doutrinária",
-        "Técnica de Peticionamento e Capacidade Persuasiva",
-        "Análise de Tutela de Urgência",
-        "Aspectos Procedimentais e de Competência",
-        "Documentação e Aspectos Probatórios"
+    nomes_padrao = [
+        "Estratégia Processual",
+        "Fundamentação Legal", 
+        "Técnica de Argumentação",
+        "Análise de Competência",
+        "Formulação de Pedidos",
+        "Aspectos Procedimentais",
+        "Documentação Probatória",
+        "Capacidade Persuasiva"
     ]
     
-    quesitos_variaveis = []
-    
-    for i in range(count):
-        nome = quesitos_basicos[i % len(quesitos_basicos)]
-        quesito = {
-            "nome": nome,
-            "conceito_0": f"Inadequado: {nome} não atende aos requisitos básicos",
-            "conceito_1": f"Limitado: {nome} atende parcialmente aos requisitos", 
-            "conceito_2": f"Adequado: {nome} atende satisfatoriamente aos requisitos",
-            "conceito_3": f"Bom: {nome} atende bem aos requisitos com qualidade",
-            "conceito_4": f"Excelente: {nome} atende excepcionalmente aos requisitos"
+    for i in range(expected_count):
+        nome = nomes_padrao[i] if i < len(nomes_padrao) else f"Quesito {i+1}"
+        
+        quesito_especifico = {
+            "quesito_variavel": nome,
+            "criterios": {
+                "conceito_0": f"Nível mais baixo: {nome} apresenta falhas grotescas ou ausência total",
+                "conceito_1": f"Nível intermediário: {nome} com falhas de estrutura ou lógica",
+                "conceito_2": f"Nível médio: {nome} com falhas de estrutura ou lógica",
+                "conceito_3": f"Nível alto: {nome} demonstrando excelente conhecimento e domínio técnico",
+                "conceito_4": f"Nível excelente: {nome} demonstrando conhecimento avançado e domínio técnico"
+            }
         }
-        quesitos_variaveis.append(quesito)
+        quesitos_especificos.append(quesito_especifico)
     
-    return {"quesitos_variaveis": quesitos_variaveis}
+    return {"quesitos_especificos": quesitos_especificos}
+
 
 def _extrair_json_limpo(text: str) -> str:
     """
@@ -275,8 +262,8 @@ def _extrair_json_limpo(text: str) -> str:
     elif "```" in text:
         text = text.split("```")[1].split("```")[0]
     
-    # Encontrar JSON usando regex
-    json_pattern = r'\{.*?"quesitos_variaveis".*?\].*?\}'
+    # Encontrar JSON usando regex atualizado
+    json_pattern = r'\{.*?"quesitos_especificos".*?\].*?\}'
     match = re.search(json_pattern, text, re.DOTALL)
     if match:
         text = match.group()

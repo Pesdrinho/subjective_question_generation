@@ -1,9 +1,10 @@
 """
 Etapa: Formatar Questão
 
-Formata a questão final usando todas as informações coletadas no fluxo.
+Formata a questão jurídica final usando o formatador determinístico.
 """
 
+import time
 from loguru import logger
 
 from ...models.schemas import FlowState, QuestaoJuridica
@@ -54,38 +55,22 @@ def formatar_questao(state: FlowState, log_results: bool = True) -> None:
             raise ValueError("Dados obrigatórios faltando para formatação")
         
         # Calcular tempo de geração
-        import time
-        tempo_atual = time.time()
-        tempo_geracao = tempo_atual - tempo_inicio if tempo_inicio else 0
+        tempo_geracao = time.time() - state.tempo_inicio
         
-        if log_results:
-            logger.info(f"⏱️ Tempo de geração: {tempo_geracao:.2f}s")
-            logger.info("🔧 Chamando formatador determinístico SIMPLIFICADO...")
+        logger.info(f"⏱️ Tempo de geração: {tempo_geracao:.2f}s")
+        logger.info("🔧 Chamando formatador determinístico...")
         
-        # USAR FORMATADOR DETERMINÍSTICO SIMPLIFICADO
-        from ...models.schemas import QuestionCrewOutput, AnswerCrewOutput
-        
-        # Criar objetos compatíveis com o formatador existente
-        question_output = QuestionCrewOutput(
-            disciplina=disciplina,
-            texto_apoio=texto_apoio,
-            tipo_texto_apoio=tipo_texto_apoio,
-            perguntas=perguntas
-        )
-        
-        answer_output = AnswerCrewOutput(
-            padrao_resposta=padrao_resposta
-        )
-        
+        # Chamar formatador determinístico SIMPLIFICADO
         questao_final = formatar_questao_juridica_deterministicamente(
             disciplina=disciplina,
-            tipo_questao=tipo_questao,
-            question_output=question_output,
-            answer_output=answer_output,
-            quesitos_variaveis=quesitos_variaveis,
-            tempo_geracao=tempo_geracao,
-            tipo_peca=tipo_peca,
-            quesitos_fixos_config=quesitos_fixos_config
+            tipo_questao=state.tipo_questao,
+            tipo_peca=state.tipo_peca,
+            texto_apoio=state.texto_apoio,
+            perguntas=state.perguntas,
+            padrao_resposta=state.padrao_resposta,
+            quesitos_variaveis=state.quesitos_variaveis,
+            quesitos_fixos_config=state.quesitos_fixos_config,
+            tempo_geracao=tempo_geracao
         )
         
         # Salvar questão final no estado
