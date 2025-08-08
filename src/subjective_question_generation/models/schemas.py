@@ -28,45 +28,33 @@ class TipoPeca(str, Enum):
 
 
 class QuesitoCriterio(BaseModel):
-    """Critérios de avaliação para um quesito específico."""
-    conceito_0: str = Field(description="Conceito inadequado ou insuficiente")
-    conceito_1: str = Field(description="Conceito limitado")
-    conceito_2: str = Field(description="Conceito adequado")
-    conceito_3: str = Field(description="Conceito bom")
-    conceito_4: str = Field(description="Conceito excelente")
-
-
-class QuesitosFixos(BaseModel):
-    """Quesitos fixos aplicados a todas as questões - baseados nos arquivos YAML."""
-    argumentacao: QuesitoCriterio = Field(description="Critérios de argumentação")
-    raciocinio: QuesitoCriterio = Field(description="Critérios de raciocínio")
-    comunicacao: QuesitoCriterio = Field(description="Critérios de comunicação")
-    vernaculo: QuesitoCriterio = Field(description="Critérios de vernáculo")
-    linguagem_juridica: QuesitoCriterio = Field(description="Critérios de linguagem jurídica")
+    """Critérios de avaliação para um quesito."""
+    conceito_0: str = Field(description="Nível mais baixo")
+    conceito_1: str = Field(description="Nível intermediário")
+    conceito_2: str = Field(description="Nível médio")
+    conceito_3: str = Field(description="Nível alto")
+    conceito_4: str = Field(description="Nível excelente")
 
 
 class QuesitoPergunta(BaseModel):
-    """Quesito específico variável com critérios de avaliação."""
-    nome: str = Field(description="Nome/título do quesito")
-    conceito_0: str = Field(description="Conceito inadequado ou insuficiente")
-    conceito_1: str = Field(description="Conceito limitado")
-    conceito_2: str = Field(description="Conceito adequado")
+    """Pergunta/quesito individual para avaliação."""
+    nome: str = Field(description="Nome do quesito")
+    conceito_0: str = Field(description="Conceito inadequado")
+    conceito_1: str = Field(description="Conceito ruim")
+    conceito_2: str = Field(description="Conceito intermediário")
     conceito_3: str = Field(description="Conceito bom")
     conceito_4: str = Field(description="Conceito excelente")
 
 
 class QuesitosVariaveisResponse(BaseModel):
-    """
-    Modelo para resposta estruturada de quesitos variáveis.
-    Garante parsing consistente e validação de dados.
-    """
-    quesitos_variaveis: List[QuesitoPergunta] = Field(
-        description="Lista de quesitos variáveis para avaliação"
+    """Modelo para resposta estruturada de quesitos variáveis."""
+    quesitos_especificos: List[Dict[str, Any]] = Field(
+        description="Lista de quesitos específicos com criterios"
     )
 
     def validate_count(self, expected_count: int) -> bool:
         """Valida se o número de quesitos está correto."""
-        return len(self.quesitos_variaveis) == expected_count
+        return len(self.quesitos_especificos) == expected_count
 
 
 class TopicoAvaliacao(BaseModel):
@@ -145,7 +133,7 @@ class QuestaoJuridica(BaseModel):
     
     # Avaliação
     topicos_avaliacao: List[str] = Field(description="Tópicos de avaliação")
-    quesitos_fixos: QuesitosFixos = Field(description="Quesitos fixos de avaliação")
+    quesitos_fixos: List[QuesitoPergunta] = Field(description="Quesitos fixos de avaliação")
     quesitos_especificos: List[QuesitoPergunta] = Field(description="Quesitos específicos")
     
     # Metadados

@@ -15,7 +15,6 @@ from .schemas import (
     TipoPeca,
     TopicoAvaliacao,
     QuesitoCriterio,
-    QuesitosFixos,
     FlowInput,
     QuestaoJuridica,
     gerar_id_questao_deterministico
