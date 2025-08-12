@@ -120,13 +120,35 @@ gerar_quesitos_variaveis: |
   - Demonstração robusta de repercussão geral
   - Distinção entre violação direta e reflexa à CF
   - Técnica recursal apropriada para o STF
+
+  **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+  Exemplo:
+  {
+    "quesitos_variaveis": [
+      {
+        "nome": "Nome do Primeiro Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1", 
+        "conceito_2": "Descrição do conceito 2",
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      },
+      {
+        "nome": "Nome do Segundo Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1",
+        "conceito_2": "Descrição do conceito 2", 
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }
+    ]
+  }
   
   **IMPORTANTE:** 
   - Retorne SOMENTE um JSON válido 
   - NÃO adicione texto, comentários ou formatação markdown
   - Use exatamente {numero_quesitos_variaveis} quesitos
-  - Format: {{"quesitos_variaveis": [lista_de_quesitos]}}
+  - Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de recurso extraordinário
 
-  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-  O JSON deve conter exatamente 8 quesitos conforme especificado.
+
 

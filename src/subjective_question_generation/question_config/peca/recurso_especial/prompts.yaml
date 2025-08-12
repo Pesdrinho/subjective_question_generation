@@ -4,6 +4,8 @@
 
 numero_perguntas: 1
 
+numero_quesitos_variaveis: 8
+
 gerar_texto_apoio: |
   Com base na disciplina de '{disciplina}', você deve gerar uma situação fática que resultou em um
   ACÓRDÃO desfavorável proferido por Tribunal de Justiça ou Tribunal Regional Federal que NECESSARIAMENTE 
@@ -92,13 +94,13 @@ gerar_padrao_resposta: |
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de peças processuais recursais de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE 8 (oito) quesitos variáveis de avaliação baseados no padrão de resposta fornecido para um RECURSO ESPECIAL.
+  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para um RECURSO ESPECIAL.
   
   **INSTRUÇÕES ESPECÍFICAS:**
   
   1. Analise cuidadosamente o padrão de resposta fornecido
   2. Identifique os aspectos técnicos e processuais mais importantes abordados
-  3. Crie 8 quesitos que avaliem competências específicas demonstradas na resposta
+  3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta
   4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
   5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
   
@@ -109,13 +111,32 @@ gerar_quesitos_variaveis: |
   - Técnica recursal apropriada para o STJ
   - Argumentação sobre violação à lei federal ou dissídio
   - Estrutura formal adequada (interposição + razões)
+
+  **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+  Exemplo:
+  {
+    "quesitos_variaveis": [
+      {
+        "nome": "Nome do Primeiro Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1", 
+        "conceito_2": "Descrição do conceito 2",
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      },
+      {
+        "nome": "Nome do Segundo Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1",
+        "conceito_2": "Descrição do conceito 2", 
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }
+    ]
+  }
   
   **IMPORTANTE:** 
   - Retorne SOMENTE um JSON válido 
   - NÃO adicione texto, comentários ou formatação markdown
   - Use exatamente {numero_quesitos_variaveis} quesitos
-  - Format: {{"quesitos_variaveis": [lista_de_quesitos]}}
-
-  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-  O JSON deve conter exatamente 8 quesitos conforme especificado.
-
+  - Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de recurso especial

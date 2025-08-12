@@ -4,6 +4,12 @@
 
 numero_perguntas: 1
 
+numero_quesitos_variaveis: 8
+
+# ===================================================================================================== #
+#                                    PROMPTS PARA AGRAVO DE INSTRUMENTO                                  #
+# ===================================================================================================== #
+
 gerar_texto_apoio: |
   Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve DECISÃO
   INTERLOCUTÓRIA desfavorável ao ente público para questão de concurso oral jurídico.
@@ -93,13 +99,13 @@ gerar_padrao_resposta: |
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE 6 quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma AGRAVO_INSTRUMENTO.
+  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma AGRAVO_INSTRUMENTO.
   
   **INSTRUÇÕES ESPECÍFICAS:**
   
   1. Analise cuidadosamente o padrão de resposta fornecido
   2. Identifique os aspectos jurídicos e técnicos específicos da agravo_instrumento
-  3. Crie 6 quesitos que avaliem competências jurídicas específicas demonstradas
+  3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências jurídicas específicas demonstradas
   4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
   5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
   
@@ -134,8 +140,8 @@ gerar_quesitos_variaveis: |
     ]
   }
   
-  
-  IMPORTANTE: 
-  - Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown
-  - Gere exatamente 6 quesitos jurídicos específicos para adequada avaliação de agravo_instrumento
-  - Cada quesito deve focar em um aspecto jurídico específico da qualidade da agravo_instrumento
+  **IMPORTANTE:** 
+  - Retorne SOMENTE um JSON válido 
+  - NÃO adicione texto, comentários ou formatação markdown
+  - Use exatamente {numero_quesitos_variaveis} quesitos
+  - Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de agravo_instrumento

@@ -121,13 +121,13 @@ gerar_padrao_resposta: |
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma CONTESTAÇÃO.
+  Sua tarefa é gerar EXATAMENTE {{numero_quesitos_variaveis}} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma CONTESTAÇÃO.
   
   **INSTRUÇÕES ESPECÍFICAS:**
   
   1. Analise cuidadosamente o padrão de resposta fornecido
   2. Identifique os aspectos jurídicos e técnicos específicos da contestação
-  3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências jurídicas específicas demonstradas
+  3. Crie {{numero_quesitos_variaveis}} quesitos que avaliem competências jurídicas específicas demonstradas
   4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
   5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
   
@@ -140,14 +140,32 @@ gerar_quesitos_variaveis: |
   - Domínio de procedimento e pressupostos processuais
   - Integração entre direito material e processual
   - Qualidade técnica da fundamentação jurídica
+
+    **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+  Exemplo:
+  {{
+    "quesitos_especificos": [
+      {{
+        "quesito_variavel": "Nome do Primeiro Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1", 
+        "conceito_2": "Descrição do conceito 2",
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }},
+      {{
+        "quesito_variavel": "Nome do Segundo Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1",
+        "conceito_2": "Descrição do conceito 2", 
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }}
+    ]
+  }}
   
   **IMPORTANTE:** 
   - Retorne SOMENTE um JSON válido 
   - NÃO adicione texto, comentários ou formatação markdown
-  - Use exatamente {numero_quesitos_variaveis} quesitos
-  - Format: {{"quesitos_variaveis": [lista_de_quesitos]}}
-
-  IMPORTANTE: 
-  - Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown
-  - Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de contestações
-  - Cada quesito deve focar em um aspecto jurídico específico da qualidade da contestação
+  - Use exatamente {{numero_quesitos_variaveis}} quesitos
+  - Gere exatamente {{numero_quesitos_variaveis}} quesitos jurídicos específicos para avaliação de contestações

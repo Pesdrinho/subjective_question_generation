@@ -145,8 +145,6 @@ gerar_quesitos_variaveis: |
   
   **IMPORTANTE:** 
   - Retorne SOMENTE um JSON válido 
+  - NÃO adicione texto, comentários ou formatação markdown
   - Use exatamente {numero_quesitos_variaveis} quesitos
-  - Cada quesito deve ter uma síntese específica para petição inicial
-  
-  Retorne apenas JSON válido com os {numero_quesitos_variaveis} primeiros quesitos da lista acima.
-
+  - Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para avaliação de petição inicial
