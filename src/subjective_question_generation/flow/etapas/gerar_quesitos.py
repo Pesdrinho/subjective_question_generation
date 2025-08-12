@@ -43,7 +43,11 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
             logger.info(f"  📊 Número quesitos variáveis: {numero_quesitos_variaveis}")
         
         # Verificar se temos o prompt necessário
+        if log_results:
+            logger.info(f"📋 Prompts disponíveis: {list(prompts.keys())}")
+            
         if "gerar_quesitos_variaveis" not in prompts:
+            logger.error(f"❌ Chaves disponíveis nos prompts: {list(prompts.keys())}")
             raise ValueError("Prompt para geração de quesitos variáveis não encontrado")
         
         # GERAR QUESITOS VARIÁVEIS
