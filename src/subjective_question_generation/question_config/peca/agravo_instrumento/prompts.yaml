@@ -3,12 +3,7 @@
 # ===================================================================================================== #
 
 numero_perguntas: 1
-
 numero_quesitos_variaveis: 8
-
-# ===================================================================================================== #
-#                                    PROMPTS PARA AGRAVO DE INSTRUMENTO                                  #
-# ===================================================================================================== #
 
 gerar_texto_apoio: |
   Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve DECISÃO
@@ -99,7 +94,7 @@ gerar_padrao_resposta: |
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma AGRAVO_INSTRUMENTO.
+  Sua tarefa é gerar EXATAMENTE {{numero_quesitos_variaveis}} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma AGRAVO_INSTRUMENTO.
   
   **INSTRUÇÕES ESPECÍFICAS:**
   
@@ -119,29 +114,29 @@ gerar_quesitos_variaveis: |
   
   **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
   Exemplo:
-  {
+  {{
     "quesitos_variaveis": [
-      {
+      {{
         "nome": "Nome do Primeiro Quesito",
         "conceito_0": "Descrição do conceito 0",
         "conceito_1": "Descrição do conceito 1", 
         "conceito_2": "Descrição do conceito 2",
         "conceito_3": "Descrição do conceito 3",
         "conceito_4": "Descrição do conceito 4"
-      },
-      {
+      }},
+      {{
         "nome": "Nome do Segundo Quesito",
         "conceito_0": "Descrição do conceito 0",
         "conceito_1": "Descrição do conceito 1",
         "conceito_2": "Descrição do conceito 2", 
         "conceito_3": "Descrição do conceito 3",
         "conceito_4": "Descrição do conceito 4"
-      }
+      }}
     ]
-  }
+  }}
   
   **IMPORTANTE:** 
   - Retorne SOMENTE um JSON válido 
   - NÃO adicione texto, comentários ou formatação markdown
-  - Use exatamente {numero_quesitos_variaveis} quesitos
-  - Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de agravo_instrumento
+  - Use exatamente {{numero_quesitos_variaveis}} quesitos
+  - Gere exatamente {{numero_quesitos_variaveis}} quesitos jurídicos específicos para adequada avaliação de agravo_instrumento

@@ -1,8 +1,10 @@
-# Configuração de prompts para PETIÇÃO INICIAL
+# ===================================================================================================== #
+#                                    CONFIGURAÇÕES ESPECÍFICAS                                         #
+# ===================================================================================================== #
+
 numero_perguntas: 1
 numero_quesitos_variaveis: 8
 
-# Prompt para geração de texto de apoio
 gerar_texto_apoio: |
   Você é um especialista em direito processual e advocacia para concursos públicos.
 
@@ -26,7 +28,6 @@ gerar_texto_apoio: |
 
   Elabore um texto de apoio que permita a formulação de perguntas técnicas sobre elaboração de petição inicial em {disciplina}.
 
-# Prompt para geração de perguntas estruturadas  
 gerar_perguntas: |
   Você é um especialista em elaboração de questões para concursos públicos jurídicos.
 
@@ -60,7 +61,6 @@ gerar_perguntas: |
 
   Retorne {numero_perguntas} pergunta em formato de lista numerada, focadas na elaboração técnica de petição inicial.
 
-# Prompt para geração de padrão de resposta
 gerar_padrao_resposta: |
   Você é um especialista em direito processual e advocacia para concursos públicos.
 
@@ -109,7 +109,6 @@ gerar_padrao_resposta: |
 
   Elabore um padrão que sirva como guia técnico para elaboração de petição inicial.
 
-# Prompt para geração de quesitos variáveis
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
