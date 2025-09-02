@@ -16,73 +16,43 @@ subtipo: "peca"
 quesitos_fixos:
   enderecamento:
     conceito_0: "Não apresenta endereçamento ou está completamente inadequado"
-    conceito_1: "Endereçamento básico mas com falhas significativas"
-    conceito_2: "Endereçamento adequado mas com algumas imprecisões"
-    conceito_3: "Endereçamento correto e completo"
-    conceito_4: "Endereçamento impecável e tecnicamente perfeito"
+    conceito_1: "Apresenta endeçamento"
 
   qualificacao:
     conceito_0: "Não apresenta qualificação adequada das partes"
-    conceito_1: "Qualificação básica mas com omissões importantes"
-    conceito_2: "Qualificação adequada mas com algumas lacunas"
-    conceito_3: "Qualificação completa e precisa"
-    conceito_4: "Qualificação exemplar com todos os dados necessários"
+    conceito_1: "Apresenta qualificação adequada das partes"
 
   identificacao_peca:
     conceito_0: "Não identifica a peça ou identifica incorretamente"
-    conceito_1: "Identificação básica mas imprecisa"
-    conceito_2: "Identificação adequada mas poderia ser mais específica"
-    conceito_3: "Identificação clara e precisa da peça"
-    conceito_4: "Identificação impecável e tecnicamente perfeita"
+    conceito_1: "Apresenta identificação adequada da peça"
 
   relatorio:
     conceito_0: "Não apresenta relatório ou está completamente inadequado"
-    conceito_1: "Relatório básico mas confuso ou incompleto"
-    conceito_2: "Relatório adequado mas com algumas lacunas"
-    conceito_3: "Relatório claro e completo"
-    conceito_4: "Relatório exemplar, objetivo e preciso"
+    conceito_1: "Apresenta relatório"
 
   tempestividade:
     conceito_0: "Não aborda tempestividade ou aborda incorretamente"
-    conceito_1: "Abordagem básica mas superficial"
-    conceito_2: "Abordagem adequada mas com algumas imprecisões"
-    conceito_3: "Análise completa e tecnicamente correta"
-    conceito_4: "Análise exemplar com cálculo perfeito do prazo"
+    conceito_1: "Aborda tempestividade"
 
   preliminares:
     conceito_0: "Não apresenta preliminares ou apresenta incorretamente"
-    conceito_1: "Preliminares básicas mas mal fundamentadas"
-    conceito_2: "Preliminares adequadas mas com algumas lacunas"
-    conceito_3: "Preliminares completas e bem fundamentadas"
-    conceito_4: "Preliminares exemplares e estratégicas"
+    conceito_1: "Apresenta preliminares"
 
   prejudiciais_merito:
     conceito_0: "Não apresenta prejudiciais quando cabíveis"
-    conceito_1: "Prejudiciais básicas mas mal fundamentadas"
-    conceito_2: "Prejudiciais adequadas mas com algumas lacunas"
-    conceito_3: "Prejudiciais completas e bem fundamentadas"
-    conceito_4: "Prejudiciais exemplares e tecnicamente perfeitas"
+    conceito_1: "Apresenta prejudiciais quando cabíveis"
 
   defesa_merito:
     conceito_0: "Não apresenta defesa de mérito ou está inadequada"
-    conceito_1: "Defesa básica mas superficial"
-    conceito_2: "Defesa adequada mas com algumas lacunas"
-    conceito_3: "Defesa completa e bem fundamentada"
-    conceito_4: "Defesa exemplar e estratégica"
+    conceito_1: "Apresenta defesa de mérito"
 
   pedidos:
     conceito_0: "Não apresenta pedidos ou estão completamente inadequados"
-    conceito_1: "Pedidos básicos mas imprecisos ou incompletos"
-    conceito_2: "Pedidos adequados mas com algumas imprecisões"
-    conceito_3: "Pedidos claros, específicos e tecnicamente corretos"
-    conceito_4: "Pedidos exemplares, estratégicos e perfeitamente formulados"
+    conceito_1: "Apresenta pedidos"
 
   fechamento:
     conceito_0: "Não apresenta fechamento adequado"
-    conceito_1: "Fechamento básico mas inadequado"
-    conceito_2: "Fechamento adequado mas simples"
-    conceito_3: "Fechamento correto e completo"
-    conceito_4: "Fechamento impecável e tecnicamente perfeito"
+    conceito_1: "Apresenta fechamento adequado"
 
 
 

@@ -51,13 +51,13 @@ gerar_perguntas: |
   - Análise de jurisprudência relevante
   - Resolução de problemas jurídicos concretos
 
-  Retorne as {numero_perguntas} perguntas em formato de lista numerada.
+  Retorne as {{numero_perguntas}} perguntas em formato de lista numerada.
 
 # Prompt para geração de padrão de resposta
 gerar_padrao_resposta: |
   Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.
 
-  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}
+  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {{disciplina}}
 
   **INSTRUÇÕES ESPECÍFICAS:**
 
@@ -88,13 +88,13 @@ gerar_padrao_resposta: |
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.
+  Sua tarefa é gerar EXATAMENTE {{numero_quesitos_variaveis}} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.
   
   **INSTRUÇÕES ESPECÍFICAS:**
   
   1. Analise cuidadosamente o padrão de resposta fornecido
   2. Identifique os aspectos técnicos e jurídicos mais importantes abordados
-  3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta
+  3. Crie {{numero_quesitos_variaveis}} quesitos que avaliem competências específicas demonstradas na resposta
   4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
   5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
   
