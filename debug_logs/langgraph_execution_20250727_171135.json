@@ -1,0 +1,205 @@
+{
+  "execution_start": "2025-07-27T17:11:35.637393",
+  "component": "question_agent",
+  "execution_id": "20250727_171135_637095",
+  "entries": [
+    {
+      "timestamp": "2025-07-27T17:11:35.637809",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para question_agent",
+      "data": null,
+      "execution_id": "20250727_171135_637095",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:35.645378",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "workflow_start",
+      "message": "🚀 Enhanced LangGraph workflow started",
+      "data": {
+        "component": "question_agent",
+        "execution_id": "20250727_171135_637095",
+        "enhanced_logging": true
+      },
+      "execution_id": "20250727_171135_637095",
+      "step_id": "workflow_start_2"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:35.653592",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "QuestionAgent_start",
+      "message": "🤖 QuestionAgent execution started",
+      "data": {
+        "agent": "QuestionAgent",
+        "input_keys": [
+          "disciplina",
+          "tipo_questao",
+          "tipo_peca"
+        ],
+        "state_keys": [
+          "current_step",
+          "step_count",
+          "execution_id",
+          "messages_count"
+        ],
+        "start_time": 1753647095.6513536
+      },
+      "execution_id": "20250727_171135_637095",
+      "step_id": "QuestionAgent_start_3"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:38.253550",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "QuestionAgent_llm",
+      "message": "🧠 LLM interaction for QuestionAgent",
+      "data": {
+        "agent": "QuestionAgent",
+        "execution_time": 2.588196039199829,
+        "token_count": null,
+        "prompt_length": 522,
+        "response_length": 0
+      },
+      "execution_id": "20250727_171135_637095",
+      "step_id": "QuestionAgent_llm_4"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:38.262404",
+      "level": "ERROR",
+      "component": "question_agent",
+      "function": "json_parsing_error",
+      "message": "❌ JSON parsing failed: Expecting value: line 1 column 1 (char 0)",
+      "data": {
+        "raw_content_preview": "",
+        "cleaned_json_preview": "",
+        "error_type": "JSONDecodeError"
+      },
+      "execution_id": "20250727_171135_637095",
+      "step_id": "json_parsing_error_5"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:38.271121",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "QuestionAgent_complete",
+      "message": "✅ QuestionAgent execution success",
+      "data": {
+        "agent": "QuestionAgent",
+        "success": true,
+        "total_time": 2.6177077293395996,
+        "error": null,
+        "output_keys": [
+          "question_output",
+          "current_step",
+          "step_count"
+        ]
+      },
+      "execution_id": "20250727_171135_637095",
+      "step_id": "QuestionAgent_complete_6"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:39.616065",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "question_crew_complete",
+      "message": "Question Agent concluído",
+      "data": {
+        "output_type": "QuestionCrewOutput",
+        "disciplina": "Direito Civil",
+        "perguntas_count": 1
+      },
+      "execution_id": "20250727_171135_597783",
+      "step_id": "question_crew_complete_4"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:39.624046",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_start",
+      "message": "Iniciando Answer Agent via LangGraph",
+      "data": null,
+      "execution_id": "20250727_171135_597783",
+      "step_id": "answer_crew_start_5"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:40.550921",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_complete",
+      "message": "Answer Agent concluído",
+      "data": {
+        "output_type": "AnswerCrewOutput",
+        "padrao_resposta_length": 37
+      },
+      "execution_id": "20250727_171135_597783",
+      "step_id": "answer_crew_complete_6"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:40.559515",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_start",
+      "message": "Iniciando geração de quesitos variáveis",
+      "data": null,
+      "execution_id": "20250727_171135_597783",
+      "step_id": "quesitos_start_7"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:44.722466",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_complete",
+      "message": "Quesitos variáveis gerados",
+      "data": {
+        "count": 2,
+        "tipo_questao": "padrao"
+      },
+      "execution_id": "20250727_171135_597783",
+      "step_id": "quesitos_complete_8"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:44.730817",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_start",
+      "message": "Iniciando formatação final",
+      "data": null,
+      "execution_id": "20250727_171135_597783",
+      "step_id": "format_start_9"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:44.742728",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_complete",
+      "message": "Questão formatada com sucesso",
+      "data": {
+        "tempo_total": 9.122941255569458,
+        "questao_id": "Q-85688E85-PAD-2025"
+      },
+      "execution_id": "20250727_171135_597783",
+      "step_id": "format_complete_10"
+    },
+    {
+      "timestamp": "2025-07-27T17:11:44.753487",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "error",
+        "tempo_execucao": 9.158405542373657,
+        "questao_gerada": true,
+        "arquivo_salvo": ""
+      },
+      "execution_id": "20250727_171135_571981",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2025-07-27T17:11:44.759544",
+  "total_steps": 14
+}

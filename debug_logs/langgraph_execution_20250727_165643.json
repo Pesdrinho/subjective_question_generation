@@ -1,0 +1,175 @@
+{
+  "execution_start": "2025-07-27T16:56:43.966513",
+  "component": "question_agent",
+  "execution_id": "20250727_165643_966225",
+  "entries": [
+    {
+      "timestamp": "2025-07-27T16:56:43.966748",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para question_agent",
+      "data": null,
+      "execution_id": "20250727_165643_966225",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:43.974576",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "workflow_start",
+      "message": "🚀 Enhanced LangGraph workflow started",
+      "data": {
+        "component": "question_agent",
+        "execution_id": "20250727_165643_966225",
+        "enhanced_logging": true
+      },
+      "execution_id": "20250727_165643_966225",
+      "step_id": "workflow_start_2"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:43.983004",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "QuestionAgent_start",
+      "message": "🤖 QuestionAgent execution started",
+      "data": {
+        "agent": "QuestionAgent",
+        "input_keys": [
+          "disciplina",
+          "tipo_questao",
+          "tipo_peca"
+        ],
+        "state_keys": [
+          "current_step",
+          "step_count",
+          "execution_id",
+          "messages_count"
+        ],
+        "start_time": 1753646203.9805632
+      },
+      "execution_id": "20250727_165643_966225",
+      "step_id": "QuestionAgent_start_3"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:43.995195",
+      "level": "INFO",
+      "component": "question_agent",
+      "function": "QuestionAgent_complete",
+      "message": "❌ QuestionAgent execution failed",
+      "data": {
+        "agent": "QuestionAgent",
+        "success": false,
+        "total_time": 0.011423587799072266,
+        "error": "Unsupported function\n\nname='Web Search Tool' description='Tool Name: Web Search Tool\\nTool Arguments: {\\'query\\': {\\'description\\': \\'Consulta de busca jurídica\\', \\'type\\': \\'str\\'}}\\nTool Description: \\n        Ferramenta de busca web especializada em conteúdo jurídico.\\n        Utilize para encontrar:\\n        - Legislação atual e atualizações\\n        - Jurisprudência de tribunais superiores\\n        - Doutrina jurídica especializada\\n        - Comentários e análises jurídicas\\n        \\n        Formato da consulta: Descreva o tema jurídico que deseja pesquisar\\n        Exemplo: \"jurisprudência STF sobre direito ao esquecimento\"\\n        ' env_vars=[] args_schema=<class 'src.subjective_question_generation.tools.web_search_tool.WebSearchToolInput'> description_updated=False cache_function=<function BaseTool.<lambda> at 0x000002958007B880> result_as_answer=False max_usage_count=None current_usage_count=0\n\nFunctions must be passed in as Dict, pydantic.BaseModel, or Callable. If they're a dict they must either be in OpenAI function format or valid JSON schema with top-level 'title' and 'description' keys.",
+        "output_keys": [
+          "question_output",
+          "current_step",
+          "step_count"
+        ]
+      },
+      "execution_id": "20250727_165643_966225",
+      "step_id": "QuestionAgent_complete_4"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:44.037559",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "question_crew_complete",
+      "message": "Question Agent concluído",
+      "data": {
+        "output_type": "QuestionCrewOutput",
+        "disciplina": "Direito Civil",
+        "perguntas_count": 1
+      },
+      "execution_id": "20250727_165643_926684",
+      "step_id": "question_crew_complete_4"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:44.045508",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_start",
+      "message": "Iniciando Answer Agent via LangGraph",
+      "data": null,
+      "execution_id": "20250727_165643_926684",
+      "step_id": "answer_crew_start_5"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:44.084625",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "answer_crew_complete",
+      "message": "Answer Agent concluído",
+      "data": {
+        "output_type": "AnswerCrewOutput",
+        "padrao_resposta_length": 1140
+      },
+      "execution_id": "20250727_165643_926684",
+      "step_id": "answer_crew_complete_6"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:44.093394",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_start",
+      "message": "Iniciando geração de quesitos variáveis",
+      "data": null,
+      "execution_id": "20250727_165643_926684",
+      "step_id": "quesitos_start_7"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:48.914463",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "quesitos_complete",
+      "message": "Quesitos variáveis gerados",
+      "data": {
+        "count": 2,
+        "tipo_questao": "padrao"
+      },
+      "execution_id": "20250727_165643_926684",
+      "step_id": "quesitos_complete_8"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:48.925151",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_start",
+      "message": "Iniciando formatação final",
+      "data": null,
+      "execution_id": "20250727_165643_926684",
+      "step_id": "format_start_9"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:48.937113",
+      "level": "INFO",
+      "component": "questao_flow",
+      "function": "format_complete",
+      "message": "Questão formatada com sucesso",
+      "data": {
+        "tempo_total": 4.987577438354492,
+        "questao_id": "Q-CDF31D53-PAD-2025"
+      },
+      "execution_id": "20250727_165643_926684",
+      "step_id": "format_complete_10"
+    },
+    {
+      "timestamp": "2025-07-27T16:56:48.948518",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "error",
+        "tempo_execucao": 5.024383544921875,
+        "questao_gerada": true,
+        "arquivo_salvo": ""
+      },
+      "execution_id": "20250727_165643_901227",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2025-07-27T16:56:48.954962",
+  "total_steps": 12
+}

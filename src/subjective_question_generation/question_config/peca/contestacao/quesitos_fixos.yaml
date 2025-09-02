@@ -1,0 +1,122 @@
+# ===================================================================================================== #
+#                            CONFIGURAÇÃO ESPECÍFICA - CONTESTAÇÃO                                     #
+# ===================================================================================================== #
+
+# Tipo específico de peça processual
+tipo: "contestacao"
+nome: "Contestação"
+subtipo: "peca"
+
+# ===================================================================================================== #
+#                                    QUESITOS FORMAIS (FIXOS)                                          #
+# ===================================================================================================== #
+
+# Quesitos FORMAIS = Quesitos FIXOS para contestação
+# Baseados na estrutura formal obrigatória das contestações
+quesitos_fixos:
+  enderecamento:
+    conceito_0: "Não apresenta endereçamento ou está completamente inadequado"
+    conceito_1: "Endereçamento básico mas com falhas significativas"
+    conceito_2: "Endereçamento adequado mas com algumas imprecisões"
+    conceito_3: "Endereçamento correto e completo"
+    conceito_4: "Endereçamento impecável e tecnicamente perfeito"
+
+  qualificacao:
+    conceito_0: "Não apresenta qualificação adequada das partes"
+    conceito_1: "Qualificação básica mas com omissões importantes"
+    conceito_2: "Qualificação adequada mas com algumas lacunas"
+    conceito_3: "Qualificação completa e precisa"
+    conceito_4: "Qualificação exemplar com todos os dados necessários"
+
+  identificacao_peca:
+    conceito_0: "Não identifica a peça ou identifica incorretamente"
+    conceito_1: "Identificação básica mas imprecisa"
+    conceito_2: "Identificação adequada mas poderia ser mais específica"
+    conceito_3: "Identificação clara e precisa da peça"
+    conceito_4: "Identificação impecável e tecnicamente perfeita"
+
+  relatorio:
+    conceito_0: "Não apresenta relatório ou está completamente inadequado"
+    conceito_1: "Relatório básico mas confuso ou incompleto"
+    conceito_2: "Relatório adequado mas com algumas lacunas"
+    conceito_3: "Relatório claro e completo"
+    conceito_4: "Relatório exemplar, objetivo e preciso"
+
+  tempestividade:
+    conceito_0: "Não aborda tempestividade ou aborda incorretamente"
+    conceito_1: "Abordagem básica mas superficial"
+    conceito_2: "Abordagem adequada mas com algumas imprecisões"
+    conceito_3: "Análise completa e tecnicamente correta"
+    conceito_4: "Análise exemplar com cálculo perfeito do prazo"
+
+  preliminares:
+    conceito_0: "Não apresenta preliminares ou apresenta incorretamente"
+    conceito_1: "Preliminares básicas mas mal fundamentadas"
+    conceito_2: "Preliminares adequadas mas com algumas lacunas"
+    conceito_3: "Preliminares completas e bem fundamentadas"
+    conceito_4: "Preliminares exemplares e estratégicas"
+
+  prejudiciais_merito:
+    conceito_0: "Não apresenta prejudiciais quando cabíveis"
+    conceito_1: "Prejudiciais básicas mas mal fundamentadas"
+    conceito_2: "Prejudiciais adequadas mas com algumas lacunas"
+    conceito_3: "Prejudiciais completas e bem fundamentadas"
+    conceito_4: "Prejudiciais exemplares e tecnicamente perfeitas"
+
+  defesa_merito:
+    conceito_0: "Não apresenta defesa de mérito ou está inadequada"
+    conceito_1: "Defesa básica mas superficial"
+    conceito_2: "Defesa adequada mas com algumas lacunas"
+    conceito_3: "Defesa completa e bem fundamentada"
+    conceito_4: "Defesa exemplar e estratégica"
+
+  pedidos:
+    conceito_0: "Não apresenta pedidos ou estão completamente inadequados"
+    conceito_1: "Pedidos básicos mas imprecisos ou incompletos"
+    conceito_2: "Pedidos adequados mas com algumas imprecisões"
+    conceito_3: "Pedidos claros, específicos e tecnicamente corretos"
+    conceito_4: "Pedidos exemplares, estratégicos e perfeitamente formulados"
+
+  fechamento:
+    conceito_0: "Não apresenta fechamento adequado"
+    conceito_1: "Fechamento básico mas inadequado"
+    conceito_2: "Fechamento adequado mas simples"
+    conceito_3: "Fechamento correto e completo"
+    conceito_4: "Fechamento impecável e tecnicamente perfeito"
+
+
+
+# ===================================================================================================== #
+#                                    CONFIGURAÇÕES ESPECÍFICAS                                         #
+# ===================================================================================================== #
+
+# Prompt específico para geração de padrão de resposta
+gerar_padrao_resposta_especifico: |
+  **ESPECIALIZAÇÃO PARA CONTESTAÇÃO:**
+  
+  - Foque na DEFESA COMPLETA do ente público em processo já existente
+  - Desenvolva estratégia defensiva que combine preliminares e mérito
+  - Priorize: preliminares (sempre), prejudiciais de mérito, defesa específica
+  - Estruture defesa aplicando o princípio da eventualidade
+  - Utilize prerrogativas da Fazenda Pública adequadamente
+  - Demonstre técnica específica de contestação
+  - Organize defesa de forma lógica e persuasiva
+
+  **ESTRUTURA OBRIGATÓRIA PARA CONTESTAÇÃO:**
+  1. Endereçamento ao juízo correto
+  2. Qualificação completa das partes
+  3. Identificação da peça como contestação
+  4. Relatório dos fatos (quando não dispensado)
+  5. Análise da tempestividade
+  6. Preliminares processuais (SEMPRE)
+  7. Prejudiciais de mérito (quando cabíveis)
+  8. Defesa de mérito específica
+  9. Pedidos organizados e estratégicos
+  10. Fechamento técnico adequado
+
+  **ELEMENTOS ESPECÍFICOS DA CONTESTAÇÃO:**
+  - Impugnação específica ponto a ponto
+  - Aplicação do princípio da eventualidade
+  - Uso das prerrogativas da Fazenda Pública
+  - Preliminares fundamentadas no art. 337 do CPC
+  - Defesa de mérito robusta e específica

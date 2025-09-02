@@ -1,0 +1,72 @@
+# ===================================================================================================== #
+#                            CONFIGURAÇÃO ESPECÍFICA - APELAÇÃO                                        #
+# ===================================================================================================== #
+
+# Herda configurações base de peça e especializa para apelação
+tipo: "apelacao"
+nome: "Apelação"
+subtipo: "peca"
+
+# Quesitos formais (fixos) - 15 quesitos com conceitos dúbios (0 ou 100)
+quesitos_fixos:
+  peticao_interposicao:
+    conceito_0: "Não apresenta petição de interposição específica"
+    conceito_1: "Apresenta petição de interposição correta"
+    
+  enderecamento_interposicao:
+    conceito_0: "Não apresenta endereçamento adequado para o juízo a quo"
+    conceito_1: "Apresenta endereçamento correto para o juízo a quo"
+    
+  qualificacao:
+    conceito_0: "Não apresenta qualificação adequada das partes"
+    conceito_1: "Apresenta qualificação completa das partes"
+    
+  identificacao_peca:
+    conceito_0: "Não identifica a peça como apelação"
+    conceito_1: "Identifica claramente a peça como apelação"
+    
+  retratacao:
+    conceito_0: "Não solicita retratação quando cabível"
+    conceito_1: "Solicita retratação quando cabível"
+    
+  intimacao_contrarrazoes:
+    conceito_0: "Não solicita intimação do apelado para contrarrazões"
+    conceito_1: "Solicita intimação do apelado para contrarrazões"
+    
+  remessa_autos:
+    conceito_0: "Não requer remessa dos autos ao tribunal"
+    conceito_1: "Requer remessa dos autos ao tribunal"
+    
+  fechamento_interposicao:
+    conceito_0: "Não apresenta fechamento adequado da petição de interposição"
+    conceito_1: "Apresenta fechamento correto da petição de interposição"
+    
+  razoes_recursais:
+    conceito_0: "Não apresenta razões recursais específicas"
+    conceito_1: "Apresenta razões recursais adequadas"
+    
+  enderecamento_razoes:
+    conceito_0: "Não apresenta endereçamento adequado para o tribunal"
+    conceito_1: "Apresenta endereçamento correto para o tribunal"
+    
+  fatos:
+    conceito_0: "Não apresenta relatório dos fatos"
+    conceito_1: "Apresenta relatório adequado dos fatos"
+    
+  cabimento_tempestividade_preparo_interesse_legitimidade:
+    conceito_0: "Não demonstra ou demonstra incorretamente os requisitos de admissibilidade"
+    conceito_1: "Demonstra adequadamente todos os requisitos de admissibilidade"
+    
+  direito_preliminares_prejudiciais_merito_efeito_suspensivo:
+    conceito_0: "Não desenvolve ou desenvolve inadequadamente as teses jurídicas"
+    conceito_1: "Desenvolve adequadamente as teses jurídicas"
+    
+  pedidos:
+    conceito_0: "Não apresenta pedidos ou apresenta de forma inadequada"
+    conceito_1: "Apresenta pedidos claros e completos"
+    
+  fechamento_razoes:
+    conceito_0: "Não apresenta fechamento adequado das razões recursais"
+    conceito_1: "Apresenta fechamento correto das razões recursais"
+
+ 

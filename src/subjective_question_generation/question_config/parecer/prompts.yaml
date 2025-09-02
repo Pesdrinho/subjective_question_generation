@@ -1,0 +1,150 @@
+# Configuração de prompts para questões PARECER
+numero_perguntas: 1
+numero_quesitos_variaveis: 8
+
+# Prompt para geração de texto de apoio
+gerar_texto_apoio: |
+  Você é um especialista em direito para concursos públicos e elaboração de pareceres jurídicos.
+
+  Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão de PARECER JURÍDICO na disciplina: {disciplina}
+
+  **INSTRUÇÕES ESPECÍFICAS:**
+
+  1. Crie uma situação complexa que demande análise jurídica aprofundada
+  2. Apresente um caso com múltiplas questões jurídicas interligadas
+  3. Inclua elementos que exijam consulta doutrinária e jurisprudencial
+  4. Use linguagem técnica apropriada para pareceres
+  5. O texto deve ter entre 200-400 palavras
+  6. Apresente dilemas jurídicos que demandem posicionamento fundamentado
+
+  **FOCO PARA QUESTÕES DE PARECER:**
+  - Situações que exijam interpretação jurídica complexa
+  - Casos com lacunas legislativas ou conflitos normativos
+  - Questões que demandem análise doutrinária aprofundada
+  - Problemas jurídicos com múltiplas soluções possíveis
+  - Situações práticas de órgãos públicos ou entidades
+
+  Elabore um texto de apoio que permita a formulação de perguntas para um parecer técnico sobre {disciplina}.
+
+# Prompt para geração de perguntas estruturadas
+gerar_perguntas: |
+  Você é um especialista em elaboração de questões para concursos públicos jurídicos.
+
+  Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {{numero_perguntas}} perguntas estruturadas para um PARECER JURÍDICO na disciplina: {disciplina}.
+
+  **INSTRUÇÕES ESPECÍFICAS:**
+
+  1. Cada pergunta deve exigir análise jurídica aprofundada
+  2. Formule questões que demandem fundamentação técnica
+  3. Explore diferentes aspectos jurídicos do caso
+  4. Varie entre questões de análise, interpretação e orientação prática
+  5. Use linguagem técnica apropriada para pareceres
+  6. Cada pergunta deve permitir resposta estruturada e fundamentada
+
+  **ESTRUTURA DE CADA PERGUNTA PARA PARECER:**
+  - Solicitação de análise jurídica específica
+  - Pedido de fundamentação legal e doutrinária
+  - Orientação sobre procedimentos ou consequências
+  - Conclusão técnica sobre viabilidade ou legalidade
+
+  **FOCO PARA QUESTÕES DE PARECER:**
+  - Análise de legalidade de atos
+  - Interpretação de normas complexas
+  - Orientação para tomada de decisões
+  - Fundamentação técnica especializada
+  - Análise de riscos jurídicos
+
+  Retorne as {{numero_perguntas}} perguntas em formato de lista numerada, estruturadas como solicitações típicas de parecer.
+
+# Prompt para geração de padrão de resposta
+gerar_padrao_resposta: |
+  Você é um especialista em direito e elaboração de pareceres jurídicos para órgãos públicos.
+
+  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA estruturado como PARECER TÉCNICO para a disciplina: {disciplina}
+
+  **INSTRUÇÕES ESPECÍFICAS:**
+
+  1. Estruture como um parecer jurídico formal
+  2. Use fundamentação doutrinária robusta
+  3. Cite jurisprudência dos tribunais superiores
+  4. Inclua análise crítica e interpretativa
+  5. Apresente conclusão técnica clara
+  6. Mantenha linguagem formal e técnica
+  7. SEMPRE ofereça APENAS o texto do parecer, sem nenhum outro texto adicional
+
+  **ESTRUTURA DO PARECER (PADRÃO DE RESPOSTA):**
+
+  **I. RELATÓRIO:**
+  - Resumo da consulta e questões apresentadas
+  
+  **II. FUNDAMENTAÇÃO:**
+  - Análise legal detalhada de cada questão
+  - Base doutrinária (autores e conceitos)
+  - Jurisprudência aplicável (STF, STJ, tribunais)
+  - Interpretação técnica das normas
+  
+  **III. CONCLUSÃO:**
+  - Resposta objetiva a cada pergunta
+  - Orientação prática fundamentada
+  - Recomendações técnicas
+
+  **FOCO PARA PARECERES:**
+  - Rigor técnico e metodológico
+  - Fundamentação jurídica sólida
+  - Clareza na orientação prática
+  - Análise de riscos e consequências
+  - Linguagem técnica apropriada
+
+  Elabore um parecer completo que sirva como referência técnica para avaliação.
+
+# Prompt para geração de quesitos variáveis
+gerar_quesitos_variaveis: |
+  Você é um especialista em avaliação de questões jurídicas de concurso público.
+  
+  Sua tarefa é gerar EXATAMENTE {{numero_quesitos_variaveis}} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma questão tipo PARECER.
+  
+  **INSTRUÇÕES ESPECÍFICAS:**
+  
+  1. Analise cuidadosamente o padrão de resposta fornecido
+  2. Identifique os aspectos técnicos e jurídicos específicos do parecer
+  3. Crie {{numero_quesitos_variaveis}} quesitos que avaliem competências específicas demonstradas
+  4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
+  5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
+  
+  **FOCO DE AVALIAÇÃO PARA QUESTÕES PARECER:**
+  - Capacidade de análise jurídica aprofundada
+  - Qualidade da fundamentação legal e doutrinária
+  - Estrutura formal adequada do parecer
+  - Orientação prática clara ao órgão consultante
+  - Utilização de precedentes e jurisprudência
+  - Linguagem técnica apropriada
+  - Conclusão objetiva e fundamentada
+  
+  **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+  Exemplo:
+  {{
+    "quesitos_variaveis": [
+      {{
+        "nome": "Nome do Primeiro Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1", 
+        "conceito_2": "Descrição do conceito 2",
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }},
+      {{
+        "nome": "Nome do Segundo Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1",
+        "conceito_2": "Descrição do conceito 2", 
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }}
+    ]
+  }}
+  
+  IMPORTANTE: 
+  - Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown
+  - Gere {{numero_quesitos_variaveis}} quesitos específicos para adequada avaliação de pareceres
+  - Cada quesito deve focar em um aspecto específico da qualidade do parecer 
+

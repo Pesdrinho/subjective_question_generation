@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  gerador-questoes-subjetivas-api:
+    # USANDO A IMAGEM NOVA E CORRETA
+    image: gerador-questoes-subjetivas-image:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # O restart fica comentado por enquanto para depuração
+    # restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./debug_logs:/app/debug_logs
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - SERPER_API_KEY=${SERPER_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      

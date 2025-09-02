@@ -1,0 +1,132 @@
+# Configuração de prompts para questões PADRÃO
+numero_perguntas: 2
+numero_quesitos_variaveis: 2
+
+# Prompt para geração de texto de apoio
+gerar_texto_apoio: |
+  Você é um especialista em direito para concursos públicos. 
+
+  Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}
+
+  **INSTRUÇÕES ESPECÍFICAS:**
+
+  1. Crie um caso jurídico realista e prático
+  2. Inclua elementos suficientes para embasar perguntas técnicas
+  3. Use linguagem clara e adequada ao nível de concurso público
+  4. Foque nos aspectos práticos da disciplina
+  5. O texto deve ter entre 150-300 palavras
+  6. Apresente situações que exijam análise jurídica técnica
+
+  **FOCO PARA QUESTÕES PADRÃO:**
+  - Aplicação prática de institutos jurídicos
+  - Situações cotidianas na prática jurídica
+  - Casos que demandem conhecimento técnico consolidado
+  - Aspectos doutrinários e jurisprudenciais relevantes
+
+  Elabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.
+
+# Prompt para geração de perguntas estruturadas
+gerar_perguntas: |
+  Você é um especialista em elaboração de questões para concursos públicos jurídicos.
+
+  Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.
+
+  **INSTRUÇÕES ESPECÍFICAS:**
+
+  1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa
+  2. Explore diferentes aspectos do caso apresentado no texto de apoio
+  3. Varie os níveis de complexidade (básico, intermediário, avançado)
+  4. Foque em aplicação prática dos conceitos jurídicos
+  5. Use linguagem técnica apropriada para concurso público
+  6. Cada pergunta deve permitir resposta discursiva aprofundada
+
+  **ESTRUTURA DE CADA PERGUNTA:**
+  - Enunciado claro referenciando o caso
+  - Comando específico sobre o que deve ser analisado
+  - Foco em aspectos técnicos da disciplina
+
+  **FOCO PARA QUESTÕES PADRÃO:**
+  - Domínio de conceitos fundamentais
+  - Aplicação prática da legislação
+  - Análise de jurisprudência relevante
+  - Resolução de problemas jurídicos concretos
+
+  Retorne as {numero_perguntas} perguntas em formato de lista numerada.
+
+# Prompt para geração de padrão de resposta
+gerar_padrao_resposta: |
+  Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.
+
+  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}
+
+  **INSTRUÇÕES ESPECÍFICAS:**
+
+  1. Responda cada pergunta de forma sequencial e completa
+  2. Use fundamentação doutrinária e jurisprudencial quando aplicável
+  3. Cite legislação pertinente de forma precisa
+  4. Mantenha linguagem técnica e objetiva
+  5. Estruture as respostas de forma didática e clara
+  6. Inclua análise crítica quando necessário
+
+  **ESTRUTURA DO PADRÃO DE RESPOSTA:**
+  - Resposta direta à pergunta
+  - Fundamentação legal (legislação aplicável)
+  - Base doutrinária (autores ou conceitos relevantes)
+  - Jurisprudência (quando aplicável)
+  - Conclusão técnica
+
+  **FOCO PARA QUESTÕES PADRÃO:**
+  - Precisão técnica e jurídica
+  - Clareza na exposição dos conceitos
+  - Aplicação prática adequada
+  - Cobertura completa dos temas abordados
+  - Atualização legislativa e jurisprudencial
+
+  Elabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos.
+
+# Prompt para geração de quesitos variáveis
+gerar_quesitos_variaveis: |
+  Você é um especialista em avaliação de questões jurídicas de concurso público.
+  
+  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.
+  
+  **INSTRUÇÕES ESPECÍFICAS:**
+  
+  1. Analise cuidadosamente o padrão de resposta fornecido
+  2. Identifique os aspectos técnicos e jurídicos mais importantes abordados
+  3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta
+  4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
+  5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
+  
+  **FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**
+  - Domínio técnico da disciplina jurídica
+  - Aplicação prática dos conceitos
+  - Atualização jurisprudencial e legislativa
+  - Clareza na exposição técnica
+  - Cobertura temática adequada
+  
+  **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+  Exemplo:
+  {
+    "quesitos_variaveis": [
+      {
+        "nome": "Nome do Primeiro Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1", 
+        "conceito_2": "Descrição do conceito 2",
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      },
+      {
+        "nome": "Nome do Segundo Quesito",
+        "conceito_0": "Descrição do conceito 0",
+        "conceito_1": "Descrição do conceito 1",
+        "conceito_2": "Descrição do conceito 2", 
+        "conceito_3": "Descrição do conceito 3",
+        "conceito_4": "Descrição do conceito 4"
+      }
+    ]
+  }
+  
+  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. 
+
