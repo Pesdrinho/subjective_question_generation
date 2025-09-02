@@ -58,9 +58,9 @@ dist/
 .ipynb_checkpoints/
 
 # Ignorar arquivos específicos do projeto
-oral_question_generation/outputs/
-oral_question_generation/debug_logs/
-oral_question_generation/logs/
-oral_question_generation/__pycache__/
-oral_question_generation/.pytest_cache/ 
+subjective _question_generation/outputs/
+subjective_question_generation/debug_logs/
+subjective_question_generation/logs/
+subjective_question_generation/__pycache__/
+subjective_question_generation/.pytest_cache/ 
 
