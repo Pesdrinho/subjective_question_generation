@@ -40,6 +40,10 @@ load_dotenv()
 
 def run_carregar_inputs(state: FlowState):
     logger.info("🔄 Nó: carregar_inputs")
+    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
     carregar_inputs(state=state, log_results=True)
     return {
         "disciplina": state.disciplina,
@@ -47,13 +51,33 @@ def run_carregar_inputs(state: FlowState):
         "tipo_peca": state.tipo_peca,
         "execution_id": state.execution_id,
         "tempo_inicio": state.tempo_inicio,
+        "prompts": getattr(state, 'prompts', {}),
+        "quesitos_fixos_config": getattr(state, 'quesitos_fixos_config', {}),
+        "contexto_pesquisa": getattr(state, 'contexto_pesquisa', ''),
+        "fontes_pesquisa": getattr(state, 'fontes_pesquisa', []),
+        "texto_apoio": getattr(state, 'texto_apoio', ''),
+        "tipo_texto_apoio": getattr(state, 'tipo_texto_apoio', ''),
+        "perguntas": getattr(state, 'perguntas', []),
+        "padrao_resposta": getattr(state, 'padrao_resposta', ''),
+        "quesitos_variaveis": getattr(state, 'quesitos_variaveis', []),
+        "questao_final": getattr(state, 'questao_final', None),
         "current_step": state.current_step
     }
 
 def run_selecionar_prompts(state: FlowState):
     logger.info("🔄 Nó: selecionar_prompts")
+    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
     selecionar_prompts(state=state, log_results=True)
+    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
     return {
+        "disciplina": state.disciplina,
+        "tipo_questao": state.tipo_questao,
+        "tipo_peca": state.tipo_peca,
+        "execution_id": state.execution_id,
+        "tempo_inicio": state.tempo_inicio,
         "prompts": state.prompts,
         "quesitos_fixos_config": state.quesitos_fixos_config,
         "current_step": state.current_step
@@ -61,17 +85,42 @@ def run_selecionar_prompts(state: FlowState):
 
 def run_realizar_pesquisa(state: FlowState):
     logger.info("🔄 Nó: realizar_pesquisa")
+    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
     realizar_pesquisa(state=state, log_results=True)
+    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
     return {
-        "contexto_pesquisa": getattr(state, 'contexto_pesquisa', ''),
-        "fontes_pesquisa": getattr(state, 'fontes_pesquisa', []),
+        "disciplina": state.disciplina,
+        "tipo_questao": state.tipo_questao,
+        "tipo_peca": state.tipo_peca,
+        "execution_id": state.execution_id,
+        "tempo_inicio": state.tempo_inicio,
+        "prompts": state.prompts,
+        "quesitos_fixos_config": state.quesitos_fixos_config,
+        "contexto_pesquisa": state.contexto_pesquisa,
+        "fontes_pesquisa": state.fontes_pesquisa,
         "current_step": state.current_step
     }
 
 def run_gerar_questoes(state: FlowState):
     logger.info("🔄 Nó: gerar_questoes")
+    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
     gerar_questoes(state=state, log_results=True)
     return {
+        "disciplina": state.disciplina,
+        "tipo_questao": state.tipo_questao,
+        "tipo_peca": state.tipo_peca,
+        "execution_id": state.execution_id,
+        "tempo_inicio": state.tempo_inicio,
+        "prompts": state.prompts,
+        "quesitos_fixos_config": state.quesitos_fixos_config,
+        "contexto_pesquisa": state.contexto_pesquisa,
+        "fontes_pesquisa": state.fontes_pesquisa,
         "texto_apoio": state.texto_apoio,
         "tipo_texto_apoio": state.tipo_texto_apoio,
         "perguntas": state.perguntas,
@@ -80,40 +129,81 @@ def run_gerar_questoes(state: FlowState):
 
 def run_gerar_resposta(state: FlowState):
     logger.info("🔄 Nó: gerar_resposta")
+    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
     gerar_resposta(state=state, log_results=True)
+    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
     return {
+        "disciplina": state.disciplina,
+        "tipo_questao": state.tipo_questao,
+        "tipo_peca": state.tipo_peca,
+        "execution_id": state.execution_id,
+        "tempo_inicio": state.tempo_inicio,
+        "prompts": state.prompts,
+        "quesitos_fixos_config": state.quesitos_fixos_config,
+        "contexto_pesquisa": state.contexto_pesquisa,
+        "fontes_pesquisa": state.fontes_pesquisa,
+        "texto_apoio": state.texto_apoio,
+        "tipo_texto_apoio": state.tipo_texto_apoio,
+        "perguntas": state.perguntas,
         "padrao_resposta": state.padrao_resposta,
         "current_step": state.current_step
     }
 
 def run_gerar_quesitos(state: FlowState):
     logger.info("🔄 Nó: gerar_quesitos")
+    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
     gerar_quesitos(state=state, log_results=True)
+    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
     return {
+        "disciplina": state.disciplina,
+        "tipo_questao": state.tipo_questao,
+        "tipo_peca": state.tipo_peca,
+        "execution_id": state.execution_id,
+        "tempo_inicio": state.tempo_inicio,
+        "prompts": state.prompts,
+        "quesitos_fixos_config": state.quesitos_fixos_config,
+        "contexto_pesquisa": state.contexto_pesquisa,
+        "fontes_pesquisa": state.fontes_pesquisa,
+        "texto_apoio": state.texto_apoio,
+        "tipo_texto_apoio": state.tipo_texto_apoio,
+        "perguntas": state.perguntas,
+        "padrao_resposta": state.padrao_resposta,
         "quesitos_variaveis": state.quesitos_variaveis,
         "current_step": state.current_step
     }
 
 def run_formatar_questao(state: FlowState):
     logger.info("🔄 Nó: formatar_questao")
+    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
     formatar_questao(state=state, log_results=True)
-    
-    questao_final = state.questao_final
-    logger.info(f"🔍 DEBUG run_formatar_questao - questao_final no state: {questao_final is not None}")
-    if questao_final:
-        logger.info(f"🔍 DEBUG - Tipo questao_final: {type(questao_final).__name__}")
-        logger.info(f"🔍 DEBUG - ID questao_final: {getattr(questao_final, 'id_questao', 'N/A')}")
-    
-    retorno = {
-        "questao_final": questao_final,
+    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
+    return {
+        "disciplina": state.disciplina,
+        "tipo_questao": state.tipo_questao,
+        "tipo_peca": state.tipo_peca,
+        "execution_id": state.execution_id,
+        "tempo_inicio": state.tempo_inicio,
+        "prompts": state.prompts,
+        "quesitos_fixos_config": state.quesitos_fixos_config,
+        "contexto_pesquisa": state.contexto_pesquisa,
+        "fontes_pesquisa": state.fontes_pesquisa,
+        "texto_apoio": state.texto_apoio,
+        "tipo_texto_apoio": state.tipo_texto_apoio,
+        "perguntas": state.perguntas,
+        "padrao_resposta": state.padrao_resposta,
+        "quesitos_variaveis": state.quesitos_variaveis,
+        "questao_final": state.questao_final,
         "current_step": state.current_step
     }
-    
-    # ✅ DEBUG: Verificar o retorno
-    logger.info(f"🔍 DEBUG - Retornando para LangGraph: {list(retorno.keys())}")
-    logger.info(f"🔍 DEBUG - questao_final no retorno: {retorno['questao_final'] is not None}")
-    
-    return retorno
 
 # ===============================================
 # CONSTRUÇÃO E EXECUÇÃO DO GRAFO

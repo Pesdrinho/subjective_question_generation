@@ -46,7 +46,22 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info(f"📋 Prompts disponíveis: {list(prompts.keys())}")
             
-        if "gerar_quesitos_variaveis" not in prompts:
+        prompt_key = "gerar_quesitos_variaveis"
+        prompt_found = None
+        
+        # Primeiro tentar chave exata
+        if prompt_key in prompts:
+            prompt_found = prompts[prompt_key]
+        else:
+            # ✅ BUSCA ROBUSTA: Procurar por chaves similares limpando formatação
+            for key in prompts.keys():
+                clean_key = key.strip().replace('\n', '').replace('\r', '').strip('"').strip("'")
+                if clean_key == prompt_key:
+                    prompt_found = prompts[key]
+                    logger.info(f"🔧 Chave malformada encontrada e corrigida: '{key}' -> '{prompt_key}'")
+                    break
+        
+        if not prompt_found:
             logger.error(f"❌ Chaves disponíveis nos prompts: {list(prompts.keys())}")
             raise ValueError("Prompt para geração de quesitos variáveis não encontrado")
         
@@ -54,7 +69,7 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info("📊 Gerando quesitos variáveis...")
         
-        prompt_quesitos = prompts["gerar_quesitos_variaveis"].format(
+        prompt_quesitos = prompt_found.format(
             disciplina=disciplina,
             padrao_resposta=padrao_resposta,
             numero_perguntas=numero_perguntas,
@@ -132,12 +147,17 @@ def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> Ques
         # 1. LIMPEZA INICIAL: Remover markdown e texto extra
         json_str = _extrair_json_limpo(quesitos_raw)
         
+        # ✅ LOG DETALHADO PARA DIAGNÓSTICO
+        logger.debug(f"🔍 JSON original (primeiros 500 chars): {quesitos_raw[:500]}...")
+        logger.debug(f"🔍 JSON limpo: {json_str[:500]}...")
+        
         # 2. PARSE JSON
         try:
             data = json.loads(json_str)
+            logger.debug(f"🔍 Chaves encontradas no JSON: {list(data.keys())}")
         except json.JSONDecodeError as e:
             logger.error(f"❌ JSON inválido: {e}")
-            logger.error(f"🔍 Conteúdo: {json_str[:500]}...")
+            logger.error(f"🔍 Conteúdo problemático: {json_str[:500]}...")
             
             # FALLBACK: Tentar criar JSON básico baseado na estrutura esperada
             logger.info("🔄 Tentando fallback com estrutura básica...")
@@ -151,7 +171,7 @@ def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> Ques
             quesitos_response = QuesitosVariaveisResponse(**data)
         except Exception as e:
             logger.error(f"❌ Validação Pydantic falhou: {e}")
-            logger.error(f"🔍 Dados: {data}")
+            logger.error(f"🔍 Dados para validação: {data}")
             
             # FALLBACK: Criar estrutura básica 
             logger.info("🔄 Criando estrutura básica como fallback...")
@@ -178,6 +198,10 @@ def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> Ques
         
     except Exception as e:
         logger.error(f"❌ Erro no processamento Pydantic: {e}")
+        # ✅ LOG DETALHADO DO ERRO
+        import traceback
+        logger.error(f"❌ Traceback completo: {traceback.format_exc()}")
+        
         # FALLBACK FINAL: Criar estrutura básica garantida
         logger.info("🔄 Usando fallback final com estrutura garantida...")
         fallback_data = _criar_quesitos_fallback(expected_count)
@@ -192,9 +216,18 @@ def _normalizar_estrutura_quesitos(data: dict) -> dict:
         return data
     
     # Se tem a estrutura antiga, converter
-    if "quesitos_variaveis" in data:
+    # ✅ CORREÇÃO: Verificar chaves com limpeza
+    quesitos_variaveis_key = None
+    for key in data.keys():
+        # Limpar chave de quebras de linha e aspas extras
+        clean_key = key.strip().strip('"').strip("'").replace('\n', '').replace('\r', '')
+        if clean_key == "quesitos_variaveis":
+            quesitos_variaveis_key = key
+            break
+    
+    if quesitos_variaveis_key:
         especificos = []
-        for quesito in data["quesitos_variaveis"]:
+        for quesito in data[quesitos_variaveis_key]:
             if isinstance(quesito, dict):
                 if "nome" in quesito:
                     # Estrutura antiga QuesitoPergunta
@@ -266,13 +299,24 @@ def _extrair_json_limpo(text: str) -> str:
     elif "```" in text:
         text = text.split("```")[1].split("```")[0]
     
-    # Encontrar JSON usando regex atualizado
-    json_pattern = r'\{.*?"quesitos_especificos".*?\].*?\}'
-    match = re.search(json_pattern, text, re.DOTALL)
+    # ✅ CORREÇÃO: Primeiro tentar encontrar JSON com quesitos_variaveis
+    json_pattern_variaveis = r'\{.*?"quesitos_variaveis".*?\].*?\}'
+    match = re.search(json_pattern_variaveis, text, re.DOTALL)
     if match:
         text = match.group()
+    else:
+        # Fallback: Tentar com quesitos_especificos
+        json_pattern_especificos = r'\{.*?"quesitos_especificos".*?\].*?\}'
+        match = re.search(json_pattern_especificos, text, re.DOTALL)
+        if match:
+            text = match.group()
     
-    # Limpar quebras de linha e espaços extras
+    # ✅ NOVA LIMPEZA: Remover quebras de linha problemáticas dentro de chaves
+    # Corrigir problema comum de formatação onde chaves ficam malformadas
+    # Corrigir padrões como '\n  "quesitos_variaveis"' para '"quesitos_variaveis"'
+    text = re.sub(r'([{\s,])\s*\n\s*"', r'\1"', text)
+    
+    # Limpar quebras de linha e espaços extras entre tokens
     text = re.sub(r'\s+', ' ', text.strip())
     
     # Garantir que comece e termine corretamente

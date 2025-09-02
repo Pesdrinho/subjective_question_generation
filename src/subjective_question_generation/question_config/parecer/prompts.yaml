@@ -60,7 +60,10 @@ gerar_perguntas: |
 gerar_padrao_resposta: |
   Você é um especialista em direito e elaboração de pareceres jurídicos para órgãos públicos.
 
-  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA estruturado como PARECER TÉCNICO para a disciplina: {disciplina}
+  **TEXTO DE APOIO:**
+  {{texto_apoio}}
+
+  Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA estruturado como PARECER TÉCNICO para a disciplina: {{disciplina}}
 
   **INSTRUÇÕES ESPECÍFICAS:**
 

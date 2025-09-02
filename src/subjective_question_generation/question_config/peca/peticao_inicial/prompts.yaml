@@ -64,7 +64,10 @@ gerar_perguntas: |
 gerar_padrao_resposta: |
   Você é um especialista em direito processual e advocacia para concursos públicos.
 
-  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico para PETIÇÃO INICIAL na disciplina: {disciplina}
+  Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA técnico para PETIÇÃO INICIAL na disciplina: {{disciplina}}
+
+  **TEXTO DE APOIO:**
+  {{texto_apoio}}
 
   **INSTRUÇÕES ESPECÍFICAS:**
 
@@ -108,6 +111,8 @@ gerar_padrao_resposta: |
   - Eficiência processual
 
   Elabore um padrão que sirva como guia técnico para elaboração de petição inicial.
+
+  
 
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.

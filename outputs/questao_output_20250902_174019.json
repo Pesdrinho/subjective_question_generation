@@ -1,0 +1,99 @@
+{
+  "timestamp": "20250902_174019",
+  "tempo_execucao": 19.93443989753723,
+  "questao_juridica": {
+    "id_questao": "questao_padrao_280e35ccaea5_1756845619",
+    "disciplina": "Direito Civil",
+    "tipo_questao": "padrao",
+    "tipo_peca": null,
+    "texto_apoio": "## TEXTO DE APOIO PARA QUESTÃO DE DIREITO CIVIL\n\n**Caso Prático: O Imóvel, a Promessa e a Dívida**\n\nEm 15 de janeiro de 2020, Ana Lúcia, proprietária de um apartamento no bairro de Copacabana, Rio de Janeiro, celebrou com Bruno um \"Instrumento Particular de Promessa de Compra e Venda\" do referido imóvel, pelo valor de R$ 1.500.000,00 (um milhão e quinhentos mil reais). O contrato previa o pagamento de um sinal de R$ 150.000,00 (cento e cinquenta mil reais) no ato da assinatura, e o restante em 10 parcelas mensais e sucessivas de R$ 135.000,00 (cento e trinta e cinco mil reais), com vencimento da primeira em 15 de fevereiro de 2020. A escritura definitiva seria outorgada após a quitação integral do preço. O instrumento não foi levado a registro no Cartório de Registro de Imóveis.\n\nBruno, após pagar o sinal e as três primeiras parcelas, totalizando R$ 555.000,00, tornou-se inadimplente a partir da parcela de maio de 2020. Ana Lúcia, após diversas tentativas de contato sem sucesso, notificou Bruno extrajudicialmente em agosto de 2020, constituindo-o em mora e concedendo-lhe prazo de 30 dias para purgar a mora, sob pena de rescisão contratual. Bruno não se manifestou.\n\nEm 10 de setembro de 2020, Ana Lúcia descobriu que o apartamento estava sendo ocupado por Carlos, que alegava ter adquirido o imóvel de Bruno por meio de um \"Contrato de Cessão de Direitos Aquisitivos\" celebrado em 01 de agosto de 2020, pelo valor de R$ 800.000,00, dos quais R$ 400.000,00 já haviam sido pagos a Bruno. Carlos, de boa-fé, desconhecia a inadimplência de Bruno perante Ana Lúcia.\n\n**Com base no caso apresentado, prepare-se para analisar as seguintes questões:**\n\n*   A natureza jurídica do \"Instrumento Particular de Promessa de Compra e Venda\" e seus efeitos.\n*   A validade e eficácia do \"Contrato de Cessão de Direitos Aquisitivos\" celebrado entre Bruno e Carlos.\n*   Os direitos e deveres de Ana Lúcia, Bruno e Carlos na presente situação.\n*   As medidas judiciais cabíveis para Ana Lúcia reaver a posse do imóvel e/ou buscar a rescisão contratual e indenização.\n*   A possibilidade de Carlos pleitear algum direito em face de Ana Lúcia ou Bruno.",
+    "tipo_texto_apoio": "caso_juridico",
+    "perguntas": [
+      "Com certeza! Seguem as 2 perguntas estruturadas, elaboradas com base nas suas instruções e focadas em Direito Civil, explorando o texto de apoio (que presumo ter sido fornecido previamente, mas como não está aqui, farei perguntas genéricas que se encaixariam em um caso prático de Direito Civil):",
+      "*TEXTO DE APOIO (Exemplo hipotético para contextualização das perguntas):**",
+      "\"Em 15 de março de 2023, João, proprietário de um imóvel residencial, celebrou um contrato de compra e venda com Maria, que se comprometeu a pagar o preço de R$ 500.000,00 em 10 parcelas mensais e sucessivas, com a primeira vencendo em 15 de abril de 2023. O contrato, lavrado por instrumento particular, previa cláusula resolutiva expressa para o caso de inadimplemento de qualquer das parcelas. Maria pagou as três primeiras parcelas, mas deixou de adimplir as demais a partir de julho de 2023. João, após notificar Maria extrajudicialmente em agosto de 2023, sem sucesso, ajuizou ação buscando a resolução do contrato e a reintegração na posse do imóvel. Maria, em sua defesa, alegou que o contrato era nulo por vício de consentimento, pois foi coagida por um terceiro a celebrá-lo, e que, de qualquer forma, teria direito à retenção das benfeitorias úteis e necessárias que realizou no imóvel, avaliadas em R$ 50.000,00, além da devolução integral dos valores pagos.\"",
+      "*Perguntas:**",
+      "*Com base no caso hipotético apresentado, analise a validade do contrato de compra e venda celebrado entre João e Maria, considerando a alegação de vício de consentimento (coação) suscitada por Maria.**",
+      "Para tanto, discorra sobre os requisitos de validade dos negócios jurídicos no Direito Civil brasileiro, com especial atenção aos elementos essenciais e aos vícios de consentimento. Em seguida, avalie a natureza jurídica da coação, seus pressupostos para a anulação do negócio jurídico e o ônus da prova em tal situação. Por fim, explique as consequências jurídicas da eventual procedência da alegação de coação para o contrato e para as partes envolvidas, diferenciando-as dos efeitos da resolução contratual por inadimplemento.",
+      "*Considerando a hipótese de resolução do contrato de compra e venda por inadimplemento de Maria, discorra sobre os direitos e deveres das partes no que tange às benfeitorias realizadas no imóvel e à devolução dos valores pagos.**",
+      "Aborde a classificação das benfeitorias (necessárias, úteis e voluptuárias) e o regime jurídico de indenização e retenção aplicável a cada uma, conforme a boa-fé ou má-fé do possuidor. Analise, ainda, a possibilidade de Maria reter o imóvel até o recebimento da indenização pelas benfeitorias. Em relação aos valores pagos, explique a regra geral de devolução e as possíveis deduções admitidas pela jurisprudência, como a cláusula penal e a taxa de fruição do bem, justificando a finalidade de tais retenções. Por fim, discuta a aplicabilidade da cláusula resolutiva expressa no contexto da resolução contratual e a necessidade de pronunciamento judicial para sua efetivação."
+    ],
+    "padrao_resposta": "Com certeza! Para que eu possa elaborar um padrão de resposta técnico e detalhado, preciso que você me forneça o seguinte:\n\n1.  **O TEXTO DE APOIO:** Este é crucial, pois as respostas devem ser baseadas nas informações contidas nele.\n2.  **As PERGUNTAS:** As questões que os candidatos deverão responder.\n3.  **A DISCIPLINA:** O nome da disciplina (ex: Direito Constitucional, Direito Administrativo, Direito Penal, Processo Civil, etc.). Isso me ajuda a focar na terminologia, legislação e doutrina específicas da área.\n\nAssim que você me fornecer esses elementos, seguirei as instruções específicas para criar um padrão de resposta completo e de alta qualidade, incluindo:\n\n*   Resposta direta à pergunta.\n*   Fundamentação legal (legislação aplicável).\n*   Base doutrinária (autores ou conceitos relevantes).\n*   Jurisprudência (quando aplicável).\n*   Conclusão técnica.\n\nEstou pronto para começar quando você me enviar as informações!",
+    "topicos_avaliacao": [
+      "Análise da Natureza Jurídica da Responsabilidade Civil do Estado",
+      "Compreensão dos Elementos da Responsabilidade Civil do Estado",
+      "Argumentação Jurídica",
+      "Raciocínio Lógico",
+      "Comunicação Escrita",
+      "Precisão Técnica",
+      "Capacidade de Síntese"
+    ],
+    "quesitos_fixos": [
+      {
+        "nome": "Argumentacao",
+        "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+        "conceito_1": "Argumentação precária com falhas lógicas significativas",
+        "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+        "conceito_3": "Argumentação consistente e bem estruturada",
+        "conceito_4": "Argumentação impecável com profundidade analítica"
+      },
+      {
+        "nome": "Raciocinio",
+        "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+        "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+        "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+        "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+        "conceito_4": "Raciocínio brilhante com articulação perfeita"
+      },
+      {
+        "nome": "Comunicacao",
+        "conceito_0": "Comunicação incompreensível ou com graves erros",
+        "conceito_1": "Comunicação deficiente que dificulta compreensão",
+        "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+        "conceito_3": "Comunicação clara e eficaz",
+        "conceito_4": "Comunicação impecável com fluidez e precisão"
+      },
+      {
+        "nome": "Vernaculo",
+        "conceito_0": "Erros graves que comprometem a compreensão",
+        "conceito_1": "Múltiplos erros que prejudicam a leitura",
+        "conceito_2": "Alguns erros que não prejudicam significativamente",
+        "conceito_3": "Uso correto com eventuais deslizes menores",
+        "conceito_4": "Domínio exemplar da língua portuguesa"
+      },
+      {
+        "nome": "Linguagem Juridica",
+        "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+        "conceito_1": "Terminologia básica com imprecisões significativas",
+        "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+        "conceito_3": "Terminologia precisa e adequada ao contexto",
+        "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+      }
+    ],
+    "quesitos_especificos": [
+      {
+        "nome": "Análise da Natureza Jurídica da Responsabilidade Civil do Estado",
+        "conceito_0": "Não identifica a natureza jurídica da responsabilidade civil do Estado ou a confunde com outras modalidades de responsabilidade.",
+        "conceito_1": "Identifica a natureza jurídica da responsabilidade civil do Estado, mas de forma superficial ou com imprecisões conceituais.",
+        "conceito_2": "Identifica corretamente a natureza jurídica objetiva da responsabilidade civil do Estado, mencionando a teoria do risco administrativo, mas sem aprofundamento.",
+        "conceito_3": "Identifica corretamente a natureza jurídica objetiva da responsabilidade civil do Estado, com base na teoria do risco administrativo, e discorre sobre seus fundamentos constitucionais (art. 37, § 6º da CF/88).",
+        "conceito_4": "Identifica e explica de forma completa e precisa a natureza jurídica objetiva da responsabilidade civil do Estado, fundamentando-a na teoria do risco administrativo e no art. 37, § 6º da CF/88, e diferenciando-a de outras modalidades de responsabilidade."
+      },
+      {
+        "nome": "Compreensão dos Elementos da Responsabilidade Civil do Estado",
+        "conceito_0": "Não identifica ou confunde os elementos essenciais para a configuração da responsabilidade civil do Estado.",
+        "conceito_1": "Identifica alguns elementos da responsabilidade civil do Estado, mas de forma incompleta ou com equívocos.",
+        "conceito_2": "Identifica corretamente o dano, a conduta (ação ou omissão) e o nexo de causalidade, mas sem aprofundar na distinção entre conduta comissiva e omissiva.",
+        "conceito_3": "Identifica corretamente o dano, a conduta (ação ou omissão) e o nexo de causalidade, e demonstra compreensão da distinção entre responsabilidade por ação e por omissão, mas sem detalhar os requisitos para a omissão.",
+        "conceito_4": "Identifica e explica de forma completa e precisa o dano, a conduta (ação ou omissão) e o nexo de causalidade, detalhando os requisitos para a responsabilidade por omissão (culpa ou dolo do agente, ou falha do serviço) e a distinção com a responsabilidade por ação."
+      }
+    ],
+    "tempo_geracao_segundos": 19.92885684967041,
+    "timestamp_criacao": 1756845619
+  },
+  "metadata": {
+    "sistema_versao": "2.0.0",
+    "fluxo": "questao_flow_langgraph",
+    "formatador": "deterministico_simplificado"
+  }
+}

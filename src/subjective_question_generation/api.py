@@ -113,25 +113,26 @@ async def gerar_questao(payload: PayloadEntrada):
         
         execution_time = time.time() - start_time
         
-        # Converter FlowOutput para RespostaAPI (mesmo formato)
+        # ✅ CORREÇÃO: run_flow_async retorna dict, não objeto FlowResult
+        # Converter dict resultado para RespostaAPI (mesmo formato)
         resposta = RespostaAPI(
-            status=resultado.status,
-            mensagem=resultado.mensagem,
-            questao=resultado.questao.model_dump(mode='json') if resultado.questao else None,
+            status=resultado.get("status", "error"),
+            mensagem=resultado.get("mensagem", "Erro desconhecido"),
+            questao=resultado.get("questao_gerada", None),
             tempo_execucao=execution_time,
-            arquivo_salvo=getattr(resultado, 'arquivo_salvo', None),
+            arquivo_salvo=resultado.get("arquivo_salvo", None),
             task_id=None,
             metadata={
                 "total_duration": execution_time,
                 "timestamp": datetime.now().isoformat(),
                 "source": "api.py",
                 "payload_original": payload_dict,
-                "flow_metadata": resultado.flow_metadata.model_dump() if resultado.flow_metadata else {}
+                "flow_metadata": resultado.get("flow_metadata", {})
             }
         )
         
         api_logger.info(f"✅ REQUISIÇÃO API COMPLETA EM {execution_time:.2f}s")
-        api_logger.info(f"📋 Status: {resultado.status}")
+        api_logger.info(f"📋 Status: {resultado.get('status', 'unknown')}")
         
         return resposta
         
@@ -233,15 +234,16 @@ async def executar_tarefa_background(task_id: str, payload: PayloadEntrada):
         # Executar usando run_flow (função unificada)
         resultado = await run_flow_async(payload_dict)
         
+        # ✅ CORREÇÃO: resultado é dict, não objeto FlowResult
         # Atualizar com resultado
         tarefas_em_andamento[task_id].update({
             "status": "concluida",
             "timestamp_conclusao": datetime.now().isoformat(),
             "resultado": {
-                "status": resultado.status,
-                "mensagem": resultado.mensagem,
-                "questao": resultado.questao.model_dump(mode='json') if resultado.questao else None,
-                "arquivo_salvo": getattr(resultado, 'arquivo_salvo', None)
+                "status": resultado.get("status", "error"),
+                "mensagem": resultado.get("mensagem", "Erro desconhecido"),
+                "questao": resultado.get("questao_gerada", None),
+                "arquivo_salvo": resultado.get("arquivo_salvo", None)
             }
         })
         
@@ -337,14 +339,15 @@ async def testar_correspondencia_run_api():
         resultado = await run_flow_async(payload_teste)
         execution_time = time.time() - start_time
         
+        # ✅ CORREÇÃO: resultado é dict, não objeto FlowResult
         # Verificar resultado
-        sucesso = resultado.status == "success" and resultado.questao is not None
+        sucesso = resultado.get("status") == "success" and resultado.get("questao_gerada") is not None
         
         return {
             "correspondencia": "OK" if sucesso else "PROBLEMA",
             "detalhes": {
-                "status_execucao": resultado.status,
-                "questao_gerada": resultado.questao is not None,
+                "status_execucao": resultado.get("status", "unknown"),
+                "questao_gerada": resultado.get("questao_gerada") is not None,
                 "tempo_execucao": execution_time,
                 "interface": "funcional"
             },
@@ -386,42 +389,42 @@ def iniciar_api(host: str = "0.0.0.0", port: int = 8000):
 
 if __name__ == "__main__":
     # Exemplo de uso
-    import asyncio
-    from pprint import pprint
+    # import asyncio
+    # from pprint import pprint
     
-    print("🔗 EXEMPLO DE USO DA INTERFACE")
-    print("="*50)
+    # print("🔗 EXEMPLO DE USO DA INTERFACE")
+    # print("="*50)
     
-    # Criar payload exemplo (mesmo usado em run.py)
-    payload_exemplo = {
-        "disciplina": "Direito Constitucional",
-        "tipo_questao": TipoQuestao.PARECER,
-    }
+    # # Criar payload exemplo (mesmo usado em run.py)
+    # payload_exemplo = {
+    #     "disciplina": "Direito Constitucional",
+    #     "tipo_questao": TipoQuestao.PARECER,
+    # }
     
-    async def exemplo():
-        print(f"📋 Testando interface...")
-        print(f"   Disciplina: {payload_exemplo['disciplina']}")
-        print(f"   Tipo: {payload_exemplo['tipo_questao'].value}")
+    # async def exemplo():
+    #     print(f"📋 Testando interface...")
+    #     print(f"   Disciplina: {payload_exemplo['disciplina']}")
+    #     print(f"   Tipo: {payload_exemplo['tipo_questao'].value}")
         
-        try:
-            # Usar EXATAMENTE a mesma função que run.py
-            flow_manager = FlowManager()
-            resultado = flow_manager.executar_fluxo(payload_exemplo)
+    #     try:
+    #         # Usar EXATAMENTE a mesma função que run.py
+    #         flow_manager = FlowManager()
+    #         resultado = flow_manager.executar_fluxo(payload_exemplo)
             
-            print(f"\n✅ RESULTADO:")
-            print(f"   Status: {resultado.status}")
-            print(f"   Mensagem: {resultado.mensagem}")
+    #         print(f"\n✅ RESULTADO:")
+    #         print(f"   Status: {resultado.status}")
+    #         print(f"   Mensagem: {resultado.mensagem}")
             
-            if resultado.questao:
-                print(f"   Questão ID: {resultado.questao.id_questao}")
+    #         if resultado.questao:
+    #             print(f"   Questão ID: {resultado.questao.id_questao}")
             
-            print(f"\n🎯 CORRESPONDÊNCIA GARANTIDA: run.py ↔️ api")
+    #         print(f"\n🎯 CORRESPONDÊNCIA GARANTIDA: run.py ↔️ api")
             
-        except Exception as e:
-            print(f"❌ Erro: {e}")
+    #     except Exception as e:
+    #         print(f"❌ Erro: {e}")
     
-    # Executar exemplo
-    asyncio.run(exemplo())
+    # # Executar exemplo
+    # asyncio.run(exemplo())
     
     print(f"\n🚀 Iniciando API...")
     iniciar_api() 

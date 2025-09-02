@@ -1,0 +1,76 @@
+{
+  "execution_start": "2025-09-02T17:42:37.952369",
+  "component": "run_flow",
+  "execution_id": "20250902_174237_951658",
+  "entries": [
+    {
+      "timestamp": "2025-09-02T17:42:37.952936",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20250902_174237_951658",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2025-09-02T17:42:37.959481",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Civil",
+          "tipo_questao": "padrao",
+          "tipo_peca": null
+        },
+        "timestamp": "2025-09-02T17:42:37.959475"
+      },
+      "execution_id": "20250902_174237_951658",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2025-09-02T17:42:37.966241",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Civil",
+        "tipo_questao": "padrao",
+        "tipo_peca": null
+      },
+      "execution_id": "20250902_174237_951658",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2025-09-02T17:42:37.973964",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20250902_174237_951658",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2025-09-02T17:42:57.392724",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 19.4332058429718,
+        "id_questao": "N/A",
+        "disciplina": "Direito Civil"
+      },
+      "execution_id": "20250902_174237_951658",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2025-09-02T17:42:57.401286",
+  "total_steps": 5
+}

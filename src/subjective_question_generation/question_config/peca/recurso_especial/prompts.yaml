@@ -46,8 +46,10 @@ gerar_perguntas: |
   que contemple todos os elementos formais e jurídicos necessários.
 
 gerar_padrao_resposta: |
-  Com base na questão apresentada, elabore uma estrutura completa de resposta para um RECURSO ESPECIAL
-  que contemple todos os elementos formais e jurídicos necessários.
+  Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um RECURSO ESPECIAL para a disciplina: {{disciplina}}
+
+  **TEXTO DE APOIO:**
+  {{texto_apoio}}
 
   **ESTRUTURA DUAL OBRIGATÓRIA:**
 

@@ -43,7 +43,7 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
             logger.info(f"  📊 Número quesitos variáveis: {numero_quesitos_variaveis}")
         
         # Verificar se temos o prompt necessário
-        if "gerar_padrao_resposta" not in prompts:
+        if "gerar_padrao_resposta" not in prompts and padrao_resposta is None:
             raise ValueError("Prompt para geração de padrão de resposta não encontrado")
         
         # Construir contexto das perguntas
@@ -59,7 +59,7 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
             perguntas=perguntas_texto,
             numero_perguntas=numero_perguntas,
             numero_quesitos_variaveis=numero_quesitos_variaveis
-        )
+            )
         
         resultado_resposta = gemini_flash.invoke(prompt_resposta)
         padrao_resposta = resultado_resposta.content.strip()
@@ -78,7 +78,6 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
             logger.info(f"  📖 Preview: {preview}")
             logger.info(f"  📊 Current Step: {state.current_step}")
         
-        # ✅ FUNÇÃO NÃO RETORNA NADA - MODIFICA O STATE DIRETAMENTE
         
     except Exception as e:
         logger.error(f"❌ Erro ao gerar resposta: {e}")

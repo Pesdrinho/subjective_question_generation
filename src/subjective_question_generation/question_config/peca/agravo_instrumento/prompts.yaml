@@ -89,7 +89,10 @@ gerar_perguntas: |
   O JSON deve conter exatamente 1 comando conforme especificado.
 
 gerar_padrao_resposta: |
-  Com base na questão apresentada, elabore uma estrutura completa de resposta para um AGRAVO DE INSTRUMENTO
+  Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um AGRAVO DE INSTRUMENTO para a disciplina: {{disciplina}}
+
+  **TEXTO DE APOIO:**
+  {{texto_apoio}}
 
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.

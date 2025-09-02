@@ -183,8 +183,21 @@ class PromptSelector:
             with open(caminho, 'r', encoding='utf-8') as file:
                 data = yaml.safe_load(file) or {}
             
-            logger.debug(f"✅ YAML carregado: {caminho} ({len(data)} chaves)")
-            return data
+            # ✅ CORREÇÃO: Limpar chaves malformadas do YAML
+            data_limpo = {}
+            for key, value in data.items():
+                # Limpar chave de quebras de linha e caracteres problemáticos
+                clean_key = key.strip().replace('\n', '').replace('\r', '').strip('"').strip("'")
+                data_limpo[clean_key] = value
+                
+                # Log se a chave foi modificada
+                if clean_key != key:
+                    logger.warning(f"🔧 Chave YAML corrigida: '{key}' -> '{clean_key}'")
+            
+            logger.debug(f"✅ YAML carregado: {caminho} ({len(data_limpo)} chaves)")
+            logger.debug(f"🔍 Chaves encontradas: {list(data_limpo.keys())}")
+            
+            return data_limpo
             
         except Exception as e:
             logger.error(f"❌ Erro ao carregar YAML {caminho}: {e}")

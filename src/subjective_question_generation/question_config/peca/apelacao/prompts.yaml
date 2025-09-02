@@ -6,8 +6,7 @@ numero_perguntas: 1
 numero_quesitos_variaveis: 8
 
 gerar_texto_apoio: |
-  Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve SENTENÇA
-  DE PRIMEIRO GRAU passível de recurso para questão de concurso oral jurídico.
+  Com base na disciplina de {{disciplina}}, você deve gerar uma situação onde houve SENTENÇA DE PRIMEIRO GRAU passível de recurso para questão de concurso oral jurídico.
 
   **INSTRUÇÕES ESPECÍFICAS PARA APELAÇÃO:**
   - Gere uma situação onde houve SENTENÇA DE PRIMEIRO GRAU (terminativa ou definitiva)
@@ -19,7 +18,7 @@ gerar_texto_apoio: |
   - Situação deve permitir estrutura dual (interposição + razões recursais)
   - Utilize suas ferramentas de pesquisa para garantir atualidade
   - Precisão de referências jurisprudenciais e legislativas
-  - Relevância dos temas abordados para {disciplina}
+  - Relevância dos temas abordados para {{disciplina}}
 
   **ELEMENTOS OBRIGATÓRIOS PARA APELAÇÃO:**
   - Sentença de primeiro grau com vícios identificáveis
@@ -60,7 +59,7 @@ gerar_texto_apoio: |
   - [Pontos para efeito suspensivo ou tutela de urgência]
 
 gerar_perguntas: |
-  Com base na situação fática fornecida e disciplina '{disciplina}', você deve elaborar 
+  Com base na situação fática fornecida e disciplina {{disciplina}}, você deve elaborar 
   1 comando específico para elaboração de apelação.
 
   **ESTRUTURA ESPECÍFICA PARA APELAÇÃO:**
@@ -92,7 +91,11 @@ gerar_perguntas: |
   O JSON deve conter exatamente 1 comando conforme especificado.
 
 gerar_padrao_resposta: |
-  Com base na questão apresentada, elabore uma estrutura completa de resposta para uma APELAÇÃO
+  Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para uma APELAÇÃO para a disciplina: {{disciplina}}
+
+  **TEXTO DE APOIO:**
+  {{texto_apoio}}
+
   **ESPECIALIZAÇÃO PARA APELAÇÃO:**
   
     - Foque na DEFESA COMPLETA do ente público em processo já existente

@@ -1,0 +1,194 @@
+{
+  "timestamp": "20250902_175233",
+  "tempo_execucao": 47.235268354415894,
+  "questao_juridica": {
+    "id_questao": "questao_peca_d3cee416021f_1756846353",
+    "disciplina": "Direito Civil",
+    "tipo_questao": "peca",
+    "tipo_peca": "peticao_inicial",
+    "texto_apoio": "## TEXTO DE APOIO PARA QUESTÃO DE PETIÇÃO INICIAL\n\n**CASO CONCRETO: O EMPREENDIMENTO \"SOL NASCENTE\" E A SAGA DE DONA AURORA**\n\nDona Aurora, 78 anos, viúva e aposentada, investiu todas as suas economias, R$ 500.000,00 (quinhentos mil reais), na aquisição de uma unidade autônoma (apartamento 101, Bloco C) no empreendimento imobiliário \"Residencial Sol Nascente\", promovido pela construtora \"Horizonte Azul S.A.\", com sede em São Paulo/SP. O contrato de promessa de compra e venda, assinado em 15/03/2020, previa a entrega das chaves para 15/09/2022, com cláusula penal de 0,5% do valor do imóvel por mês de atraso, limitada a 10% do valor total.\n\nOcorre que, até a presente data (15/05/2024), o imóvel não foi entregue. A construtora alega dificuldades financeiras decorrentes da pandemia e da alta dos insumos, justificativas que não encontram respaldo em qualquer aditivo contratual ou notificação formal prévia. Dona Aurora, que reside atualmente de aluguel em um imóvel modesto, vem suportando despesas mensais de R$ 2.500,00 (dois mil e quinhentos reais) a título de aluguel, além de ter sido surpreendida com a notícia de que a \"Horizonte Azul S.A.\" iniciou um processo de recuperação judicial na Comarca de São Paulo/SP em 01/03/2024.\n\nAdemais, Dona Aurora descobriu que a construtora, sem sua anuência, hipotecou o terreno onde o empreendimento está sendo construído a um banco privado, o \"Banco Forte S.A.\", para garantir um empréstimo de grande vulto. A hipoteca foi registrada na matrícula do imóvel em 10/01/2023. A unidade de Dona Aurora, embora quitada, não possui registro individualizado, estando vinculada à matrícula geral do terreno.\n\nDona Aurora, em razão da idade avançada e de problemas de saúde (cardiopatia grave), necessita urgentemente de sua moradia própria, pois o aluguel tem comprometido significativamente sua já escassa renda. Ela também teme perder o valor investido devido à situação financeira da construtora e à hipoteca existente.\n\n**Elementos para análise:**\n\n*   **Legitimidade:** Quem são as partes legítimas para figurar no polo ativo e passivo da demanda? A recuperação judicial da construtora afeta a legitimidade passiva?\n*   **Interesse de Agir:** Qual o interesse de Dona Aurora em propor a ação? A necessidade da moradia e o prejuízo financeiro são suficientes?\n*   **Possibilidade Jurídica do Pedido:** Os pedidos que Dona Aurora pretende formular encontram amparo no ordenamento jurídico?\n*   **Competência:** Qual o juízo competente para processar e julgar a demanda, considerando a sede da construtora, o local do imóvel e o processo de recuperação judicial?\n*   **Procedimento:** Qual o rito processual adequado para a ação?\n*   **Pedidos:** Quais pedidos podem ser formulados, incluindo indenização por lucros cessantes (aluguéis), danos morais, multa contratual e a baixa da hipoteca sobre sua unidade?\n*   **Tutela de Urgência:** Há elementos para pleitear uma tutela de urgência? Qual seria a natureza (antecipada ou cautelar) e o fundamento?\n*   **Pressupostos Processuais:** Quais pressupostos processuais devem ser observados para o regular desenvolvimento do processo?\n*   **Estratégia Processual:** Como a existência da hipoteca e da recuperação judicial da construtora impactam a estratégia da petição inicial? É possível a inclusão do Banco Forte S.A. no polo passivo?\n\nEste caso complexo exige do advogado a análise aprofundada de questões de direito material (contratos, direito imobiliário, responsabilidade civil) e processual (competência, legitimidade, interesse, tutela de urgência, recuperação judicial), visando a elaboração de uma petição inicial robusta e estratégica.",
+    "tipo_texto_apoio": "caso_juridico",
+    "perguntas": [
+      "Considerando a interposição de uma Ação de Rescisão Contratual cumulada com Indenização por Danos Materiais e Morais, em que o autor busca a devolução integral dos valores pagos e compensação pelos prejuízos decorrentes do inadimplemento contratual da ré, e diante da necessidade de assegurar a efetividade da tutela jurisdicional, discorra sobre a estratégia processual mais adequada para a formulação do pedido de tutela de urgência antecipada na petição inicial. Aborde os requisitos legais para a concessão da medida, a fundamentação jurídica e fática necessária para demonstrar a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo, e a pertinência de se requerer a indisponibilidade de bens da ré como medida assecuratória, considerando a natureza da obrigação e a potencial dificuldade de execução futura."
+    ],
+    "padrao_resposta": "Com certeza! Elaborar um padrão de resposta técnico para Petição Inicial é fundamental para concursos públicos na área jurídica, especialmente para a disciplina de Direito Civil. Abaixo, apresento um guia completo, seguindo as instruções e a estrutura solicitadas:\n\n---\n\n**PADRÃO DE RESPOSTA TÉCNICO PARA PETIÇÃO INICIAL – DIREITO CIVIL**\n\n**I. ANÁLISE PRELIMINAR:**\n\nA fase preliminar da elaboração da petição inicial é crucial para a admissibilidade e o regular desenvolvimento do processo. A ausência ou deficiência em qualquer um desses pontos pode levar à inépcia da inicial, indeferimento liminar ou extinção do processo sem resolução do mérito.\n\n*   **Pressupostos Processuais:**\n    *   **Subjetivos:**\n        *   **Capacidade de ser parte:** Verificação se as partes (autor e réu) possuem personalidade jurídica (pessoas naturais ou jurídicas).\n        *   **Capacidade de estar em juízo (capacidade processual):** Análise se as partes possuem capacidade para praticar atos processuais por si mesmas ou se necessitam de representação/assistência (ex: menores, incapazes). Em caso de incapacidade, a petição deve indicar o representante legal (pais, tutores, curadores) ou assistente, conforme o caso (art. 71, CPC).\n        *   **Capacidade postulatória:** Verificação se o advogado possui inscrição regular na OAB e procuração válida (art. 103, CPC). A procuração deve conter poderes específicos para a causa, se necessário (ex: transigir, desistir, receber citação).\n    *   **Objetivos:**\n        *   **Petição inicial apta:** A petição deve preencher os requisitos do art. 319 do CPC, sob pena de inépcia (art. 330, §1º, CPC).\n        *   **Jurisdição:** O Poder Judiciário deve ter competência para julgar a matéria.\n        *   **Inexistência de litispendência, coisa julgada ou perempção:** Verificação de ações idênticas em curso, já julgadas ou que impedem o novo ajuizamento.\n        *   **Inexistência de convenção de arbitragem:** Se houver cláusula compromissória ou compromisso arbitral, o Judiciário não terá competência para julgar a lide, salvo exceções.\n\n*   **Condições da Ação (Teoria da Asserção):**\n    *   **Legitimidade ad causam:**\n        *   **Ativa:** O autor deve ser o titular do direito material que alega ter sido violado ou ter interesse jurídico na tutela jurisdicional.\n        *   **Passiva:** O réu deve ser aquele que, em tese, violou o direito do autor ou contra quem a pretensão pode ser exercida. A pertinência subjetiva da lide é fundamental.\n    *   **Interesse de agir (interesse processual):**\n        *   **Necessidade:** A tutela jurisdicional deve ser o único meio para o autor obter o bem da vida pretendido.\n        *   **Adequação:** O procedimento escolhido deve ser o meio processual idôneo para a obtenção do resultado almejado.\n        *   **Utilidade:** O provimento jurisdicional deve ser capaz de trazer um benefício prático ao autor.\n\n*   **Competência e Procedimento:**\n    *   **Competência Absoluta:**\n        *   **Em razão da matéria:** Determina qual ramo do Judiciário (Cível, Família, Empresarial, etc.) é competente. Ex: Ações de família são de competência das Varas de Família.\n        *   **Em razão da pessoa:** Determina a competência com base na qualidade das partes (ex: Justiça Federal para causas da União, autarquias federais, etc.).\n        *   **Funcional:** Distribuição de atribuições entre órgãos jurisdicionais dentro do mesmo processo (ex: juízo de 1º grau, tribunal de 2º grau).\n    *   **Competência Relativa:**\n        *   **Em razão do valor da causa:** Determina a competência dos Juizados Especiais Cíveis (até 40 salários mínimos) ou da Justiça Comum.\n        *   **Em razão do território:** Regras gerais do art. 46 e ss. do CPC (domicílio do réu, local do fato, etc.). Em Direito Civil, atenção especial para:\n            *   Ações de direito real sobre imóveis: foro da situação da coisa (art. 47, CPC).\n            *   Ações de reparação de dano: foro do domicílio do autor ou do local do ato/fato (art. 53, V, CPC).\n            *   Ações de consumo: foro do domicílio do consumidor (art. 101, I, CDC).\n    *   **Procedimento:**\n        *   **Comum:** Regra geral (art. 318, CPC).\n        *   **Especial:** Quando a lei prevê rito específico (ex: ações possessórias, execução, inventário). A escolha do rito adequado é crucial para a validade do processo.\n\n**II. ESTRATÉGIA PROCESSUAL:**\n\nA estratégia processual é o coração da petição inicial, definindo o caminho para o sucesso da demanda.\n\n*   **Fundamentação da Causa de Pedir (Art. 319, III, CPC):**\n    *   **Teoria da Substanciação:** O CPC adota a teoria da substanciação da causa de pedir, exigindo a descrição dos fatos e dos fundamentos jurídicos do pedido. Não basta alegar o direito; é preciso narrar os fatos que o sustentam.\n    *   **Fatos (Causa de Pedir Remota):**\n        *   Narrativa clara, concisa e cronológica dos fatos relevantes que deram origem à pretensão.\n        *   Evitar divagações e focar no essencial para a compreensão da lide.\n        *   Os fatos devem ser suficientes para demonstrar a violação do direito alegado.\n    *   **Fundamentos Jurídicos (Causa de Pedir Próxima):**\n        *   Aplicação do direito aos fatos narrados.\n        *   Indicação dos dispositivos legais, princípios jurídicos, doutrina e jurisprudência que amparam a pretensão.\n        *   Demonstrar o nexo de causalidade entre a conduta do réu, o dano sofrido pelo autor e o direito pleiteado.\n        *   Em Direito Civil, atenção a:\n            *   **Responsabilidade Civil:** Art. 186, 187, 927 do CC. Elementos: conduta, dano, nexo causal, culpa (se for responsabilidade subjetiva).\n            *   **Contratos:** Art. 421, 422, 475 do CC. Princípios: autonomia da vontade, força obrigatória, boa-fé objetiva, função social.\n            *   **Direitos Reais:** Art. 1.228 e ss. do CC. Propriedade, posse, usucapião.\n            *   **Direito de Família e Sucessões:** Art. 1.511 e ss. e 1.784 e ss. do CC.\n\n*   **Estruturação dos Pedidos (Art. 319, IV, CPC):**\n    *   **Pedido Principal:** O bem da vida que o autor busca obter com a ação. Deve ser certo e determinado (art. 322, CPC).\n        *   **Pedido de condenação:** Pagamento de quantia, entrega de coisa, cumprimento de obrigação de fazer/não fazer.\n        *   **Pedido declaratório:** Reconhecimento da existência/inexistência de relação jurídica (ex: nulidade de contrato).\n        *   **Pedido constitutivo:** Criação, modificação ou extinção de relação jurídica (ex: divórcio, anulação de negócio jurídico).\n    *   **Pedidos Cumulados (Art. 327, CPC):**\n        *   Possibilidade de cumular pedidos, desde que compatíveis entre si, haja competência do mesmo juízo e o mesmo tipo de procedimento (ou que se admita o rito comum).\n        *   Ex: Rescisão contratual + indenização por perdas e danos.\n    *   **Pedidos Sucessivos (Art. 326, CPC):**\n        *   Um pedido só será analisado se o anterior for acolhido. Ex: Anulação de contrato e, subsidiariamente, sua revisão.\n    *   **Pedidos Alternativos (Art. 325, CPC):**\n        *   O réu pode cumprir a obrigação de uma ou outra forma. Ex: Entrega de bem ou pagamento do valor correspondente.\n    *   **Pedidos Implícitos:** Juros legais, correção monetária, custas processuais e honorários advocatícios (art. 322, §1º, CPC). Não precisam ser expressamente pedidos, mas é boa prática incluí-los.\n    *   **Valor da Causa (Art. 291 e ss., CPC):**\n        *   Deve corresponder ao benefício econômico pretendido.\n        *   Fundamental para a definição da competência (Juizados Especiais), custas processuais e honorários de sucumbência.\n        *   Em ações indenizatórias, o valor da causa é o valor pretendido. Em ações declaratórias ou constitutivas sem conteúdo econômico imediato, o valor pode ser estimado.\n\n*   **Análise de Tutela de Urgência (Art. 300 e ss., CPC):**\n    *   **Tutela Antecipada (Satisfativa):** Antecipa os efeitos da sentença final.\n        *   **Requisitos:**\n            *   **Probabilidade do direito:** Forte indício de que o autor tem razão (fumus boni iuris).\n            *   **Perigo de dano ou risco ao resultado útil do processo:** Dano irreparável ou de difícil reparação (periculum in mora).\n        *   **Natureza:** Pode ser de natureza satisfativa (antecipa o próprio direito) ou cautelar (assegura o resultado útil do processo).\n        *   **Exemplos em Direito Civil:** Bloqueio de bens para garantir futura execução, determinação de cumprimento de obrigação contratual urgente, reintegração de posse liminar.\n    *   **Tutela Cautelar (Assecuratória):** Visa assegurar o resultado útil do processo principal.\n        *   **Requisitos:** Os mesmos da tutela antecipada.\n        *   **Exemplos:** Arresto, sequestro, arrolamento de bens.\n    *   **Tutela de Evidência (Art. 311, CPC):** Concedida independentemente de perigo de dano, quando o direito é evidente.\n        *   **Hipóteses:** Abuso do direito de defesa ou manifesto propósito protelatório; teses firmadas em precedentes vinculantes; prova documental pré-constituída e tese jurídica já sumulada ou repetitiva; contrato de depósito.\n    *   **Formulação do Pedido:** Deve ser claro, específico e justificado com os requisitos legais.\n\n*   **Questões Probatórias Relevantes (Art. 369 e ss., CPC):**\n    *   **Ônus da Prova (Art. 373, CPC):**\n        *   **Regra geral:** Ao autor, quanto ao fato constitutivo de seu direito; ao réu, quanto à existência de fato impeditivo, modificativo ou extintivo do direito do autor.\n        *   **Inversão do ônus da prova:**\n            *   **Legal:** Prevista em lei (ex: CDC, art. 6º, VIII).\n            *   **Convencional:** Acordo entre as partes (art. 373, §3º, CPC).\n            *   **Judicial (dinâmica):** Quando a distribuição do ônus da prova se torna excessivamente difícil para uma parte, o juiz pode redistribuí-lo (art. 373, §1º, CPC).\n    *   **Meios de Prova:**\n        *   **Documental:** Contratos, notas fiscais, e-mails, mensagens, fotos, vídeos. Essencial juntar todos os documentos indispensáveis à propositura da ação (art. 320, CPC).\n        *   **Testemunhal:** Para provar fatos controvertidos.\n        *   **Pericial:** Para fatos que dependem de conhecimento técnico ou científico (ex: avaliação de danos, perícia contábil, grafotécnica).\n        *   **Depoimento pessoal:** Para obter confissão da parte contrária.\n        *   **Inspeção judicial:** Quando o juiz precisa verificar pessoalmente um local ou coisa.\n    *   **Requerimento de Provas:** Na petição inicial, o autor deve requerer a produção das provas que pretende utilizar, justificando sua pertinência e relevância.\n\n**III. ASPECTOS TÉCNICOS:**\n\nA solidez da petição inicial depende de uma fundamentação jurídica robusta.\n\n*   **Fundamentação Legal Específica:**\n    *   Citar os artigos de lei pertinentes ao caso concreto (Código Civil, Código de Defesa do Consumidor, Lei do Inquilinato, etc.).\n    *   Não basta citar o artigo; é preciso demonstrar como ele se aplica aos fatos narrados.\n    *   Ex: Em ação de indenização por danos morais, citar art. 186 e 927 do CC, explicando a conduta ilícita, o dano e o nexo causal.\n\n*   **Jurisprudência Aplicável:**\n    *   Pesquisar e citar julgados de tribunais superiores (STJ, STF) e do tribunal local (TJ) que tratem de casos semelhantes.\n    *   Priorizar súmulas, teses de recursos repetitivos e repercussão geral, pois possuem força vinculante ou persuasiva qualificada.\n    *   A jurisprudência demonstra que a pretensão do autor encontra respaldo no entendimento dos tribunais.\n    *   Ex: Súmula 54 do STJ (juros de mora em responsabilidade extracontratual).\n\n*   **Doutrina Relevante:**\n    *   Citar autores renomados na área do Direito Civil que corroborem a tese do autor.\n    *   A doutrina serve para aprofundar a fundamentação jurídica e demonstrar o conhecimento técnico do peticionante.\n    *   Ex: Citação de Pontes de Miranda, Caio Mário da Silva Pereira, Carlos Roberto Gonçalves, Flávio Tartuce, etc.\n\n*   **Precedentes Vinculantes (Art. 927, CPC):**\n    *   São de observância obrigatória por juízes e tribunais.\n    *   Incluem: decisões do STF em controle concentrado de constitucionalidade, súmulas vinculantes, acórdãos em IRDR (Incidente de Resolução de Demandas Repetitivas), julgamento de recursos extraordinários e especiais repetitivos.\n    *   A citação de precedentes vinculantes fortalece enormemente a petição inicial e aumenta a probabilidade de êxito.\n\n**IV. ORIENTAÇÕES PRÁTICAS:**\n\nA forma como a petição é redigida e apresentada é tão importante quanto o conteúdo.\n\n*   **Técnica de Redação:**\n    *   **Clareza e Concisão:** Linguagem simples, direta e objetiva. Evitar termos rebuscados desnecessariamente.\n    *   **Coerência e Coesão:** As ideias devem estar logicamente encadeadas, com parágrafos bem estruturados e uso adequado de conectivos.\n    *   **Argumentação Lógica:** Construir uma linha de raciocínio que leve o julgador à conclusão desejada.\n    *   **Respeito e Urbanidade:** Linguagem respeitosa, sem ataques pessoais ou ofensas.\n    *   **Formatação:** Utilizar fonte legível (Times New Roman ou Arial, tamanho 12), espaçamento adequado (1,5), margens padrão. Dividir o texto em tópicos e subtópicos para facilitar a leitura.\n    *   **Estrutura Padrão:**\n        *   **Endereçamento:** Ao juízo competente.\n        *   **Qualificação das Partes:** Completa (nome, nacionalidade, estado civil, profissão, CPF/CNPJ, endereço eletrônico, domicílio e residência).\n        *   **Nomenclatura da Ação:** Clara e específica (ex: \"AÇÃO DE INDENIZAÇÃO POR DANOS MATERIAIS E MORAIS C/C PEDIDO DE TUTELA DE URGÊNCIA\").\n        *   **Fatos:** Narrativa detalhada.\n        *   **Fundamentação Jurídica:** Aplicação do direito aos fatos.\n        *   **Tutela de Urgência (se houver):** Pedido específico e justificado.\n        *   **Pedidos:** Elencados de forma clara e objetiva.\n        *   **Valor da Causa:** Indicação expressa.\n        *   **Provas:** Requerimento de produção de provas.\n        *   **Audiência de Conciliação/Mediação:** Manifestação de interesse ou desinteresse (art. 319, VII, CPC).\n        *   **Fechamento:** Termos em que pede deferimento.\n        *   **Local e Data.**\n        *   **Assinatura do Advogado:** Com nome e OAB.\n\n*   **Documentos Necessários (Art. 320, CPC):**\n    *   **Indispensáveis à propositura da ação:** Aqueles sem os quais a ação não pode ser ajuizada (ex: contrato em ação de rescisão contratual, certidão de casamento em ação de divórcio).\n    *   **Essenciais à prova do alegado:** Documentos que comprovam os fatos narrados (ex: notas fiscais de despesas, laudos médicos, comprovantes de pagamento).\n    *   **Procuração:** Com poderes específicos, se necessário.\n    *   **Comprovante de recolhimento de custas:** Ou pedido de gratuidade de justiça (com documentos que comprovem a hipossuficiência).\n    *   **Comprovante de residência, documentos de identificação das partes.**\n    *   **Atenção:** A ausência de documentos essenciais pode levar à emenda da inicial (art. 321, CPC) ou ao indeferimento.\n\n*   **Prazos e Formalidades:**\n    *   **Prazos prescricionais e decadenciais:** Verificar se o direito do autor não está prescrito ou decaído. Ajuizar a ação dentro do prazo legal é fundamental.\n    *   **Prazos para emenda da inicial:** Geralmente 15 dias (art. 321, CPC).\n    *   **Formalidades eletrônicas:** Observar as regras do processo eletrônico (PJe, e-SAJ, etc.) quanto ao formato dos arquivos, tamanho, assinatura digital.\n\n*   **Riscos e Alternativas:**\n    *   **Riscos:**\n        *   **Improcedência da ação:** Perda da demanda, com condenação em custas e honorários de sucumbência.\n        *   **Inépcia da inicial/Indeferimento:** Extinção do processo sem resolução do mérito.\n        *   **Custos processuais:** Custas iniciais, honorários periciais, honorários de sucumbência.\n        *   **Demora processual:** O tempo de tramitação do processo pode ser longo.\n        *   **Dano à imagem/reputação:** Em casos de ações temerárias ou infundadas.\n    *   **Análise de Viabilidade:** Antes de ajuizar, ponderar a probabilidade de êxito, os custos envolvidos e os benefícios esperados.\n    *   **Alternativas:**\n        *   **Mediação e Conciliação:** Tentar resolver o conflito extrajudicialmente antes de ingressar com a ação. O CPC incentiva essas formas de solução (art. 3º, §3º).\n        *   **Arbitragem:** Se houver cláusula compromissória ou se as partes concordarem, a arbitragem pode ser uma alternativa mais rápida e especializada.\n        *   **Notificação extrajudicial:** Para tentar resolver a questão amigavelmente ou constituir o devedor em mora.\n        *   **Negociação direta:** Com a parte contrária ou seus advogados.\n\n---\n\nEste padrão de resposta visa fornecer um guia completo e técnico para a elaboração de petições iniciais em Direito Civil, com foco na precisão processual, estratégia, fundamentação e viabilidade prática, elementos essenciais para o sucesso em concursos públicos e na prática da advocacia.",
+    "topicos_avaliacao": [
+      "A estratégia processual adotada na petição inicial demonstra a escolha do rito adequado e a observância dos prazos processuais pertinentes à pretensão?",
+      "A petição inicial demonstra a correta identificação das partes, a legitimidade ativa e passiva, e o interesse processual do autor na demanda?",
+      "Os pedidos formulados na petição inicial são claros, certos, determinados e compatíveis entre si, e a causa de pedir é devidamente exposta com os fatos e fundamentos jurídicos?",
+      "A fundamentação legal e doutrinária apresentada na petição inicial é pertinente, atualizada e suficiente para embasar os pedidos formulados?",
+      "A petição inicial apresenta uma linguagem clara, objetiva e persuasiva, com organização lógica das ideias e respeito às normas de peticionamento?",
+      "Caso aplicável, a petição inicial demonstra a necessidade e os requisitos para a concessão de tutela de urgência, com a devida fundamentação fática e jurídica?",
+      "A petição inicial indica corretamente o juízo competente e observa os demais aspectos procedimentais essenciais para o processamento da demanda?",
+      "A petição inicial lista e anexa os documentos essenciais à propositura da ação e indica as provas que pretende produzir, de forma a corroborar os fatos alegados?",
+      "Argumentação Jurídica",
+      "Raciocínio Lógico",
+      "Comunicação Escrita",
+      "Precisão Técnica",
+      "Capacidade de Síntese"
+    ],
+    "quesitos_fixos": [
+      {
+        "nome": "Enderecamento",
+        "conceito_0": "Não apresenta endereçamento ou está completamente inadequado",
+        "conceito_1": "Apresenta endereçamento adequado e correto",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Qualificacao",
+        "conceito_0": "Não apresenta qualificação adequada das partes",
+        "conceito_1": "Apresenta qualificação adequada das partes",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Identificacao Peca",
+        "conceito_0": "Não identifica a peça ou identifica incorretamente",
+        "conceito_1": "Identifica corretamente a peça processual",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Fatos",
+        "conceito_0": "Não apresenta os fatos ou apresenta de forma incoerente",
+        "conceito_1": "Apresenta narrativa clara e adequada dos fatos",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Interesse Legitimidade",
+        "conceito_0": "Não aborda ou aborda inadequadamente estes institutos",
+        "conceito_1": "Aborda corretamente interesse, legitimidade e desnecessidade de custas",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Especificidades",
+        "conceito_0": "Não apresenta especificidades quando necessárias",
+        "conceito_1": "Apresenta as especificidades necessárias de acordo com o caso",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Direito",
+        "conceito_0": "Não apresenta fundamentação jurídica ou está inadequada",
+        "conceito_1": "Apresenta fundamentação jurídica adequada, incluindo antecipação de tutela e audiência de conciliação quando cabível",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Pedidos",
+        "conceito_0": "Não apresenta pedidos ou estão completamente inadequados",
+        "conceito_1": "Apresenta pedidos adequados e corretos",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Valor Causa",
+        "conceito_0": "Não apresenta valor da causa ou está inadequado",
+        "conceito_1": "Apresenta valor da causa adequado",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Protesto Provas",
+        "conceito_0": "Não apresenta protesto por provas ou está inadequado",
+        "conceito_1": "Apresenta protesto por provas adequado",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      },
+      {
+        "nome": "Fechamento",
+        "conceito_0": "Não apresenta fechamento adequado",
+        "conceito_1": "Apresenta fechamento adequado",
+        "conceito_2": "",
+        "conceito_3": "",
+        "conceito_4": ""
+      }
+    ],
+    "quesitos_especificos": [
+      {
+        "nome": "A estratégia processual adotada na petição inicial demonstra a escolha do rito adequado e a observância dos prazos processuais pertinentes à pretensão?",
+        "conceito_0": "Rito processual manifestamente inadequado ou ausência de qualquer menção a prazos, inviabilizando o prosseguimento da ação.",
+        "conceito_1": "Rito processual questionável ou menção genérica a prazos, sem demonstrar conhecimento específico da legislação aplicável.",
+        "conceito_2": "Rito processual adequado, mas com justificativa superficial ou omissão de prazos relevantes para a pretensão.",
+        "conceito_3": "Rito processual corretamente escolhido e justificado, com menção precisa aos prazos processuais aplicáveis e sua observância.",
+        "conceito_4": "Rito processual otimizado para a pretensão, com análise estratégica dos prazos e antecipação de possíveis objeções processuais."
+      },
+      {
+        "nome": "A petição inicial demonstra a correta identificação das partes, a legitimidade ativa e passiva, e o interesse processual do autor na demanda?",
+        "conceito_0": "Ausência de identificação das partes ou flagrante ilegitimidade ativa/passiva, inviabilizando o prosseguimento da ação.",
+        "conceito_1": "Identificação incompleta das partes ou legitimidade/interesse processual questionáveis, demandando emendas.",
+        "conceito_2": "Identificação das partes e legitimidade/interesse processual presentes, mas com fundamentação superficial ou genérica.",
+        "conceito_3": "Identificação precisa das partes, com fundamentação clara e concisa da legitimidade ativa e passiva, e do interesse processual.",
+        "conceito_4": "Identificação exaustiva das partes, com análise aprofundada da legitimidade e interesse processual, antecipando possíveis contestações."
+      },
+      {
+        "nome": "Os pedidos formulados na petição inicial são claros, certos, determinados e compatíveis entre si, e a causa de pedir é devidamente exposta com os fatos e fundamentos jurídicos?",
+        "conceito_0": "Pedidos genéricos, contraditórios ou ausência de causa de pedir, inviabilizando a análise da pretensão.",
+        "conceito_1": "Pedidos com alguma imprecisão ou causa de pedir com lacunas significativas, dificultando a compreensão da demanda.",
+        "conceito_2": "Pedidos claros e determinados, mas com causa de pedir que poderia ser mais detalhada ou organizada.",
+        "conceito_3": "Pedidos claros, certos, determinados e compatíveis, com causa de pedir bem estruturada, expondo fatos e fundamentos jurídicos de forma lógica.",
+        "conceito_4": "Pedidos estrategicamente formulados, com causa de pedir exaustiva e persuasiva, antecipando possíveis argumentos da parte contrária."
+      },
+      {
+        "nome": "A fundamentação legal e doutrinária apresentada na petição inicial é pertinente, atualizada e suficiente para embasar os pedidos formulados?",
+        "conceito_0": "Ausência de fundamentação legal ou doutrinária, ou citação de dispositivos legais revogados/inaplicáveis.",
+        "conceito_1": "Fundamentação legal genérica ou desatualizada, com pouca ou nenhuma menção a doutrina relevante.",
+        "conceito_2": "Fundamentação legal e doutrinária presente, mas com pouca profundidade ou sem a devida articulação com os fatos.",
+        "conceito_3": "Fundamentação legal e doutrinária pertinente, atualizada e bem articulada com os fatos, demonstrando conhecimento técnico.",
+        "conceito_4": "Fundamentação legal e doutrinária robusta, com análise crítica da jurisprudência e doutrina majoritária, e antecipação de teses contrárias."
+      },
+      {
+        "nome": "A petição inicial apresenta uma linguagem clara, objetiva e persuasiva, com organização lógica das ideias e respeito às normas de peticionamento?",
+        "conceito_0": "Linguagem confusa, prolixa ou inadequada, com erros graves de português e desorganização total das ideias.",
+        "conceito_1": "Linguagem com vícios de estilo ou organização deficiente, dificultando a compreensão da pretensão.",
+        "conceito_2": "Linguagem clara e objetiva, mas com pouca capacidade persuasiva ou organização que poderia ser aprimorada.",
+        "conceito_3": "Linguagem clara, objetiva e persuasiva, com organização lógica das ideias e respeito às normas de peticionamento.",
+        "conceito_4": "Linguagem impecável, altamente persuasiva, com estrutura argumentativa impecável e domínio da técnica de peticionamento."
+      },
+      {
+        "nome": "Caso aplicável, a petição inicial demonstra a necessidade e os requisitos para a concessão de tutela de urgência, com a devida fundamentação fática e jurídica?",
+        "conceito_0": "Ausência de pedido de tutela de urgência quando manifestamente necessária, ou pedido sem qualquer fundamentação.",
+        "conceito_1": "Pedido de tutela de urgência com fundamentação superficial ou sem a demonstração clara dos requisitos legais.",
+        "conceito_2": "Pedido de tutela de urgência com fundamentação razoável, mas que poderia ser mais robusta na demonstração do perigo de dano ou risco ao resultado útil do processo.",
+        "conceito_3": "Pedido de tutela de urgência bem fundamentado, com a demonstração clara dos requisitos legais e a pertinência da medida.",
+        "conceito_4": "Pedido de tutela de urgência estrategicamente formulado, com fundamentação exaustiva e persuasiva, antecipando possíveis objeções do juízo."
+      },
+      {
+        "nome": "A petição inicial indica corretamente o juízo competente e observa os demais aspectos procedimentais essenciais para o processamento da demanda?",
+        "conceito_0": "Indicação de juízo manifestamente incompetente, inviabilizando o prosseguimento da ação.",
+        "conceito_1": "Indicação de juízo com competência questionável ou omissão de aspectos procedimentais relevantes.",
+        "conceito_2": "Indicação de juízo competente, mas com justificativa superficial ou omissão de detalhes procedimentais importantes.",
+        "conceito_3": "Indicação correta do juízo competente, com a devida fundamentação, e observância dos demais aspectos procedimentais essenciais.",
+        "conceito_4": "Indicação otimizada do juízo competente, com análise aprofundada das regras de competência e antecipação de possíveis conflitos, além da observância impecável de todos os aspectos procedimentais."
+      },
+      {
+        "nome": "A petição inicial lista e anexa os documentos essenciais à propositura da ação e indica as provas que pretende produzir, de forma a corroborar os fatos alegados?",
+        "conceito_0": "Ausência de documentos essenciais ou indicação de provas genéricas, inviabilizando a instrução processual.",
+        "conceito_1": "Documentos incompletos ou indicação de provas com pouca pertinência aos fatos alegados.",
+        "conceito_2": "Documentos essenciais anexados e provas indicadas, mas com pouca articulação entre eles e os fatos.",
+        "conceito_3": "Documentos essenciais anexados e provas indicadas de forma pertinente e articulada com os fatos alegados, demonstrando estratégia probatória.",
+        "conceito_4": "Documentos exaustivamente anexados e provas estrategicamente indicadas, com análise da força probatória de cada elemento e antecipação de possíveis contraprovas."
+      }
+    ],
+    "tempo_geracao_segundos": 47.22985887527466,
+    "timestamp_criacao": 1756846353
+  },
+  "metadata": {
+    "sistema_versao": "2.0.0",
+    "fluxo": "questao_flow_langgraph",
+    "formatador": "deterministico_simplificado"
+  }
+}
