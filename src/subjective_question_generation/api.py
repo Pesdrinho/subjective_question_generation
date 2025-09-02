@@ -31,8 +31,8 @@ api_logger = logging.getLogger("api")
 
 app = FastAPI(
     title="API de Geração de Questões Subjetivas",
-    description="API RESTful para geração de questões jurídicas orais",
-    version="2.3"
+    description="API RESTful para geração de questões jurídicas subjetivas",
+    version="1.0"
 )
 
 # Armazenamento de tarefas em background

@@ -1,5 +1,6 @@
 # Configuração de prompts para questões PARECER
 numero_perguntas: 1
+numero_quesitos_variaveis: 8
 
 # Prompt para geração de texto de apoio
 gerar_texto_apoio: |
@@ -29,7 +30,7 @@ gerar_texto_apoio: |
 gerar_perguntas: |
   Você é um especialista em elaboração de questões para concursos públicos jurídicos.
 
-  Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para um PARECER JURÍDICO na disciplina: {disciplina}.
+  Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {{numero_perguntas}} perguntas estruturadas para um PARECER JURÍDICO na disciplina: {disciplina}.
 
   **INSTRUÇÕES ESPECÍFICAS:**
 
@@ -53,7 +54,7 @@ gerar_perguntas: |
   - Fundamentação técnica especializada
   - Análise de riscos jurídicos
 
-  Retorne as {numero_perguntas} perguntas em formato de lista numerada, estruturadas como solicitações típicas de parecer.
+  Retorne as {{numero_perguntas}} perguntas em formato de lista numerada, estruturadas como solicitações típicas de parecer.
 
 # Prompt para geração de padrão de resposta
 gerar_padrao_resposta: |
@@ -69,6 +70,7 @@ gerar_padrao_resposta: |
   4. Inclua análise crítica e interpretativa
   5. Apresente conclusão técnica clara
   6. Mantenha linguagem formal e técnica
+  7. SEMPRE ofereça APENAS o texto do parecer, sem nenhum outro texto adicional
 
   **ESTRUTURA DO PARECER (PADRÃO DE RESPOSTA):**
 
@@ -99,13 +101,13 @@ gerar_padrao_resposta: |
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE 6 a 8 quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma questão tipo PARECER.
+  Sua tarefa é gerar EXATAMENTE {{numero_quesitos_variaveis}} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma questão tipo PARECER.
   
   **INSTRUÇÕES ESPECÍFICAS:**
   
   1. Analise cuidadosamente o padrão de resposta fornecido
   2. Identifique os aspectos técnicos e jurídicos específicos do parecer
-  3. Crie entre 6-8 quesitos que avaliem competências específicas demonstradas
+  3. Crie {{numero_quesitos_variaveis}} quesitos que avaliem competências específicas demonstradas
   4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
   5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
   
@@ -120,29 +122,29 @@ gerar_quesitos_variaveis: |
   
   **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
   Exemplo:
-  {
+  {{
     "quesitos_variaveis": [
-      {
+      {{
         "nome": "Nome do Primeiro Quesito",
         "conceito_0": "Descrição do conceito 0",
         "conceito_1": "Descrição do conceito 1", 
         "conceito_2": "Descrição do conceito 2",
         "conceito_3": "Descrição do conceito 3",
         "conceito_4": "Descrição do conceito 4"
-      },
-      {
+      }},
+      {{
         "nome": "Nome do Segundo Quesito",
         "conceito_0": "Descrição do conceito 0",
         "conceito_1": "Descrição do conceito 1",
         "conceito_2": "Descrição do conceito 2", 
         "conceito_3": "Descrição do conceito 3",
         "conceito_4": "Descrição do conceito 4"
-      }
+      }}
     ]
-  }
+  }}
   
   IMPORTANTE: 
   - Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown
-  - Gere entre 6-8 quesitos específicos para adequada avaliação de pareceres
+  - Gere {{numero_quesitos_variaveis}} quesitos específicos para adequada avaliação de pareceres
   - Cada quesito deve focar em um aspecto específico da qualidade do parecer 
 
