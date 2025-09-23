@@ -6,7 +6,7 @@ numero_perguntas: 1
 numero_quesitos_variaveis: 8
 
 gerar_texto_apoio: |
-  Com base na disciplina de '{disciplina}', você deve gerar uma situação fática que resultou em um
+  Com base na disciplina de {{disciplina}}, você deve gerar uma situação fática que resultou em um
   ACÓRDÃO desfavorável proferido por Tribunal de Justiça ou Tribunal Regional Federal que NECESSARIAMENTE 
   enseja Recurso Especial para questão de concurso oral jurídico.
 
@@ -22,7 +22,7 @@ gerar_texto_apoio: |
   - Linguagem técnica apropriada ao nível do concurso
   - Utilize suas ferramentas de pesquisa para garantir atualidade
   - Precisão de referências jurisprudenciais e legislativas
-  - Relevância dos temas abordados para {disciplina}
+  - Relevância dos temas abordados para {{disciplina}}
 
   **ELEMENTOS ESPERADOS:**
   - Trajetória processual completa até o acórdão recorrido
@@ -41,8 +41,9 @@ gerar_texto_apoio: |
   - [Enquadramento constitucional (art. 105, III, CF)]
   - [Relevância da questão federal]
 
+
 gerar_perguntas: |
-  Com base na situação fática apresentada, elabore uma pergunta para um RECURSO ESPECIAL
+  Com base na situação fática apresentada, elabore uma pergunta para um RECURSO ESPECIAL na disciplina: {{disciplina}}
   que contemple todos os elementos formais e jurídicos necessários.
 
 gerar_padrao_resposta: |
@@ -57,9 +58,8 @@ gerar_padrao_resposta: |
   - Endereçamento ao Presidente do Tribunal a quo
   - Qualificação das partes (Recorrente e Recorrido)
   - Identificação da peça como "Recurso Especial"
-  - Pedido de recebimento e processamento
   - Intimação da parte recorrida para contrarrazões
-  - Duplo juízo de admissibilidade e remessa ao STJ
+  - Jjuízo de admissibilidade e remessa ao STJ
   - Retratação (quando cabível)
   - Fechamento da interposição
 
@@ -76,6 +76,9 @@ gerar_padrao_resposta: |
     * Violação à lei federal (alínea "a") OU
     * Dissídio jurisprudencial (alínea "c") OU
     * Invalidação de ato local (alínea "b")
+  - Do Pedido de Efeito Suspensivo:
+    * Fumus Boni Iuris (probabilidade de provimento)
+    * Periculum in Mora (risco de dano grave)
   - Dos Pedidos:
     * Conhecimento do recurso
     * Provimento do recurso
@@ -95,6 +98,8 @@ gerar_padrao_resposta: |
 
   **OUTPUT ESPERADO:**
   [Estrutura completa de resposta para Recurso Especial com todos os elementos formais e jurídicos]
+
+  **IMPORTANTE:** Retorne APENAS o texto do recurso especial, sem nenhum outro texto adicional.
 
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de peças processuais recursais de concurso público.

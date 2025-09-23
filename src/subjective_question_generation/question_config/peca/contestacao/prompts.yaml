@@ -7,14 +7,13 @@ numero_quesitos_variaveis: 8
 
 gerar_texto_apoio: |
   Com base na disciplina de {{disciplina}}, você deve gerar uma situação onde o ente público
-  JÁ FOI PROCESSADO e precisa apresentar sua defesa para questão de concurso oral jurídico.
+  JÁ FOI PROCESSADO e precisa apresentar sua defesa para questão de concurso jurídico.
 
   **INSTRUÇÕES ESPECÍFICAS PARA CONTESTAÇÃO:**
   - Gere uma situação onde o ente público JÁ FOI PROCESSADO e precisa apresentar defesa
   - Narre um processo existente com dados processuais completos (vara, número, etc.)
   - OBRIGATORIAMENTE inclua elementos que permitam alegar PELO MENOS UMA PRELIMINAR
   - Permita alegar TODAS as teses de defesa cabíveis (processuais e de mérito)
-  - Inclua detalhes que permitam contestar aspectos procedimentais da inicial
   - Foque em: defesa processual completa, impugnação específica, preliminares
   - Situação deve permitir arguição de vícios processuais ou nulidades
   - Utilize suas ferramentas de pesquisa para garantir atualidade
@@ -28,7 +27,6 @@ gerar_texto_apoio: |
   - Questões de mérito para defesa específica
   - Possibilidade de prejudiciais de mérito (prescrição, decadência)
   - Aspectos procedimentais impugnáveis
-  - Documentos juntados com a inicial que permitam impugnação
 
   **PRELIMINARES MAIS COMUNS PARA INCLUIR:**
   - Inexistência ou nulidade da citação da Fazenda Pública
@@ -59,6 +57,9 @@ gerar_texto_apoio: |
   - [Questões de prescrição ou decadência]
   - [Pontos de defesa de mérito]
 
+
+  **IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.
+
 gerar_perguntas: |
   Com base na situação fática fornecida e disciplina {{disciplina}}, você deve elaborar 
   1 comando específico para elaboração de contestação.
@@ -88,8 +89,9 @@ gerar_perguntas: |
   **ESTRUTURA DAS PERGUNTAS PARA CONTESTAÇÃO:**
   {{perguntas: [lista_de_perguntas]}}
 
-  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  **IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
   O JSON deve conter exatamente 1 comando conforme especificado.
+
 
 gerar_padrao_resposta: |
   Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA estruturado como CONTESTAÇÃO para a disciplina: {{disciplina}}
@@ -112,7 +114,7 @@ gerar_padrao_resposta: |
   2. Qualificação completa das partes
   3. Identificação da peça como contestação
   4. Relatório dos fatos (quando não dispensado)
-  5. Análise da tempestividade
+  5. Análise da tempestividade da própria contestação
   6. Preliminares processuais (SEMPRE)
   7. Prejudiciais de mérito (quando cabíveis)
   8. Defesa de mérito específica
@@ -125,6 +127,8 @@ gerar_padrao_resposta: |
   - Uso das prerrogativas da Fazenda Pública
   - Preliminares fundamentadas no art. 337 do CPC
   - Defesa de mérito robusta e específica
+
+  **IMPORTANTE:** Retorne APENAS o texto da contestação, sem nenhum outro texto adicional.
 
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
@@ -151,6 +155,9 @@ gerar_quesitos_variaveis: |
   - Domínio de procedimento e pressupostos processuais
   - Integração entre direito material e processual
   - Qualidade técnica da fundamentação jurídica
+
+  **OBSERVAÇÃO GERAL:**
+  pode ser que a parte peça, em sua inicial, a tutela provisória (fundada na urgência ou na evidência. O mais comum é a de urgência). nesse caso, após o mérito, a parte terá que impugnar esse pedido. basicamente, demonstrar que não existe, no caso narrado, fumus boni iuris e/ou periculum in  mora
 
     **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
   Exemplo:

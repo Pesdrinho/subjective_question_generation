@@ -6,7 +6,7 @@ numero_perguntas: 1
 numero_quesitos_variaveis: 8
 
 gerar_texto_apoio: |
-  Com base na disciplina de '{disciplina}', você deve gerar uma situação fática que resultou em um
+  Com base na disciplina de {{disciplina}}, você deve gerar uma situação fática que resultou em um
   ACÓRDÃO desfavorável proferido por Tribunal de Justiça ou Tribunal Regional Federal que NECESSARIAMENTE 
   enseja Recurso Extraordinário para questão de concurso oral jurídico.
 
@@ -23,7 +23,7 @@ gerar_texto_apoio: |
   - Linguagem técnica apropriada ao nível do concurso
   - Utilize suas ferramentas de pesquisa para garantir atualidade
   - Precisão de referências jurisprudenciais e constitucionais
-  - Relevância dos temas abordados para {disciplina}
+  - Relevância dos temas abordados para {{disciplina}}
 
   **ELEMENTOS ESPERADOS:**
   - Trajetória processual completa até o acórdão recorrido
@@ -43,8 +43,10 @@ gerar_texto_apoio: |
   - [Enquadramento constitucional (art. 102, III, CF)]
   - [Repercussão geral da questão]
 
+  **IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.
+
 gerar_perguntas: |
-  Com base na situação fática apresentada, elabore uma pergunta para um RECURSO EXTRAORDINÁRIO
+  Com base na situação fática apresentada, elabore uma pergunta para um RECURSO EXTRAORDINÁRIO na disciplina: {{disciplina}}
   que contemple todos os elementos formais e jurídicos necessários.
 
 gerar_padrao_resposta: |
@@ -59,9 +61,8 @@ gerar_padrao_resposta: |
   - Endereçamento ao Presidente do Tribunal a quo
   - Qualificação das partes (Recorrente e Recorrido)
   - Identificação da peça como "Recurso Extraordinário"
-  - Pedido de recebimento e processamento
   - Intimação da parte recorrida para contrarrazões
-  - Duplo juízo de admissibilidade e remessa ao STF
+  - Juízo de admissibilidade e remessa ao STF
   - Retratação (quando cabível - ex: contrário à jurisprudência do STF)
   - Fechamento da interposição
 
@@ -73,7 +74,7 @@ gerar_padrao_resposta: |
     * Tempestividade (prazo de 30 dias úteis - Fazenda Pública)
     * Dispensa de preparo (prerrogativa da Fazenda Pública)
     * Prequestionamento da matéria constitucional
-    * Preliminary de Repercussão Geral
+    * Preliminar de Repercussão Geral
   - Do Mérito Recursal:
     * Violação direta à Constituição Federal (alínea "a") OU
     * Declaração de inconstitucionalidade (alínea "b") OU
@@ -103,6 +104,8 @@ gerar_padrao_resposta: |
 
   **OUTPUT ESPERADO:**
   [Estrutura completa de resposta para Recurso Extraordinário com todos os elementos formais e jurídicos]
+
+  **IMPORTANTE:** Retorne APENAS o texto do recurso extraordinário, sem nenhum outro texto adicional. 
 
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de peças processuais recursais de concurso público.

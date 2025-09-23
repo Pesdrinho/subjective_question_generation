@@ -8,11 +8,11 @@ numero_quesitos_variaveis: 8
 gerar_texto_apoio: |
   Você é um especialista em direito processual e advocacia para concursos públicos.
 
-  Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão sobre PETIÇÃO INICIAL na disciplina: {disciplina}
+  Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão sobre PETIÇÃO INICIAL na disciplina: {{disciplina}}
 
   **INSTRUÇÕES ESPECÍFICAS:**
 
-  1. Crie um caso jurídico complexo que demande ajuizamento de ação
+  1. Crie um caso jurídico complexo que demande ajuizamento em que o ente público será o autor
   2. Inclua elementos fáticos suficientes para fundamentar pedidos
   3. Apresente situações que exijam análise de pressupostos processuais
   4. Use linguagem técnica apropriada para peças processuais
@@ -22,16 +22,18 @@ gerar_texto_apoio: |
   **FOCO PARA PETIÇÕES INICIAIS:**
   - Situações que demandem estratégia processual
   - Casos com questões de competência e procedimento
-  - Elementos para análise de tutela de urgência
+  - Elementos para análise de tutela provisória
   - Aspectos técnicos de peticionamento
   - Questões de direito material e processual
 
-  Elabore um texto de apoio que permita a formulação de perguntas técnicas sobre elaboração de petição inicial em {disciplina}.
+  Elabore um texto de apoio que permita a formulação de perguntas técnicas sobre elaboração de petição inicial em {{disciplina}}.
+
+  **IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.
 
 gerar_perguntas: |
   Você é um especialista em elaboração de questões para concursos públicos jurídicos.
 
-  Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} pergunta estruturadas sobre PETIÇÃO INICIAL na disciplina: {disciplina}.
+  Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {{numero_perguntas}} pergunta estruturadas sobre PETIÇÃO INICIAL na disciplina: {{disciplina}}.
 
   **INSTRUÇÕES ESPECÍFICAS:**
 
@@ -59,7 +61,10 @@ gerar_perguntas: |
   **ESTRUTURA DAS PERGUNTAS PARA PETIÇÃO INICIAL:**
   {{pergunta: [pergunta]}}
 
-  Retorne {numero_perguntas} pergunta em formato de lista numerada, focadas na elaboração técnica de petição inicial.
+  Retorne {{numero_perguntas}} pergunta em formato de lista numerada, focadas na elaboração técnica de petição inicial.
+
+  **IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  O JSON deve conter exatamente {{numero_perguntas}} perguntas conforme especificado.
 
 gerar_padrao_resposta: |
   Você é um especialista em direito processual e advocacia para concursos públicos.
@@ -74,7 +79,7 @@ gerar_padrao_resposta: |
   1. Estruture as respostas como orientações técnicas de peticionamento
   2. Use fundamentação processual e de direito material
   3. Inclua estratégia processual adequada
-  4. Cite jurisprudência e doutrina aplicável
+  4. Cite jurisprudência, doutrina e dispositivos legais aplicáveis
   5. Mantenha foco prático e técnico
   6. Inclua análise de riscos e alternativas
 
@@ -110,14 +115,15 @@ gerar_padrao_resposta: |
   - Viabilidade prática da demanda
   - Eficiência processual
 
-  Elabore um padrão que sirva como guia técnico para elaboração de petição inicial.
+  Diante dessas informações, elabore um padrão que sirva como guia técnico para elaboração de petição inicial.
 
-  
+  **IMPORTANTE:** Retorne APENAS o texto da petição inicial, sem nenhum outro texto adicional.
+
 
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação para uma PETIÇÃO INICIAL em {disciplina}.
+  Sua tarefa é gerar EXATAMENTE {{numero_quesitos_variaveis}} quesitos variáveis de avaliação para uma PETIÇÃO INICIAL em {{disciplina}}.
   
   **CONTEXTO:** Use o padrão de resposta fornecido como base para criar quesitos específicos e técnicos.
   
@@ -130,6 +136,7 @@ gerar_quesitos_variaveis: |
   6. Análise de Tutela de Urgência (quando aplicável)
   7. Aspectos Procedimentais e de Competência
   8. Documentação e Aspectos Probatórios
+
   
   **FORMATO DE RESPOSTA OBRIGATÓRIO:**
   {{
@@ -150,5 +157,5 @@ gerar_quesitos_variaveis: |
   **IMPORTANTE:** 
   - Retorne SOMENTE um JSON válido 
   - NÃO adicione texto, comentários ou formatação markdown
-  - Use exatamente {numero_quesitos_variaveis} quesitos
-  - Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para avaliação de petição inicial
+  - Use exatamente {{numero_quesitos_variaveis}} quesitos
+  - Gere exatamente {{numero_quesitos_variaveis}} quesitos jurídicos específicos para avaliação de petição inicial

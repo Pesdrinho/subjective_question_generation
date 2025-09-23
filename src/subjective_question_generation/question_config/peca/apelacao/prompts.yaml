@@ -6,10 +6,10 @@ numero_perguntas: 1
 numero_quesitos_variaveis: 8
 
 gerar_texto_apoio: |
-  Com base na disciplina de {{disciplina}}, você deve gerar uma situação onde houve SENTENÇA DE PRIMEIRO GRAU passível de recurso para questão de concurso oral jurídico.
+  Com base na disciplina de {{disciplina}}, você deve gerar uma situação onde onde o ente público JÁ FOI PROCESSADO e o processo se desenvolveu até a prolação de sentença e esta foi desfavorável ao ente público
 
   **INSTRUÇÕES ESPECÍFICAS PARA APELAÇÃO:**
-  - Gere uma situação onde houve SENTENÇA DE PRIMEIRO GRAU (terminativa ou definitiva)
+  - Gere uma situação onde houve SENTENÇA DE PRIMEIRO GRAU (terminativa ou envolvendo o mérito do processo)
   - Apresente a sentença com seus fundamentos e dispositivo completos
   - OBRIGATORIAMENTE inclua elementos que permitam recurso por vício processual OU de mérito
   - Inclua vícios que permitam error in procedendo (nulidade) E/OU error in judicando (reforma)
@@ -42,7 +42,7 @@ gerar_texto_apoio: |
   **EXEMPLOS DE SITUAÇÕES PARA APELAÇÃO:**
   - Sentença condenatória da Fazenda Pública com vícios
   - Sentença que extingue processo sem resolução de mérito
-  - Decisão que defere tutela de urgência indevidamente
+  - Decisão que defere tutela de urgência indevidamente (caso essa concessão ocorrer na própria sentença)
   - Sentença que fixa honorários fora dos parâmetros legais
   - Julgamento que desconsidera prerrogativas da Fazenda Pública
   - Sentença omissa sobre preliminares ou prejudiciais
@@ -58,14 +58,17 @@ gerar_texto_apoio: |
   - [Questões de prescrição ou decadência]
   - [Pontos para efeito suspensivo ou tutela de urgência]
 
+  **IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.
+
 gerar_perguntas: |
   Com base na situação fática fornecida e disciplina {{disciplina}}, você deve elaborar 
   1 comando específico para elaboração de apelação.
 
   **ESTRUTURA ESPECÍFICA PARA APELAÇÃO:**
-  - Elabore 1 comando claro para elaboração da apelação mais eficaz possível
+  - Elabore 1 comando claro para elaboração da apelação
   - O comando deve orientar a atuação como procurador na impugnação da sentença
-  - Exemplos: "Elabore a apelação mais eficaz possível, demonstrando os vícios da sentença"
+  - Exemplos: "Elabore a apelação para defender os interesses da Fazenda no caso." “Elabore a peça processual adequada para reforma da sentença"
+
   - Foque em: estrutura dual, impugnação de vícios, fundamentação recursal
 
   **CARACTERÍSTICAS DO COMANDO PARA APELAÇÃO:**
@@ -87,7 +90,7 @@ gerar_perguntas: |
   **ESTRUTURA DAS PERGUNTAS PARA APELACAO:**
   {{pergunta: [pergunta]}}
 
-  IMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+  **IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
   O JSON deve conter exatamente 1 comando conforme especificado.
 
 gerar_padrao_resposta: |
@@ -100,10 +103,10 @@ gerar_padrao_resposta: |
   
     - Foque na DEFESA COMPLETA do ente público em processo já existente
     - Desenvolva estratégia defensiva que combine preliminares e mérito
-    - Priorize: preliminares (sempre), prejudiciais de mérito, defesa específica
+    - Priorize: preliminares (sempre), prejudiciais de mérito e defesa de mérito
     - Estruture defesa aplicando o princípio da eventualidade
     - Utilize prerrogativas da Fazenda Pública adequadamente
-    - Demonstre técnica específica de contestação
+    - Demonstre técnica específica de apelação
     - Organize defesa de forma lógica e persuasiva
 
   **ESTRUTURA OBRIGATÓRIA PARA APELAÇÃO:**
@@ -130,6 +133,8 @@ gerar_padrao_resposta: |
   - Preliminares fundamentadas no art. 337 do CPC
   - Defesa de mérito robusta e específica
 
+  **IMPORTANTE:** Retorne APENAS o texto da apelação, sem nenhum outro texto adicional.
+
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
@@ -152,6 +157,9 @@ gerar_quesitos_variaveis: |
   - Uso de precedentes e jurisprudência
   - Argumentação persuasiva e técnica
   - Estratégia recursal e timing processual
+
+  **OBSERVAÇÃO GERAL:**
+  A apelação também pode ensejar pedido de efeito suspensivo, mas a peculiaridade é que, por conta do art. 1.012 do cpc, a apelação ja tem efeito suspensivo como regra. Pedir efeito suspensivo necessiatq eu a situação se enquadre no art. 1012, § 1º, que diz as hipóteses em que a apelação nao terá efeito suspensivo + demonstração de fumus boni iuris e priculum in mora
 
   **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
   Exemplo:
