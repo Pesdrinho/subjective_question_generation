@@ -1,0 +1,446 @@
+====================================================================================================
+RASTREAMENTO DE ESTADO DO FLUXO - ID: flow_20250923_202025
+Gerado em: 2025-09-23 20:20:54
+====================================================================================================
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 1: CARREGAR_INPUTS 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Inicialização dos dados de entrada e metadados do fluxo
+Timestamp: 2025-09-23T20:20:25.114123
+Tempo decorrido: 0.01s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 0/2 (0%)
+  🔹 Geração de conteúdo: 0/4 (0%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: Direito Civil
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: 4ea18b19
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758669625.0997124
+  ✅ current_step (string):
+     📏 Comprimento: 11 caracteres
+     👀 Preview: initialized
+  ✅ prompts (dict):
+     📏 Comprimento: 0 items
+     👀 Preview: {}
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 0 items
+     👀 Preview: {}
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ perguntas (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 2: SELECIONAR_PROMPTS 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Carregamento de prompts e configurações de quesitos fixos
+Timestamp: 2025-09-23T20:20:25.124780
+Tempo decorrido: 0.02s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 0/4 (0%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: Direito Civil
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: 4ea18b19
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758669625.0997124
+  ✅ current_step (string):
+     📏 Comprimento: 16 caracteres
+     👀 Preview: prompts_selected
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ perguntas (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 3: REALIZAR_PESQUISA 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Realização de pesquisa contextual para embasamento da questão
+Timestamp: 2025-09-23T20:20:25.228737
+Tempo decorrido: 0.13s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 0/4 (0%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: Direito Civil
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: 4ea18b19
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758669625.0997124
+  ✅ current_step (string):
+     📏 Comprimento: 18 caracteres
+     👀 Preview: research_completed
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 175 caracteres
+     👀 Preview: Contexto relevante para Direito Civil:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ perguntas (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 4: GERAR_QUESTOES 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Geração do texto de apoio e perguntas estruturadas da questão
+Timestamp: 2025-09-23T20:20:33.240296
+Tempo decorrido: 8.14s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 2/4 (50%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: Direito Civil
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: 4ea18b19
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758669625.0997124
+  ✅ current_step (string):
+     📏 Comprimento: 19 caracteres
+     👀 Preview: questions_generated
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 175 caracteres
+     👀 Preview: Contexto relevante para Direito Civil:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1390 caracteres
+     👀 Preview: João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 6 items
+     👀 Preview: ['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 5: GERAR_RESPOSTA 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Geração do padrão de resposta esperado para a questão
+Timestamp: 2025-09-23T20:20:50.706610
+Tempo decorrido: 25.61s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 3/4 (75%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: Direito Civil
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: 4ea18b19
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758669625.0997124
+  ✅ current_step (string):
+     📏 Comprimento: 16 caracteres
+     👀 Preview: answer_generated
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 175 caracteres
+     👀 Preview: Contexto relevante para Direito Civil:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1390 caracteres
+     👀 Preview: João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 6 items
+     👀 Preview: ['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 11986 caracteres
+     👀 Preview: **PADRÃO DE RESPOSTA – DIREITO CIVIL**
+
+**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença ...
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 6: GERAR_QUESITOS 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Geração dos quesitos variáveis específicos para avaliação
+Timestamp: 2025-09-23T20:20:54.739906
+Tempo decorrido: 29.64s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 4/4 (100%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: Direito Civil
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: 4ea18b19
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758669625.0997124
+  ✅ current_step (string):
+     📏 Comprimento: 18 caracteres
+     👀 Preview: quesitos_generated
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 175 caracteres
+     👀 Preview: Contexto relevante para Direito Civil:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1390 caracteres
+     👀 Preview: João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 6 items
+     👀 Preview: ['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 11986 caracteres
+     👀 Preview: **PADRÃO DE RESPOSTA – DIREITO CIVIL**
+
+**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença ...
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 2 items
+     👀 Preview: [{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person...
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 7: FORMATAR_QUESTAO 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Formatação final da questão jurídica completa
+Timestamp: 2025-09-23T20:20:54.748865
+Tempo decorrido: 29.65s
+Progresso geral: 100.0%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 4/4 (100%)
+  🔹 Resultado final: 1/1 (100%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: Direito Civil
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: 4ea18b19
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758669625.0997124
+  ✅ current_step (string):
+     📏 Comprimento: 18 caracteres
+     👀 Preview: question_formatted
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 175 caracteres
+     👀 Preview: Contexto relevante para Direito Civil:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1390 caracteres
+     👀 Preview: João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 6 items
+     👀 Preview: ['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 11986 caracteres
+     👀 Preview: **PADRÃO DE RESPOSTA – DIREITO CIVIL**
+
+**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença ...
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 2 items
+     👀 Preview: [{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person...
+  ✅ questao_final (dict):
+     📏 Comprimento: 13 items
+     👀 Preview: {'id_questao': 'questao_padrao_280e35ccaea5_1758669654', 'disciplina': 'Direito Civil', 'tipo_questao': 'padrao', 'tipo_peca': None, 'texto_apoio': 'João, proprietário de um imóvel residencial em área...
+
+----------------------------------------------------------------------------------------------------
+

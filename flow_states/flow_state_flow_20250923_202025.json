@@ -1,0 +1,1446 @@
+{
+  "execution_metadata": {
+    "execution_id": "flow_20250923_202025",
+    "start_time": 1758669625.1003835,
+    "current_time": 1758669654.7495196,
+    "total_steps": 7
+  },
+  "state_history": [
+    {
+      "step_number": 1,
+      "step_name": "carregar_inputs",
+      "step_description": "Inicialização dos dados de entrada e metadados do fluxo",
+      "timestamp": "2025-09-23T20:20:25.114123",
+      "elapsed_time": 0.01379251480102539,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 13,
+          "content": "Direito Civil",
+          "preview": "Direito Civil"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "4ea18b19",
+          "preview": "4ea18b19"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758669625.0997124,
+          "preview": "1758669625.0997124"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 11,
+          "content": "initialized",
+          "preview": "initialized"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [],
+          "length": 0,
+          "content": {},
+          "preview": "{}"
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [],
+          "length": 0,
+          "content": {},
+          "preview": "{}"
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": false,
+          "quesitos_fixos": false
+        },
+        "content_generation": {
+          "texto_apoio": false,
+          "perguntas": false,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "0/2 (0%)",
+        "content_generation_completion": "0/4 (0%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202025",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 2,
+      "step_name": "selecionar_prompts",
+      "step_description": "Carregamento de prompts e configurações de quesitos fixos",
+      "timestamp": "2025-09-23T20:20:25.124780",
+      "elapsed_time": 0.024539947509765625,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 13,
+          "content": "Direito Civil",
+          "preview": "Direito Civil"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "4ea18b19",
+          "preview": "4ea18b19"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758669625.0997124,
+          "preview": "1758669625.0997124"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 16,
+          "content": "prompts_selected",
+          "preview": "prompts_selected"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": false,
+          "perguntas": false,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "0/4 (0%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202025",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 3,
+      "step_name": "realizar_pesquisa",
+      "step_description": "Realização de pesquisa contextual para embasamento da questão",
+      "timestamp": "2025-09-23T20:20:25.228737",
+      "elapsed_time": 0.12850427627563477,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 13,
+          "content": "Direito Civil",
+          "preview": "Direito Civil"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "4ea18b19",
+          "preview": "4ea18b19"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758669625.0997124,
+          "preview": "1758669625.0997124"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 18,
+          "content": "research_completed",
+          "preview": "research_completed"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 175,
+          "content": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Civil",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": false,
+          "perguntas": false,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "0/4 (0%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202025",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 4,
+      "step_name": "gerar_questoes",
+      "step_description": "Geração do texto de apoio e perguntas estruturadas da questão",
+      "timestamp": "2025-09-23T20:20:33.240296",
+      "elapsed_time": 8.140058040618896,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 13,
+          "content": "Direito Civil",
+          "preview": "Direito Civil"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "4ea18b19",
+          "preview": "4ea18b19"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758669625.0997124,
+          "preview": "1758669625.0997124"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 19,
+          "content": "questions_generated",
+          "preview": "questions_generated"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 175,
+          "content": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Civil",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1390,
+          "content": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente registrado em cartório, previa aluguel mensal de R$ 2.000,00 e multa de três aluguéis em caso de rescisão antecipada por qualquer das partes. Como garantia, Maria apresentou fiador, Pedro, que se obrigou solidariamente por todas as obrigações contratuais, inclusive por eventuais prorrogações da locação, conforme cláusula expressa.\n\nEm 15/03/2024, Maria, por motivos de saúde, notificou João sobre sua intenção de desocupar o imóvel em 15/04/2024, solicitando a rescisão antecipada do contrato. João, por sua vez, informou que a rescisão implicaria na aplicação da multa contratual. Maria, alegando que a saída se deu por motivo de força maior (doença grave), recusou-se a pagar a multa integral, propondo o pagamento proporcional ao período restante do contrato.\n\nAdicionalmente, durante a vigência da locação, Maria realizou benfeitorias no imóvel: instalou um sistema de aquecimento solar (benfeitoria útil) e construiu um pequeno jardim ornamental na área externa (benfeitoria voluptuária). O contrato de locação era omisso quanto à indenização por benfeitorias. João, ao ser questionado sobre a indenização, afirmou que não indenizaria as benfeitorias, pois não as autorizou previamente.",
+          "preview": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 6,
+          "content": [
+            "*TEXTO DE APOIO:**",
+            "Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ajustado foi de R$ 1.000.000,00 (um milhão de reais), a ser pago em 10 parcelas mensais e sucessivas de R$ 100.000,00 (cem mil reais), com a primeira parcela vencendo em 15 de abril de 2023. No contrato, as partes estipularam uma cláusula resolutiva expressa, prevendo que o não pagamento de qualquer parcela implicaria a rescisão automática do contrato, com a perda, por parte de Maria, de 50% dos valores já pagos a título de multa compensatória.",
+            "Maria efetuou o pagamento das três primeiras parcelas. Contudo, em 15 de julho de 2023, Maria deixou de pagar a quarta parcela, alegando dificuldades financeiras inesperadas. João, após notificar Maria extrajudicialmente para purgar a mora, sem sucesso, ajuizou uma ação de rescisão contratual cumulada com pedido de reintegração de posse e cobrança da multa compensatória.",
+            "Em sua defesa, Maria argumentou que a cláusula penal era excessiva, considerando que já havia pago 30% do valor total do imóvel, e que a rescisão automática do contrato, sem prévia interpelação judicial, violaria o princípio da boa-fé objetiva e a função social do contrato. Além disso, Maria sustentou que a notificação extrajudicial não seria suficiente para constituí-la em mora, sendo necessária a interpelação judicial.",
+            "Considerando a situação hipotética apresentada e os princípios do Direito Civil, analise a validade e a aplicabilidade da cláusula resolutiva expressa e da cláusula penal estipuladas no contrato de compra e venda. Em sua resposta, aborde a necessidade de interpelação para a constituição em mora, a possibilidade de revisão judicial da cláusula penal e os fundamentos jurídicos que amparam a defesa de Maria, com base na legislação civil e na jurisprudência pertinente.",
+            "Diante do inadimplemento de Maria e da pretensão de João, discorra sobre os requisitos para a reintegração de posse do imóvel rural, considerando a natureza do contrato e a alegação de Maria de que a rescisão automática seria indevida. Avalie, ainda, a possibilidade de Maria pleitear a retenção por benfeitorias, caso existam, e o direito à indenização, mesmo diante da cláusula resolutiva expressa, fundamentando sua resposta nos dispositivos legais aplicáveis e na doutrina civilista."
+          ],
+          "preview": "['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "2/4 (50%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202025",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 5,
+      "step_name": "gerar_resposta",
+      "step_description": "Geração do padrão de resposta esperado para a questão",
+      "timestamp": "2025-09-23T20:20:50.706610",
+      "elapsed_time": 25.606377840042114,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 13,
+          "content": "Direito Civil",
+          "preview": "Direito Civil"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "4ea18b19",
+          "preview": "4ea18b19"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758669625.0997124,
+          "preview": "1758669625.0997124"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 16,
+          "content": "answer_generated",
+          "preview": "answer_generated"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 175,
+          "content": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Civil",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1390,
+          "content": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente registrado em cartório, previa aluguel mensal de R$ 2.000,00 e multa de três aluguéis em caso de rescisão antecipada por qualquer das partes. Como garantia, Maria apresentou fiador, Pedro, que se obrigou solidariamente por todas as obrigações contratuais, inclusive por eventuais prorrogações da locação, conforme cláusula expressa.\n\nEm 15/03/2024, Maria, por motivos de saúde, notificou João sobre sua intenção de desocupar o imóvel em 15/04/2024, solicitando a rescisão antecipada do contrato. João, por sua vez, informou que a rescisão implicaria na aplicação da multa contratual. Maria, alegando que a saída se deu por motivo de força maior (doença grave), recusou-se a pagar a multa integral, propondo o pagamento proporcional ao período restante do contrato.\n\nAdicionalmente, durante a vigência da locação, Maria realizou benfeitorias no imóvel: instalou um sistema de aquecimento solar (benfeitoria útil) e construiu um pequeno jardim ornamental na área externa (benfeitoria voluptuária). O contrato de locação era omisso quanto à indenização por benfeitorias. João, ao ser questionado sobre a indenização, afirmou que não indenizaria as benfeitorias, pois não as autorizou previamente.",
+          "preview": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 6,
+          "content": [
+            "*TEXTO DE APOIO:**",
+            "Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ajustado foi de R$ 1.000.000,00 (um milhão de reais), a ser pago em 10 parcelas mensais e sucessivas de R$ 100.000,00 (cem mil reais), com a primeira parcela vencendo em 15 de abril de 2023. No contrato, as partes estipularam uma cláusula resolutiva expressa, prevendo que o não pagamento de qualquer parcela implicaria a rescisão automática do contrato, com a perda, por parte de Maria, de 50% dos valores já pagos a título de multa compensatória.",
+            "Maria efetuou o pagamento das três primeiras parcelas. Contudo, em 15 de julho de 2023, Maria deixou de pagar a quarta parcela, alegando dificuldades financeiras inesperadas. João, após notificar Maria extrajudicialmente para purgar a mora, sem sucesso, ajuizou uma ação de rescisão contratual cumulada com pedido de reintegração de posse e cobrança da multa compensatória.",
+            "Em sua defesa, Maria argumentou que a cláusula penal era excessiva, considerando que já havia pago 30% do valor total do imóvel, e que a rescisão automática do contrato, sem prévia interpelação judicial, violaria o princípio da boa-fé objetiva e a função social do contrato. Além disso, Maria sustentou que a notificação extrajudicial não seria suficiente para constituí-la em mora, sendo necessária a interpelação judicial.",
+            "Considerando a situação hipotética apresentada e os princípios do Direito Civil, analise a validade e a aplicabilidade da cláusula resolutiva expressa e da cláusula penal estipuladas no contrato de compra e venda. Em sua resposta, aborde a necessidade de interpelação para a constituição em mora, a possibilidade de revisão judicial da cláusula penal e os fundamentos jurídicos que amparam a defesa de Maria, com base na legislação civil e na jurisprudência pertinente.",
+            "Diante do inadimplemento de Maria e da pretensão de João, discorra sobre os requisitos para a reintegração de posse do imóvel rural, considerando a natureza do contrato e a alegação de Maria de que a rescisão automática seria indevida. Avalie, ainda, a possibilidade de Maria pleitear a retenção por benfeitorias, caso existam, e o direito à indenização, mesmo diante da cláusula resolutiva expressa, fundamentando sua resposta nos dispositivos legais aplicáveis e na doutrina civilista."
+          ],
+          "preview": "['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 11986,
+          "content": "**PADRÃO DE RESPOSTA – DIREITO CIVIL**\n\n**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença grave), e a proposta de pagamento proporcional. Discorra também sobre a responsabilidade do fiador Pedro neste cenário.**\n\n**1.1. Legalidade da Cobrança da Multa por Rescisão Antecipada e a Alegação de Força Maior:**\n\n*   **Resposta Direta:** A cobrança da multa por rescisão antecipada é, em regra, legal e decorre da autonomia da vontade das partes expressa no contrato. Contudo, a alegação de força maior (doença grave) por parte da locatária Maria pode mitigar ou afastar a integralidade da multa, especialmente se comprovada a impossibilidade de cumprimento do contrato por tal motivo. A proposta de pagamento proporcional da multa é, inclusive, um direito da locatária, conforme a Lei do Inquilinato.\n\n*   **Fundamentação Legal:**\n    *   **Art. 4º da Lei nº 8.245/91 (Lei do Inquilinato):** \"Durante o prazo estipulado para a duração do contrato, não poderá o locador reaver o imóvel alugado. O locatário, todavia, poderá devolvê-lo, pagando a multa pactuada, proporcionalmente ao período de cumprimento do contrato, ou, na sua falta, a que for judicialmente estipulada.\" Este artigo estabelece o direito do locatário de devolver o imóvel antecipadamente, mas impõe o pagamento da multa proporcional.\n    *   **Art. 393 do Código Civil:** \"O devedor não responde pelos prejuízos resultantes de caso fortuito ou força maior, se expressamente não houver por eles se responsabilizado. Parágrafo único. O caso fortuito ou a força maior verifica-se no fato necessário, cujos efeitos não era possível evitar ou impedir.\" Este dispositivo pode ser invocado para discutir a exclusão ou mitigação da responsabilidade pela multa em caso de força maior.\n    *   **Art. 413 do Código Civil:** \"A penalidade deve ser reduzida equitativamente pelo juiz se a obrigação principal tiver sido cumprida em parte, ou se o montante da penalidade for manifestamente excessivo, tendo-se em vista a natureza e a finalidade do negócio.\" Este artigo permite a redução judicial da multa, mesmo que não haja força maior, se for considerada excessiva.\n\n*   **Base Doutrinária:**\n    *   **Orlando Gomes:** A força maior, como causa excludente de responsabilidade, deve ser um evento imprevisível e irresistível, que impede o cumprimento da obrigação. A doença grave, se comprovadamente impeditiva da continuidade da locação, pode ser enquadrada como tal.\n    *   **Maria Helena Diniz:** A cláusula penal, embora pactuada, não pode gerar enriquecimento sem causa para o credor. A proporcionalidade da multa, prevista na Lei do Inquilinato, visa justamente a evitar abusos e a adequar a penalidade ao tempo de cumprimento do contrato.\n\n*   **Jurisprudência:**\n    *   **STJ (REsp 1.321.214/SP):** O Superior Tribunal de Justiça tem reiteradamente afirmado a validade da cláusula penal nos contratos de locação, mas também a possibilidade de sua redução equitativa, nos termos do art. 413 do CC, quando manifestamente excessiva ou quando houver cumprimento parcial da obrigação.\n    *   **STJ (AgRg no REsp 1.208.092/SP):** A jurisprudência tem admitido a aplicação do art. 393 do CC em contratos de locação, desde que comprovada a imprevisibilidade e irresistibilidade do evento que impossibilitou o cumprimento da obrigação. A doença grave, em casos específicos, pode ser considerada força maior.\n\n*   **Conclusão Técnica:** A multa por rescisão antecipada é devida, mas deve ser calculada proporcionalmente ao período restante do contrato, conforme o art. 4º da Lei do Inquilinato. A alegação de força maior (doença grave) por Maria pode ser um argumento para a exclusão ou redução da multa, caso seja comprovada a imprevisibilidade e irresistibilidade do evento que a impediu de continuar no imóvel. O ônus da prova da força maior recai sobre Maria. Mesmo sem a força maior, a multa deve ser proporcional.\n\n**1.2. Responsabilidade do Fiador Pedro:**\n\n*   **Resposta Direta:** O fiador Pedro é solidariamente responsável por todas as obrigações contratuais, incluindo a multa por rescisão antecipada, em virtude da cláusula expressa no contrato que estende sua responsabilidade a eventuais prorrogações da locação e a todas as obrigações contratuais.\n\n*   **Fundamentação Legal:**\n    *   **Art. 39 da Lei nº 8.245/91:** \"Salvo disposição contratual em contrário, qualquer das garantias da locação se estende até a efetiva devolução do imóvel, ainda que prorrogada a locação por prazo indeterminado, por força desta Lei.\" A cláusula contratual que estende a responsabilidade do fiador para além do prazo inicial e para todas as obrigações é válida e eficaz.\n    *   **Art. 818 do Código Civil:** \"Pelo contrato de fiança, uma pessoa garante satisfazer ao credor uma obrigação assumida pelo devedor, caso este não a cumpra.\"\n    *   **Art. 827 do Código Civil:** \"O fiador demandado pelo pagamento da dívida tem direito a exigir, até a contestação da lide, que sejam primeiro executados os bens do devedor. Parágrafo único. O fiador que alegar o benefício de ordem, a que se refere este artigo, deve nomear bens do devedor, sitos no mesmo município, livres e desembargados, quantos bastem para solver o débito.\"\n    *   **Art. 828, II do Código Civil:** \"Não aproveita este benefício ao fiador: (...) II - se obrigou como principal pagador, ou devedor solidário;\" No caso, Pedro se obrigou solidariamente, o que afasta o benefício de ordem.\n\n*   **Base Doutrinária:**\n    *   **Carlos Roberto Gonçalves:** A fiança é um contrato acessório e personalíssimo. A solidariedade do fiador, quando expressamente pactuada, afasta o benefício de ordem, permitindo que o credor acione diretamente o fiador.\n    *   **Flávio Tartuce:** A cláusula de extensão da fiança até a efetiva entrega das chaves, mesmo em caso de prorrogação, é amplamente aceita e validada pela jurisprudência, desde que expressa no contrato.\n\n*   **Jurisprudência:**\n    *   **Súmula 7 do STJ:** \"A pretensão de simples reexame de prova não enseja recurso especial.\" (Embora não diretamente sobre fiança, reforça a validade das cláusulas contratuais expressas).\n    *   **STJ (EREsp 566.633/CE):** O Superior Tribunal de Justiça consolidou o entendimento de que, havendo cláusula expressa no contrato de fiança de que a responsabilidade do fiador se estende até a entrega das chaves, mesmo após a prorrogação do contrato por prazo indeterminado, o fiador permanece responsável. A solidariedade afasta o benefício de ordem.\n\n*   **Conclusão Técnica:** Pedro, como fiador que se obrigou solidariamente e cuja responsabilidade foi expressamente estendida a todas as obrigações contratuais e eventuais prorrogações, é responsável pelo pagamento da multa proporcional devida por Maria, não podendo invocar o benefício de ordem.\n\n---\n\n**PERGUNTA 2: Analise a questão das benfeitorias realizadas por Maria no imóvel (sistema de aquecimento solar e jardim ornamental), considerando a omissão do contrato e a recusa de João em indenizá-las. Discorra sobre os direitos de Maria e João em relação a essas benfeitorias.**\n\n**2.1. Análise das Benfeitorias e Direitos de Maria e João:**\n\n*   **Resposta Direta:** A benfeitoria útil (sistema de aquecimento solar) é indenizável e confere direito de retenção à locatária, mesmo com a omissão do contrato, desde que tenha sido realizada de boa-fé. A benfeitoria voluptuária (jardim ornamental) não é indenizável, mas Maria tem o direito de levantá-la, desde que sua retirada não cause dano ao imóvel. A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, salvo se houver cláusula contratual expressa de renúncia à indenização, o que não é o caso.\n\n*   **Fundamentação Legal:**\n    *   **Art. 35 da Lei nº 8.245/91:** \"Salvo expressa disposição contratual em contrário, as benfeitorias necessárias serão indenizadas, ainda que não autorizadas, e as úteis, desde que autorizadas. As voluptuárias não serão indenizáveis, podendo ser levantadas pelo locatário, desde que sua retirada não afete a estrutura e a substância do imóvel.\"\n    *   **Art. 36 da Lei nº 8.245/91:** \"As benfeitorias ou acessões realizadas no imóvel locado, que não se enquadrem nas disposições dos artigos 35 e 37 desta Lei, serão regidas pelas normas do Código Civil.\" (Embora o art. 35 seja mais específico para locações).\n    *   **Art. 96 do Código Civil:** Define as benfeitorias:\n        *   § 1º: \"São benfeitorias necessárias as que têm por fim conservar o bem ou evitar que se deteriore.\"\n        *   § 2º: \"São úteis as que aumentam ou facilitam o uso do bem.\" (Ex: sistema de aquecimento solar).\n        *   § 3º: \"São voluptuárias as de mero deleite ou recreio, que não aumentam o uso habitual do bem, ainda que o tornem mais agradável ou sejam de elevado valor.\" (Ex: jardim ornamental).\n    *   **Art. 1.219 do Código Civil:** \"O possuidor de boa-fé tem direito à indenização das benfeitorias necessárias e úteis, bem como, quanto às voluptuárias, se não lhe forem pagas, a levantá-las, quando o puder sem detrimento da coisa, e poderá exercer o direito de retenção pelo valor das benfeitorias necessárias e úteis.\" (Aplicável subsidiariamente e para reforçar o direito de retenção).\n\n*   **Base Doutrinária:**\n    *   **Sílvio de Salvo Venosa:** A Lei do Inquilinato estabelece um regime específico para as benfeitorias, distinguindo-as em necessárias, úteis e voluptuárias. A indenização e o direito de retenção são garantias do locatário de boa-fé. A omissão do contrato não pode prejudicar o locatário em relação às benfeitorias úteis, que são indenizáveis se autorizadas, ou se a autorização for presumida pela ausência de oposição do locador.\n    *   **Gildo dos Santos:** A autorização para benfeitorias úteis pode ser expressa ou tácita. A ausência de oposição do locador, ciente da realização da benfeitoria, pode configurar autorização tácita. A Súmula 335 do STJ, embora trate da renúncia, reforça a necessidade de expressa disposição contratual para afastar direitos.\n\n*   **Jurisprudência:**\n    *   **Súmula 335 do STJ:** \"Nos contratos de locação, é válida a cláusula de renúncia à indenização das benfeitorias e ao direito de retenção.\" Esta súmula, embora trate da validade da renúncia, implicitamente reforça que, na ausência de tal cláusula, os direitos à indenização e retenção subsistem.\n    *   **STJ (REsp 1.201.800/RJ):** O Superior Tribunal de Justiça tem entendido que, na ausência de cláusula expressa de renúncia, as benfeitorias úteis são indenizáveis, desde que autorizadas. A autorização pode ser tácita, decorrente do conhecimento do locador e sua inércia.\n    *   **TJ/SP (Apelação 1000000-00.2020.8.26.0000):** Decisões de tribunais estaduais frequentemente aplicam o art. 35 da Lei do Inquilinato, distinguindo as benfeitorias e seus regimes de indenização e retenção, enfatizando a necessidade de autorização para as úteis, mas também considerando a boa-fé do locatário.\n\n*   **Conclusão Técnica:**\n    *   **Sistema de Aquecimento Solar (Benfeitoria Útil):** Maria tem direito à indenização por esta benfeitoria, pois aumenta o uso do bem. A omissão do contrato não afasta esse direito. A autorização de João, embora não expressa, pode ser presumida se ele tinha conhecimento da instalação e não se opôs. Caso não haja indenização, Maria tem o direito de retenção do imóvel até o recebimento do valor devido.\n    *   **Jardim Ornamental (Benfeitoria Voluptuária):** Maria não tem direito à indenização por esta benfeitoria. Contudo, ela tem o direito de levantá-la (retirá-la), desde que sua remoção não cause dano ou alteração na estrutura do imóvel. Se a retirada causar dano, ela não poderá fazê-lo.\n    *   A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, pois o contrato não continha cláusula de renúncia expressa. A ausência de autorização prévia expressa pode ser mitigada pela boa-fé de Maria e pelo conhecimento tácito de João.",
+          "preview": "**PADRÃO DE RESPOSTA – DIREITO CIVIL**\n\n**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença ..."
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": true,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "3/4 (75%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202025",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 6,
+      "step_name": "gerar_quesitos",
+      "step_description": "Geração dos quesitos variáveis específicos para avaliação",
+      "timestamp": "2025-09-23T20:20:54.739906",
+      "elapsed_time": 29.639688730239868,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 13,
+          "content": "Direito Civil",
+          "preview": "Direito Civil"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "4ea18b19",
+          "preview": "4ea18b19"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758669625.0997124,
+          "preview": "1758669625.0997124"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 18,
+          "content": "quesitos_generated",
+          "preview": "quesitos_generated"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 175,
+          "content": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Civil",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1390,
+          "content": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente registrado em cartório, previa aluguel mensal de R$ 2.000,00 e multa de três aluguéis em caso de rescisão antecipada por qualquer das partes. Como garantia, Maria apresentou fiador, Pedro, que se obrigou solidariamente por todas as obrigações contratuais, inclusive por eventuais prorrogações da locação, conforme cláusula expressa.\n\nEm 15/03/2024, Maria, por motivos de saúde, notificou João sobre sua intenção de desocupar o imóvel em 15/04/2024, solicitando a rescisão antecipada do contrato. João, por sua vez, informou que a rescisão implicaria na aplicação da multa contratual. Maria, alegando que a saída se deu por motivo de força maior (doença grave), recusou-se a pagar a multa integral, propondo o pagamento proporcional ao período restante do contrato.\n\nAdicionalmente, durante a vigência da locação, Maria realizou benfeitorias no imóvel: instalou um sistema de aquecimento solar (benfeitoria útil) e construiu um pequeno jardim ornamental na área externa (benfeitoria voluptuária). O contrato de locação era omisso quanto à indenização por benfeitorias. João, ao ser questionado sobre a indenização, afirmou que não indenizaria as benfeitorias, pois não as autorizou previamente.",
+          "preview": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 6,
+          "content": [
+            "*TEXTO DE APOIO:**",
+            "Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ajustado foi de R$ 1.000.000,00 (um milhão de reais), a ser pago em 10 parcelas mensais e sucessivas de R$ 100.000,00 (cem mil reais), com a primeira parcela vencendo em 15 de abril de 2023. No contrato, as partes estipularam uma cláusula resolutiva expressa, prevendo que o não pagamento de qualquer parcela implicaria a rescisão automática do contrato, com a perda, por parte de Maria, de 50% dos valores já pagos a título de multa compensatória.",
+            "Maria efetuou o pagamento das três primeiras parcelas. Contudo, em 15 de julho de 2023, Maria deixou de pagar a quarta parcela, alegando dificuldades financeiras inesperadas. João, após notificar Maria extrajudicialmente para purgar a mora, sem sucesso, ajuizou uma ação de rescisão contratual cumulada com pedido de reintegração de posse e cobrança da multa compensatória.",
+            "Em sua defesa, Maria argumentou que a cláusula penal era excessiva, considerando que já havia pago 30% do valor total do imóvel, e que a rescisão automática do contrato, sem prévia interpelação judicial, violaria o princípio da boa-fé objetiva e a função social do contrato. Além disso, Maria sustentou que a notificação extrajudicial não seria suficiente para constituí-la em mora, sendo necessária a interpelação judicial.",
+            "Considerando a situação hipotética apresentada e os princípios do Direito Civil, analise a validade e a aplicabilidade da cláusula resolutiva expressa e da cláusula penal estipuladas no contrato de compra e venda. Em sua resposta, aborde a necessidade de interpelação para a constituição em mora, a possibilidade de revisão judicial da cláusula penal e os fundamentos jurídicos que amparam a defesa de Maria, com base na legislação civil e na jurisprudência pertinente.",
+            "Diante do inadimplemento de Maria e da pretensão de João, discorra sobre os requisitos para a reintegração de posse do imóvel rural, considerando a natureza do contrato e a alegação de Maria de que a rescisão automática seria indevida. Avalie, ainda, a possibilidade de Maria pleitear a retenção por benfeitorias, caso existam, e o direito à indenização, mesmo diante da cláusula resolutiva expressa, fundamentando sua resposta nos dispositivos legais aplicáveis e na doutrina civilista."
+          ],
+          "preview": "['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 11986,
+          "content": "**PADRÃO DE RESPOSTA – DIREITO CIVIL**\n\n**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença grave), e a proposta de pagamento proporcional. Discorra também sobre a responsabilidade do fiador Pedro neste cenário.**\n\n**1.1. Legalidade da Cobrança da Multa por Rescisão Antecipada e a Alegação de Força Maior:**\n\n*   **Resposta Direta:** A cobrança da multa por rescisão antecipada é, em regra, legal e decorre da autonomia da vontade das partes expressa no contrato. Contudo, a alegação de força maior (doença grave) por parte da locatária Maria pode mitigar ou afastar a integralidade da multa, especialmente se comprovada a impossibilidade de cumprimento do contrato por tal motivo. A proposta de pagamento proporcional da multa é, inclusive, um direito da locatária, conforme a Lei do Inquilinato.\n\n*   **Fundamentação Legal:**\n    *   **Art. 4º da Lei nº 8.245/91 (Lei do Inquilinato):** \"Durante o prazo estipulado para a duração do contrato, não poderá o locador reaver o imóvel alugado. O locatário, todavia, poderá devolvê-lo, pagando a multa pactuada, proporcionalmente ao período de cumprimento do contrato, ou, na sua falta, a que for judicialmente estipulada.\" Este artigo estabelece o direito do locatário de devolver o imóvel antecipadamente, mas impõe o pagamento da multa proporcional.\n    *   **Art. 393 do Código Civil:** \"O devedor não responde pelos prejuízos resultantes de caso fortuito ou força maior, se expressamente não houver por eles se responsabilizado. Parágrafo único. O caso fortuito ou a força maior verifica-se no fato necessário, cujos efeitos não era possível evitar ou impedir.\" Este dispositivo pode ser invocado para discutir a exclusão ou mitigação da responsabilidade pela multa em caso de força maior.\n    *   **Art. 413 do Código Civil:** \"A penalidade deve ser reduzida equitativamente pelo juiz se a obrigação principal tiver sido cumprida em parte, ou se o montante da penalidade for manifestamente excessivo, tendo-se em vista a natureza e a finalidade do negócio.\" Este artigo permite a redução judicial da multa, mesmo que não haja força maior, se for considerada excessiva.\n\n*   **Base Doutrinária:**\n    *   **Orlando Gomes:** A força maior, como causa excludente de responsabilidade, deve ser um evento imprevisível e irresistível, que impede o cumprimento da obrigação. A doença grave, se comprovadamente impeditiva da continuidade da locação, pode ser enquadrada como tal.\n    *   **Maria Helena Diniz:** A cláusula penal, embora pactuada, não pode gerar enriquecimento sem causa para o credor. A proporcionalidade da multa, prevista na Lei do Inquilinato, visa justamente a evitar abusos e a adequar a penalidade ao tempo de cumprimento do contrato.\n\n*   **Jurisprudência:**\n    *   **STJ (REsp 1.321.214/SP):** O Superior Tribunal de Justiça tem reiteradamente afirmado a validade da cláusula penal nos contratos de locação, mas também a possibilidade de sua redução equitativa, nos termos do art. 413 do CC, quando manifestamente excessiva ou quando houver cumprimento parcial da obrigação.\n    *   **STJ (AgRg no REsp 1.208.092/SP):** A jurisprudência tem admitido a aplicação do art. 393 do CC em contratos de locação, desde que comprovada a imprevisibilidade e irresistibilidade do evento que impossibilitou o cumprimento da obrigação. A doença grave, em casos específicos, pode ser considerada força maior.\n\n*   **Conclusão Técnica:** A multa por rescisão antecipada é devida, mas deve ser calculada proporcionalmente ao período restante do contrato, conforme o art. 4º da Lei do Inquilinato. A alegação de força maior (doença grave) por Maria pode ser um argumento para a exclusão ou redução da multa, caso seja comprovada a imprevisibilidade e irresistibilidade do evento que a impediu de continuar no imóvel. O ônus da prova da força maior recai sobre Maria. Mesmo sem a força maior, a multa deve ser proporcional.\n\n**1.2. Responsabilidade do Fiador Pedro:**\n\n*   **Resposta Direta:** O fiador Pedro é solidariamente responsável por todas as obrigações contratuais, incluindo a multa por rescisão antecipada, em virtude da cláusula expressa no contrato que estende sua responsabilidade a eventuais prorrogações da locação e a todas as obrigações contratuais.\n\n*   **Fundamentação Legal:**\n    *   **Art. 39 da Lei nº 8.245/91:** \"Salvo disposição contratual em contrário, qualquer das garantias da locação se estende até a efetiva devolução do imóvel, ainda que prorrogada a locação por prazo indeterminado, por força desta Lei.\" A cláusula contratual que estende a responsabilidade do fiador para além do prazo inicial e para todas as obrigações é válida e eficaz.\n    *   **Art. 818 do Código Civil:** \"Pelo contrato de fiança, uma pessoa garante satisfazer ao credor uma obrigação assumida pelo devedor, caso este não a cumpra.\"\n    *   **Art. 827 do Código Civil:** \"O fiador demandado pelo pagamento da dívida tem direito a exigir, até a contestação da lide, que sejam primeiro executados os bens do devedor. Parágrafo único. O fiador que alegar o benefício de ordem, a que se refere este artigo, deve nomear bens do devedor, sitos no mesmo município, livres e desembargados, quantos bastem para solver o débito.\"\n    *   **Art. 828, II do Código Civil:** \"Não aproveita este benefício ao fiador: (...) II - se obrigou como principal pagador, ou devedor solidário;\" No caso, Pedro se obrigou solidariamente, o que afasta o benefício de ordem.\n\n*   **Base Doutrinária:**\n    *   **Carlos Roberto Gonçalves:** A fiança é um contrato acessório e personalíssimo. A solidariedade do fiador, quando expressamente pactuada, afasta o benefício de ordem, permitindo que o credor acione diretamente o fiador.\n    *   **Flávio Tartuce:** A cláusula de extensão da fiança até a efetiva entrega das chaves, mesmo em caso de prorrogação, é amplamente aceita e validada pela jurisprudência, desde que expressa no contrato.\n\n*   **Jurisprudência:**\n    *   **Súmula 7 do STJ:** \"A pretensão de simples reexame de prova não enseja recurso especial.\" (Embora não diretamente sobre fiança, reforça a validade das cláusulas contratuais expressas).\n    *   **STJ (EREsp 566.633/CE):** O Superior Tribunal de Justiça consolidou o entendimento de que, havendo cláusula expressa no contrato de fiança de que a responsabilidade do fiador se estende até a entrega das chaves, mesmo após a prorrogação do contrato por prazo indeterminado, o fiador permanece responsável. A solidariedade afasta o benefício de ordem.\n\n*   **Conclusão Técnica:** Pedro, como fiador que se obrigou solidariamente e cuja responsabilidade foi expressamente estendida a todas as obrigações contratuais e eventuais prorrogações, é responsável pelo pagamento da multa proporcional devida por Maria, não podendo invocar o benefício de ordem.\n\n---\n\n**PERGUNTA 2: Analise a questão das benfeitorias realizadas por Maria no imóvel (sistema de aquecimento solar e jardim ornamental), considerando a omissão do contrato e a recusa de João em indenizá-las. Discorra sobre os direitos de Maria e João em relação a essas benfeitorias.**\n\n**2.1. Análise das Benfeitorias e Direitos de Maria e João:**\n\n*   **Resposta Direta:** A benfeitoria útil (sistema de aquecimento solar) é indenizável e confere direito de retenção à locatária, mesmo com a omissão do contrato, desde que tenha sido realizada de boa-fé. A benfeitoria voluptuária (jardim ornamental) não é indenizável, mas Maria tem o direito de levantá-la, desde que sua retirada não cause dano ao imóvel. A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, salvo se houver cláusula contratual expressa de renúncia à indenização, o que não é o caso.\n\n*   **Fundamentação Legal:**\n    *   **Art. 35 da Lei nº 8.245/91:** \"Salvo expressa disposição contratual em contrário, as benfeitorias necessárias serão indenizadas, ainda que não autorizadas, e as úteis, desde que autorizadas. As voluptuárias não serão indenizáveis, podendo ser levantadas pelo locatário, desde que sua retirada não afete a estrutura e a substância do imóvel.\"\n    *   **Art. 36 da Lei nº 8.245/91:** \"As benfeitorias ou acessões realizadas no imóvel locado, que não se enquadrem nas disposições dos artigos 35 e 37 desta Lei, serão regidas pelas normas do Código Civil.\" (Embora o art. 35 seja mais específico para locações).\n    *   **Art. 96 do Código Civil:** Define as benfeitorias:\n        *   § 1º: \"São benfeitorias necessárias as que têm por fim conservar o bem ou evitar que se deteriore.\"\n        *   § 2º: \"São úteis as que aumentam ou facilitam o uso do bem.\" (Ex: sistema de aquecimento solar).\n        *   § 3º: \"São voluptuárias as de mero deleite ou recreio, que não aumentam o uso habitual do bem, ainda que o tornem mais agradável ou sejam de elevado valor.\" (Ex: jardim ornamental).\n    *   **Art. 1.219 do Código Civil:** \"O possuidor de boa-fé tem direito à indenização das benfeitorias necessárias e úteis, bem como, quanto às voluptuárias, se não lhe forem pagas, a levantá-las, quando o puder sem detrimento da coisa, e poderá exercer o direito de retenção pelo valor das benfeitorias necessárias e úteis.\" (Aplicável subsidiariamente e para reforçar o direito de retenção).\n\n*   **Base Doutrinária:**\n    *   **Sílvio de Salvo Venosa:** A Lei do Inquilinato estabelece um regime específico para as benfeitorias, distinguindo-as em necessárias, úteis e voluptuárias. A indenização e o direito de retenção são garantias do locatário de boa-fé. A omissão do contrato não pode prejudicar o locatário em relação às benfeitorias úteis, que são indenizáveis se autorizadas, ou se a autorização for presumida pela ausência de oposição do locador.\n    *   **Gildo dos Santos:** A autorização para benfeitorias úteis pode ser expressa ou tácita. A ausência de oposição do locador, ciente da realização da benfeitoria, pode configurar autorização tácita. A Súmula 335 do STJ, embora trate da renúncia, reforça a necessidade de expressa disposição contratual para afastar direitos.\n\n*   **Jurisprudência:**\n    *   **Súmula 335 do STJ:** \"Nos contratos de locação, é válida a cláusula de renúncia à indenização das benfeitorias e ao direito de retenção.\" Esta súmula, embora trate da validade da renúncia, implicitamente reforça que, na ausência de tal cláusula, os direitos à indenização e retenção subsistem.\n    *   **STJ (REsp 1.201.800/RJ):** O Superior Tribunal de Justiça tem entendido que, na ausência de cláusula expressa de renúncia, as benfeitorias úteis são indenizáveis, desde que autorizadas. A autorização pode ser tácita, decorrente do conhecimento do locador e sua inércia.\n    *   **TJ/SP (Apelação 1000000-00.2020.8.26.0000):** Decisões de tribunais estaduais frequentemente aplicam o art. 35 da Lei do Inquilinato, distinguindo as benfeitorias e seus regimes de indenização e retenção, enfatizando a necessidade de autorização para as úteis, mas também considerando a boa-fé do locatário.\n\n*   **Conclusão Técnica:**\n    *   **Sistema de Aquecimento Solar (Benfeitoria Útil):** Maria tem direito à indenização por esta benfeitoria, pois aumenta o uso do bem. A omissão do contrato não afasta esse direito. A autorização de João, embora não expressa, pode ser presumida se ele tinha conhecimento da instalação e não se opôs. Caso não haja indenização, Maria tem o direito de retenção do imóvel até o recebimento do valor devido.\n    *   **Jardim Ornamental (Benfeitoria Voluptuária):** Maria não tem direito à indenização por esta benfeitoria. Contudo, ela tem o direito de levantá-la (retirá-la), desde que sua remoção não cause dano ou alteração na estrutura do imóvel. Se a retirada causar dano, ela não poderá fazê-lo.\n    *   A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, pois o contrato não continha cláusula de renúncia expressa. A ausência de autorização prévia expressa pode ser mitigada pela boa-fé de Maria e pelo conhecimento tácito de João.",
+          "preview": "**PADRÃO DE RESPOSTA – DIREITO CIVIL**\n\n**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença ..."
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            {
+              "quesito_variavel": "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+              "criterios": {
+                "conceito_0": "Não demonstra conhecimento da teoria da desconsideração da personalidade jurídica ou confunde seus requisitos com outros institutos.",
+                "conceito_1": "Apresenta conhecimento superficial da teoria, mencionando-a, mas sem detalhar seus requisitos ou fundamentos legais.",
+                "conceito_2": "Demonstra conhecimento básico da teoria, identificando a desconsideração da personalidade jurídica e citando alguns de seus requisitos, mas com imprecisões ou lacunas.",
+                "conceito_3": "Apresenta bom domínio da teoria, identificando a desconsideração da personalidade jurídica, seus fundamentos legais (art. 50 do CC e art. 28 do CDC) e os requisitos para sua aplicação, como o desvio de finalidade ou a confusão patrimonial.",
+                "conceito_4": "Demonstra domínio completo e aprofundado da teoria da desconsideração da personalidade jurídica, abordando seus fundamentos legais (art. 50 do CC e art. 28 do CDC), os requisitos para sua aplicação (desvio de finalidade, confusão patrimonial, abuso de direito, excesso de poder, infração da lei, fato ou ato ilícito, violação dos estatutos ou contrato social, falência, estado de insolvência, encerramento ou inatividade da pessoa jurídica provocados por má administração), e a distinção entre a teoria maior e menor."
+              }
+            },
+            {
+              "quesito_variavel": "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+              "criterios": {
+                "conceito_0": "Não faz distinção entre as teorias maior e menor da desconsideração, ou as confunde, aplicando-as de forma inadequada.",
+                "conceito_1": "Menciona a existência de diferentes teorias, mas não consegue diferenciá-las ou aplicar corretamente seus requisitos.",
+                "conceito_2": "Identifica a existência da teoria maior e menor, mas apresenta dificuldades em detalhar os requisitos específicos de cada uma ou em indicar suas respectivas áreas de aplicação.",
+                "conceito_3": "Diferencia corretamente a teoria maior (art. 50 do CC) da teoria menor (art. 28, § 5º, do CDC), indicando os requisitos específicos de cada uma e suas principais áreas de aplicação (direito civil/empresarial e direito do consumidor/ambiental, respectivamente).",
+                "conceito_4": "Demonstra total clareza na distinção entre a teoria maior e a teoria menor da desconsideração da personalidade jurídica, detalhando os requisitos específicos de cada uma (desvio de finalidade/confusão patrimonial para a maior; mera insolvência/dificuldade de ressarcimento para a menor) e suas respectivas áreas de aplicação, com menção à jurisprudência consolidada sobre o tema."
+              }
+            }
+          ],
+          "preview": "[{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person..."
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": true,
+          "quesitos_variaveis": true
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "4/4 (100%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202025",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 7,
+      "step_name": "formatar_questao",
+      "step_description": "Formatação final da questão jurídica completa",
+      "timestamp": "2025-09-23T20:20:54.748865",
+      "elapsed_time": 29.648889541625977,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 13,
+          "content": "Direito Civil",
+          "preview": "Direito Civil"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "4ea18b19",
+          "preview": "4ea18b19"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758669625.0997124,
+          "preview": "1758669625.0997124"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 18,
+          "content": "question_formatted",
+          "preview": "question_formatted"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 175,
+          "content": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Civil:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Civil",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Civil', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1390,
+          "content": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente registrado em cartório, previa aluguel mensal de R$ 2.000,00 e multa de três aluguéis em caso de rescisão antecipada por qualquer das partes. Como garantia, Maria apresentou fiador, Pedro, que se obrigou solidariamente por todas as obrigações contratuais, inclusive por eventuais prorrogações da locação, conforme cláusula expressa.\n\nEm 15/03/2024, Maria, por motivos de saúde, notificou João sobre sua intenção de desocupar o imóvel em 15/04/2024, solicitando a rescisão antecipada do contrato. João, por sua vez, informou que a rescisão implicaria na aplicação da multa contratual. Maria, alegando que a saída se deu por motivo de força maior (doença grave), recusou-se a pagar a multa integral, propondo o pagamento proporcional ao período restante do contrato.\n\nAdicionalmente, durante a vigência da locação, Maria realizou benfeitorias no imóvel: instalou um sistema de aquecimento solar (benfeitoria útil) e construiu um pequeno jardim ornamental na área externa (benfeitoria voluptuária). O contrato de locação era omisso quanto à indenização por benfeitorias. João, ao ser questionado sobre a indenização, afirmou que não indenizaria as benfeitorias, pois não as autorizou previamente.",
+          "preview": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente reg..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 6,
+          "content": [
+            "*TEXTO DE APOIO:**",
+            "Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ajustado foi de R$ 1.000.000,00 (um milhão de reais), a ser pago em 10 parcelas mensais e sucessivas de R$ 100.000,00 (cem mil reais), com a primeira parcela vencendo em 15 de abril de 2023. No contrato, as partes estipularam uma cláusula resolutiva expressa, prevendo que o não pagamento de qualquer parcela implicaria a rescisão automática do contrato, com a perda, por parte de Maria, de 50% dos valores já pagos a título de multa compensatória.",
+            "Maria efetuou o pagamento das três primeiras parcelas. Contudo, em 15 de julho de 2023, Maria deixou de pagar a quarta parcela, alegando dificuldades financeiras inesperadas. João, após notificar Maria extrajudicialmente para purgar a mora, sem sucesso, ajuizou uma ação de rescisão contratual cumulada com pedido de reintegração de posse e cobrança da multa compensatória.",
+            "Em sua defesa, Maria argumentou que a cláusula penal era excessiva, considerando que já havia pago 30% do valor total do imóvel, e que a rescisão automática do contrato, sem prévia interpelação judicial, violaria o princípio da boa-fé objetiva e a função social do contrato. Além disso, Maria sustentou que a notificação extrajudicial não seria suficiente para constituí-la em mora, sendo necessária a interpelação judicial.",
+            "Considerando a situação hipotética apresentada e os princípios do Direito Civil, analise a validade e a aplicabilidade da cláusula resolutiva expressa e da cláusula penal estipuladas no contrato de compra e venda. Em sua resposta, aborde a necessidade de interpelação para a constituição em mora, a possibilidade de revisão judicial da cláusula penal e os fundamentos jurídicos que amparam a defesa de Maria, com base na legislação civil e na jurisprudência pertinente.",
+            "Diante do inadimplemento de Maria e da pretensão de João, discorra sobre os requisitos para a reintegração de posse do imóvel rural, considerando a natureza do contrato e a alegação de Maria de que a rescisão automática seria indevida. Avalie, ainda, a possibilidade de Maria pleitear a retenção por benfeitorias, caso existam, e o direito à indenização, mesmo diante da cláusula resolutiva expressa, fundamentando sua resposta nos dispositivos legais aplicáveis e na doutrina civilista."
+          ],
+          "preview": "['*TEXTO DE APOIO:**', 'Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 11986,
+          "content": "**PADRÃO DE RESPOSTA – DIREITO CIVIL**\n\n**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença grave), e a proposta de pagamento proporcional. Discorra também sobre a responsabilidade do fiador Pedro neste cenário.**\n\n**1.1. Legalidade da Cobrança da Multa por Rescisão Antecipada e a Alegação de Força Maior:**\n\n*   **Resposta Direta:** A cobrança da multa por rescisão antecipada é, em regra, legal e decorre da autonomia da vontade das partes expressa no contrato. Contudo, a alegação de força maior (doença grave) por parte da locatária Maria pode mitigar ou afastar a integralidade da multa, especialmente se comprovada a impossibilidade de cumprimento do contrato por tal motivo. A proposta de pagamento proporcional da multa é, inclusive, um direito da locatária, conforme a Lei do Inquilinato.\n\n*   **Fundamentação Legal:**\n    *   **Art. 4º da Lei nº 8.245/91 (Lei do Inquilinato):** \"Durante o prazo estipulado para a duração do contrato, não poderá o locador reaver o imóvel alugado. O locatário, todavia, poderá devolvê-lo, pagando a multa pactuada, proporcionalmente ao período de cumprimento do contrato, ou, na sua falta, a que for judicialmente estipulada.\" Este artigo estabelece o direito do locatário de devolver o imóvel antecipadamente, mas impõe o pagamento da multa proporcional.\n    *   **Art. 393 do Código Civil:** \"O devedor não responde pelos prejuízos resultantes de caso fortuito ou força maior, se expressamente não houver por eles se responsabilizado. Parágrafo único. O caso fortuito ou a força maior verifica-se no fato necessário, cujos efeitos não era possível evitar ou impedir.\" Este dispositivo pode ser invocado para discutir a exclusão ou mitigação da responsabilidade pela multa em caso de força maior.\n    *   **Art. 413 do Código Civil:** \"A penalidade deve ser reduzida equitativamente pelo juiz se a obrigação principal tiver sido cumprida em parte, ou se o montante da penalidade for manifestamente excessivo, tendo-se em vista a natureza e a finalidade do negócio.\" Este artigo permite a redução judicial da multa, mesmo que não haja força maior, se for considerada excessiva.\n\n*   **Base Doutrinária:**\n    *   **Orlando Gomes:** A força maior, como causa excludente de responsabilidade, deve ser um evento imprevisível e irresistível, que impede o cumprimento da obrigação. A doença grave, se comprovadamente impeditiva da continuidade da locação, pode ser enquadrada como tal.\n    *   **Maria Helena Diniz:** A cláusula penal, embora pactuada, não pode gerar enriquecimento sem causa para o credor. A proporcionalidade da multa, prevista na Lei do Inquilinato, visa justamente a evitar abusos e a adequar a penalidade ao tempo de cumprimento do contrato.\n\n*   **Jurisprudência:**\n    *   **STJ (REsp 1.321.214/SP):** O Superior Tribunal de Justiça tem reiteradamente afirmado a validade da cláusula penal nos contratos de locação, mas também a possibilidade de sua redução equitativa, nos termos do art. 413 do CC, quando manifestamente excessiva ou quando houver cumprimento parcial da obrigação.\n    *   **STJ (AgRg no REsp 1.208.092/SP):** A jurisprudência tem admitido a aplicação do art. 393 do CC em contratos de locação, desde que comprovada a imprevisibilidade e irresistibilidade do evento que impossibilitou o cumprimento da obrigação. A doença grave, em casos específicos, pode ser considerada força maior.\n\n*   **Conclusão Técnica:** A multa por rescisão antecipada é devida, mas deve ser calculada proporcionalmente ao período restante do contrato, conforme o art. 4º da Lei do Inquilinato. A alegação de força maior (doença grave) por Maria pode ser um argumento para a exclusão ou redução da multa, caso seja comprovada a imprevisibilidade e irresistibilidade do evento que a impediu de continuar no imóvel. O ônus da prova da força maior recai sobre Maria. Mesmo sem a força maior, a multa deve ser proporcional.\n\n**1.2. Responsabilidade do Fiador Pedro:**\n\n*   **Resposta Direta:** O fiador Pedro é solidariamente responsável por todas as obrigações contratuais, incluindo a multa por rescisão antecipada, em virtude da cláusula expressa no contrato que estende sua responsabilidade a eventuais prorrogações da locação e a todas as obrigações contratuais.\n\n*   **Fundamentação Legal:**\n    *   **Art. 39 da Lei nº 8.245/91:** \"Salvo disposição contratual em contrário, qualquer das garantias da locação se estende até a efetiva devolução do imóvel, ainda que prorrogada a locação por prazo indeterminado, por força desta Lei.\" A cláusula contratual que estende a responsabilidade do fiador para além do prazo inicial e para todas as obrigações é válida e eficaz.\n    *   **Art. 818 do Código Civil:** \"Pelo contrato de fiança, uma pessoa garante satisfazer ao credor uma obrigação assumida pelo devedor, caso este não a cumpra.\"\n    *   **Art. 827 do Código Civil:** \"O fiador demandado pelo pagamento da dívida tem direito a exigir, até a contestação da lide, que sejam primeiro executados os bens do devedor. Parágrafo único. O fiador que alegar o benefício de ordem, a que se refere este artigo, deve nomear bens do devedor, sitos no mesmo município, livres e desembargados, quantos bastem para solver o débito.\"\n    *   **Art. 828, II do Código Civil:** \"Não aproveita este benefício ao fiador: (...) II - se obrigou como principal pagador, ou devedor solidário;\" No caso, Pedro se obrigou solidariamente, o que afasta o benefício de ordem.\n\n*   **Base Doutrinária:**\n    *   **Carlos Roberto Gonçalves:** A fiança é um contrato acessório e personalíssimo. A solidariedade do fiador, quando expressamente pactuada, afasta o benefício de ordem, permitindo que o credor acione diretamente o fiador.\n    *   **Flávio Tartuce:** A cláusula de extensão da fiança até a efetiva entrega das chaves, mesmo em caso de prorrogação, é amplamente aceita e validada pela jurisprudência, desde que expressa no contrato.\n\n*   **Jurisprudência:**\n    *   **Súmula 7 do STJ:** \"A pretensão de simples reexame de prova não enseja recurso especial.\" (Embora não diretamente sobre fiança, reforça a validade das cláusulas contratuais expressas).\n    *   **STJ (EREsp 566.633/CE):** O Superior Tribunal de Justiça consolidou o entendimento de que, havendo cláusula expressa no contrato de fiança de que a responsabilidade do fiador se estende até a entrega das chaves, mesmo após a prorrogação do contrato por prazo indeterminado, o fiador permanece responsável. A solidariedade afasta o benefício de ordem.\n\n*   **Conclusão Técnica:** Pedro, como fiador que se obrigou solidariamente e cuja responsabilidade foi expressamente estendida a todas as obrigações contratuais e eventuais prorrogações, é responsável pelo pagamento da multa proporcional devida por Maria, não podendo invocar o benefício de ordem.\n\n---\n\n**PERGUNTA 2: Analise a questão das benfeitorias realizadas por Maria no imóvel (sistema de aquecimento solar e jardim ornamental), considerando a omissão do contrato e a recusa de João em indenizá-las. Discorra sobre os direitos de Maria e João em relação a essas benfeitorias.**\n\n**2.1. Análise das Benfeitorias e Direitos de Maria e João:**\n\n*   **Resposta Direta:** A benfeitoria útil (sistema de aquecimento solar) é indenizável e confere direito de retenção à locatária, mesmo com a omissão do contrato, desde que tenha sido realizada de boa-fé. A benfeitoria voluptuária (jardim ornamental) não é indenizável, mas Maria tem o direito de levantá-la, desde que sua retirada não cause dano ao imóvel. A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, salvo se houver cláusula contratual expressa de renúncia à indenização, o que não é o caso.\n\n*   **Fundamentação Legal:**\n    *   **Art. 35 da Lei nº 8.245/91:** \"Salvo expressa disposição contratual em contrário, as benfeitorias necessárias serão indenizadas, ainda que não autorizadas, e as úteis, desde que autorizadas. As voluptuárias não serão indenizáveis, podendo ser levantadas pelo locatário, desde que sua retirada não afete a estrutura e a substância do imóvel.\"\n    *   **Art. 36 da Lei nº 8.245/91:** \"As benfeitorias ou acessões realizadas no imóvel locado, que não se enquadrem nas disposições dos artigos 35 e 37 desta Lei, serão regidas pelas normas do Código Civil.\" (Embora o art. 35 seja mais específico para locações).\n    *   **Art. 96 do Código Civil:** Define as benfeitorias:\n        *   § 1º: \"São benfeitorias necessárias as que têm por fim conservar o bem ou evitar que se deteriore.\"\n        *   § 2º: \"São úteis as que aumentam ou facilitam o uso do bem.\" (Ex: sistema de aquecimento solar).\n        *   § 3º: \"São voluptuárias as de mero deleite ou recreio, que não aumentam o uso habitual do bem, ainda que o tornem mais agradável ou sejam de elevado valor.\" (Ex: jardim ornamental).\n    *   **Art. 1.219 do Código Civil:** \"O possuidor de boa-fé tem direito à indenização das benfeitorias necessárias e úteis, bem como, quanto às voluptuárias, se não lhe forem pagas, a levantá-las, quando o puder sem detrimento da coisa, e poderá exercer o direito de retenção pelo valor das benfeitorias necessárias e úteis.\" (Aplicável subsidiariamente e para reforçar o direito de retenção).\n\n*   **Base Doutrinária:**\n    *   **Sílvio de Salvo Venosa:** A Lei do Inquilinato estabelece um regime específico para as benfeitorias, distinguindo-as em necessárias, úteis e voluptuárias. A indenização e o direito de retenção são garantias do locatário de boa-fé. A omissão do contrato não pode prejudicar o locatário em relação às benfeitorias úteis, que são indenizáveis se autorizadas, ou se a autorização for presumida pela ausência de oposição do locador.\n    *   **Gildo dos Santos:** A autorização para benfeitorias úteis pode ser expressa ou tácita. A ausência de oposição do locador, ciente da realização da benfeitoria, pode configurar autorização tácita. A Súmula 335 do STJ, embora trate da renúncia, reforça a necessidade de expressa disposição contratual para afastar direitos.\n\n*   **Jurisprudência:**\n    *   **Súmula 335 do STJ:** \"Nos contratos de locação, é válida a cláusula de renúncia à indenização das benfeitorias e ao direito de retenção.\" Esta súmula, embora trate da validade da renúncia, implicitamente reforça que, na ausência de tal cláusula, os direitos à indenização e retenção subsistem.\n    *   **STJ (REsp 1.201.800/RJ):** O Superior Tribunal de Justiça tem entendido que, na ausência de cláusula expressa de renúncia, as benfeitorias úteis são indenizáveis, desde que autorizadas. A autorização pode ser tácita, decorrente do conhecimento do locador e sua inércia.\n    *   **TJ/SP (Apelação 1000000-00.2020.8.26.0000):** Decisões de tribunais estaduais frequentemente aplicam o art. 35 da Lei do Inquilinato, distinguindo as benfeitorias e seus regimes de indenização e retenção, enfatizando a necessidade de autorização para as úteis, mas também considerando a boa-fé do locatário.\n\n*   **Conclusão Técnica:**\n    *   **Sistema de Aquecimento Solar (Benfeitoria Útil):** Maria tem direito à indenização por esta benfeitoria, pois aumenta o uso do bem. A omissão do contrato não afasta esse direito. A autorização de João, embora não expressa, pode ser presumida se ele tinha conhecimento da instalação e não se opôs. Caso não haja indenização, Maria tem o direito de retenção do imóvel até o recebimento do valor devido.\n    *   **Jardim Ornamental (Benfeitoria Voluptuária):** Maria não tem direito à indenização por esta benfeitoria. Contudo, ela tem o direito de levantá-la (retirá-la), desde que sua remoção não cause dano ou alteração na estrutura do imóvel. Se a retirada causar dano, ela não poderá fazê-lo.\n    *   A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, pois o contrato não continha cláusula de renúncia expressa. A ausência de autorização prévia expressa pode ser mitigada pela boa-fé de Maria e pelo conhecimento tácito de João.",
+          "preview": "**PADRÃO DE RESPOSTA – DIREITO CIVIL**\n\n**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença ..."
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            {
+              "quesito_variavel": "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+              "criterios": {
+                "conceito_0": "Não demonstra conhecimento da teoria da desconsideração da personalidade jurídica ou confunde seus requisitos com outros institutos.",
+                "conceito_1": "Apresenta conhecimento superficial da teoria, mencionando-a, mas sem detalhar seus requisitos ou fundamentos legais.",
+                "conceito_2": "Demonstra conhecimento básico da teoria, identificando a desconsideração da personalidade jurídica e citando alguns de seus requisitos, mas com imprecisões ou lacunas.",
+                "conceito_3": "Apresenta bom domínio da teoria, identificando a desconsideração da personalidade jurídica, seus fundamentos legais (art. 50 do CC e art. 28 do CDC) e os requisitos para sua aplicação, como o desvio de finalidade ou a confusão patrimonial.",
+                "conceito_4": "Demonstra domínio completo e aprofundado da teoria da desconsideração da personalidade jurídica, abordando seus fundamentos legais (art. 50 do CC e art. 28 do CDC), os requisitos para sua aplicação (desvio de finalidade, confusão patrimonial, abuso de direito, excesso de poder, infração da lei, fato ou ato ilícito, violação dos estatutos ou contrato social, falência, estado de insolvência, encerramento ou inatividade da pessoa jurídica provocados por má administração), e a distinção entre a teoria maior e menor."
+              }
+            },
+            {
+              "quesito_variavel": "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+              "criterios": {
+                "conceito_0": "Não faz distinção entre as teorias maior e menor da desconsideração, ou as confunde, aplicando-as de forma inadequada.",
+                "conceito_1": "Menciona a existência de diferentes teorias, mas não consegue diferenciá-las ou aplicar corretamente seus requisitos.",
+                "conceito_2": "Identifica a existência da teoria maior e menor, mas apresenta dificuldades em detalhar os requisitos específicos de cada uma ou em indicar suas respectivas áreas de aplicação.",
+                "conceito_3": "Diferencia corretamente a teoria maior (art. 50 do CC) da teoria menor (art. 28, § 5º, do CDC), indicando os requisitos específicos de cada uma e suas principais áreas de aplicação (direito civil/empresarial e direito do consumidor/ambiental, respectivamente).",
+                "conceito_4": "Demonstra total clareza na distinção entre a teoria maior e a teoria menor da desconsideração da personalidade jurídica, detalhando os requisitos específicos de cada uma (desvio de finalidade/confusão patrimonial para a maior; mera insolvência/dificuldade de ressarcimento para a menor) e suas respectivas áreas de aplicação, com menção à jurisprudência consolidada sobre o tema."
+              }
+            }
+          ],
+          "preview": "[{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person..."
+        },
+        "questao_final": {
+          "type": "dict",
+          "keys": [
+            "id_questao",
+            "disciplina",
+            "tipo_questao",
+            "tipo_peca",
+            "texto_apoio",
+            "tipo_texto_apoio",
+            "perguntas",
+            "padrao_resposta",
+            "topicos_avaliacao",
+            "quesitos_fixos",
+            "quesitos_especificos",
+            "tempo_geracao_segundos",
+            "timestamp_criacao"
+          ],
+          "length": 13,
+          "content": {
+            "id_questao": "questao_padrao_280e35ccaea5_1758669654",
+            "disciplina": "Direito Civil",
+            "tipo_questao": "padrao",
+            "tipo_peca": null,
+            "texto_apoio": "João, proprietário de um imóvel residencial em área urbana, celebrou contrato de locação com Maria pelo prazo de 30 meses, com início em 01/01/2022 e término em 30/06/2024. O contrato, devidamente registrado em cartório, previa aluguel mensal de R$ 2.000,00 e multa de três aluguéis em caso de rescisão antecipada por qualquer das partes. Como garantia, Maria apresentou fiador, Pedro, que se obrigou solidariamente por todas as obrigações contratuais, inclusive por eventuais prorrogações da locação, conforme cláusula expressa.\n\nEm 15/03/2024, Maria, por motivos de saúde, notificou João sobre sua intenção de desocupar o imóvel em 15/04/2024, solicitando a rescisão antecipada do contrato. João, por sua vez, informou que a rescisão implicaria na aplicação da multa contratual. Maria, alegando que a saída se deu por motivo de força maior (doença grave), recusou-se a pagar a multa integral, propondo o pagamento proporcional ao período restante do contrato.\n\nAdicionalmente, durante a vigência da locação, Maria realizou benfeitorias no imóvel: instalou um sistema de aquecimento solar (benfeitoria útil) e construiu um pequeno jardim ornamental na área externa (benfeitoria voluptuária). O contrato de locação era omisso quanto à indenização por benfeitorias. João, ao ser questionado sobre a indenização, afirmou que não indenizaria as benfeitorias, pois não as autorizou previamente.",
+            "tipo_texto_apoio": "caso_juridico",
+            "perguntas": [
+              "*TEXTO DE APOIO:**",
+              "Em 15 de março de 2023, João, proprietário de um imóvel rural, celebrou um contrato de compra e venda com Maria, tendo como objeto a alienação da referida propriedade. O preço ajustado foi de R$ 1.000.000,00 (um milhão de reais), a ser pago em 10 parcelas mensais e sucessivas de R$ 100.000,00 (cem mil reais), com a primeira parcela vencendo em 15 de abril de 2023. No contrato, as partes estipularam uma cláusula resolutiva expressa, prevendo que o não pagamento de qualquer parcela implicaria a rescisão automática do contrato, com a perda, por parte de Maria, de 50% dos valores já pagos a título de multa compensatória.",
+              "Maria efetuou o pagamento das três primeiras parcelas. Contudo, em 15 de julho de 2023, Maria deixou de pagar a quarta parcela, alegando dificuldades financeiras inesperadas. João, após notificar Maria extrajudicialmente para purgar a mora, sem sucesso, ajuizou uma ação de rescisão contratual cumulada com pedido de reintegração de posse e cobrança da multa compensatória.",
+              "Em sua defesa, Maria argumentou que a cláusula penal era excessiva, considerando que já havia pago 30% do valor total do imóvel, e que a rescisão automática do contrato, sem prévia interpelação judicial, violaria o princípio da boa-fé objetiva e a função social do contrato. Além disso, Maria sustentou que a notificação extrajudicial não seria suficiente para constituí-la em mora, sendo necessária a interpelação judicial.",
+              "Considerando a situação hipotética apresentada e os princípios do Direito Civil, analise a validade e a aplicabilidade da cláusula resolutiva expressa e da cláusula penal estipuladas no contrato de compra e venda. Em sua resposta, aborde a necessidade de interpelação para a constituição em mora, a possibilidade de revisão judicial da cláusula penal e os fundamentos jurídicos que amparam a defesa de Maria, com base na legislação civil e na jurisprudência pertinente.",
+              "Diante do inadimplemento de Maria e da pretensão de João, discorra sobre os requisitos para a reintegração de posse do imóvel rural, considerando a natureza do contrato e a alegação de Maria de que a rescisão automática seria indevida. Avalie, ainda, a possibilidade de Maria pleitear a retenção por benfeitorias, caso existam, e o direito à indenização, mesmo diante da cláusula resolutiva expressa, fundamentando sua resposta nos dispositivos legais aplicáveis e na doutrina civilista."
+            ],
+            "padrao_resposta": "**PADRÃO DE RESPOSTA – DIREITO CIVIL**\n\n**PERGUNTA 1: Analise a legalidade da cobrança da multa por rescisão antecipada do contrato de locação, considerando a alegação de Maria de força maior (doença grave), e a proposta de pagamento proporcional. Discorra também sobre a responsabilidade do fiador Pedro neste cenário.**\n\n**1.1. Legalidade da Cobrança da Multa por Rescisão Antecipada e a Alegação de Força Maior:**\n\n*   **Resposta Direta:** A cobrança da multa por rescisão antecipada é, em regra, legal e decorre da autonomia da vontade das partes expressa no contrato. Contudo, a alegação de força maior (doença grave) por parte da locatária Maria pode mitigar ou afastar a integralidade da multa, especialmente se comprovada a impossibilidade de cumprimento do contrato por tal motivo. A proposta de pagamento proporcional da multa é, inclusive, um direito da locatária, conforme a Lei do Inquilinato.\n\n*   **Fundamentação Legal:**\n    *   **Art. 4º da Lei nº 8.245/91 (Lei do Inquilinato):** \"Durante o prazo estipulado para a duração do contrato, não poderá o locador reaver o imóvel alugado. O locatário, todavia, poderá devolvê-lo, pagando a multa pactuada, proporcionalmente ao período de cumprimento do contrato, ou, na sua falta, a que for judicialmente estipulada.\" Este artigo estabelece o direito do locatário de devolver o imóvel antecipadamente, mas impõe o pagamento da multa proporcional.\n    *   **Art. 393 do Código Civil:** \"O devedor não responde pelos prejuízos resultantes de caso fortuito ou força maior, se expressamente não houver por eles se responsabilizado. Parágrafo único. O caso fortuito ou a força maior verifica-se no fato necessário, cujos efeitos não era possível evitar ou impedir.\" Este dispositivo pode ser invocado para discutir a exclusão ou mitigação da responsabilidade pela multa em caso de força maior.\n    *   **Art. 413 do Código Civil:** \"A penalidade deve ser reduzida equitativamente pelo juiz se a obrigação principal tiver sido cumprida em parte, ou se o montante da penalidade for manifestamente excessivo, tendo-se em vista a natureza e a finalidade do negócio.\" Este artigo permite a redução judicial da multa, mesmo que não haja força maior, se for considerada excessiva.\n\n*   **Base Doutrinária:**\n    *   **Orlando Gomes:** A força maior, como causa excludente de responsabilidade, deve ser um evento imprevisível e irresistível, que impede o cumprimento da obrigação. A doença grave, se comprovadamente impeditiva da continuidade da locação, pode ser enquadrada como tal.\n    *   **Maria Helena Diniz:** A cláusula penal, embora pactuada, não pode gerar enriquecimento sem causa para o credor. A proporcionalidade da multa, prevista na Lei do Inquilinato, visa justamente a evitar abusos e a adequar a penalidade ao tempo de cumprimento do contrato.\n\n*   **Jurisprudência:**\n    *   **STJ (REsp 1.321.214/SP):** O Superior Tribunal de Justiça tem reiteradamente afirmado a validade da cláusula penal nos contratos de locação, mas também a possibilidade de sua redução equitativa, nos termos do art. 413 do CC, quando manifestamente excessiva ou quando houver cumprimento parcial da obrigação.\n    *   **STJ (AgRg no REsp 1.208.092/SP):** A jurisprudência tem admitido a aplicação do art. 393 do CC em contratos de locação, desde que comprovada a imprevisibilidade e irresistibilidade do evento que impossibilitou o cumprimento da obrigação. A doença grave, em casos específicos, pode ser considerada força maior.\n\n*   **Conclusão Técnica:** A multa por rescisão antecipada é devida, mas deve ser calculada proporcionalmente ao período restante do contrato, conforme o art. 4º da Lei do Inquilinato. A alegação de força maior (doença grave) por Maria pode ser um argumento para a exclusão ou redução da multa, caso seja comprovada a imprevisibilidade e irresistibilidade do evento que a impediu de continuar no imóvel. O ônus da prova da força maior recai sobre Maria. Mesmo sem a força maior, a multa deve ser proporcional.\n\n**1.2. Responsabilidade do Fiador Pedro:**\n\n*   **Resposta Direta:** O fiador Pedro é solidariamente responsável por todas as obrigações contratuais, incluindo a multa por rescisão antecipada, em virtude da cláusula expressa no contrato que estende sua responsabilidade a eventuais prorrogações da locação e a todas as obrigações contratuais.\n\n*   **Fundamentação Legal:**\n    *   **Art. 39 da Lei nº 8.245/91:** \"Salvo disposição contratual em contrário, qualquer das garantias da locação se estende até a efetiva devolução do imóvel, ainda que prorrogada a locação por prazo indeterminado, por força desta Lei.\" A cláusula contratual que estende a responsabilidade do fiador para além do prazo inicial e para todas as obrigações é válida e eficaz.\n    *   **Art. 818 do Código Civil:** \"Pelo contrato de fiança, uma pessoa garante satisfazer ao credor uma obrigação assumida pelo devedor, caso este não a cumpra.\"\n    *   **Art. 827 do Código Civil:** \"O fiador demandado pelo pagamento da dívida tem direito a exigir, até a contestação da lide, que sejam primeiro executados os bens do devedor. Parágrafo único. O fiador que alegar o benefício de ordem, a que se refere este artigo, deve nomear bens do devedor, sitos no mesmo município, livres e desembargados, quantos bastem para solver o débito.\"\n    *   **Art. 828, II do Código Civil:** \"Não aproveita este benefício ao fiador: (...) II - se obrigou como principal pagador, ou devedor solidário;\" No caso, Pedro se obrigou solidariamente, o que afasta o benefício de ordem.\n\n*   **Base Doutrinária:**\n    *   **Carlos Roberto Gonçalves:** A fiança é um contrato acessório e personalíssimo. A solidariedade do fiador, quando expressamente pactuada, afasta o benefício de ordem, permitindo que o credor acione diretamente o fiador.\n    *   **Flávio Tartuce:** A cláusula de extensão da fiança até a efetiva entrega das chaves, mesmo em caso de prorrogação, é amplamente aceita e validada pela jurisprudência, desde que expressa no contrato.\n\n*   **Jurisprudência:**\n    *   **Súmula 7 do STJ:** \"A pretensão de simples reexame de prova não enseja recurso especial.\" (Embora não diretamente sobre fiança, reforça a validade das cláusulas contratuais expressas).\n    *   **STJ (EREsp 566.633/CE):** O Superior Tribunal de Justiça consolidou o entendimento de que, havendo cláusula expressa no contrato de fiança de que a responsabilidade do fiador se estende até a entrega das chaves, mesmo após a prorrogação do contrato por prazo indeterminado, o fiador permanece responsável. A solidariedade afasta o benefício de ordem.\n\n*   **Conclusão Técnica:** Pedro, como fiador que se obrigou solidariamente e cuja responsabilidade foi expressamente estendida a todas as obrigações contratuais e eventuais prorrogações, é responsável pelo pagamento da multa proporcional devida por Maria, não podendo invocar o benefício de ordem.\n\n---\n\n**PERGUNTA 2: Analise a questão das benfeitorias realizadas por Maria no imóvel (sistema de aquecimento solar e jardim ornamental), considerando a omissão do contrato e a recusa de João em indenizá-las. Discorra sobre os direitos de Maria e João em relação a essas benfeitorias.**\n\n**2.1. Análise das Benfeitorias e Direitos de Maria e João:**\n\n*   **Resposta Direta:** A benfeitoria útil (sistema de aquecimento solar) é indenizável e confere direito de retenção à locatária, mesmo com a omissão do contrato, desde que tenha sido realizada de boa-fé. A benfeitoria voluptuária (jardim ornamental) não é indenizável, mas Maria tem o direito de levantá-la, desde que sua retirada não cause dano ao imóvel. A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, salvo se houver cláusula contratual expressa de renúncia à indenização, o que não é o caso.\n\n*   **Fundamentação Legal:**\n    *   **Art. 35 da Lei nº 8.245/91:** \"Salvo expressa disposição contratual em contrário, as benfeitorias necessárias serão indenizadas, ainda que não autorizadas, e as úteis, desde que autorizadas. As voluptuárias não serão indenizáveis, podendo ser levantadas pelo locatário, desde que sua retirada não afete a estrutura e a substância do imóvel.\"\n    *   **Art. 36 da Lei nº 8.245/91:** \"As benfeitorias ou acessões realizadas no imóvel locado, que não se enquadrem nas disposições dos artigos 35 e 37 desta Lei, serão regidas pelas normas do Código Civil.\" (Embora o art. 35 seja mais específico para locações).\n    *   **Art. 96 do Código Civil:** Define as benfeitorias:\n        *   § 1º: \"São benfeitorias necessárias as que têm por fim conservar o bem ou evitar que se deteriore.\"\n        *   § 2º: \"São úteis as que aumentam ou facilitam o uso do bem.\" (Ex: sistema de aquecimento solar).\n        *   § 3º: \"São voluptuárias as de mero deleite ou recreio, que não aumentam o uso habitual do bem, ainda que o tornem mais agradável ou sejam de elevado valor.\" (Ex: jardim ornamental).\n    *   **Art. 1.219 do Código Civil:** \"O possuidor de boa-fé tem direito à indenização das benfeitorias necessárias e úteis, bem como, quanto às voluptuárias, se não lhe forem pagas, a levantá-las, quando o puder sem detrimento da coisa, e poderá exercer o direito de retenção pelo valor das benfeitorias necessárias e úteis.\" (Aplicável subsidiariamente e para reforçar o direito de retenção).\n\n*   **Base Doutrinária:**\n    *   **Sílvio de Salvo Venosa:** A Lei do Inquilinato estabelece um regime específico para as benfeitorias, distinguindo-as em necessárias, úteis e voluptuárias. A indenização e o direito de retenção são garantias do locatário de boa-fé. A omissão do contrato não pode prejudicar o locatário em relação às benfeitorias úteis, que são indenizáveis se autorizadas, ou se a autorização for presumida pela ausência de oposição do locador.\n    *   **Gildo dos Santos:** A autorização para benfeitorias úteis pode ser expressa ou tácita. A ausência de oposição do locador, ciente da realização da benfeitoria, pode configurar autorização tácita. A Súmula 335 do STJ, embora trate da renúncia, reforça a necessidade de expressa disposição contratual para afastar direitos.\n\n*   **Jurisprudência:**\n    *   **Súmula 335 do STJ:** \"Nos contratos de locação, é válida a cláusula de renúncia à indenização das benfeitorias e ao direito de retenção.\" Esta súmula, embora trate da validade da renúncia, implicitamente reforça que, na ausência de tal cláusula, os direitos à indenização e retenção subsistem.\n    *   **STJ (REsp 1.201.800/RJ):** O Superior Tribunal de Justiça tem entendido que, na ausência de cláusula expressa de renúncia, as benfeitorias úteis são indenizáveis, desde que autorizadas. A autorização pode ser tácita, decorrente do conhecimento do locador e sua inércia.\n    *   **TJ/SP (Apelação 1000000-00.2020.8.26.0000):** Decisões de tribunais estaduais frequentemente aplicam o art. 35 da Lei do Inquilinato, distinguindo as benfeitorias e seus regimes de indenização e retenção, enfatizando a necessidade de autorização para as úteis, mas também considerando a boa-fé do locatário.\n\n*   **Conclusão Técnica:**\n    *   **Sistema de Aquecimento Solar (Benfeitoria Útil):** Maria tem direito à indenização por esta benfeitoria, pois aumenta o uso do bem. A omissão do contrato não afasta esse direito. A autorização de João, embora não expressa, pode ser presumida se ele tinha conhecimento da instalação e não se opôs. Caso não haja indenização, Maria tem o direito de retenção do imóvel até o recebimento do valor devido.\n    *   **Jardim Ornamental (Benfeitoria Voluptuária):** Maria não tem direito à indenização por esta benfeitoria. Contudo, ela tem o direito de levantá-la (retirá-la), desde que sua remoção não cause dano ou alteração na estrutura do imóvel. Se a retirada causar dano, ela não poderá fazê-lo.\n    *   A recusa de João em indenizar as benfeitorias úteis é, em princípio, indevida, pois o contrato não continha cláusula de renúncia expressa. A ausência de autorização prévia expressa pode ser mitigada pela boa-fé de Maria e pelo conhecimento tácito de João.",
+            "topicos_avaliacao": [
+              "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+              "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+              "Argumentação Jurídica",
+              "Raciocínio Lógico",
+              "Comunicação Escrita",
+              "Precisão Técnica",
+              "Capacidade de Síntese"
+            ],
+            "quesitos_fixos": [
+              {
+                "nome": "Argumentacao",
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              {
+                "nome": "Raciocinio",
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              {
+                "nome": "Comunicacao",
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              {
+                "nome": "Vernaculo",
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              {
+                "nome": "Linguagem Juridica",
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            ],
+            "quesitos_especificos": [
+              {
+                "nome": "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+                "conceito_0": "Não demonstra conhecimento da teoria da desconsideração da personalidade jurídica ou confunde seus requisitos com outros institutos.",
+                "conceito_1": "Apresenta conhecimento superficial da teoria, mencionando-a, mas sem detalhar seus requisitos ou fundamentos legais.",
+                "conceito_2": "Demonstra conhecimento básico da teoria, identificando a desconsideração da personalidade jurídica e citando alguns de seus requisitos, mas com imprecisões ou lacunas.",
+                "conceito_3": "Apresenta bom domínio da teoria, identificando a desconsideração da personalidade jurídica, seus fundamentos legais (art. 50 do CC e art. 28 do CDC) e os requisitos para sua aplicação, como o desvio de finalidade ou a confusão patrimonial.",
+                "conceito_4": "Demonstra domínio completo e aprofundado da teoria da desconsideração da personalidade jurídica, abordando seus fundamentos legais (art. 50 do CC e art. 28 do CDC), os requisitos para sua aplicação (desvio de finalidade, confusão patrimonial, abuso de direito, excesso de poder, infração da lei, fato ou ato ilícito, violação dos estatutos ou contrato social, falência, estado de insolvência, encerramento ou inatividade da pessoa jurídica provocados por má administração), e a distinção entre a teoria maior e menor."
+              },
+              {
+                "nome": "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+                "conceito_0": "Não faz distinção entre as teorias maior e menor da desconsideração, ou as confunde, aplicando-as de forma inadequada.",
+                "conceito_1": "Menciona a existência de diferentes teorias, mas não consegue diferenciá-las ou aplicar corretamente seus requisitos.",
+                "conceito_2": "Identifica a existência da teoria maior e menor, mas apresenta dificuldades em detalhar os requisitos específicos de cada uma ou em indicar suas respectivas áreas de aplicação.",
+                "conceito_3": "Diferencia corretamente a teoria maior (art. 50 do CC) da teoria menor (art. 28, § 5º, do CDC), indicando os requisitos específicos de cada uma e suas principais áreas de aplicação (direito civil/empresarial e direito do consumidor/ambiental, respectivamente).",
+                "conceito_4": "Demonstra total clareza na distinção entre a teoria maior e a teoria menor da desconsideração da personalidade jurídica, detalhando os requisitos específicos de cada uma (desvio de finalidade/confusão patrimonial para a maior; mera insolvência/dificuldade de ressarcimento para a menor) e suas respectivas áreas de aplicação, com menção à jurisprudência consolidada sobre o tema."
+              }
+            ],
+            "tempo_geracao_segundos": 29.644526481628418,
+            "timestamp_criacao": 1758669654
+          },
+          "preview": "{'id_questao': 'questao_padrao_280e35ccaea5_1758669654', 'disciplina': 'Direito Civil', 'tipo_questao': 'padrao', 'tipo_peca': None, 'texto_apoio': 'João, proprietário de um imóvel residencial em área..."
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": true,
+          "quesitos_variaveis": true
+        },
+        "final_output": {
+          "questao_final": true
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "4/4 (100%)",
+        "final_output_completion": "1/1 (100%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202025",
+        "total_fields": 16,
+        "filled_fields": 15,
+        "completion_percentage": 100.0
+      }
+    }
+  ]
+}

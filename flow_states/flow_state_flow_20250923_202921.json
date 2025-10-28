@@ -1,0 +1,1426 @@
+{
+  "execution_metadata": {
+    "execution_id": "flow_20250923_202921",
+    "start_time": 1758670161.455783,
+    "current_time": 1758670189.5583699,
+    "total_steps": 7
+  },
+  "state_history": [
+    {
+      "step_number": 1,
+      "step_name": "carregar_inputs",
+      "step_description": "Inicialização dos dados de entrada e metadados do fluxo",
+      "timestamp": "2025-09-23T20:29:21.468963",
+      "elapsed_time": 0.013231992721557617,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 22,
+          "content": "Direito Constitucional",
+          "preview": "Direito Constitucional"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "ad9996c3",
+          "preview": "ad9996c3"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758670161.4552543,
+          "preview": "1758670161.4552543"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 11,
+          "content": "initialized",
+          "preview": "initialized"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [],
+          "length": 0,
+          "content": {},
+          "preview": "{}"
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [],
+          "length": 0,
+          "content": {},
+          "preview": "{}"
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": false,
+          "quesitos_fixos": false
+        },
+        "content_generation": {
+          "texto_apoio": false,
+          "perguntas": false,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "0/2 (0%)",
+        "content_generation_completion": "0/4 (0%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202921",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 2,
+      "step_name": "selecionar_prompts",
+      "step_description": "Carregamento de prompts e configurações de quesitos fixos",
+      "timestamp": "2025-09-23T20:29:21.478055",
+      "elapsed_time": 0.02239394187927246,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 22,
+          "content": "Direito Constitucional",
+          "preview": "Direito Constitucional"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "ad9996c3",
+          "preview": "ad9996c3"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758670161.4552543,
+          "preview": "1758670161.4552543"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 16,
+          "content": "prompts_selected",
+          "preview": "prompts_selected"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": false,
+          "perguntas": false,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "0/4 (0%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202921",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 3,
+      "step_name": "realizar_pesquisa",
+      "step_description": "Realização de pesquisa contextual para embasamento da questão",
+      "timestamp": "2025-09-23T20:29:21.582140",
+      "elapsed_time": 0.12649965286254883,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 22,
+          "content": "Direito Constitucional",
+          "preview": "Direito Constitucional"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "ad9996c3",
+          "preview": "ad9996c3"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758670161.4552543,
+          "preview": "1758670161.4552543"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 18,
+          "content": "research_completed",
+          "preview": "research_completed"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 184,
+          "content": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Constitucional",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": false,
+          "perguntas": false,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "0/4 (0%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202921",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 4,
+      "step_name": "gerar_questoes",
+      "step_description": "Geração do texto de apoio e perguntas estruturadas da questão",
+      "timestamp": "2025-09-23T20:29:29.916981",
+      "elapsed_time": 8.46133804321289,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 22,
+          "content": "Direito Constitucional",
+          "preview": "Direito Constitucional"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "ad9996c3",
+          "preview": "ad9996c3"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758670161.4552543,
+          "preview": "1758670161.4552543"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 19,
+          "content": "questions_generated",
+          "preview": "questions_generated"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 184,
+          "content": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Constitucional",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1572,
+          "content": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empresas que se instalassem em municípios com baixo Índice de Desenvolvimento Humano (IDH). A referida lei estabelecia, entre outras condições, que as empresas beneficiadas deveriam destinar 30% de suas vagas de emprego a residentes do próprio município e que a concessão do benefício estaria condicionada à prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente.\n\nParalelamente, o Município de \"Beta\", localizado no Estado de Alfa e com IDH considerado baixo, editou a Lei Municipal nº 567/2023, que proibia a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território, sob o argumento de proteção ao meio ambiente local e à saúde da população. Essa lei municipal foi aprovada após ampla mobilização popular e estudos técnicos que apontavam riscos significativos à qualidade do ar e da água.\n\nA empresa \"Indústria Verde S.A.\", interessada nos incentivos fiscais estaduais, planejava instalar uma fábrica de fertilizantes orgânicos no Município de Beta. Contudo, a produção de fertilizantes orgânicos, embora menos poluente que a de fertilizantes químicos, ainda demandava o uso de maquinário que, em uma de suas etapas, utilizava gás natural como fonte de energia. Diante da Lei Municipal nº 567/2023, a Indústria Verde S.A. consultou seus advogados sobre a viabilidade jurídica de seu projeto.",
+          "preview": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            "Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprimorar a dignidade da pessoa humana e o bem-estar social, analise a constitucionalidade de tal medida. Em sua resposta, aborde a possibilidade de os Estados-membros ampliarem o catálogo de direitos fundamentais, a luz do princípio da dignidade da pessoa humana e da autonomia federativa, bem como os limites materiais e formais para essa ampliação, considerando a competência legislativa concorrente e a supremacia da Constituição Federal.",
+            "Diante de uma situação em que o Poder Executivo de um Estado-membro, por meio de decreto, regulamenta uma lei estadual que trata de matéria de segurança pública, estabelecendo critérios para a utilização de tecnologias de vigilância que podem impactar a privacidade dos cidadãos, discorra sobre os mecanismos de controle de constitucionalidade aplicáveis a esse ato normativo. Em sua análise, diferencie o controle concentrado do controle difuso, indicando quais legitimados poderiam acionar o Supremo Tribunal Federal ou o Tribunal de Justiça estadual, e quais os parâmetros de controle material e formal seriam utilizados para aferir a validade do decreto em face da Constituição Federal e da Constituição Estadual, com especial atenção aos direitos fundamentais à privacidade e à segurança."
+          ],
+          "preview": "['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 0,
+          "content": "",
+          "preview": ""
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": false,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "2/4 (50%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202921",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 5,
+      "step_name": "gerar_resposta",
+      "step_description": "Geração do padrão de resposta esperado para a questão",
+      "timestamp": "2025-09-23T20:29:43.759811",
+      "elapsed_time": 22.30417275428772,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 22,
+          "content": "Direito Constitucional",
+          "preview": "Direito Constitucional"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "ad9996c3",
+          "preview": "ad9996c3"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758670161.4552543,
+          "preview": "1758670161.4552543"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 16,
+          "content": "answer_generated",
+          "preview": "answer_generated"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 184,
+          "content": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Constitucional",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1572,
+          "content": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empresas que se instalassem em municípios com baixo Índice de Desenvolvimento Humano (IDH). A referida lei estabelecia, entre outras condições, que as empresas beneficiadas deveriam destinar 30% de suas vagas de emprego a residentes do próprio município e que a concessão do benefício estaria condicionada à prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente.\n\nParalelamente, o Município de \"Beta\", localizado no Estado de Alfa e com IDH considerado baixo, editou a Lei Municipal nº 567/2023, que proibia a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território, sob o argumento de proteção ao meio ambiente local e à saúde da população. Essa lei municipal foi aprovada após ampla mobilização popular e estudos técnicos que apontavam riscos significativos à qualidade do ar e da água.\n\nA empresa \"Indústria Verde S.A.\", interessada nos incentivos fiscais estaduais, planejava instalar uma fábrica de fertilizantes orgânicos no Município de Beta. Contudo, a produção de fertilizantes orgânicos, embora menos poluente que a de fertilizantes químicos, ainda demandava o uso de maquinário que, em uma de suas etapas, utilizava gás natural como fonte de energia. Diante da Lei Municipal nº 567/2023, a Indústria Verde S.A. consultou seus advogados sobre a viabilidade jurídica de seu projeto.",
+          "preview": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            "Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprimorar a dignidade da pessoa humana e o bem-estar social, analise a constitucionalidade de tal medida. Em sua resposta, aborde a possibilidade de os Estados-membros ampliarem o catálogo de direitos fundamentais, a luz do princípio da dignidade da pessoa humana e da autonomia federativa, bem como os limites materiais e formais para essa ampliação, considerando a competência legislativa concorrente e a supremacia da Constituição Federal.",
+            "Diante de uma situação em que o Poder Executivo de um Estado-membro, por meio de decreto, regulamenta uma lei estadual que trata de matéria de segurança pública, estabelecendo critérios para a utilização de tecnologias de vigilância que podem impactar a privacidade dos cidadãos, discorra sobre os mecanismos de controle de constitucionalidade aplicáveis a esse ato normativo. Em sua análise, diferencie o controle concentrado do controle difuso, indicando quais legitimados poderiam acionar o Supremo Tribunal Federal ou o Tribunal de Justiça estadual, e quais os parâmetros de controle material e formal seriam utilizados para aferir a validade do decreto em face da Constituição Federal e da Constituição Estadual, com especial atenção aos direitos fundamentais à privacidade e à segurança."
+          ],
+          "preview": "['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 10233,
+          "content": "**PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**\n\n**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a constitucionalidade das condições impostas (destinação de vagas e plano de sustentabilidade ambiental).**\n\n**Resposta à Pergunta 1:**\n\nA Lei Estadual nº 1.234/2023, ao instituir um programa de incentivos fiscais para empresas em municípios com baixo IDH, é, em princípio, compatível com a Constituição Federal de 1988, desde que observados os princípios da ordem econômica e social. A compatibilidade reside na competência dos Estados para legislar sobre direito tributário e financeiro (art. 24, I e II, CF/88), bem como na promoção do desenvolvimento regional e redução das desigualdades sociais e regionais (art. 3º, III; art. 170, VII, CF/88).\n\n**Análise das Condições Impostas:**\n\n1.  **Destinação de 30% das vagas de emprego a residentes do próprio município:**\n    *   **Fundamentação Legal:** A Constituição Federal, em seu art. 170, caput e incisos, estabelece os princípios da ordem econômica, incluindo a busca do pleno emprego (inciso VIII) e a função social da propriedade. O art. 1º, IV, consagra o valor social do trabalho. A exigência de destinação de vagas a residentes locais pode ser interpretada como uma medida de fomento ao emprego e à redução das desigualdades regionais, em consonância com o art. 3º, III, da CF/88.\n    *   **Base Doutrinária:** Doutrinadores como Gilmar Mendes e Ingo Sarlet defendem que a intervenção estatal na ordem econômica, por meio de incentivos fiscais, é legítima quando visa a concretização de direitos sociais e a redução de desigualdades, desde que não configure barreira discriminatória desarrazoada ou violação ao princípio da livre iniciativa (art. 170, caput, CF/88). A medida, neste caso, busca mitigar o desemprego local e promover o desenvolvimento endógeno.\n    *   **Jurisprudência:** O Supremo Tribunal Federal (STF) tem admitido a constitucionalidade de leis que estabelecem cotas ou reservas de vagas para grupos específicos, desde que pautadas em critérios de razoabilidade e proporcionalidade, visando a correção de desigualdades históricas ou regionais. Embora não haja precedente direto sobre \"cota de residência\" para incentivos fiscais, a lógica subjacente de promoção do desenvolvimento local e redução de desigualdades se alinha à jurisprudência que valida ações afirmativas e políticas públicas de inclusão. A ADI 3.105, por exemplo, tratou da constitucionalidade de incentivos fiscais para empresas que contratassem pessoas com deficiência, reforçando a ideia de que a concessão de benefícios pode estar atrelada a finalidades sociais.\n    *   **Conclusão Técnica:** A condição é constitucional, pois se alinha aos objetivos fundamentais da República de reduzir as desigualdades sociais e regionais e promover o desenvolvimento nacional, sem configurar violação desproporcional à livre iniciativa ou à isonomia, uma vez que se trata de um benefício condicionado e não de uma imposição geral.\n\n2.  **Prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente:**\n    *   **Fundamentação Legal:** O art. 225, caput, da CF/88, estabelece o direito a um meio ambiente ecologicamente equilibrado, impondo ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações. O art. 23, VI, e o art. 24, VI, da CF/88, conferem competência comum à União, Estados, Distrito Federal e Municípios para proteger o meio ambiente e legislar concorrentemente sobre a matéria.\n    *   **Base Doutrinária:** A doutrina ambientalista, representada por autores como Paulo Affonso Leme Machado e Édis Milaré, enfatiza o caráter fundamental do direito ao meio ambiente e a necessidade de instrumentos de controle e prevenção da poluição. A exigência de um plano de sustentabilidade ambiental é um mecanismo de concretização do princípio da precaução e da prevenção, inerentes ao direito ambiental.\n    *   **Jurisprudência:** O STF tem reiteradamente afirmado a primazia da proteção ambiental, reconhecendo a legitimidade de exigências e condicionantes ambientais para o desenvolvimento de atividades econômicas. A Súmula 650 do STF, embora trate de ICMS, reflete a preocupação com a sustentabilidade. Decisões em Ações Civis Públicas e Mandados de Segurança têm reforçado a necessidade de licenciamento ambiental e de observância de planos de controle ambiental como pressupostos para a instalação e operação de empreendimentos.\n    *   **Conclusão Técnica:** A condição é plenamente constitucional, pois materializa o dever do Estado de proteger o meio ambiente e garantir o desenvolvimento sustentável, sendo um requisito razoável e proporcional para a concessão de incentivos fiscais, alinhado ao princípio da função socioambiental da propriedade e da atividade econômica.\n\n**PERGUNTA 2: A Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é constitucional? Qual a viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta, considerando as leis estadual e municipal?**\n\n**Resposta à Pergunta 2:**\n\n**1. Constitucionalidade da Lei Municipal nº 567/2023:**\n\nA Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é, em princípio, constitucional, desde que observados os limites da competência municipal e os princípios da razoabilidade e proporcionalidade.\n\n*   **Fundamentação Legal:** A Constituição Federal, em seu art. 30, I e II, confere aos Municípios competência para legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual no que couber. O art. 23, VI, e o art. 24, VI, da CF/88, estabelecem a competência comum e concorrente, respectivamente, para a proteção do meio ambiente. O Município, ao proibir a instalação de indústrias poluentes, atua no exercício de sua competência para proteger o meio ambiente local e a saúde da população (art. 196, CF/88), que são interesses eminentemente locais.\n*   **Base Doutrinária:** Doutrinadores como Hely Lopes Meirelles e José Afonso da Silva defendem que o Município possui autonomia para legislar sobre questões ambientais que afetem diretamente o seu território e a qualidade de vida de seus munícipes, desde que não contrarie a legislação federal e estadual de caráter geral, mas sim a suplemente ou aprofunde. A proibição de atividades altamente poluentes é uma manifestação do poder de polícia ambiental municipal.\n*   **Jurisprudência:** O STF tem reconhecido a competência municipal para legislar sobre meio ambiente, desde que em harmonia com as normas gerais federais e estaduais. A jurisprudência tem validado leis municipais que estabelecem padrões mais rigorosos de proteção ambiental do que os previstos em normas federais ou estaduais, desde que não inviabilizem a atividade econômica de forma desarrazoada e não invadam competência privativa de outros entes. O leading case RE 586.224 (Tema 145 da Repercussão Geral) reafirmou a competência municipal para legislar sobre meio ambiente, desde que em conformidade com a legislação federal e estadual. A proibição total, no entanto, deve ser justificada por estudos técnicos robustos que demonstrem o risco significativo e a ausência de alternativas menos restritivas.\n*   **Conclusão Técnica:** A lei municipal é constitucional, pois se insere na competência municipal para legislar sobre interesse local e proteger o meio ambiente e a saúde, podendo estabelecer normas mais restritivas que as estaduais ou federais, desde que devidamente fundamentada em estudos técnicos e na proteção de bens jurídicos relevantes, como a saúde e o meio ambiente local.\n\n**2. Viabilidade Jurídica do Projeto da Indústria Verde S.A. no Município de Beta:**\n\nA viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta é **comprometida** pela Lei Municipal nº 567/2023.\n\n*   **Análise da Situação:** A Indústria Verde S.A. planeja instalar uma fábrica de fertilizantes orgânicos que, embora menos poluente, utiliza gás natural (um combustível fóssil) em uma de suas etapas. A Lei Municipal nº 567/2023 proíbe \"a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território\".\n*   **Conflito de Normas:** Há um aparente conflito entre a Lei Estadual nº 1.234/2023, que incentiva a instalação de empresas em municípios de baixo IDH (como Beta), e a Lei Municipal nº 567/2023, que proíbe a atividade da Indústria Verde S.A.\n*   **Princípio da Predominância do Interesse:** No âmbito da competência concorrente e comum, a jurisprudência e a doutrina constitucionalista (José Afonso da Silva, Alexandre de Moraes) aplicam o princípio da predominância do interesse. No caso, a proteção do meio ambiente local e da saúde da população, conforme demonstrado por estudos técnicos e mobilização popular, configura um interesse local preponderante que justifica a restrição municipal. A lei municipal, ao estabelecer uma proibição mais rigorosa, atua no exercício de sua competência suplementar e de proteção do interesse local, não havendo, em princípio, invasão de competência estadual ou federal.\n*   **Incentivo Estadual vs. Proibição Municipal:** O incentivo fiscal estadual não tem o condão de anular ou sobrepor-se a uma proibição municipal legítima e constitucionalmente amparada na proteção do meio ambiente e da saúde. A concessão de um benefício fiscal não autoriza a violação de normas ambientais locais mais restritivas.\n*   **Conclusão Técnica:** A Indústria Verde S.A. enfrenta um óbice jurídico significativo. A Lei Municipal nº 567/2023, sendo constitucional e visando a proteção do interesse local (meio ambiente e saúde), prevalece sobre o interesse da empresa em se beneficiar dos incentivos estaduais para uma atividade que, mesmo que em parte, utilize combustíveis fósseis. A viabilidade jurídica do projeto, nos termos atuais, é **negativa**, a menos que a empresa adapte seu processo produtivo para eliminar completamente o uso de combustíveis fósseis ou que a lei municipal seja questionada judicialmente e declarada inconstitucional, o que é improvável dada a fundamentação apresentada.",
+          "preview": "**PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**\n\n**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a c..."
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 0,
+          "content": [],
+          "preview": "[]"
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": true,
+          "quesitos_variaveis": false
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "3/4 (75%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202921",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 6,
+      "step_name": "gerar_quesitos",
+      "step_description": "Geração dos quesitos variáveis específicos para avaliação",
+      "timestamp": "2025-09-23T20:29:49.549371",
+      "elapsed_time": 28.093741416931152,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 22,
+          "content": "Direito Constitucional",
+          "preview": "Direito Constitucional"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "ad9996c3",
+          "preview": "ad9996c3"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758670161.4552543,
+          "preview": "1758670161.4552543"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 18,
+          "content": "quesitos_generated",
+          "preview": "quesitos_generated"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 184,
+          "content": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Constitucional",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1572,
+          "content": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empresas que se instalassem em municípios com baixo Índice de Desenvolvimento Humano (IDH). A referida lei estabelecia, entre outras condições, que as empresas beneficiadas deveriam destinar 30% de suas vagas de emprego a residentes do próprio município e que a concessão do benefício estaria condicionada à prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente.\n\nParalelamente, o Município de \"Beta\", localizado no Estado de Alfa e com IDH considerado baixo, editou a Lei Municipal nº 567/2023, que proibia a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território, sob o argumento de proteção ao meio ambiente local e à saúde da população. Essa lei municipal foi aprovada após ampla mobilização popular e estudos técnicos que apontavam riscos significativos à qualidade do ar e da água.\n\nA empresa \"Indústria Verde S.A.\", interessada nos incentivos fiscais estaduais, planejava instalar uma fábrica de fertilizantes orgânicos no Município de Beta. Contudo, a produção de fertilizantes orgânicos, embora menos poluente que a de fertilizantes químicos, ainda demandava o uso de maquinário que, em uma de suas etapas, utilizava gás natural como fonte de energia. Diante da Lei Municipal nº 567/2023, a Indústria Verde S.A. consultou seus advogados sobre a viabilidade jurídica de seu projeto.",
+          "preview": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            "Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprimorar a dignidade da pessoa humana e o bem-estar social, analise a constitucionalidade de tal medida. Em sua resposta, aborde a possibilidade de os Estados-membros ampliarem o catálogo de direitos fundamentais, a luz do princípio da dignidade da pessoa humana e da autonomia federativa, bem como os limites materiais e formais para essa ampliação, considerando a competência legislativa concorrente e a supremacia da Constituição Federal.",
+            "Diante de uma situação em que o Poder Executivo de um Estado-membro, por meio de decreto, regulamenta uma lei estadual que trata de matéria de segurança pública, estabelecendo critérios para a utilização de tecnologias de vigilância que podem impactar a privacidade dos cidadãos, discorra sobre os mecanismos de controle de constitucionalidade aplicáveis a esse ato normativo. Em sua análise, diferencie o controle concentrado do controle difuso, indicando quais legitimados poderiam acionar o Supremo Tribunal Federal ou o Tribunal de Justiça estadual, e quais os parâmetros de controle material e formal seriam utilizados para aferir a validade do decreto em face da Constituição Federal e da Constituição Estadual, com especial atenção aos direitos fundamentais à privacidade e à segurança."
+          ],
+          "preview": "['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 10233,
+          "content": "**PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**\n\n**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a constitucionalidade das condições impostas (destinação de vagas e plano de sustentabilidade ambiental).**\n\n**Resposta à Pergunta 1:**\n\nA Lei Estadual nº 1.234/2023, ao instituir um programa de incentivos fiscais para empresas em municípios com baixo IDH, é, em princípio, compatível com a Constituição Federal de 1988, desde que observados os princípios da ordem econômica e social. A compatibilidade reside na competência dos Estados para legislar sobre direito tributário e financeiro (art. 24, I e II, CF/88), bem como na promoção do desenvolvimento regional e redução das desigualdades sociais e regionais (art. 3º, III; art. 170, VII, CF/88).\n\n**Análise das Condições Impostas:**\n\n1.  **Destinação de 30% das vagas de emprego a residentes do próprio município:**\n    *   **Fundamentação Legal:** A Constituição Federal, em seu art. 170, caput e incisos, estabelece os princípios da ordem econômica, incluindo a busca do pleno emprego (inciso VIII) e a função social da propriedade. O art. 1º, IV, consagra o valor social do trabalho. A exigência de destinação de vagas a residentes locais pode ser interpretada como uma medida de fomento ao emprego e à redução das desigualdades regionais, em consonância com o art. 3º, III, da CF/88.\n    *   **Base Doutrinária:** Doutrinadores como Gilmar Mendes e Ingo Sarlet defendem que a intervenção estatal na ordem econômica, por meio de incentivos fiscais, é legítima quando visa a concretização de direitos sociais e a redução de desigualdades, desde que não configure barreira discriminatória desarrazoada ou violação ao princípio da livre iniciativa (art. 170, caput, CF/88). A medida, neste caso, busca mitigar o desemprego local e promover o desenvolvimento endógeno.\n    *   **Jurisprudência:** O Supremo Tribunal Federal (STF) tem admitido a constitucionalidade de leis que estabelecem cotas ou reservas de vagas para grupos específicos, desde que pautadas em critérios de razoabilidade e proporcionalidade, visando a correção de desigualdades históricas ou regionais. Embora não haja precedente direto sobre \"cota de residência\" para incentivos fiscais, a lógica subjacente de promoção do desenvolvimento local e redução de desigualdades se alinha à jurisprudência que valida ações afirmativas e políticas públicas de inclusão. A ADI 3.105, por exemplo, tratou da constitucionalidade de incentivos fiscais para empresas que contratassem pessoas com deficiência, reforçando a ideia de que a concessão de benefícios pode estar atrelada a finalidades sociais.\n    *   **Conclusão Técnica:** A condição é constitucional, pois se alinha aos objetivos fundamentais da República de reduzir as desigualdades sociais e regionais e promover o desenvolvimento nacional, sem configurar violação desproporcional à livre iniciativa ou à isonomia, uma vez que se trata de um benefício condicionado e não de uma imposição geral.\n\n2.  **Prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente:**\n    *   **Fundamentação Legal:** O art. 225, caput, da CF/88, estabelece o direito a um meio ambiente ecologicamente equilibrado, impondo ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações. O art. 23, VI, e o art. 24, VI, da CF/88, conferem competência comum à União, Estados, Distrito Federal e Municípios para proteger o meio ambiente e legislar concorrentemente sobre a matéria.\n    *   **Base Doutrinária:** A doutrina ambientalista, representada por autores como Paulo Affonso Leme Machado e Édis Milaré, enfatiza o caráter fundamental do direito ao meio ambiente e a necessidade de instrumentos de controle e prevenção da poluição. A exigência de um plano de sustentabilidade ambiental é um mecanismo de concretização do princípio da precaução e da prevenção, inerentes ao direito ambiental.\n    *   **Jurisprudência:** O STF tem reiteradamente afirmado a primazia da proteção ambiental, reconhecendo a legitimidade de exigências e condicionantes ambientais para o desenvolvimento de atividades econômicas. A Súmula 650 do STF, embora trate de ICMS, reflete a preocupação com a sustentabilidade. Decisões em Ações Civis Públicas e Mandados de Segurança têm reforçado a necessidade de licenciamento ambiental e de observância de planos de controle ambiental como pressupostos para a instalação e operação de empreendimentos.\n    *   **Conclusão Técnica:** A condição é plenamente constitucional, pois materializa o dever do Estado de proteger o meio ambiente e garantir o desenvolvimento sustentável, sendo um requisito razoável e proporcional para a concessão de incentivos fiscais, alinhado ao princípio da função socioambiental da propriedade e da atividade econômica.\n\n**PERGUNTA 2: A Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é constitucional? Qual a viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta, considerando as leis estadual e municipal?**\n\n**Resposta à Pergunta 2:**\n\n**1. Constitucionalidade da Lei Municipal nº 567/2023:**\n\nA Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é, em princípio, constitucional, desde que observados os limites da competência municipal e os princípios da razoabilidade e proporcionalidade.\n\n*   **Fundamentação Legal:** A Constituição Federal, em seu art. 30, I e II, confere aos Municípios competência para legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual no que couber. O art. 23, VI, e o art. 24, VI, da CF/88, estabelecem a competência comum e concorrente, respectivamente, para a proteção do meio ambiente. O Município, ao proibir a instalação de indústrias poluentes, atua no exercício de sua competência para proteger o meio ambiente local e a saúde da população (art. 196, CF/88), que são interesses eminentemente locais.\n*   **Base Doutrinária:** Doutrinadores como Hely Lopes Meirelles e José Afonso da Silva defendem que o Município possui autonomia para legislar sobre questões ambientais que afetem diretamente o seu território e a qualidade de vida de seus munícipes, desde que não contrarie a legislação federal e estadual de caráter geral, mas sim a suplemente ou aprofunde. A proibição de atividades altamente poluentes é uma manifestação do poder de polícia ambiental municipal.\n*   **Jurisprudência:** O STF tem reconhecido a competência municipal para legislar sobre meio ambiente, desde que em harmonia com as normas gerais federais e estaduais. A jurisprudência tem validado leis municipais que estabelecem padrões mais rigorosos de proteção ambiental do que os previstos em normas federais ou estaduais, desde que não inviabilizem a atividade econômica de forma desarrazoada e não invadam competência privativa de outros entes. O leading case RE 586.224 (Tema 145 da Repercussão Geral) reafirmou a competência municipal para legislar sobre meio ambiente, desde que em conformidade com a legislação federal e estadual. A proibição total, no entanto, deve ser justificada por estudos técnicos robustos que demonstrem o risco significativo e a ausência de alternativas menos restritivas.\n*   **Conclusão Técnica:** A lei municipal é constitucional, pois se insere na competência municipal para legislar sobre interesse local e proteger o meio ambiente e a saúde, podendo estabelecer normas mais restritivas que as estaduais ou federais, desde que devidamente fundamentada em estudos técnicos e na proteção de bens jurídicos relevantes, como a saúde e o meio ambiente local.\n\n**2. Viabilidade Jurídica do Projeto da Indústria Verde S.A. no Município de Beta:**\n\nA viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta é **comprometida** pela Lei Municipal nº 567/2023.\n\n*   **Análise da Situação:** A Indústria Verde S.A. planeja instalar uma fábrica de fertilizantes orgânicos que, embora menos poluente, utiliza gás natural (um combustível fóssil) em uma de suas etapas. A Lei Municipal nº 567/2023 proíbe \"a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território\".\n*   **Conflito de Normas:** Há um aparente conflito entre a Lei Estadual nº 1.234/2023, que incentiva a instalação de empresas em municípios de baixo IDH (como Beta), e a Lei Municipal nº 567/2023, que proíbe a atividade da Indústria Verde S.A.\n*   **Princípio da Predominância do Interesse:** No âmbito da competência concorrente e comum, a jurisprudência e a doutrina constitucionalista (José Afonso da Silva, Alexandre de Moraes) aplicam o princípio da predominância do interesse. No caso, a proteção do meio ambiente local e da saúde da população, conforme demonstrado por estudos técnicos e mobilização popular, configura um interesse local preponderante que justifica a restrição municipal. A lei municipal, ao estabelecer uma proibição mais rigorosa, atua no exercício de sua competência suplementar e de proteção do interesse local, não havendo, em princípio, invasão de competência estadual ou federal.\n*   **Incentivo Estadual vs. Proibição Municipal:** O incentivo fiscal estadual não tem o condão de anular ou sobrepor-se a uma proibição municipal legítima e constitucionalmente amparada na proteção do meio ambiente e da saúde. A concessão de um benefício fiscal não autoriza a violação de normas ambientais locais mais restritivas.\n*   **Conclusão Técnica:** A Indústria Verde S.A. enfrenta um óbice jurídico significativo. A Lei Municipal nº 567/2023, sendo constitucional e visando a proteção do interesse local (meio ambiente e saúde), prevalece sobre o interesse da empresa em se beneficiar dos incentivos estaduais para uma atividade que, mesmo que em parte, utilize combustíveis fósseis. A viabilidade jurídica do projeto, nos termos atuais, é **negativa**, a menos que a empresa adapte seu processo produtivo para eliminar completamente o uso de combustíveis fósseis ou que a lei municipal seja questionada judicialmente e declarada inconstitucional, o que é improvável dada a fundamentação apresentada.",
+          "preview": "**PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**\n\n**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a c..."
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            {
+              "quesito_variavel": "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+              "criterios": {
+                "conceito_0": "Não demonstra conhecimento da teoria da desconsideração da personalidade jurídica ou confunde seus requisitos com outros institutos.",
+                "conceito_1": "Apresenta conhecimento superficial da teoria, mencionando-a, mas sem detalhar seus requisitos ou fundamentos legais.",
+                "conceito_2": "Demonstra conhecimento básico da teoria, identificando a desconsideração da personalidade jurídica e citando alguns de seus requisitos, mas com imprecisões ou lacunas.",
+                "conceito_3": "Apresenta bom domínio da teoria, identificando a desconsideração da personalidade jurídica, seus fundamentos legais (art. 50 do CC e art. 28 do CDC) e os requisitos para sua aplicação, como o desvio de finalidade ou a confusão patrimonial.",
+                "conceito_4": "Demonstra domínio completo e aprofundado da teoria da desconsideração da personalidade jurídica, abordando seus fundamentos legais (art. 50 do CC e art. 28 do CDC), os requisitos para sua aplicação (desvio de finalidade, confusão patrimonial, abuso de direito, excesso de poder, infração da lei, fato ou ato ilícito, violação dos estatutos ou contrato social, falência, estado de insolvência, encerramento ou inatividade da pessoa jurídica provocados por má administração), e a distinção entre a teoria maior e menor."
+              }
+            },
+            {
+              "quesito_variavel": "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+              "criterios": {
+                "conceito_0": "Não faz distinção entre as teorias maior e menor da desconsideração, ou as confunde, aplicando-as de forma inadequada.",
+                "conceito_1": "Menciona a existência de diferentes teorias, mas não consegue diferenciá-las ou aplicar corretamente seus requisitos.",
+                "conceito_2": "Identifica a existência da teoria maior e menor, mas apresenta dificuldades em detalhar os requisitos específicos de cada uma ou em indicar suas respectivas áreas de aplicação.",
+                "conceito_3": "Diferencia corretamente a teoria maior (art. 50 do CC) da teoria menor (art. 28, § 5º, do CDC), indicando os requisitos específicos de cada uma e suas principais áreas de aplicação (direito civil/empresarial e direito do consumidor/ambiental, respectivamente).",
+                "conceito_4": "Demonstra total clareza na distinção entre a teoria maior e a teoria menor da desconsideração da personalidade jurídica, detalhando os requisitos específicos de cada uma (desvio de finalidade/confusão patrimonial para a maior; mera insolvência/dificuldade de ressarcimento para a menor) e suas respectivas áreas de aplicação, com menção à jurisprudência consolidada sobre o tema."
+              }
+            }
+          ],
+          "preview": "[{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person..."
+        },
+        "questao_final": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": true,
+          "quesitos_variaveis": true
+        },
+        "final_output": {
+          "questao_final": false
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "4/4 (100%)",
+        "final_output_completion": "0/1 (0%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202921",
+        "total_fields": 16,
+        "filled_fields": 14,
+        "completion_percentage": 88.88888888888889
+      }
+    },
+    {
+      "step_number": 7,
+      "step_name": "formatar_questao",
+      "step_description": "Formatação final da questão jurídica completa",
+      "timestamp": "2025-09-23T20:29:49.557830",
+      "elapsed_time": 28.10237431526184,
+      "state_data": {
+        "disciplina": {
+          "type": "string",
+          "length": 22,
+          "content": "Direito Constitucional",
+          "preview": "Direito Constitucional"
+        },
+        "tipo_questao": {
+          "type": "string",
+          "length": 6,
+          "content": "padrao",
+          "preview": "padrao"
+        },
+        "tipo_peca": {
+          "type": "None",
+          "content": null,
+          "preview": "None"
+        },
+        "execution_id": {
+          "type": "string",
+          "length": 8,
+          "content": "ad9996c3",
+          "preview": "ad9996c3"
+        },
+        "tempo_inicio": {
+          "type": "float",
+          "content": 1758670161.4552543,
+          "preview": "1758670161.4552543"
+        },
+        "current_step": {
+          "type": "string",
+          "length": 18,
+          "content": "question_formatted",
+          "preview": "question_formatted"
+        },
+        "prompts": {
+          "type": "dict",
+          "keys": [
+            "gerar_texto_apoio",
+            "gerar_perguntas",
+            "gerar_padrao_resposta",
+            "gerar_quesitos_variaveis"
+          ],
+          "length": 4,
+          "content": {
+            "gerar_texto_apoio": "Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Crie um caso jurídico realista e prático\n2. Inclua elementos suficientes para embasar perguntas técnicas\n3. Use linguagem clara e adequada ao nível de concurso público\n4. Foque nos aspectos práticos da disciplina\n5. O texto deve ter entre 150-300 palavras\n6. Apresente situações que exijam análise jurídica técnica\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Aplicação prática de institutos jurídicos\n- Situações cotidianas na prática jurídica\n- Casos que demandem conhecimento técnico consolidado\n- Aspectos doutrinários e jurisprudenciais relevantes\n\nElabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.\n\n**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.\n",
+            "gerar_perguntas": "Você é um especialista em elaboração de questões para concursos públicos jurídicos.\n\nCom base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa\n2. Explore diferentes aspectos do caso apresentado no texto de apoio\n3. Varie os níveis de complexidade (básico, intermediário, avançado)\n4. Foque em aplicação prática dos conceitos jurídicos\n5. Use linguagem técnica apropriada para concurso público\n6. Cada pergunta deve permitir resposta discursiva aprofundada\n\n**ESTRUTURA DE CADA PERGUNTA:**\n- Enunciado claro referenciando o caso\n- Comando específico sobre o que deve ser analisado\n- Foco em aspectos técnicos da disciplina\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Domínio de conceitos fundamentais\n- Aplicação prática da legislação\n- Análise de jurisprudência relevante\n- Resolução de problemas jurídicos concretos\n\nRetorne as {{numero_perguntas}} perguntas em formato de lista numerada.\n\n**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais.\n",
+            "gerar_padrao_resposta": "Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.\n\nCom base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.\n\n**TEXTO DE APOIO:**\n{texto_apoio}\n\n**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**\n- Número de perguntas a serem respondidas: {numero_perguntas}\n- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.\n2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.\n3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.\n4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.\n5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.\n6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.\n\n**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**\n- Resposta direta e individualizada para cada pergunta\n- Fundamentação legal (legislação aplicável)\n- Base doutrinária (autores ou conceitos relevantes)\n- Jurisprudência (quando aplicável)\n- Conclusão técnica e síntese dos principais pontos\n\n**FOCO PARA QUESTÕES PADRÃO:**\n- Precisão técnica e jurídica em cada resposta\n- Clareza na exposição dos conceitos e argumentos\n- Aplicação prática adequada dos institutos jurídicos\n- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas\n- Atualização legislativa e jurisprudencial\n\nElabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.\n\n**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.\n",
+            "gerar_quesitos_variaveis": "Você é um especialista em avaliação de questões jurídicas de concurso público.\n\nSua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.\n\n**INSTRUÇÕES ESPECÍFICAS:**\n\n1. Analise cuidadosamente o padrão de resposta fornecido\n2. Identifique os aspectos técnicos e jurídicos mais importantes abordados\n3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta\n4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)\n5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado\n\n**FOCO DE AVALIAÇÃO PARA QUESTÕES PADRÃO:**\n- Domínio técnico da disciplina jurídica\n- Aplicação prática dos conceitos\n- Atualização jurisprudencial e legislativa\n- Clareza na exposição técnica\n- Cobertura temática adequada\n\n**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**\nExemplo:\n{{\n  \"quesitos_especificos\": [\n    {{\n      \"quesito_variavel\": \"Nome do Primeiro Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\", \n        \"conceito_2\": \"Descrição do conceito 2\",\n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }},\n    {{\n      \"quesito_variavel\": \"Nome do Segundo Quesito\",\n      \"criterios\": {{\n        \"conceito_0\": \"Descrição do conceito 0\",\n        \"conceito_1\": \"Descrição do conceito 1\",\n        \"conceito_2\": \"Descrição do conceito 2\", \n        \"conceito_3\": \"Descrição do conceito 3\",\n        \"conceito_4\": \"Descrição do conceito 4\"\n      }}\n    }}\n  ]\n}}\n\nIMPORTANTE: Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown. \n"
+          },
+          "preview": "{'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \\n\\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}..."
+        },
+        "quesitos_fixos_config": {
+          "type": "dict",
+          "keys": [
+            "quesitos_fixos"
+          ],
+          "length": 1,
+          "content": {
+            "quesitos_fixos": {
+              "argumentacao": {
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              "raciocinio": {
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              "comunicacao": {
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              "vernaculo": {
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              "linguagem_juridica": {
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            }
+          },
+          "preview": "{'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '..."
+        },
+        "contexto_pesquisa": {
+          "type": "string",
+          "length": 184,
+          "content": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina",
+          "preview": "Contexto relevante para Direito Constitucional:\n        - Legislação aplicável\n        - Jurisprudência recente\n        - Doutrina consolidada\n        - Aspectos práticos da disciplina"
+        },
+        "fontes_pesquisa": {
+          "type": "list",
+          "length": 4,
+          "content": [
+            "Código/Lei principal de Direito Constitucional",
+            "Jurisprudência do STF",
+            "Jurisprudência do STJ",
+            "Doutrina majoritária"
+          ],
+          "preview": "['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']"
+        },
+        "texto_apoio": {
+          "type": "string",
+          "length": 1572,
+          "content": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empresas que se instalassem em municípios com baixo Índice de Desenvolvimento Humano (IDH). A referida lei estabelecia, entre outras condições, que as empresas beneficiadas deveriam destinar 30% de suas vagas de emprego a residentes do próprio município e que a concessão do benefício estaria condicionada à prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente.\n\nParalelamente, o Município de \"Beta\", localizado no Estado de Alfa e com IDH considerado baixo, editou a Lei Municipal nº 567/2023, que proibia a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território, sob o argumento de proteção ao meio ambiente local e à saúde da população. Essa lei municipal foi aprovada após ampla mobilização popular e estudos técnicos que apontavam riscos significativos à qualidade do ar e da água.\n\nA empresa \"Indústria Verde S.A.\", interessada nos incentivos fiscais estaduais, planejava instalar uma fábrica de fertilizantes orgânicos no Município de Beta. Contudo, a produção de fertilizantes orgânicos, embora menos poluente que a de fertilizantes químicos, ainda demandava o uso de maquinário que, em uma de suas etapas, utilizava gás natural como fonte de energia. Diante da Lei Municipal nº 567/2023, a Indústria Verde S.A. consultou seus advogados sobre a viabilidade jurídica de seu projeto.",
+          "preview": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre..."
+        },
+        "tipo_texto_apoio": {
+          "type": "string",
+          "length": 13,
+          "content": "caso_juridico",
+          "preview": "caso_juridico"
+        },
+        "perguntas": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            "Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprimorar a dignidade da pessoa humana e o bem-estar social, analise a constitucionalidade de tal medida. Em sua resposta, aborde a possibilidade de os Estados-membros ampliarem o catálogo de direitos fundamentais, a luz do princípio da dignidade da pessoa humana e da autonomia federativa, bem como os limites materiais e formais para essa ampliação, considerando a competência legislativa concorrente e a supremacia da Constituição Federal.",
+            "Diante de uma situação em que o Poder Executivo de um Estado-membro, por meio de decreto, regulamenta uma lei estadual que trata de matéria de segurança pública, estabelecendo critérios para a utilização de tecnologias de vigilância que podem impactar a privacidade dos cidadãos, discorra sobre os mecanismos de controle de constitucionalidade aplicáveis a esse ato normativo. Em sua análise, diferencie o controle concentrado do controle difuso, indicando quais legitimados poderiam acionar o Supremo Tribunal Federal ou o Tribunal de Justiça estadual, e quais os parâmetros de controle material e formal seriam utilizados para aferir a validade do decreto em face da Constituição Federal e da Constituição Estadual, com especial atenção aos direitos fundamentais à privacidade e à segurança."
+          ],
+          "preview": "['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim..."
+        },
+        "padrao_resposta": {
+          "type": "string",
+          "length": 10233,
+          "content": "**PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**\n\n**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a constitucionalidade das condições impostas (destinação de vagas e plano de sustentabilidade ambiental).**\n\n**Resposta à Pergunta 1:**\n\nA Lei Estadual nº 1.234/2023, ao instituir um programa de incentivos fiscais para empresas em municípios com baixo IDH, é, em princípio, compatível com a Constituição Federal de 1988, desde que observados os princípios da ordem econômica e social. A compatibilidade reside na competência dos Estados para legislar sobre direito tributário e financeiro (art. 24, I e II, CF/88), bem como na promoção do desenvolvimento regional e redução das desigualdades sociais e regionais (art. 3º, III; art. 170, VII, CF/88).\n\n**Análise das Condições Impostas:**\n\n1.  **Destinação de 30% das vagas de emprego a residentes do próprio município:**\n    *   **Fundamentação Legal:** A Constituição Federal, em seu art. 170, caput e incisos, estabelece os princípios da ordem econômica, incluindo a busca do pleno emprego (inciso VIII) e a função social da propriedade. O art. 1º, IV, consagra o valor social do trabalho. A exigência de destinação de vagas a residentes locais pode ser interpretada como uma medida de fomento ao emprego e à redução das desigualdades regionais, em consonância com o art. 3º, III, da CF/88.\n    *   **Base Doutrinária:** Doutrinadores como Gilmar Mendes e Ingo Sarlet defendem que a intervenção estatal na ordem econômica, por meio de incentivos fiscais, é legítima quando visa a concretização de direitos sociais e a redução de desigualdades, desde que não configure barreira discriminatória desarrazoada ou violação ao princípio da livre iniciativa (art. 170, caput, CF/88). A medida, neste caso, busca mitigar o desemprego local e promover o desenvolvimento endógeno.\n    *   **Jurisprudência:** O Supremo Tribunal Federal (STF) tem admitido a constitucionalidade de leis que estabelecem cotas ou reservas de vagas para grupos específicos, desde que pautadas em critérios de razoabilidade e proporcionalidade, visando a correção de desigualdades históricas ou regionais. Embora não haja precedente direto sobre \"cota de residência\" para incentivos fiscais, a lógica subjacente de promoção do desenvolvimento local e redução de desigualdades se alinha à jurisprudência que valida ações afirmativas e políticas públicas de inclusão. A ADI 3.105, por exemplo, tratou da constitucionalidade de incentivos fiscais para empresas que contratassem pessoas com deficiência, reforçando a ideia de que a concessão de benefícios pode estar atrelada a finalidades sociais.\n    *   **Conclusão Técnica:** A condição é constitucional, pois se alinha aos objetivos fundamentais da República de reduzir as desigualdades sociais e regionais e promover o desenvolvimento nacional, sem configurar violação desproporcional à livre iniciativa ou à isonomia, uma vez que se trata de um benefício condicionado e não de uma imposição geral.\n\n2.  **Prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente:**\n    *   **Fundamentação Legal:** O art. 225, caput, da CF/88, estabelece o direito a um meio ambiente ecologicamente equilibrado, impondo ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações. O art. 23, VI, e o art. 24, VI, da CF/88, conferem competência comum à União, Estados, Distrito Federal e Municípios para proteger o meio ambiente e legislar concorrentemente sobre a matéria.\n    *   **Base Doutrinária:** A doutrina ambientalista, representada por autores como Paulo Affonso Leme Machado e Édis Milaré, enfatiza o caráter fundamental do direito ao meio ambiente e a necessidade de instrumentos de controle e prevenção da poluição. A exigência de um plano de sustentabilidade ambiental é um mecanismo de concretização do princípio da precaução e da prevenção, inerentes ao direito ambiental.\n    *   **Jurisprudência:** O STF tem reiteradamente afirmado a primazia da proteção ambiental, reconhecendo a legitimidade de exigências e condicionantes ambientais para o desenvolvimento de atividades econômicas. A Súmula 650 do STF, embora trate de ICMS, reflete a preocupação com a sustentabilidade. Decisões em Ações Civis Públicas e Mandados de Segurança têm reforçado a necessidade de licenciamento ambiental e de observância de planos de controle ambiental como pressupostos para a instalação e operação de empreendimentos.\n    *   **Conclusão Técnica:** A condição é plenamente constitucional, pois materializa o dever do Estado de proteger o meio ambiente e garantir o desenvolvimento sustentável, sendo um requisito razoável e proporcional para a concessão de incentivos fiscais, alinhado ao princípio da função socioambiental da propriedade e da atividade econômica.\n\n**PERGUNTA 2: A Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é constitucional? Qual a viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta, considerando as leis estadual e municipal?**\n\n**Resposta à Pergunta 2:**\n\n**1. Constitucionalidade da Lei Municipal nº 567/2023:**\n\nA Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é, em princípio, constitucional, desde que observados os limites da competência municipal e os princípios da razoabilidade e proporcionalidade.\n\n*   **Fundamentação Legal:** A Constituição Federal, em seu art. 30, I e II, confere aos Municípios competência para legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual no que couber. O art. 23, VI, e o art. 24, VI, da CF/88, estabelecem a competência comum e concorrente, respectivamente, para a proteção do meio ambiente. O Município, ao proibir a instalação de indústrias poluentes, atua no exercício de sua competência para proteger o meio ambiente local e a saúde da população (art. 196, CF/88), que são interesses eminentemente locais.\n*   **Base Doutrinária:** Doutrinadores como Hely Lopes Meirelles e José Afonso da Silva defendem que o Município possui autonomia para legislar sobre questões ambientais que afetem diretamente o seu território e a qualidade de vida de seus munícipes, desde que não contrarie a legislação federal e estadual de caráter geral, mas sim a suplemente ou aprofunde. A proibição de atividades altamente poluentes é uma manifestação do poder de polícia ambiental municipal.\n*   **Jurisprudência:** O STF tem reconhecido a competência municipal para legislar sobre meio ambiente, desde que em harmonia com as normas gerais federais e estaduais. A jurisprudência tem validado leis municipais que estabelecem padrões mais rigorosos de proteção ambiental do que os previstos em normas federais ou estaduais, desde que não inviabilizem a atividade econômica de forma desarrazoada e não invadam competência privativa de outros entes. O leading case RE 586.224 (Tema 145 da Repercussão Geral) reafirmou a competência municipal para legislar sobre meio ambiente, desde que em conformidade com a legislação federal e estadual. A proibição total, no entanto, deve ser justificada por estudos técnicos robustos que demonstrem o risco significativo e a ausência de alternativas menos restritivas.\n*   **Conclusão Técnica:** A lei municipal é constitucional, pois se insere na competência municipal para legislar sobre interesse local e proteger o meio ambiente e a saúde, podendo estabelecer normas mais restritivas que as estaduais ou federais, desde que devidamente fundamentada em estudos técnicos e na proteção de bens jurídicos relevantes, como a saúde e o meio ambiente local.\n\n**2. Viabilidade Jurídica do Projeto da Indústria Verde S.A. no Município de Beta:**\n\nA viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta é **comprometida** pela Lei Municipal nº 567/2023.\n\n*   **Análise da Situação:** A Indústria Verde S.A. planeja instalar uma fábrica de fertilizantes orgânicos que, embora menos poluente, utiliza gás natural (um combustível fóssil) em uma de suas etapas. A Lei Municipal nº 567/2023 proíbe \"a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território\".\n*   **Conflito de Normas:** Há um aparente conflito entre a Lei Estadual nº 1.234/2023, que incentiva a instalação de empresas em municípios de baixo IDH (como Beta), e a Lei Municipal nº 567/2023, que proíbe a atividade da Indústria Verde S.A.\n*   **Princípio da Predominância do Interesse:** No âmbito da competência concorrente e comum, a jurisprudência e a doutrina constitucionalista (José Afonso da Silva, Alexandre de Moraes) aplicam o princípio da predominância do interesse. No caso, a proteção do meio ambiente local e da saúde da população, conforme demonstrado por estudos técnicos e mobilização popular, configura um interesse local preponderante que justifica a restrição municipal. A lei municipal, ao estabelecer uma proibição mais rigorosa, atua no exercício de sua competência suplementar e de proteção do interesse local, não havendo, em princípio, invasão de competência estadual ou federal.\n*   **Incentivo Estadual vs. Proibição Municipal:** O incentivo fiscal estadual não tem o condão de anular ou sobrepor-se a uma proibição municipal legítima e constitucionalmente amparada na proteção do meio ambiente e da saúde. A concessão de um benefício fiscal não autoriza a violação de normas ambientais locais mais restritivas.\n*   **Conclusão Técnica:** A Indústria Verde S.A. enfrenta um óbice jurídico significativo. A Lei Municipal nº 567/2023, sendo constitucional e visando a proteção do interesse local (meio ambiente e saúde), prevalece sobre o interesse da empresa em se beneficiar dos incentivos estaduais para uma atividade que, mesmo que em parte, utilize combustíveis fósseis. A viabilidade jurídica do projeto, nos termos atuais, é **negativa**, a menos que a empresa adapte seu processo produtivo para eliminar completamente o uso de combustíveis fósseis ou que a lei municipal seja questionada judicialmente e declarada inconstitucional, o que é improvável dada a fundamentação apresentada.",
+          "preview": "**PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**\n\n**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a c..."
+        },
+        "quesitos_variaveis": {
+          "type": "list",
+          "length": 2,
+          "content": [
+            {
+              "quesito_variavel": "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+              "criterios": {
+                "conceito_0": "Não demonstra conhecimento da teoria da desconsideração da personalidade jurídica ou confunde seus requisitos com outros institutos.",
+                "conceito_1": "Apresenta conhecimento superficial da teoria, mencionando-a, mas sem detalhar seus requisitos ou fundamentos legais.",
+                "conceito_2": "Demonstra conhecimento básico da teoria, identificando a desconsideração da personalidade jurídica e citando alguns de seus requisitos, mas com imprecisões ou lacunas.",
+                "conceito_3": "Apresenta bom domínio da teoria, identificando a desconsideração da personalidade jurídica, seus fundamentos legais (art. 50 do CC e art. 28 do CDC) e os requisitos para sua aplicação, como o desvio de finalidade ou a confusão patrimonial.",
+                "conceito_4": "Demonstra domínio completo e aprofundado da teoria da desconsideração da personalidade jurídica, abordando seus fundamentos legais (art. 50 do CC e art. 28 do CDC), os requisitos para sua aplicação (desvio de finalidade, confusão patrimonial, abuso de direito, excesso de poder, infração da lei, fato ou ato ilícito, violação dos estatutos ou contrato social, falência, estado de insolvência, encerramento ou inatividade da pessoa jurídica provocados por má administração), e a distinção entre a teoria maior e menor."
+              }
+            },
+            {
+              "quesito_variavel": "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+              "criterios": {
+                "conceito_0": "Não faz distinção entre as teorias maior e menor da desconsideração, ou as confunde, aplicando-as de forma inadequada.",
+                "conceito_1": "Menciona a existência de diferentes teorias, mas não consegue diferenciá-las ou aplicar corretamente seus requisitos.",
+                "conceito_2": "Identifica a existência da teoria maior e menor, mas apresenta dificuldades em detalhar os requisitos específicos de cada uma ou em indicar suas respectivas áreas de aplicação.",
+                "conceito_3": "Diferencia corretamente a teoria maior (art. 50 do CC) da teoria menor (art. 28, § 5º, do CDC), indicando os requisitos específicos de cada uma e suas principais áreas de aplicação (direito civil/empresarial e direito do consumidor/ambiental, respectivamente).",
+                "conceito_4": "Demonstra total clareza na distinção entre a teoria maior e a teoria menor da desconsideração da personalidade jurídica, detalhando os requisitos específicos de cada uma (desvio de finalidade/confusão patrimonial para a maior; mera insolvência/dificuldade de ressarcimento para a menor) e suas respectivas áreas de aplicação, com menção à jurisprudência consolidada sobre o tema."
+              }
+            }
+          ],
+          "preview": "[{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person..."
+        },
+        "questao_final": {
+          "type": "dict",
+          "keys": [
+            "id_questao",
+            "disciplina",
+            "tipo_questao",
+            "tipo_peca",
+            "texto_apoio",
+            "tipo_texto_apoio",
+            "perguntas",
+            "padrao_resposta",
+            "topicos_avaliacao",
+            "quesitos_fixos",
+            "quesitos_especificos",
+            "tempo_geracao_segundos",
+            "timestamp_criacao"
+          ],
+          "length": 13,
+          "content": {
+            "id_questao": "questao_padrao_2a84e88ea4de_1758670189",
+            "disciplina": "Direito Constitucional",
+            "tipo_questao": "padrao",
+            "tipo_peca": null,
+            "texto_apoio": "**TEXTO DE APOIO**\n\nEm 2023, o Estado de \"Alfa\", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empresas que se instalassem em municípios com baixo Índice de Desenvolvimento Humano (IDH). A referida lei estabelecia, entre outras condições, que as empresas beneficiadas deveriam destinar 30% de suas vagas de emprego a residentes do próprio município e que a concessão do benefício estaria condicionada à prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente.\n\nParalelamente, o Município de \"Beta\", localizado no Estado de Alfa e com IDH considerado baixo, editou a Lei Municipal nº 567/2023, que proibia a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território, sob o argumento de proteção ao meio ambiente local e à saúde da população. Essa lei municipal foi aprovada após ampla mobilização popular e estudos técnicos que apontavam riscos significativos à qualidade do ar e da água.\n\nA empresa \"Indústria Verde S.A.\", interessada nos incentivos fiscais estaduais, planejava instalar uma fábrica de fertilizantes orgânicos no Município de Beta. Contudo, a produção de fertilizantes orgânicos, embora menos poluente que a de fertilizantes químicos, ainda demandava o uso de maquinário que, em uma de suas etapas, utilizava gás natural como fonte de energia. Diante da Lei Municipal nº 567/2023, a Indústria Verde S.A. consultou seus advogados sobre a viabilidade jurídica de seu projeto.",
+            "tipo_texto_apoio": "caso_juridico",
+            "perguntas": [
+              "Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprimorar a dignidade da pessoa humana e o bem-estar social, analise a constitucionalidade de tal medida. Em sua resposta, aborde a possibilidade de os Estados-membros ampliarem o catálogo de direitos fundamentais, a luz do princípio da dignidade da pessoa humana e da autonomia federativa, bem como os limites materiais e formais para essa ampliação, considerando a competência legislativa concorrente e a supremacia da Constituição Federal.",
+              "Diante de uma situação em que o Poder Executivo de um Estado-membro, por meio de decreto, regulamenta uma lei estadual que trata de matéria de segurança pública, estabelecendo critérios para a utilização de tecnologias de vigilância que podem impactar a privacidade dos cidadãos, discorra sobre os mecanismos de controle de constitucionalidade aplicáveis a esse ato normativo. Em sua análise, diferencie o controle concentrado do controle difuso, indicando quais legitimados poderiam acionar o Supremo Tribunal Federal ou o Tribunal de Justiça estadual, e quais os parâmetros de controle material e formal seriam utilizados para aferir a validade do decreto em face da Constituição Federal e da Constituição Estadual, com especial atenção aos direitos fundamentais à privacidade e à segurança."
+            ],
+            "padrao_resposta": "**PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**\n\n**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a constitucionalidade das condições impostas (destinação de vagas e plano de sustentabilidade ambiental).**\n\n**Resposta à Pergunta 1:**\n\nA Lei Estadual nº 1.234/2023, ao instituir um programa de incentivos fiscais para empresas em municípios com baixo IDH, é, em princípio, compatível com a Constituição Federal de 1988, desde que observados os princípios da ordem econômica e social. A compatibilidade reside na competência dos Estados para legislar sobre direito tributário e financeiro (art. 24, I e II, CF/88), bem como na promoção do desenvolvimento regional e redução das desigualdades sociais e regionais (art. 3º, III; art. 170, VII, CF/88).\n\n**Análise das Condições Impostas:**\n\n1.  **Destinação de 30% das vagas de emprego a residentes do próprio município:**\n    *   **Fundamentação Legal:** A Constituição Federal, em seu art. 170, caput e incisos, estabelece os princípios da ordem econômica, incluindo a busca do pleno emprego (inciso VIII) e a função social da propriedade. O art. 1º, IV, consagra o valor social do trabalho. A exigência de destinação de vagas a residentes locais pode ser interpretada como uma medida de fomento ao emprego e à redução das desigualdades regionais, em consonância com o art. 3º, III, da CF/88.\n    *   **Base Doutrinária:** Doutrinadores como Gilmar Mendes e Ingo Sarlet defendem que a intervenção estatal na ordem econômica, por meio de incentivos fiscais, é legítima quando visa a concretização de direitos sociais e a redução de desigualdades, desde que não configure barreira discriminatória desarrazoada ou violação ao princípio da livre iniciativa (art. 170, caput, CF/88). A medida, neste caso, busca mitigar o desemprego local e promover o desenvolvimento endógeno.\n    *   **Jurisprudência:** O Supremo Tribunal Federal (STF) tem admitido a constitucionalidade de leis que estabelecem cotas ou reservas de vagas para grupos específicos, desde que pautadas em critérios de razoabilidade e proporcionalidade, visando a correção de desigualdades históricas ou regionais. Embora não haja precedente direto sobre \"cota de residência\" para incentivos fiscais, a lógica subjacente de promoção do desenvolvimento local e redução de desigualdades se alinha à jurisprudência que valida ações afirmativas e políticas públicas de inclusão. A ADI 3.105, por exemplo, tratou da constitucionalidade de incentivos fiscais para empresas que contratassem pessoas com deficiência, reforçando a ideia de que a concessão de benefícios pode estar atrelada a finalidades sociais.\n    *   **Conclusão Técnica:** A condição é constitucional, pois se alinha aos objetivos fundamentais da República de reduzir as desigualdades sociais e regionais e promover o desenvolvimento nacional, sem configurar violação desproporcional à livre iniciativa ou à isonomia, uma vez que se trata de um benefício condicionado e não de uma imposição geral.\n\n2.  **Prévia aprovação de um plano de sustentabilidade ambiental pela Secretaria Estadual de Meio Ambiente:**\n    *   **Fundamentação Legal:** O art. 225, caput, da CF/88, estabelece o direito a um meio ambiente ecologicamente equilibrado, impondo ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações. O art. 23, VI, e o art. 24, VI, da CF/88, conferem competência comum à União, Estados, Distrito Federal e Municípios para proteger o meio ambiente e legislar concorrentemente sobre a matéria.\n    *   **Base Doutrinária:** A doutrina ambientalista, representada por autores como Paulo Affonso Leme Machado e Édis Milaré, enfatiza o caráter fundamental do direito ao meio ambiente e a necessidade de instrumentos de controle e prevenção da poluição. A exigência de um plano de sustentabilidade ambiental é um mecanismo de concretização do princípio da precaução e da prevenção, inerentes ao direito ambiental.\n    *   **Jurisprudência:** O STF tem reiteradamente afirmado a primazia da proteção ambiental, reconhecendo a legitimidade de exigências e condicionantes ambientais para o desenvolvimento de atividades econômicas. A Súmula 650 do STF, embora trate de ICMS, reflete a preocupação com a sustentabilidade. Decisões em Ações Civis Públicas e Mandados de Segurança têm reforçado a necessidade de licenciamento ambiental e de observância de planos de controle ambiental como pressupostos para a instalação e operação de empreendimentos.\n    *   **Conclusão Técnica:** A condição é plenamente constitucional, pois materializa o dever do Estado de proteger o meio ambiente e garantir o desenvolvimento sustentável, sendo um requisito razoável e proporcional para a concessão de incentivos fiscais, alinhado ao princípio da função socioambiental da propriedade e da atividade econômica.\n\n**PERGUNTA 2: A Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é constitucional? Qual a viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta, considerando as leis estadual e municipal?**\n\n**Resposta à Pergunta 2:**\n\n**1. Constitucionalidade da Lei Municipal nº 567/2023:**\n\nA Lei Municipal nº 567/2023, que proíbe a instalação de indústrias que utilizem combustíveis fósseis, é, em princípio, constitucional, desde que observados os limites da competência municipal e os princípios da razoabilidade e proporcionalidade.\n\n*   **Fundamentação Legal:** A Constituição Federal, em seu art. 30, I e II, confere aos Municípios competência para legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual no que couber. O art. 23, VI, e o art. 24, VI, da CF/88, estabelecem a competência comum e concorrente, respectivamente, para a proteção do meio ambiente. O Município, ao proibir a instalação de indústrias poluentes, atua no exercício de sua competência para proteger o meio ambiente local e a saúde da população (art. 196, CF/88), que são interesses eminentemente locais.\n*   **Base Doutrinária:** Doutrinadores como Hely Lopes Meirelles e José Afonso da Silva defendem que o Município possui autonomia para legislar sobre questões ambientais que afetem diretamente o seu território e a qualidade de vida de seus munícipes, desde que não contrarie a legislação federal e estadual de caráter geral, mas sim a suplemente ou aprofunde. A proibição de atividades altamente poluentes é uma manifestação do poder de polícia ambiental municipal.\n*   **Jurisprudência:** O STF tem reconhecido a competência municipal para legislar sobre meio ambiente, desde que em harmonia com as normas gerais federais e estaduais. A jurisprudência tem validado leis municipais que estabelecem padrões mais rigorosos de proteção ambiental do que os previstos em normas federais ou estaduais, desde que não inviabilizem a atividade econômica de forma desarrazoada e não invadam competência privativa de outros entes. O leading case RE 586.224 (Tema 145 da Repercussão Geral) reafirmou a competência municipal para legislar sobre meio ambiente, desde que em conformidade com a legislação federal e estadual. A proibição total, no entanto, deve ser justificada por estudos técnicos robustos que demonstrem o risco significativo e a ausência de alternativas menos restritivas.\n*   **Conclusão Técnica:** A lei municipal é constitucional, pois se insere na competência municipal para legislar sobre interesse local e proteger o meio ambiente e a saúde, podendo estabelecer normas mais restritivas que as estaduais ou federais, desde que devidamente fundamentada em estudos técnicos e na proteção de bens jurídicos relevantes, como a saúde e o meio ambiente local.\n\n**2. Viabilidade Jurídica do Projeto da Indústria Verde S.A. no Município de Beta:**\n\nA viabilidade jurídica do projeto da Indústria Verde S.A. no Município de Beta é **comprometida** pela Lei Municipal nº 567/2023.\n\n*   **Análise da Situação:** A Indústria Verde S.A. planeja instalar uma fábrica de fertilizantes orgânicos que, embora menos poluente, utiliza gás natural (um combustível fóssil) em uma de suas etapas. A Lei Municipal nº 567/2023 proíbe \"a instalação de qualquer tipo de indústria que utilizasse combustíveis fósseis em seu território\".\n*   **Conflito de Normas:** Há um aparente conflito entre a Lei Estadual nº 1.234/2023, que incentiva a instalação de empresas em municípios de baixo IDH (como Beta), e a Lei Municipal nº 567/2023, que proíbe a atividade da Indústria Verde S.A.\n*   **Princípio da Predominância do Interesse:** No âmbito da competência concorrente e comum, a jurisprudência e a doutrina constitucionalista (José Afonso da Silva, Alexandre de Moraes) aplicam o princípio da predominância do interesse. No caso, a proteção do meio ambiente local e da saúde da população, conforme demonstrado por estudos técnicos e mobilização popular, configura um interesse local preponderante que justifica a restrição municipal. A lei municipal, ao estabelecer uma proibição mais rigorosa, atua no exercício de sua competência suplementar e de proteção do interesse local, não havendo, em princípio, invasão de competência estadual ou federal.\n*   **Incentivo Estadual vs. Proibição Municipal:** O incentivo fiscal estadual não tem o condão de anular ou sobrepor-se a uma proibição municipal legítima e constitucionalmente amparada na proteção do meio ambiente e da saúde. A concessão de um benefício fiscal não autoriza a violação de normas ambientais locais mais restritivas.\n*   **Conclusão Técnica:** A Indústria Verde S.A. enfrenta um óbice jurídico significativo. A Lei Municipal nº 567/2023, sendo constitucional e visando a proteção do interesse local (meio ambiente e saúde), prevalece sobre o interesse da empresa em se beneficiar dos incentivos estaduais para uma atividade que, mesmo que em parte, utilize combustíveis fósseis. A viabilidade jurídica do projeto, nos termos atuais, é **negativa**, a menos que a empresa adapte seu processo produtivo para eliminar completamente o uso de combustíveis fósseis ou que a lei municipal seja questionada judicialmente e declarada inconstitucional, o que é improvável dada a fundamentação apresentada.",
+            "topicos_avaliacao": [
+              "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+              "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+              "Argumentação Jurídica",
+              "Raciocínio Lógico",
+              "Comunicação Escrita",
+              "Precisão Técnica",
+              "Capacidade de Síntese"
+            ],
+            "quesitos_fixos": [
+              {
+                "nome": "Argumentacao",
+                "conceito_0": "Ausência total de argumentação ou argumentação incoerente",
+                "conceito_1": "Argumentação precária com falhas lógicas significativas",
+                "conceito_2": "Argumentação razoável com lógica, mas com algumas lacunas",
+                "conceito_3": "Argumentação consistente e bem estruturada",
+                "conceito_4": "Argumentação impecável com profundidade analítica"
+              },
+              {
+                "nome": "Raciocinio",
+                "conceito_0": "Raciocínio inexistente ou desconexo com o tema",
+                "conceito_1": "Raciocínio confuso ou parcialmente desvinculado",
+                "conceito_2": "Raciocínio claro mas com dificuldade em ideias complexas",
+                "conceito_3": "Raciocínio jurídico-lógico bem desenvolvido",
+                "conceito_4": "Raciocínio brilhante com articulação perfeita"
+              },
+              {
+                "nome": "Comunicacao",
+                "conceito_0": "Comunicação incompreensível ou com graves erros",
+                "conceito_1": "Comunicação deficiente que dificulta compreensão",
+                "conceito_2": "Comunicação compreensível mas poderia ser mais clara",
+                "conceito_3": "Comunicação clara e eficaz",
+                "conceito_4": "Comunicação impecável com fluidez e precisão"
+              },
+              {
+                "nome": "Vernaculo",
+                "conceito_0": "Erros graves que comprometem a compreensão",
+                "conceito_1": "Múltiplos erros que prejudicam a leitura",
+                "conceito_2": "Alguns erros que não prejudicam significativamente",
+                "conceito_3": "Uso correto com eventuais deslizes menores",
+                "conceito_4": "Domínio exemplar da língua portuguesa"
+              },
+              {
+                "nome": "Linguagem Juridica",
+                "conceito_0": "Uso inadequado ou ausência de terminologia jurídica",
+                "conceito_1": "Terminologia básica com imprecisões significativas",
+                "conceito_2": "Uso adequado com algumas imprecisões pontuais",
+                "conceito_3": "Terminologia precisa e adequada ao contexto",
+                "conceito_4": "Domínio exemplar da linguagem jurídica técnica"
+              }
+            ],
+            "quesitos_especificos": [
+              {
+                "nome": "Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos",
+                "conceito_0": "Não demonstra conhecimento da teoria da desconsideração da personalidade jurídica ou confunde seus requisitos com outros institutos.",
+                "conceito_1": "Apresenta conhecimento superficial da teoria, mencionando-a, mas sem detalhar seus requisitos ou fundamentos legais.",
+                "conceito_2": "Demonstra conhecimento básico da teoria, identificando a desconsideração da personalidade jurídica e citando alguns de seus requisitos, mas com imprecisões ou lacunas.",
+                "conceito_3": "Apresenta bom domínio da teoria, identificando a desconsideração da personalidade jurídica, seus fundamentos legais (art. 50 do CC e art. 28 do CDC) e os requisitos para sua aplicação, como o desvio de finalidade ou a confusão patrimonial.",
+                "conceito_4": "Demonstra domínio completo e aprofundado da teoria da desconsideração da personalidade jurídica, abordando seus fundamentos legais (art. 50 do CC e art. 28 do CDC), os requisitos para sua aplicação (desvio de finalidade, confusão patrimonial, abuso de direito, excesso de poder, infração da lei, fato ou ato ilícito, violação dos estatutos ou contrato social, falência, estado de insolvência, encerramento ou inatividade da pessoa jurídica provocados por má administração), e a distinção entre a teoria maior e menor."
+              },
+              {
+                "nome": "Capacidade de Distinção entre Teoria Maior e Teoria Menor da Desconsideração da Personalidade Jurídica e suas Aplicações",
+                "conceito_0": "Não faz distinção entre as teorias maior e menor da desconsideração, ou as confunde, aplicando-as de forma inadequada.",
+                "conceito_1": "Menciona a existência de diferentes teorias, mas não consegue diferenciá-las ou aplicar corretamente seus requisitos.",
+                "conceito_2": "Identifica a existência da teoria maior e menor, mas apresenta dificuldades em detalhar os requisitos específicos de cada uma ou em indicar suas respectivas áreas de aplicação.",
+                "conceito_3": "Diferencia corretamente a teoria maior (art. 50 do CC) da teoria menor (art. 28, § 5º, do CDC), indicando os requisitos específicos de cada uma e suas principais áreas de aplicação (direito civil/empresarial e direito do consumidor/ambiental, respectivamente).",
+                "conceito_4": "Demonstra total clareza na distinção entre a teoria maior e a teoria menor da desconsideração da personalidade jurídica, detalhando os requisitos específicos de cada uma (desvio de finalidade/confusão patrimonial para a maior; mera insolvência/dificuldade de ressarcimento para a menor) e suas respectivas áreas de aplicação, com menção à jurisprudência consolidada sobre o tema."
+              }
+            ],
+            "tempo_geracao_segundos": 28.098044633865356,
+            "timestamp_criacao": 1758670189
+          },
+          "preview": "{'id_questao': 'questao_padrao_2a84e88ea4de_1758670189', 'disciplina': 'Direito Constitucional', 'tipo_questao': 'padrao', 'tipo_peca': None, 'texto_apoio': '**TEXTO DE APOIO**\\n\\nEm 2023, o Estado de..."
+        }
+      },
+      "questao_progress": {
+        "basic_info": {
+          "disciplina": true,
+          "tipo_questao": true,
+          "tipo_peca": false
+        },
+        "configuration": {
+          "prompts": true,
+          "quesitos_fixos": true
+        },
+        "content_generation": {
+          "texto_apoio": true,
+          "perguntas": true,
+          "padrao_resposta": true,
+          "quesitos_variaveis": true
+        },
+        "final_output": {
+          "questao_final": true
+        },
+        "basic_info_completion": "2/3 (67%)",
+        "configuration_completion": "2/2 (100%)",
+        "content_generation_completion": "4/4 (100%)",
+        "final_output_completion": "1/1 (100%)"
+      },
+      "metadata": {
+        "execution_id": "flow_20250923_202921",
+        "total_fields": 16,
+        "filled_fields": 15,
+        "completion_percentage": 100.0
+      }
+    }
+  ]
+}

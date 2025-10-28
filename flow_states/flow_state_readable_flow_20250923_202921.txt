@@ -1,0 +1,454 @@
+====================================================================================================
+RASTREAMENTO DE ESTADO DO FLUXO - ID: flow_20250923_202921
+Gerado em: 2025-09-23 20:29:49
+====================================================================================================
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 1: CARREGAR_INPUTS 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Inicialização dos dados de entrada e metadados do fluxo
+Timestamp: 2025-09-23T20:29:21.468963
+Tempo decorrido: 0.01s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 0/2 (0%)
+  🔹 Geração de conteúdo: 0/4 (0%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 22 caracteres
+     👀 Preview: Direito Constitucional
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: ad9996c3
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758670161.4552543
+  ✅ current_step (string):
+     📏 Comprimento: 11 caracteres
+     👀 Preview: initialized
+  ✅ prompts (dict):
+     📏 Comprimento: 0 items
+     👀 Preview: {}
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 0 items
+     👀 Preview: {}
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ perguntas (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 2: SELECIONAR_PROMPTS 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Carregamento de prompts e configurações de quesitos fixos
+Timestamp: 2025-09-23T20:29:21.478055
+Tempo decorrido: 0.02s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 0/4 (0%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 22 caracteres
+     👀 Preview: Direito Constitucional
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: ad9996c3
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758670161.4552543
+  ✅ current_step (string):
+     📏 Comprimento: 16 caracteres
+     👀 Preview: prompts_selected
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ perguntas (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 3: REALIZAR_PESQUISA 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Realização de pesquisa contextual para embasamento da questão
+Timestamp: 2025-09-23T20:29:21.582140
+Tempo decorrido: 0.13s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 0/4 (0%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 22 caracteres
+     👀 Preview: Direito Constitucional
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: ad9996c3
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758670161.4552543
+  ✅ current_step (string):
+     📏 Comprimento: 18 caracteres
+     👀 Preview: research_completed
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 184 caracteres
+     👀 Preview: Contexto relevante para Direito Constitucional:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ perguntas (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 4: GERAR_QUESTOES 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Geração do texto de apoio e perguntas estruturadas da questão
+Timestamp: 2025-09-23T20:29:29.916981
+Tempo decorrido: 8.46s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 2/4 (50%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 22 caracteres
+     👀 Preview: Direito Constitucional
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: ad9996c3
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758670161.4552543
+  ✅ current_step (string):
+     📏 Comprimento: 19 caracteres
+     👀 Preview: questions_generated
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 184 caracteres
+     👀 Preview: Contexto relevante para Direito Constitucional:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1572 caracteres
+     👀 Preview: **TEXTO DE APOIO**
+
+Em 2023, o Estado de "Alfa", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 2 items
+     👀 Preview: ['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 0 caracteres
+     👀 Preview: 
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 5: GERAR_RESPOSTA 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Geração do padrão de resposta esperado para a questão
+Timestamp: 2025-09-23T20:29:43.759811
+Tempo decorrido: 22.30s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 3/4 (75%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 22 caracteres
+     👀 Preview: Direito Constitucional
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: ad9996c3
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758670161.4552543
+  ✅ current_step (string):
+     📏 Comprimento: 16 caracteres
+     👀 Preview: answer_generated
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 184 caracteres
+     👀 Preview: Contexto relevante para Direito Constitucional:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1572 caracteres
+     👀 Preview: **TEXTO DE APOIO**
+
+Em 2023, o Estado de "Alfa", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 2 items
+     👀 Preview: ['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 10233 caracteres
+     👀 Preview: **PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**
+
+**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a c...
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 0 items
+     👀 Preview: []
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 6: GERAR_QUESITOS 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Geração dos quesitos variáveis específicos para avaliação
+Timestamp: 2025-09-23T20:29:49.549371
+Tempo decorrido: 28.09s
+Progresso geral: 88.9%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 4/4 (100%)
+  🔹 Resultado final: 0/1 (0%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 22 caracteres
+     👀 Preview: Direito Constitucional
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: ad9996c3
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758670161.4552543
+  ✅ current_step (string):
+     📏 Comprimento: 18 caracteres
+     👀 Preview: quesitos_generated
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 184 caracteres
+     👀 Preview: Contexto relevante para Direito Constitucional:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1572 caracteres
+     👀 Preview: **TEXTO DE APOIO**
+
+Em 2023, o Estado de "Alfa", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 2 items
+     👀 Preview: ['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 10233 caracteres
+     👀 Preview: **PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**
+
+**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a c...
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 2 items
+     👀 Preview: [{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person...
+  ❌ questao_final: None
+
+----------------------------------------------------------------------------------------------------
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯 ETAPA 7: FORMATAR_QUESTAO 🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯
+Descrição: Formatação final da questão jurídica completa
+Timestamp: 2025-09-23T20:29:49.557830
+Tempo decorrido: 28.10s
+Progresso geral: 100.0%
+
+📊 PROGRESSO DA QUESTÃO:
+  🔹 Informações básicas: 2/3 (67%)
+  🔹 Configuração: 2/2 (100%)
+  🔹 Geração de conteúdo: 4/4 (100%)
+  🔹 Resultado final: 1/1 (100%)
+
+📋 ESTADO DETALHADO:
+  ✅ disciplina (string):
+     📏 Comprimento: 22 caracteres
+     👀 Preview: Direito Constitucional
+  ✅ tipo_questao (string):
+     📏 Comprimento: 6 caracteres
+     👀 Preview: TipoQuestao.PADRAO
+  ❌ tipo_peca: None
+  ✅ execution_id (string):
+     📏 Comprimento: 8 caracteres
+     👀 Preview: ad9996c3
+  ✅ tempo_inicio (float):
+     💭 Valor: 1758670161.4552543
+  ✅ current_step (string):
+     📏 Comprimento: 18 caracteres
+     👀 Preview: question_formatted
+  ✅ prompts (dict):
+     📏 Comprimento: 4 items
+     👀 Preview: {'gerar_texto_apoio': 'Você é um especialista em direito para concursos públicos. \n\nSua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}...
+  ✅ quesitos_fixos_config (dict):
+     📏 Comprimento: 1 items
+     👀 Preview: {'quesitos_fixos': {'argumentacao': {'conceito_0': 'Ausência total de argumentação ou argumentação incoerente', 'conceito_1': 'Argumentação precária com falhas lógicas significativas', 'conceito_2': '...
+  ✅ contexto_pesquisa (string):
+     📏 Comprimento: 184 caracteres
+     👀 Preview: Contexto relevante para Direito Constitucional:
+        - Legislação aplicável
+        - Jurisprudência recente
+        - Doutrina consolidada
+        - Aspectos práticos da disciplina
+  ✅ fontes_pesquisa (list):
+     📏 Comprimento: 4 items
+     👀 Preview: ['Código/Lei principal de Direito Constitucional', 'Jurisprudência do STF', 'Jurisprudência do STJ', 'Doutrina majoritária']
+  ✅ texto_apoio (string):
+     📏 Comprimento: 1572 caracteres
+     👀 Preview: **TEXTO DE APOIO**
+
+Em 2023, o Estado de "Alfa", visando fomentar o desenvolvimento econômico regional, aprovou a Lei Estadual nº 1.234/2023, que instituiu um programa de incentivos fiscais para empre...
+  ✅ tipo_texto_apoio (string):
+     📏 Comprimento: 13 caracteres
+     👀 Preview: caso_juridico
+  ✅ perguntas (list):
+     📏 Comprimento: 2 items
+     👀 Preview: ['Considerando o caso hipotético de um Estado-membro que, por meio de lei ordinária, estabeleça um novo rol de direitos sociais não previstos expressamente na Constituição Federal, mas que visam aprim...
+  ✅ padrao_resposta (string):
+     📏 Comprimento: 10233 caracteres
+     👀 Preview: **PADRÃO DE RESPOSTA – DIREITO CONSTITUCIONAL**
+
+**PERGUNTA 1: A Lei Estadual nº 1.234/2023, que institui o programa de incentivos fiscais, é compatível com a Constituição Federal de 1988? Analise a c...
+  ✅ quesitos_variaveis (list):
+     📏 Comprimento: 2 items
+     👀 Preview: [{'quesito_variavel': 'Domínio da Teoria da Desconsideração da Personalidade Jurídica e seus Requisitos', 'criterios': {'conceito_0': 'Não demonstra conhecimento da teoria da desconsideração da person...
+  ✅ questao_final (dict):
+     📏 Comprimento: 13 items
+     👀 Preview: {'id_questao': 'questao_padrao_2a84e88ea4de_1758670189', 'disciplina': 'Direito Constitucional', 'tipo_questao': 'padrao', 'tipo_peca': None, 'texto_apoio': '**TEXTO DE APOIO**\n\nEm 2023, o Estado de...
+
+----------------------------------------------------------------------------------------------------
+

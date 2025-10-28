@@ -21,6 +21,12 @@ MATERIAS = {
     "Direito Empresarial": "b7d8e53d8bd542f7bf46f629eaa48b37",
     "Direitos Difusos e Coletivos": "2d6078c007db2f3fef1905d73a1073c8",
     "Direito Econômico": "b35cc2bf1f076a64cdf993b1ea44fa26",
+    "Direito Agrário": "5678901290467gh04587y9i023456ab",
+    "Direito Internacional Público e Privado": "88331e9036625331a2203315985b354a",
+    "Direito Penal": "401a615656453774a59603704448031f",
+    "Direito Processual Penal": "8285262e22723431a3290b22c60250a6",
+    "Direito da Seguridade Social": "302e3e99a7497237981b3351a4177103",
+    "Direito Eleitoral": "f697613854843446997520500a5b6262"
 }
 
 # Lista de opções de matérias disponíveis

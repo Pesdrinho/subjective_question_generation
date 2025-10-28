@@ -1,0 +1,4 @@
+RASTREAMENTO DE ESTADO - Execution ID: flow_20250923_201956
+Criado em: 2025-09-23 20:19:56
+Estado será atualizado após cada etapa do fluxo...
+

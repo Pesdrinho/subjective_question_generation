@@ -31,6 +31,17 @@ from .etapas import (
     formatar_questao
 )
 
+# Importar utilitários para gestão de estado
+from ..utils.state_helpers import (
+    log_state_transition,
+    validate_required_fields,
+    create_state_update,
+    get_step_requirements
+)
+
+# Importar rastreador de estado
+from ..flow_logging.state_tracker import track_state
+
 load_dotenv()
 
 # ===============================================
@@ -39,171 +50,206 @@ load_dotenv()
 # Cada nó recebe o estado e deve retornar um dicionário com as chaves do estado que modificou.
 
 def run_carregar_inputs(state: FlowState):
-    logger.info("🔄 Nó: carregar_inputs")
-    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    step_name = "carregar_inputs"
+    
+    # Converter dict para FlowState se necessário
     if isinstance(state, dict):
         state = FlowState(**state)
     
-    carregar_inputs(state=state, log_results=True)
-    return {
-        "disciplina": state.disciplina,
-        "tipo_questao": state.tipo_questao,
-        "tipo_peca": state.tipo_peca,
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    carregar_inputs(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
         "execution_id": state.execution_id,
         "tempo_inicio": state.tempo_inicio,
-        "prompts": getattr(state, 'prompts', {}),
-        "quesitos_fixos_config": getattr(state, 'quesitos_fixos_config', {}),
-        "contexto_pesquisa": getattr(state, 'contexto_pesquisa', ''),
-        "fontes_pesquisa": getattr(state, 'fontes_pesquisa', []),
-        "texto_apoio": getattr(state, 'texto_apoio', ''),
-        "tipo_texto_apoio": getattr(state, 'tipo_texto_apoio', ''),
-        "perguntas": getattr(state, 'perguntas', []),
-        "padrao_resposta": getattr(state, 'padrao_resposta', ''),
-        "quesitos_variaveis": getattr(state, 'quesitos_variaveis', []),
-        "questao_final": getattr(state, 'questao_final', None),
-        "current_step": state.current_step
+        "current_step": step_name
     }
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Inicialização dos dados de entrada e metadados do fluxo")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
 
 def run_selecionar_prompts(state: FlowState):
-    logger.info("🔄 Nó: selecionar_prompts")
-    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    step_name = "selecionar_prompts"
+    
+    # Converter dict para FlowState se necessário
     if isinstance(state, dict):
         state = FlowState(**state)
     
-    selecionar_prompts(state=state, log_results=True)
-    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
-    return {
-        "disciplina": state.disciplina,
-        "tipo_questao": state.tipo_questao,
-        "tipo_peca": state.tipo_peca,
-        "execution_id": state.execution_id,
-        "tempo_inicio": state.tempo_inicio,
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    selecionar_prompts(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
         "prompts": state.prompts,
-        "quesitos_fixos_config": state.quesitos_fixos_config,
-        "current_step": state.current_step
+        "quesitos_fixos_config": state.quesitos_fixos_config
     }
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Carregamento de prompts e configurações de quesitos fixos")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
 
 def run_realizar_pesquisa(state: FlowState):
-    logger.info("🔄 Nó: realizar_pesquisa")
-    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    step_name = "realizar_pesquisa"
+    
+    # Converter dict para FlowState se necessário
     if isinstance(state, dict):
         state = FlowState(**state)
     
-    realizar_pesquisa(state=state, log_results=True)
-    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
-    return {
-        "disciplina": state.disciplina,
-        "tipo_questao": state.tipo_questao,
-        "tipo_peca": state.tipo_peca,
-        "execution_id": state.execution_id,
-        "tempo_inicio": state.tempo_inicio,
-        "prompts": state.prompts,
-        "quesitos_fixos_config": state.quesitos_fixos_config,
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    realizar_pesquisa(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
         "contexto_pesquisa": state.contexto_pesquisa,
-        "fontes_pesquisa": state.fontes_pesquisa,
-        "current_step": state.current_step
+        "fontes_pesquisa": state.fontes_pesquisa
     }
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Realização de pesquisa contextual para embasamento da questão")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
 
 def run_gerar_questoes(state: FlowState):
-    logger.info("🔄 Nó: gerar_questoes")
-    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    step_name = "gerar_questoes"
+    
+    # Converter dict para FlowState se necessário
     if isinstance(state, dict):
         state = FlowState(**state)
     
-    gerar_questoes(state=state, log_results=True)
-    return {
-        "disciplina": state.disciplina,
-        "tipo_questao": state.tipo_questao,
-        "tipo_peca": state.tipo_peca,
-        "execution_id": state.execution_id,
-        "tempo_inicio": state.tempo_inicio,
-        "prompts": state.prompts,
-        "quesitos_fixos_config": state.quesitos_fixos_config,
-        "contexto_pesquisa": state.contexto_pesquisa,
-        "fontes_pesquisa": state.fontes_pesquisa,
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    gerar_questoes(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
         "texto_apoio": state.texto_apoio,
         "tipo_texto_apoio": state.tipo_texto_apoio,
-        "perguntas": state.perguntas,
-        "current_step": state.current_step
+        "perguntas": state.perguntas
     }
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Geração do texto de apoio e perguntas estruturadas da questão")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
 
 def run_gerar_resposta(state: FlowState):
-    logger.info("🔄 Nó: gerar_resposta")
-    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    step_name = "gerar_resposta"
+    
+    # Converter dict para FlowState se necessário
     if isinstance(state, dict):
         state = FlowState(**state)
     
-    gerar_resposta(state=state, log_results=True)
-    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
-    return {
-        "disciplina": state.disciplina,
-        "tipo_questao": state.tipo_questao,
-        "tipo_peca": state.tipo_peca,
-        "execution_id": state.execution_id,
-        "tempo_inicio": state.tempo_inicio,
-        "prompts": state.prompts,
-        "quesitos_fixos_config": state.quesitos_fixos_config,
-        "contexto_pesquisa": state.contexto_pesquisa,
-        "fontes_pesquisa": state.fontes_pesquisa,
-        "texto_apoio": state.texto_apoio,
-        "tipo_texto_apoio": state.tipo_texto_apoio,
-        "perguntas": state.perguntas,
-        "padrao_resposta": state.padrao_resposta,
-        "current_step": state.current_step
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    gerar_resposta(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
+        "padrao_resposta": state.padrao_resposta
     }
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Geração do padrão de resposta esperado para a questão")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
 
 def run_gerar_quesitos(state: FlowState):
-    logger.info("🔄 Nó: gerar_quesitos")
-    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    step_name = "gerar_quesitos"
+    
+    # Converter dict para FlowState se necessário
     if isinstance(state, dict):
         state = FlowState(**state)
     
-    gerar_quesitos(state=state, log_results=True)
-    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
-    return {
-        "disciplina": state.disciplina,
-        "tipo_questao": state.tipo_questao,
-        "tipo_peca": state.tipo_peca,
-        "execution_id": state.execution_id,
-        "tempo_inicio": state.tempo_inicio,
-        "prompts": state.prompts,
-        "quesitos_fixos_config": state.quesitos_fixos_config,
-        "contexto_pesquisa": state.contexto_pesquisa,
-        "fontes_pesquisa": state.fontes_pesquisa,
-        "texto_apoio": state.texto_apoio,
-        "tipo_texto_apoio": state.tipo_texto_apoio,
-        "perguntas": state.perguntas,
-        "padrao_resposta": state.padrao_resposta,
-        "quesitos_variaveis": state.quesitos_variaveis,
-        "current_step": state.current_step
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    gerar_quesitos(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
+        "quesitos_variaveis": state.quesitos_variaveis
     }
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Geração dos quesitos variáveis específicos para avaliação")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
 
 def run_formatar_questao(state: FlowState):
-    logger.info("🔄 Nó: formatar_questao")
-    # ✅ CORREÇÃO: Converter dict para FlowState se necessário
+    step_name = "formatar_questao"
+    
+    # Converter dict para FlowState se necessário
     if isinstance(state, dict):
         state = FlowState(**state)
     
-    formatar_questao(state=state, log_results=True)
-    # ✅ CORREÇÃO: Propagar TODOS os campos necessários
-    return {
-        "disciplina": state.disciplina,
-        "tipo_questao": state.tipo_questao,
-        "tipo_peca": state.tipo_peca,
-        "execution_id": state.execution_id,
-        "tempo_inicio": state.tempo_inicio,
-        "prompts": state.prompts,
-        "quesitos_fixos_config": state.quesitos_fixos_config,
-        "contexto_pesquisa": state.contexto_pesquisa,
-        "fontes_pesquisa": state.fontes_pesquisa,
-        "texto_apoio": state.texto_apoio,
-        "tipo_texto_apoio": state.tipo_texto_apoio,
-        "perguntas": state.perguntas,
-        "padrao_resposta": state.padrao_resposta,
-        "quesitos_variaveis": state.quesitos_variaveis,
-        "questao_final": state.questao_final,
-        "current_step": state.current_step
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    formatar_questao(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
+        "questao_final": state.questao_final
     }
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Formatação final da questão jurídica completa")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
 
 # ===============================================
 # CONSTRUÇÃO E EXECUÇÃO DO GRAFO
@@ -336,6 +382,12 @@ def run_flow(
         
         logger.info("✅ FlowInput criado e validado com sucesso")
         
+        # Inicializar rastreamento de estado
+        from ..flow_logging.state_tracker import initialize_state_tracking
+        execution_id = f"flow_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        state_tracker = initialize_state_tracking(execution_id)
+        logger.info(f"🎯 Rastreamento de estado inicializado - ID: {execution_id}")
+        
         # Obter e executar grafo
         app = get_questao_graph()
         
@@ -346,20 +398,19 @@ def run_flow(
             "tipo_peca": flow_input.tipo_peca,
             
             # Campos que serão preenchidos durante o fluxo
-            "prompts_selecionados": {},
-            "quesitos_fixos_config": {},  # ✅ NOVO: Para quesitos fixos do YAML
-            "prompt_quesitos_variaveis": "",  # ✅ NOVO: Para prompt de quesitos
+            "prompts": {},  # Corrijo: era prompts_selecionados
+            "quesitos_fixos_config": {},
             "contexto_pesquisa": "",
+            "fontes_pesquisa": [],
             "texto_apoio": "",
             "tipo_texto_apoio": "",
             "perguntas": [],
             "padrao_resposta": "",
             "quesitos_variaveis": [],
-            "questao_final": None,  # ✅ ADICIONADO: Campo para questão final
+            "questao_final": None,
             "current_step": "initialized",
             "execution_id": "",
-            "tempo_inicio": tempo_inicio,
-            "messages": []
+            "tempo_inicio": tempo_inicio
         }
 
         logger.info("⚡ Iniciando execução do grafo LangGraph...")
@@ -383,6 +434,14 @@ def run_flow(
         # ✅ NOVO: Salvar output em JSON para debug
         logger.info("💾 Salvando output em JSON para debug...")
         arquivo_salvo = _salvar_output_json(questao_final, tempo_execucao)
+        
+        # Obter resumo do rastreamento de estado
+        from ..flow_logging.state_tracker import get_tracking_summary
+        tracking_summary = get_tracking_summary()
+        if tracking_summary.get("status") != "No tracking initialized":
+            logger.info("📊 Arquivos de estado do fluxo salvos:")
+            logger.info(f"  📄 JSON: {tracking_summary['files']['json']}")
+            logger.info(f"  📖 Legível: {tracking_summary['files']['readable']}")
 
         # Log final com output detalhado
         logger.info("✅ FLUXO EXECUTADO COM SUCESSO!")

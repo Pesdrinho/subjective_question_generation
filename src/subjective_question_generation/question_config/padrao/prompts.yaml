@@ -61,18 +61,18 @@ gerar_perguntas: |
 gerar_padrao_resposta: |
   Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.
 
-  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {{disciplina}}.
+  Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.
 
   **TEXTO DE APOIO:**
-  {{texto_apoio}}
+  {texto_apoio}
 
   **INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**
-  - Número de perguntas a serem respondidas: {{numero_perguntas}}
-  - Número de quesitos variáveis de avaliação: {{numero_quesitos_variaveis}}
+  - Número de perguntas a serem respondidas: {numero_perguntas}
+  - Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}
 
   **INSTRUÇÕES ESPECÍFICAS:**
 
-  1. Responda cada uma das {{numero_perguntas}} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.
+  1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.
   2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.
   3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.
   4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.
@@ -90,10 +90,10 @@ gerar_padrao_resposta: |
   - Precisão técnica e jurídica em cada resposta
   - Clareza na exposição dos conceitos e argumentos
   - Aplicação prática adequada dos institutos jurídicos
-  - Cobertura completa dos temas abordados nas {{numero_perguntas}} perguntas
+  - Cobertura completa dos temas abordados nas {numero_perguntas} perguntas
   - Atualização legislativa e jurisprudencial
 
-  Elabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {{numero_quesitos_variaveis}} quesitos variáveis de correção.
+  Elabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.
   
   **IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais.
 
@@ -101,13 +101,13 @@ gerar_padrao_resposta: |
 gerar_quesitos_variaveis: |
   Você é um especialista em avaliação de questões jurídicas de concurso público.
   
-  Sua tarefa é gerar EXATAMENTE {{numero_quesitos_variaveis}} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.
+  Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido.
   
   **INSTRUÇÕES ESPECÍFICAS:**
   
   1. Analise cuidadosamente o padrão de resposta fornecido
   2. Identifique os aspectos técnicos e jurídicos mais importantes abordados
-  3. Crie {{numero_quesitos_variaveis}} quesitos que avaliem competências específicas demonstradas na resposta
+  3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências específicas demonstradas na resposta
   4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
   5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
   

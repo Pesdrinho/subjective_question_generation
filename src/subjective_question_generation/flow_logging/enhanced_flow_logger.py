@@ -1,462 +1,311 @@
 """
-Enhanced Flow Logger for LangGraph agents with detailed execution snippets.
+Enhanced Flow Logger - Sistema de logging aprimorado para debugging do fluxo.
 
-Provides rich logging with LLM output previews, state transitions,
-and execution flow visualization for debugging and monitoring.
+Fornece logs detalhados e estruturados para facilitar o debugging e monitoramento
+do fluxo de dados entre as etapas do LangGraph.
 """
 
 import json
-import logging
-import time
 from datetime import datetime
+from typing import Any, Dict, List, Optional
+from loguru import logger
 from pathlib import Path
-from typing import Dict, Any, Optional, List
-from dataclasses import dataclass, asdict
-import textwrap
-import re
 
-from .json_logger import JSONFlowLogger, LogEntry
+from ..models.schemas import FlowState
 
-@dataclass
-class ExecutionSnippet:
-    """Snippet of execution for detailed logging."""
-    agent_name: str
-    step_name: str
-    input_preview: str
-    output_preview: str
-    execution_time: float
-    token_count: Optional[int] = None
-    error: Optional[str] = None
 
-class EnhancedFlowLogger(JSONFlowLogger):
+class EnhancedFlowLogger:
     """
-    Enhanced logger for LangGraph workflows with detailed execution snippets.
+    Logger aprimorado para debugging detalhado do fluxo.
     
-    Extends JSONFlowLogger to provide:
-    - LLM output previews
-    - State transition tracking
-    - Execution flow visualization
-    - Performance metrics
-    - Error context
+    Fornece funcionalidades avançadas de logging incluindo:
+    - Logs estruturados por etapa
+    - Comparação de estados entre etapas
+    - Detecção de dados perdidos
+    - Dump de estado completo para debug
     """
     
-    def __init__(self, component_name: str = "langgraph_enhanced_flow"):
-        super().__init__(component_name)
-        self.execution_snippets: List[ExecutionSnippet] = []
-        self.state_history: List[Dict[str, Any]] = []
-        self.agent_metrics: Dict[str, Dict[str, Any]] = {}
-        
-        # Enhanced console formatting
-        self._setup_enhanced_console_logging()
-        
-        # Log enhanced initialization
-        self.log_workflow_start()
-    
-    def _setup_enhanced_console_logging(self):
-        """Setup enhanced console formatting with colors and structure."""
-        # Clear existing handlers
-        for handler in self.console_logger.handlers[:]:
-            self.console_logger.removeHandler(handler)
-        
-        # Create new enhanced formatter
-        handler = logging.StreamHandler()
-        
-        # Enhanced formatter with better structure
-        formatter = logging.Formatter(
-            '\n' + '='*80 + '\n'
-            '🚀 %(asctime)s | %(levelname)-8s | %(name)s\n'
-            '%(message)s\n'
-            + '='*80
-        )
-        handler.setFormatter(formatter)
-        self.console_logger.addHandler(handler)
-        self.console_logger.setLevel(logging.INFO)
-    
-    def log_workflow_start(self):
-        """Log the start of a workflow with banner."""
-        banner = f"""
-╔════════════════════════════════════════════════════════════════════════════════╗
-║                           🚀 LANGGRAPH WORKFLOW STARTED                        ║
-║                                                                                ║
-║  Component: {self.component:<50}                        ║
-║  Execution ID: {self.execution_id:<40}                        ║
-║  Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S'):<50}                        ║
-╚════════════════════════════════════════════════════════════════════════════════╝
+    def __init__(self, debug_mode: bool = False):
         """
-        
-        self.console_logger.info(banner)
-        self.log_step("workflow_start", "🚀 Enhanced LangGraph workflow started", {
-            "component": self.component,
-            "execution_id": self.execution_id,
-            "enhanced_logging": True
-        })
-    
-    def log_agent_start(self, agent_name: str, input_data: Dict[str, Any], state_preview: Dict[str, Any]):
-        """
-        Log the start of an agent execution with input preview.
+        Inicializar logger aprimorado.
         
         Args:
-            agent_name: Name of the agent (e.g., 'QuestionAgent', 'AnswerAgent')
-            input_data: Input data being passed to the agent
-            state_preview: Preview of current state
+            debug_mode: Se deve usar modo debug com logs mais verbosos
         """
-        start_time = time.time()
+        self.debug_mode = debug_mode
+        self.execution_states: List[Dict[str, Any]] = []
+        self.step_history: List[str] = []
         
-        # Create readable input preview
-        input_preview = self._create_data_preview(input_data, "INPUT")
-        state_preview_str = self._create_data_preview(state_preview, "STATE")
-        
-        banner = f"""
-┌────────────────────────────────────────────────────────────────────────────────┐
-│  🤖 AGENT EXECUTION START: {agent_name:<45}                 │
-├────────────────────────────────────────────────────────────────────────────────┤
-│  ⏰ Started at: {datetime.now().strftime('%H:%M:%S'):<50}                     │
-│  📥 Input Data Preview:                                                        │
-{self._format_preview_for_box(input_preview)}
-│  🗂️  State Preview:                                                            │
-{self._format_preview_for_box(state_preview_str)}
-└────────────────────────────────────────────────────────────────────────────────┘
+    def log_step_start(self, step_name: str, state: FlowState) -> None:
         """
-        
-        self.console_logger.info(banner)
-        
-        # Store start time for metrics
-        if agent_name not in self.agent_metrics:
-            self.agent_metrics[agent_name] = {}
-        self.agent_metrics[agent_name]['start_time'] = start_time
-        
-        self.log_step(f"{agent_name}_start", f"🤖 {agent_name} execution started", {
-            "agent": agent_name,
-            "input_keys": list(input_data.keys()) if input_data else [],
-            "state_keys": list(state_preview.keys()) if state_preview else [],
-            "start_time": start_time
-        })
-    
-    def log_llm_interaction(self, agent_name: str, prompt_preview: str, response_preview: str, 
-                           execution_time: float, token_count: Optional[int] = None):
-        """
-        Log LLM interaction with previews of prompt and response.
+        Log do início de uma etapa do fluxo.
         
         Args:
-            agent_name: Name of the agent making the LLM call
-            prompt_preview: Preview of the prompt sent to LLM
-            response_preview: Preview of the LLM response
-            execution_time: Time taken for LLM call
-            token_count: Number of tokens used (if available)
+            step_name: Nome da etapa
+            state: Estado atual do fluxo
         """
-        llm_banner = f"""
-├─ 🧠 LLM INTERACTION ─────────────────────────────────────────────────────────────┤
-│  Agent: {agent_name:<65}                      │
-│  Duration: {execution_time:.2f}s{f' | Tokens: {token_count}' if token_count else '':<50}                      │
-├────────────────────────────────────────────────────────────────────────────────┤
-│  📤 PROMPT PREVIEW:                                                           │
-{self._format_preview_for_box(prompt_preview[:300] + '...' if len(prompt_preview) > 300 else prompt_preview)}
-├────────────────────────────────────────────────────────────────────────────────┤
-│  📥 RESPONSE PREVIEW:                                                         │
-{self._format_preview_for_box(response_preview[:400] + '...' if len(response_preview) > 400 else response_preview)}
-└────────────────────────────────────────────────────────────────────────────────┘
-        """
+        logger.info(f"🚀 INICIANDO ETAPA: {step_name.upper()}")
         
-        self.console_logger.info(llm_banner)
+        # Salvar snapshot do estado
+        state_snapshot = self._create_state_snapshot(state, step_name, "start")
+        self.execution_states.append(state_snapshot)
+        self.step_history.append(step_name)
         
-        # Store LLM metrics
-        if agent_name not in self.agent_metrics:
-            self.agent_metrics[agent_name] = {}
-        if 'llm_calls' not in self.agent_metrics[agent_name]:
-            self.agent_metrics[agent_name]['llm_calls'] = []
+        # Log básico sempre
+        logger.info(f"  📚 Disciplina: {state.disciplina}")
+        logger.info(f"  📋 Tipo: {state.tipo_questao.value if hasattr(state.tipo_questao, 'value') else state.tipo_questao}")
+        if state.tipo_peca:
+            logger.info(f"  ⚖️ Peça: {state.tipo_peca.value if hasattr(state.tipo_peca, 'value') else state.tipo_peca}")
         
-        self.agent_metrics[agent_name]['llm_calls'].append({
-            'execution_time': execution_time,
-            'token_count': token_count,
-            'timestamp': datetime.now().isoformat()
-        })
+        # Verificar campos esperados para a etapa
+        self._validate_step_requirements(step_name, state, "entrada")
         
-        self.log_step(f"{agent_name}_llm", f"🧠 LLM interaction for {agent_name}", {
-            "agent": agent_name,
-            "execution_time": execution_time,
-            "token_count": token_count,
-            "prompt_length": len(prompt_preview),
-            "response_length": len(response_preview)
-        })
+        # Log detalhado se debug mode
+        if self.debug_mode:
+            self._log_full_state(state, f"INÍCIO {step_name}")
     
-    def log_agent_completion(self, agent_name: str, output_data: Dict[str, Any], 
-                           success: bool = True, error: Optional[str] = None):
+    def log_step_end(
+        self, 
+        step_name: str, 
+        state: FlowState,
+        modified_fields: List[str] = None
+    ) -> None:
         """
-        Log agent completion with output preview and metrics.
+        Log do fim de uma etapa do fluxo.
         
         Args:
-            agent_name: Name of the completed agent
-            output_data: Output data from the agent
-            success: Whether the agent executed successfully
-            error: Error message if failed
+            step_name: Nome da etapa
+            state: Estado após execução
+            modified_fields: Lista de campos que foram modificados
         """
-        end_time = time.time()
-        start_time = self.agent_metrics.get(agent_name, {}).get('start_time', end_time)
-        total_time = end_time - start_time
+        logger.info(f"✅ FINALIZANDO ETAPA: {step_name.upper()}")
         
-        # Update metrics
-        self.agent_metrics[agent_name]['end_time'] = end_time
-        self.agent_metrics[agent_name]['total_time'] = total_time
-        self.agent_metrics[agent_name]['success'] = success
-        self.agent_metrics[agent_name]['error'] = error
+        # Salvar snapshot do estado final
+        state_snapshot = self._create_state_snapshot(state, step_name, "end")
+        self.execution_states.append(state_snapshot)
         
-        status_emoji = "✅" if success else "❌"
-        status_text = "SUCCESS" if success else "FAILED"
+        # Verificar campos esperados de saída
+        self._validate_step_requirements(step_name, state, "saida")
         
-        output_preview = self._create_data_preview(output_data, "OUTPUT") if success else f"ERROR: {error}"
+        # Log dos campos modificados
+        if modified_fields:
+            logger.info("🔄 CAMPOS MODIFICADOS:")
+            for field in modified_fields:
+                value = getattr(state, field, None)
+                self._log_field_change(field, value)
         
-        completion_banner = f"""
-┌────────────────────────────────────────────────────────────────────────────────┐
-│  {status_emoji} AGENT EXECUTION {status_text}: {agent_name:<40}                  │
-├────────────────────────────────────────────────────────────────────────────────┤
-│  ⏱️  Total Duration: {total_time:.2f}s{' '*50}                                   │
-│  📤 Output Preview:                                                           │
-{self._format_preview_for_box(output_preview)}
-└────────────────────────────────────────────────────────────────────────────────┘
-        """
+        # Comparar com estado anterior
+        if len(self.execution_states) >= 2:
+            self._compare_states(
+                self.execution_states[-2], 
+                self.execution_states[-1],
+                step_name
+            )
         
-        self.console_logger.info(completion_banner)
-        
-        # Create execution snippet
-        snippet = ExecutionSnippet(
-            agent_name=agent_name,
-            step_name="execution",
-            input_preview="See agent start log",
-            output_preview=output_preview[:200],
-            execution_time=total_time,
-            token_count=self._calculate_total_tokens(agent_name),
-            error=error
-        )
-        self.execution_snippets.append(snippet)
-        
-        self.log_step(f"{agent_name}_complete", f"{status_emoji} {agent_name} execution {status_text.lower()}", {
-            "agent": agent_name,
-            "success": success,
-            "total_time": total_time,
-            "error": error,
-            "output_keys": list(output_data.keys()) if output_data else []
-        })
+        logger.info(f"⏱️ Etapa {step_name} concluída")
+        logger.info("─" * 50)  # Separador visual
     
-    def log_state_transition(self, from_step: str, to_step: str, state_changes: Dict[str, Any]):
+    def log_validation_error(self, step_name: str, missing_fields: List[str]) -> None:
         """
-        Log state transitions during workflow execution.
+        Log de erros de validação.
         
         Args:
-            from_step: Previous step name
-            to_step: New step name
-            state_changes: Changes made to the state
+            step_name: Nome da etapa
+            missing_fields: Campos ausentes
         """
-        transition_banner = f"""
-├─ 🔄 STATE TRANSITION ────────────────────────────────────────────────────────────┤
-│  From: {from_step:<30} ➜ To: {to_step:<30}                      │
-├────────────────────────────────────────────────────────────────────────────────┤
-│  📋 State Changes:                                                            │
-{self._format_preview_for_box(self._create_data_preview(state_changes, "CHANGES"))}
-└────────────────────────────────────────────────────────────────────────────────┘
-        """
+        logger.error(f"❌ ERRO DE VALIDAÇÃO NA ETAPA {step_name.upper()}:")
+        for field in missing_fields:
+            logger.error(f"  ❌ Campo ausente: {field}")
         
-        self.console_logger.info(transition_banner)
-        
-        # Track state history
-        self.state_history.append({
-            'timestamp': datetime.now().isoformat(),
-            'from_step': from_step,
-            'to_step': to_step,
-            'changes': state_changes
-        })
-        
-        self.log_step("state_transition", f"🔄 State transition: {from_step} → {to_step}", {
-            "from_step": from_step,
-            "to_step": to_step,
-            "changes": state_changes
-        })
+        # Sugerir possível causa
+        if len(self.step_history) > 0:
+            last_step = self.step_history[-1]
+            logger.error(f"  💡 Possível causa: Etapa '{last_step}' não forneceu esses campos")
     
-    def log_workflow_completion(self, final_output: Dict[str, Any], total_time: float, success: bool = True):
+    def save_execution_debug(self, execution_id: str = None) -> str:
         """
-        Log workflow completion with summary and metrics.
+        Salvar log de debug completo da execução.
         
         Args:
-            final_output: Final workflow output
-            total_time: Total execution time
-            success: Whether workflow completed successfully
-        """
-        status_emoji = "🎉" if success else "💥"
-        status_text = "COMPLETED SUCCESSFULLY" if success else "FAILED"
-        
-        # Calculate summary metrics
-        total_agents = len(self.agent_metrics)
-        total_llm_calls = sum(len(metrics.get('llm_calls', [])) for metrics in self.agent_metrics.values())
-        total_tokens = sum(self._calculate_total_tokens(agent) for agent in self.agent_metrics.keys())
-        
-        output_preview = self._create_data_preview(final_output, "FINAL OUTPUT")
-        
-        summary_banner = f"""
-╔════════════════════════════════════════════════════════════════════════════════╗
-║  {status_emoji} WORKFLOW {status_text:<50}                        ║
-║                                                                                ║
-║  📊 EXECUTION SUMMARY:                                                         ║
-║  ├─ Total Duration: {total_time:.2f}s{' '*53}                                ║
-║  ├─ Agents Executed: {total_agents}{' '*60}                                   ║
-║  ├─ LLM Calls: {total_llm_calls}{' '*64}                                      ║
-║  └─ Total Tokens: {total_tokens or 'N/A'}{' '*58}                             ║
-║                                                                                ║
-║  📤 FINAL OUTPUT PREVIEW:                                                      ║
-{self._format_summary_for_box(output_preview)}
-╚════════════════════════════════════════════════════════════════════════════════╝
-        """
-        
-        self.console_logger.info(summary_banner)
-        
-        # Log detailed metrics
-        self._log_agent_performance_summary()
-        
-        self.log_step("workflow_complete", f"{status_emoji} Workflow {status_text.lower()}", {
-            "success": success,
-            "total_time": total_time,
-            "total_agents": total_agents,
-            "total_llm_calls": total_llm_calls,
-            "total_tokens": total_tokens,
-            "final_output_keys": list(final_output.keys()) if final_output else []
-        })
-    
-    def _create_data_preview(self, data: Any, label: str) -> str:
-        """Create a readable preview of data."""
-        if data is None:
-            return f"{label}: None"
-        
-        if isinstance(data, dict):
-            preview_items = []
-            for key, value in list(data.items())[:5]:  # Show first 5 items
-                if isinstance(value, str):
-                    value_preview = value[:50] + "..." if len(value) > 50 else value
-                    preview_items.append(f"  {key}: '{value_preview}'")
-                else:
-                    preview_items.append(f"  {key}: {type(value).__name__}")
-            
-            if len(data) > 5:
-                preview_items.append(f"  ... and {len(data) - 5} more items")
-            
-            return f"{label}:\n" + "\n".join(preview_items)
-        
-        elif isinstance(data, str):
-            preview = data[:200] + "..." if len(data) > 200 else data
-            return f"{label}: {preview}"
-        
-        else:
-            return f"{label}: {type(data).__name__} - {str(data)[:100]}"
-    
-    def _format_preview_for_box(self, preview: str) -> str:
-        """Format preview text to fit within box borders."""
-        lines = preview.split('\n')
-        formatted_lines = []
-        
-        for line in lines:
-            if len(line) <= 74:  # Fit within box
-                formatted_lines.append(f"│  {line:<74}│")
-            else:
-                # Wrap long lines
-                wrapped = textwrap.fill(line, width=70)
-                for wrapped_line in wrapped.split('\n'):
-                    formatted_lines.append(f"│  {wrapped_line:<74}│")
-        
-        return "\n".join(formatted_lines)
-    
-    def _format_summary_for_box(self, preview: str) -> str:
-        """Format summary text for the final box."""
-        lines = preview.split('\n')
-        formatted_lines = []
-        
-        for line in lines:
-            if len(line) <= 74:
-                formatted_lines.append(f"║  {line:<74}║")
-            else:
-                wrapped = textwrap.fill(line, width=70)
-                for wrapped_line in wrapped.split('\n'):
-                    formatted_lines.append(f"║  {wrapped_line:<74}║")
-        
-        return "\n".join(formatted_lines)
-    
-    def _calculate_total_tokens(self, agent_name: str) -> int:
-        """Calculate total tokens used by an agent."""
-        llm_calls = self.agent_metrics.get(agent_name, {}).get('llm_calls', [])
-        return sum(call.get('token_count', 0) for call in llm_calls if call.get('token_count'))
-    
-    def _log_agent_performance_summary(self):
-        """Log detailed performance summary for each agent."""
-        if not self.agent_metrics:
-            return
-        
-        performance_summary = """
-┌────────────────────────────────────────────────────────────────────────────────┐
-│  📈 AGENT PERFORMANCE SUMMARY                                                  │
-├────────────────────────────────────────────────────────────────────────────────┤
-"""
-        
-        for agent_name, metrics in self.agent_metrics.items():
-            total_time = metrics.get('total_time', 0)
-            llm_calls = len(metrics.get('llm_calls', []))
-            total_tokens = self._calculate_total_tokens(agent_name)
-            success = metrics.get('success', False)
-            
-            status_icon = "✅" if success else "❌"
-            
-            agent_line = f"│  {status_icon} {agent_name:<20} | Time: {total_time:.2f}s | Calls: {llm_calls:>2} | Tokens: {total_tokens or 'N/A':<5} │"
-            performance_summary += f"\n{agent_line}"
-        
-        performance_summary += "\n└────────────────────────────────────────────────────────────────────────────────┘"
-        
-        self.console_logger.info(performance_summary)
-    
-    def get_execution_summary(self) -> Dict[str, Any]:
-        """Get complete execution summary for analysis."""
-        return {
-            "execution_id": self.execution_id,
-            "component": self.component,
-            "execution_snippets": [asdict(snippet) for snippet in self.execution_snippets],
-            "state_history": self.state_history,
-            "agent_metrics": self.agent_metrics,
-            "total_agents": len(self.agent_metrics),
-            "total_llm_calls": sum(len(metrics.get('llm_calls', [])) for metrics in self.agent_metrics.values()),
-            "total_tokens": sum(self._calculate_total_tokens(agent) for agent in self.agent_metrics.keys())
-        }
-    
-    def save_execution_report(self, output_dir: Optional[Path] = None) -> Path:
-        """
-        Save detailed execution report to file.
-        
-        Args:
-            output_dir: Directory to save report (defaults to debug_logs)
+            execution_id: ID único da execução
             
         Returns:
-            Path to saved report file
+            Caminho do arquivo salvo
         """
-        if output_dir is None:
-            output_dir = Path("debug_logs")
+        if not execution_id:
+            execution_id = datetime.now().strftime("%Y%m%d_%H%M%S")
         
-        output_dir.mkdir(exist_ok=True)
-        
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        report_file = output_dir / f"execution_report_{timestamp}.json"
-        
-        report_data = {
-            "report_metadata": {
-                "generated_at": datetime.now().isoformat(),
-                "execution_id": self.execution_id,
-                "component": self.component
-            },
-            "execution_summary": self.get_execution_summary(),
-            "detailed_logs": {
-                "log_file": str(self.log_file),
-                "total_log_entries": self.step_counter
-            }
+        debug_data = {
+            "execution_id": execution_id,
+            "timestamp": datetime.now().isoformat(),
+            "step_history": self.step_history,
+            "total_steps": len(self.step_history),
+            "state_snapshots": self.execution_states,
+            "summary": self._generate_execution_summary()
         }
         
-        with open(report_file, 'w', encoding='utf-8') as f:
-            json.dump(report_data, f, indent=2, ensure_ascii=False, default=str)
+        # Criar diretório de debug se não existir
+        debug_dir = Path("debug_logs")
+        debug_dir.mkdir(exist_ok=True)
         
-        self.log_step("report_saved", f"📊 Execution report saved to {report_file}", {
-            "report_file": str(report_file),
-            "report_size": report_file.stat().st_size if report_file.exists() else 0
-        })
+        # Salvar arquivo
+        debug_file = debug_dir / f"flow_debug_{execution_id}.json"
+        with open(debug_file, 'w', encoding='utf-8') as f:
+            json.dump(debug_data, f, ensure_ascii=False, indent=2, default=str)
         
-        return report_file
+        logger.info(f"💾 Debug completo salvo em: {debug_file}")
+        return str(debug_file)
+    
+    def _create_state_snapshot(
+        self, 
+        state: FlowState, 
+        step_name: str,
+        phase: str
+    ) -> Dict[str, Any]:
+        """Criar snapshot do estado atual."""
+        snapshot = {
+            "step": step_name,
+            "phase": phase,  # "start" ou "end"
+            "timestamp": datetime.now().isoformat(),
+            "state": {}
+        }
+        
+        # Extrair dados do estado
+        if hasattr(state, 'model_dump'):
+            state_data = state.model_dump()
+        else:
+            state_data = state.__dict__.copy()
+        
+        # Processar cada campo
+        for key, value in state_data.items():
+            if value is not None:
+                if isinstance(value, str):
+                    snapshot["state"][key] = {
+                        "type": "string",
+                        "length": len(value),
+                        "preview": value[:100] + "..." if len(value) > 100 else value
+                    }
+                elif isinstance(value, (list, dict)):
+                    snapshot["state"][key] = {
+                        "type": type(value).__name__,
+                        "length": len(value),
+                        "preview": str(value)[:100] + "..." if len(str(value)) > 100 else str(value)
+                    }
+                else:
+                    snapshot["state"][key] = {
+                        "type": type(value).__name__,
+                        "value": str(value)
+                    }
+            else:
+                snapshot["state"][key] = {
+                    "type": "None",
+                    "value": None
+                }
+        
+        return snapshot
+    
+    def _validate_step_requirements(
+        self, 
+        step_name: str, 
+        state: FlowState,
+        requirement_type: str
+    ) -> None:
+        """Validar se os campos necessários estão presentes."""
+        from ..utils.state_helpers import get_step_requirements
+        
+        requirements = get_step_requirements()
+        if step_name not in requirements:
+            return
+        
+        required_fields = requirements[step_name][requirement_type]
+        missing_fields = []
+        
+        for field in required_fields:
+            value = getattr(state, field, None)
+            if value is None or (isinstance(value, str) and not value.strip()):
+                missing_fields.append(field)
+        
+        if missing_fields:
+            if requirement_type == "entrada":
+                logger.warning(f"⚠️ CAMPOS DE ENTRADA AUSENTES EM {step_name.upper()}: {missing_fields}")
+            else:
+                logger.warning(f"⚠️ CAMPOS DE SAÍDA NÃO PRODUZIDOS EM {step_name.upper()}: {missing_fields}")
+    
+    def _log_field_change(self, field_name: str, value: Any) -> None:
+        """Log detalhado de mudança em um campo."""
+        if value is None:
+            logger.info(f"  ❌ {field_name}: None")
+        elif isinstance(value, str):
+            preview = value[:100] + "..." if len(value) > 100 else value
+            logger.info(f"  ✅ {field_name}: {len(value)} chars")
+            if self.debug_mode:
+                logger.debug(f"    Preview: {preview}")
+        elif isinstance(value, (list, dict)):
+            logger.info(f"  ✅ {field_name}: {type(value).__name__} com {len(value)} items")
+            if self.debug_mode:
+                logger.debug(f"    Conteúdo: {value}")
+        else:
+            logger.info(f"  ✅ {field_name}: {type(value).__name__} = {value}")
+    
+    def _compare_states(
+        self, 
+        before: Dict[str, Any], 
+        after: Dict[str, Any],
+        step_name: str
+    ) -> None:
+        """Comparar estados antes e depois de uma etapa."""
+        if not self.debug_mode:
+            return
+        
+        logger.debug(f"🔍 COMPARAÇÃO DE ESTADOS - {step_name.upper()}:")
+        
+        before_fields = set(before["state"].keys())
+        after_fields = set(after["state"].keys())
+        
+        # Campos adicionados
+        added_fields = after_fields - before_fields
+        if added_fields:
+            logger.debug(f"  🆕 Campos adicionados: {added_fields}")
+        
+        # Campos removidos (não deveria acontecer)
+        removed_fields = before_fields - after_fields
+        if removed_fields:
+            logger.warning(f"  ❌ Campos removidos: {removed_fields}")
+        
+        # Campos modificados
+        for field in before_fields.intersection(after_fields):
+            if before["state"][field] != after["state"][field]:
+                logger.debug(f"  🔄 {field}: MODIFICADO")
+    
+    def _log_full_state(self, state: FlowState, context: str) -> None:
+        """Log completo do estado (apenas em debug mode)."""
+        if not self.debug_mode:
+            return
+        
+        logger.debug(f"🔍 ESTADO COMPLETO - {context}:")
+        
+        if hasattr(state, 'model_dump'):
+            state_data = state.model_dump()
+        else:
+            state_data = state.__dict__.copy()
+        
+        for key, value in state_data.items():
+            if value is not None:
+                if isinstance(value, str):
+                    logger.debug(f"  {key}: str({len(value)} chars)")
+                elif isinstance(value, (list, dict)):
+                    logger.debug(f"  {key}: {type(value).__name__}({len(value)} items)")
+                else:
+                    logger.debug(f"  {key}: {type(value).__name__} = {value}")
+            else:
+                logger.debug(f"  {key}: None")
+    
+    def _generate_execution_summary(self) -> Dict[str, Any]:
+        """Gerar resumo da execução."""
+        return {
+            "total_steps": len(self.step_history),
+            "steps_executed": self.step_history,
+            "total_state_snapshots": len(self.execution_states),
+            "execution_duration": "calculated_at_runtime",
+            "successful_completion": len(self.step_history) > 0
+        }
