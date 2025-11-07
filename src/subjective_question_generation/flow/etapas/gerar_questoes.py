@@ -9,6 +9,11 @@ from typing import List, Dict, Any
 
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
+from ...utils.prompt_templates import (
+    criar_prompt_texto_apoio,
+    criar_prompt_perguntas,
+    formatar_prompt_com_validacao
+)
 
 def gerar_questoes(state: FlowState, log_results: bool = True) -> None:
     """
@@ -48,11 +53,19 @@ def gerar_questoes(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info("📝 Gerando texto de apoio...")
         
-        prompt_texto_apoio = prompts["gerar_texto_apoio"].format(
-            disciplina=disciplina,
-            numero_perguntas=numero_perguntas,
-            numero_quesitos_variaveis=numero_quesitos_variaveis
+        # Criar PromptTemplate e formatar com validação
+        template_texto_apoio = criar_prompt_texto_apoio(prompts["gerar_texto_apoio"])
+        variaveis_texto_apoio = {
+            "disciplina": disciplina,
+            "numero_perguntas": numero_perguntas,
+            "numero_quesitos_variaveis": numero_quesitos_variaveis
+        }
+        prompt_texto_apoio = formatar_prompt_com_validacao(
+            template_texto_apoio,
+            variaveis_texto_apoio,
+            "gerar_texto_apoio"
         )
+        
         resultado_texto = gemini_flash.invoke(prompt_texto_apoio)
         texto_apoio = resultado_texto.content.strip()
         tipo_texto_apoio = "caso_juridico"
@@ -64,12 +77,20 @@ def gerar_questoes(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info("❓ Gerando perguntas estruturadas...")
         
-        prompt_perguntas = prompts["gerar_perguntas"].format(
-            disciplina=disciplina,
-            texto_apoio=texto_apoio,
-            numero_perguntas=numero_perguntas,
-            numero_quesitos_variaveis=numero_quesitos_variaveis
+        # Criar PromptTemplate e formatar com validação
+        template_perguntas = criar_prompt_perguntas(prompts["gerar_perguntas"])
+        variaveis_perguntas = {
+            "disciplina": disciplina,
+            "texto_apoio": texto_apoio,
+            "numero_perguntas": numero_perguntas,
+            "numero_quesitos_variaveis": numero_quesitos_variaveis
+        }
+        prompt_perguntas = formatar_prompt_com_validacao(
+            template_perguntas,
+            variaveis_perguntas,
+            "gerar_perguntas"
         )
+        
         resultado_perguntas = gemini_flash.invoke(prompt_perguntas)
         perguntas_raw = resultado_perguntas.content.strip()
         

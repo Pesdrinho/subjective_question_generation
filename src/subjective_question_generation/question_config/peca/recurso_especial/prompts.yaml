@@ -41,6 +41,7 @@ gerar_texto_apoio: |
   - [Enquadramento constitucional (art. 105, III, CF)]
   - [Relevância da questão federal]
 
+  **IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.
 
 gerar_perguntas: |
   Com base na situação fática apresentada, elabore uma pergunta para um RECURSO ESPECIAL na disciplina: {{disciplina}}

@@ -8,6 +8,10 @@ from loguru import logger
 
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
+from ...utils.prompt_templates import (
+    criar_prompt_padrao_resposta,
+    formatar_prompt_com_validacao
+)
 
 def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
     """
@@ -53,13 +57,20 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info("📋 Gerando padrão de resposta...")
         
-        prompt_resposta = prompts["gerar_padrao_resposta"].format(
-            disciplina=disciplina,
-            texto_apoio=texto_apoio,
-            perguntas=perguntas_texto,
-            numero_perguntas=numero_perguntas,
-            numero_quesitos_variaveis=numero_quesitos_variaveis
-            )
+        # Criar PromptTemplate e formatar com validação
+        template_resposta = criar_prompt_padrao_resposta(prompts["gerar_padrao_resposta"])
+        variaveis_resposta = {
+            "disciplina": disciplina,
+            "texto_apoio": texto_apoio,
+            "perguntas": perguntas_texto,
+            "numero_perguntas": numero_perguntas,
+            "numero_quesitos_variaveis": numero_quesitos_variaveis
+        }
+        prompt_resposta = formatar_prompt_com_validacao(
+            template_resposta,
+            variaveis_resposta,
+            "gerar_padrao_resposta"
+        )
         
         resultado_resposta = gemini_flash.invoke(prompt_resposta)
         padrao_resposta = resultado_resposta.content.strip()

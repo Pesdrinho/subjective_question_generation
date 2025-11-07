@@ -56,6 +56,12 @@ def run_carregar_inputs(state: FlowState):
     if isinstance(state, dict):
         state = FlowState(**state)
     
+    # LOG: Estado antes da etapa
+    logger.info(f"📥 [{step_name}] ESTADO ANTES:")
+    logger.info(f"  📚 Disciplina: {state.disciplina}")
+    logger.info(f"  📋 Tipo Questão: {state.tipo_questao}")
+    logger.info(f"  ⚖️ Tipo Peça: {state.tipo_peca}")
+    
     # Validar campos de entrada
     requirements = get_step_requirements()[step_name]
     validate_required_fields(state, requirements["entrada"], step_name)
@@ -69,6 +75,11 @@ def run_carregar_inputs(state: FlowState):
         "tempo_inicio": state.tempo_inicio,
         "current_step": step_name
     }
+    
+    # LOG: Estado depois da etapa
+    logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
+    logger.info(f"  🆔 Execution ID: {state.execution_id}")
+    logger.info(f"  ⏱️ Tempo Início: {state.tempo_inicio}")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -86,6 +97,11 @@ def run_selecionar_prompts(state: FlowState):
     if isinstance(state, dict):
         state = FlowState(**state)
     
+    # LOG: Estado antes da etapa
+    logger.info(f"📥 [{step_name}] ESTADO ANTES:")
+    logger.info(f"  📋 Tipo Questão: {state.tipo_questao}")
+    logger.info(f"  ⚖️ Tipo Peça: {state.tipo_peca}")
+    
     # Validar campos de entrada
     requirements = get_step_requirements()[step_name]
     validate_required_fields(state, requirements["entrada"], step_name)
@@ -98,6 +114,11 @@ def run_selecionar_prompts(state: FlowState):
         "prompts": state.prompts,
         "quesitos_fixos_config": state.quesitos_fixos_config
     }
+    
+    # LOG: Estado depois da etapa
+    logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
+    logger.info(f"  📋 Prompts carregados: {list(state.prompts.keys()) if state.prompts else []}")
+    logger.info(f"  📊 Quesitos fixos config: {len(state.quesitos_fixos_config) if state.quesitos_fixos_config else 0} itens")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -144,6 +165,11 @@ def run_gerar_questoes(state: FlowState):
     if isinstance(state, dict):
         state = FlowState(**state)
     
+    # LOG: Estado antes da etapa
+    logger.info(f"📥 [{step_name}] ESTADO ANTES:")
+    logger.info(f"  📚 Disciplina: {state.disciplina}")
+    logger.info(f"  📋 Prompts disponíveis: {list(state.prompts.keys()) if state.prompts else []}")
+    
     # Validar campos de entrada
     requirements = get_step_requirements()[step_name]
     validate_required_fields(state, requirements["entrada"], step_name)
@@ -157,6 +183,12 @@ def run_gerar_questoes(state: FlowState):
         "tipo_texto_apoio": state.tipo_texto_apoio,
         "perguntas": state.perguntas
     }
+    
+    # LOG: Estado depois da etapa
+    logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
+    logger.info(f"  📝 Texto apoio: {len(state.texto_apoio) if state.texto_apoio else 0} chars")
+    logger.info(f"  ❓ Perguntas: {len(state.perguntas) if state.perguntas else 0} itens")
+    logger.info(f"  🔍 Transmissão: texto_apoio -> perguntas ✓")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -174,6 +206,11 @@ def run_gerar_resposta(state: FlowState):
     if isinstance(state, dict):
         state = FlowState(**state)
     
+    # LOG: Estado antes da etapa
+    logger.info(f"📥 [{step_name}] ESTADO ANTES:")
+    logger.info(f"  📝 Texto apoio recebido: {len(state.texto_apoio) if state.texto_apoio else 0} chars")
+    logger.info(f"  ❓ Perguntas recebidas: {len(state.perguntas) if state.perguntas else 0} itens")
+    
     # Validar campos de entrada
     requirements = get_step_requirements()[step_name]
     validate_required_fields(state, requirements["entrada"], step_name)
@@ -185,6 +222,11 @@ def run_gerar_resposta(state: FlowState):
     updates = {
         "padrao_resposta": state.padrao_resposta
     }
+    
+    # LOG: Estado depois da etapa
+    logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
+    logger.info(f"  📋 Padrão resposta: {len(state.padrao_resposta) if state.padrao_resposta else 0} chars")
+    logger.info(f"  🔍 Transmissão: texto_apoio + perguntas -> padrao_resposta ✓")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -202,6 +244,10 @@ def run_gerar_quesitos(state: FlowState):
     if isinstance(state, dict):
         state = FlowState(**state)
     
+    # LOG: Estado antes da etapa
+    logger.info(f"📥 [{step_name}] ESTADO ANTES:")
+    logger.info(f"  📋 Padrão resposta recebido: {len(state.padrao_resposta) if state.padrao_resposta else 0} chars")
+    
     # Validar campos de entrada
     requirements = get_step_requirements()[step_name]
     validate_required_fields(state, requirements["entrada"], step_name)
@@ -213,6 +259,11 @@ def run_gerar_quesitos(state: FlowState):
     updates = {
         "quesitos_variaveis": state.quesitos_variaveis
     }
+    
+    # LOG: Estado depois da etapa
+    logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
+    logger.info(f"  📊 Quesitos variáveis: {len(state.quesitos_variaveis) if state.quesitos_variaveis else 0} itens")
+    logger.info(f"  🔍 Transmissão: padrao_resposta -> quesitos_variaveis ✓")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -230,6 +281,14 @@ def run_formatar_questao(state: FlowState):
     if isinstance(state, dict):
         state = FlowState(**state)
     
+    # LOG: Estado antes da etapa
+    logger.info(f"📥 [{step_name}] ESTADO ANTES:")
+    logger.info(f"  📝 Texto apoio: {len(state.texto_apoio) if state.texto_apoio else 0} chars")
+    logger.info(f"  ❓ Perguntas: {len(state.perguntas) if state.perguntas else 0} itens")
+    logger.info(f"  📋 Padrão resposta: {len(state.padrao_resposta) if state.padrao_resposta else 0} chars")
+    logger.info(f"  📊 Quesitos variáveis: {len(state.quesitos_variaveis) if state.quesitos_variaveis else 0} itens")
+    logger.info(f"  📋 Quesitos fixos config: {len(state.quesitos_fixos_config) if state.quesitos_fixos_config else 0} itens")
+    
     # Validar campos de entrada
     requirements = get_step_requirements()[step_name]
     validate_required_fields(state, requirements["entrada"], step_name)
@@ -241,6 +300,17 @@ def run_formatar_questao(state: FlowState):
     updates = {
         "questao_final": state.questao_final
     }
+    
+    # LOG: Estado depois da etapa
+    logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
+    if state.questao_final:
+        logger.info(f"  ✅ Questão final formatada com sucesso")
+        logger.info(f"  🆔 ID: {state.questao_final.id_questao}")
+        logger.info(f"  📊 Quesitos fixos: {len(state.questao_final.quesitos_fixos)} itens")
+        logger.info(f"  📊 Quesitos específicos: {len(state.questao_final.quesitos_especificos)} itens")
+        logger.info(f"  🔍 Transmissão: todos os dados -> questao_final ✓")
+    else:
+        logger.error(f"  ❌ Questão final não foi gerada")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])

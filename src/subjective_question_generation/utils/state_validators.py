@@ -8,10 +8,11 @@ entre as diferentes etapas.
 
 from typing import Dict, Any, Optional, List
 from datetime import datetime
-from ..models.flow_models import FlowState, FlowInput, FlowMetadata, ExecutionStep, ExecutionStatus
-from ..models.base import TipoQuestao, TipoPeca
-from ..models.final_output import QuestaoJuridica
-from .constants import MATERIAS_OPCOES
+from src.subjective_question_generation.models.schemas import FlowState, FlowInput
+from src.subjective_question_generation.models.schemas import TipoQuestao, TipoPeca
+from src.subjective_question_generation.models.schemas import QuestaoJuridica
+from src.subjective_question_generation.utils.constants import MATERIAS_OPCOES
+from src.subjective_question_generation.models.schemas import QuestionCrewOutput
 
 class FlowStateValidator:
     """
@@ -77,26 +78,26 @@ class FlowStateValidator:
             raise ValueError("disciplina é obrigatória no estado")
         
         # Validar metadata
-        if not flow_state.metadata:
+        if not flow_state.prompts:
             raise ValueError("metadata é obrigatória")
         
-        FlowStateValidator.validate_flow_metadata(flow_state.metadata)
+        FlowStateValidator.validate_flow_metadata(flow_state.prompts)
         
         # Validar execução
-        if flow_state.execution_steps:
-            FlowStateValidator.validate_execution_steps(flow_state.execution_steps)
+        if flow_state.current_step:
+            FlowStateValidator.validate_execution_steps(flow_state.current_step)
         
         # Validar consistência de status
-        if flow_state.is_completed and flow_state.has_errors:
+        if flow_state.is_completed and flow_state.error_message:
             # Pode ser um success parcial, mas vamos registrar o aviso
             pass  # Permitido - pode ser partial_success
         
         # Validar outputs se presentes
-        if flow_state.question_output:
-            FlowStateValidator.validate_question_output(flow_state.question_output)
+        if flow_state.perguntas:
+            FlowStateValidator.validate_question_output(flow_state.perguntas)
     
     @staticmethod
-    def validate_flow_metadata(metadata: FlowMetadata) -> None:
+    def validate_flow_metadata(metadata: FlowState) -> None:
         """
         Valida metadados do fluxo.
         
@@ -106,21 +107,21 @@ class FlowStateValidator:
         Raises:
             ValueError: Se alguma validação falhar
         """
-        if not metadata.flow_id:
+        if not metadata.execution_id:
             raise ValueError("flow_id é obrigatório nos metadados")
         
-        if not metadata.execution_start:
+        if not metadata.tempo_inicio:
             raise ValueError("execution_start é obrigatório nos metadados")
         
         # Validar duração se execution_end existir
-        if metadata.execution_end:
-            if metadata.execution_end < metadata.execution_start:
+        if metadata.tempo_fim:
+            if metadata.tempo_fim < metadata.tempo_inicio:
                 raise ValueError("execution_end não pode ser anterior a execution_start")
             
             if metadata.total_duration is not None:
-                calculated_duration = (metadata.execution_end - metadata.execution_start).total_seconds()
+                calculated_duration = (metadata.tempo_fim - metadata.tempo_inicio).total_seconds()
                 if abs(calculated_duration - metadata.total_duration) > 1.0:  # Tolerância de 1 segundo
-                    raise ValueError("total_duration inconsistente com timestamps")
+                    raise ValueError("tempo_total inconsistente com timestamps")
         
         # Validar métricas
         if metadata.success_rate < 0 or metadata.success_rate > 1:
@@ -133,7 +134,7 @@ class FlowStateValidator:
             raise ValueError("estimated_cost não pode ser negativo")
     
     @staticmethod
-    def validate_execution_steps(steps: List[ExecutionStep]) -> None:
+    def validate_execution_steps(steps: List[FlowState]) -> None:
         """
         Valida as etapas de execução.
         
@@ -148,31 +149,27 @@ class FlowStateValidator:
         
         for i, step in enumerate(steps):
             # Validar step_id
-            if not step.step_id:
+            if not step.current_step:
                 raise ValueError(f"step_id é obrigatório na etapa {i}")
             
             # Validar crew_type
-            if not step.crew_type:
+            if not step.tipo_questao:
                 raise ValueError(f"crew_type é obrigatório na etapa {i}")
             
             # Validar timing se step estiver completed
-            if step.status == ExecutionStatus.COMPLETED:
-                if not step.end_time:
-                    raise ValueError(f"end_time é obrigatório para etapa completada {i}")
+            if step.is_completed:
+                if not step.tempo_fim:
+                    raise ValueError(f"tempo_fim é obrigatório para etapa completada {i}")
                 
-                if step.start_time and step.end_time < step.start_time:
-                    raise ValueError(f"end_time anterior a start_time na etapa {i}")
+                if step.tempo_inicio and step.tempo_fim < step.tempo_inicio:
+                    raise ValueError(f"tempo_fim anterior a tempo_inicio na etapa {i}")
             
             # Validar retry count
-            if step.retry_count < 0:
-                raise ValueError(f"retry_count não pode ser negativo na etapa {i}")
-            
-            # Validar tokens se presentes
-            if step.tokens_used is not None and step.tokens_used < 0:
-                raise ValueError(f"tokens_used não pode ser negativo na etapa {i}")
+            if step.has_errors:
+                raise ValueError(f"has_errors não pode ser True na etapa {i}")
     
     @staticmethod
-    def validate_question_output(question_output: Any) -> None:
+    def validate_question_output(question_output: QuestionCrewOutput) -> None:
         """
         Valida o output da question crew.
         
@@ -184,9 +181,8 @@ class FlowStateValidator:
         """
         # Implementar validações específicas do question output
         # Pode variar dependendo da estrutura exata do output
-        if hasattr(question_output, 'perguntas') and question_output.perguntas:
-            if len(question_output.perguntas) == 0:
-                raise ValueError("question_output deve conter pelo menos uma pergunta")
+        if not question_output.perguntas:
+            raise ValueError("question_output deve conter pelo menos uma pergunta")
     
     @staticmethod
     def validate_generated_questao(questao: QuestaoJuridica, expected_type: TipoQuestao) -> None:

@@ -19,18 +19,17 @@ from unittest.mock import Mock, MagicMock, AsyncMock
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from src.subjective_question_generation.models.base import (
-    TipoQuestao, TipoPeca, QuesitoCriterio, QuesitosFixos, 
-    ReferenciaLegal
+from src.subjective_question_generation.models.schemas import (
+    TipoQuestao, TipoPeca, QuesitoCriterio
 )
-from src.subjective_question_generation.models.flow_models import (
-    FlowInput, FlowState, FlowOutput, FlowMetadata, ExecutionStep, ExecutionStatus, CrewType
+from src.subjective_question_generation.models.schemas import (
+    FlowInput, FlowState
 )
-from src.subjective_question_generation.models.crew_outputs import (
+from src.subjective_question_generation.models.schemas import (
     QuestionCrewOutput, AnswerCrewOutput
     # FormatterCrewOutput REMOVIDO - substituído por formatação determinística
 )
-from src.subjective_question_generation.models.final_output import QuestaoJuridica
+from src.subjective_question_generation.models.schemas import QuestaoJuridica
 from src.subjective_question_generation.utils.crew_helpers import CrewConfigLoader
 from src.subjective_question_generation.utils.state_validators import FlowStateValidator
 from src.subjective_question_generation.flow.flow_manager import FlowManager
@@ -87,28 +86,6 @@ def quesito_criterio_sample():
         conceito_4="Resposta exemplar e completa"
     )
 
-@pytest.fixture
-def quesitos_fixos_sample(quesito_criterio_sample):
-    """Exemplo de quesitos fixos para testes."""
-    return QuesitosFixos(
-        argumentacao=quesito_criterio_sample,
-        raciocinio=quesito_criterio_sample,
-        comunicacao=quesito_criterio_sample,
-        vernaculo=quesito_criterio_sample,
-        linguagem_juridica=quesito_criterio_sample
-    )
-
-@pytest.fixture
-def referencia_legal_sample():
-    """Referência legal de exemplo."""
-    return ReferenciaLegal(
-        tipo="Constituição Federal",
-        numero="1988",
-        ano="1988",
-        artigo="37",
-        descricao="A administração pública direta e indireta obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência",
-        url="http://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    )
 
 # ===================================================================================================== #
 #                                        FIXTURES DE FLOW INPUT                                        #
@@ -155,29 +132,29 @@ def flow_inputs_all_types(flow_input_padrao, flow_input_parecer, flow_input_peca
 #                                        FIXTURES DE FLOW STATE                                        #
 # ===================================================================================================== #
 
-@pytest.fixture
-def flow_metadata_sample():
-    """Metadata de flow para testes."""
-    return FlowMetadata(
-        flow_id="test-flow-12345",
-        execution_start=datetime.now(),
-        total_tokens_used=1500,
-        success_rate=1.0,
-        environment="test"
-    )
+# @pytest.fixture
+# def flow_metadata_sample():
+#     """Metadata de flow para testes."""
+#     return FlowMetadata(
+#         flow_id="test-flow-12345",
+#         execution_start=datetime.now(),
+#         total_tokens_used=1500,
+#         success_rate=1.0,
+#         environment="test"
+#     )
 
-@pytest.fixture
-def execution_step_sample():
-    """Exemplo de execution step para testes."""
-    return ExecutionStep(
-        step_id="step-12345",
-        crew_type=CrewType.QUESTION,
-        status=ExecutionStatus.COMPLETED,
-        start_time=datetime.now(),
-        end_time=datetime.now(),
-        duration_seconds=45.2,
-        tokens_used=500
-    )
+# @pytest.fixture
+# def execution_step_sample():
+#     """Exemplo de execution step para testes."""
+#     return ExecutionStep(
+#         step_id="step-12345",
+#         crew_type=CrewType.QUESTION,
+#         status=ExecutionStatus.COMPLETED,
+#         start_time=datetime.now(),
+#         end_time=datetime.now(),
+#         duration_seconds=45.2,
+#         tokens_used=500
+#     )
 
 @pytest.fixture
 def flow_state_initial(flow_input_padrao, flow_metadata_sample):
@@ -195,24 +172,40 @@ def flow_state_initial(flow_input_padrao, flow_metadata_sample):
 def flow_state_completed(flow_state_initial, execution_step_sample):
     """Estado completo de flow para testes."""
     # Criar uma cópia para evitar mutação do fixture original
-    completed_metadata = FlowMetadata(
-        flow_id=flow_state_initial.metadata.flow_id,
-        execution_start=flow_state_initial.metadata.execution_start,
-        execution_end=flow_state_initial.metadata.execution_start + timedelta(seconds=45),
-        total_duration=45.0,
-        total_tokens_used=flow_state_initial.metadata.total_tokens_used,
-        success_rate=flow_state_initial.metadata.success_rate,
-        environment=flow_state_initial.metadata.environment
+    completed_metadata = FlowState(
+        execution_id=flow_state_initial.execution_id,
+        tempo_inicio=flow_state_initial.tempo_inicio,
+        current_step=flow_state_initial.current_step,
+        prompts=flow_state_initial.prompts,
+        quesitos_fixos_config=flow_state_initial.quesitos_fixos_config,
+        contexto_pesquisa=flow_state_initial.contexto_pesquisa,
+        fontes_pesquisa=flow_state_initial.fontes_pesquisa,
+        texto_apoio=flow_state_initial.texto_apoio,
+        tipo_texto_apoio=flow_state_initial.tipo_texto_apoio,
+        perguntas=flow_state_initial.perguntas,
+        padrao_resposta=flow_state_initial.padrao_resposta,
+        quesitos_variaveis=flow_state_initial.quesitos_variaveis,
+        questao_final=flow_state_initial.questao_final
     )
     
     return FlowState(
         state_id=flow_state_initial.state_id,
-        metadata=completed_metadata,
         disciplina=flow_state_initial.disciplina,
         tipo_questao=flow_state_initial.tipo_questao,
-        is_completed=True,
-        has_errors=False,
-        execution_steps=[execution_step_sample]
+        tipo_peca=flow_state_initial.tipo_peca,
+        execution_id=flow_state_initial.execution_id,
+        tempo_inicio=flow_state_initial.tempo_inicio,
+        current_step=flow_state_initial.current_step,
+        prompts=flow_state_initial.prompts,
+        quesitos_fixos_config=flow_state_initial.quesitos_fixos_config,
+        contexto_pesquisa=flow_state_initial.contexto_pesquisa,
+        fontes_pesquisa=flow_state_initial.fontes_pesquisa,
+        texto_apoio=flow_state_initial.texto_apoio,
+        tipo_texto_apoio=flow_state_initial.tipo_texto_apoio,
+        perguntas=flow_state_initial.perguntas,
+        padrao_resposta=flow_state_initial.padrao_resposta,
+        quesitos_variaveis=flow_state_initial.quesitos_variaveis,
+        questao_final=flow_state_initial.questao_final
     )
 
 # ===================================================================================================== #

@@ -10,6 +10,10 @@ import re
 
 from ...models.schemas import FlowState, QuesitosVariaveisResponse
 from ...utils.llms import gemini_flash
+from ...utils.prompt_templates import (
+    criar_prompt_quesitos_variaveis,
+    formatar_prompt_com_validacao
+)
 
 def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
     """
@@ -69,11 +73,18 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info("📊 Gerando quesitos variáveis...")
         
-        prompt_quesitos = prompt_found.format(
-            disciplina=disciplina,
-            padrao_resposta=padrao_resposta,
-            numero_perguntas=numero_perguntas,
-            numero_quesitos_variaveis=numero_quesitos_variaveis
+        # Criar PromptTemplate e formatar com validação
+        template_quesitos = criar_prompt_quesitos_variaveis(prompt_found)
+        variaveis_quesitos = {
+            "disciplina": disciplina,
+            "padrao_resposta": padrao_resposta,
+            "numero_perguntas": numero_perguntas,
+            "numero_quesitos_variaveis": numero_quesitos_variaveis
+        }
+        prompt_quesitos = formatar_prompt_com_validacao(
+            template_quesitos,
+            variaveis_quesitos,
+            "gerar_quesitos_variaveis"
         )
         
         resultado_quesitos = gemini_flash.invoke(prompt_quesitos)
