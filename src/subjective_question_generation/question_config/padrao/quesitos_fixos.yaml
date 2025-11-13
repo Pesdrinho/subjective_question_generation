@@ -6,39 +6,18 @@
 # Estes quesitos são determinísticos e sempre os mesmos
 
 quesitos_fixos:
-  argumentacao:
-    conceito_0: "Ausência total de argumentação ou argumentação incoerente"
-    conceito_1: "Argumentação precária com falhas lógicas significativas"
-    conceito_2: "Argumentação razoável com lógica, mas com algumas lacunas"
-    conceito_3: "Argumentação consistente e bem estruturada"
-    conceito_4: "Argumentação impecável com profundidade analítica"
+  respeito_margens:
+    conceito_0: "Não respeita as margens mínimas exigidas em nenhuma parte da resposta"
+    conceito_1: "Respeita parcialmente as margens, mas com múltiplas quebras perceptíveis"
+    conceito_2: "Mantém margens adequadas na maior parte do texto, com poucos desvios"
+    conceito_3: "Respeita as margens em quase toda a resposta, com ajustes mínimos necessários"
+    conceito_4: "Respeita integralmente as margens e o espaçamento regulamentar"
 
-  raciocinio:
-    conceito_0: "Raciocínio inexistente ou desconexo com o tema"
-    conceito_1: "Raciocínio confuso ou parcialmente desvinculado"
-    conceito_2: "Raciocínio claro mas com dificuldade em ideias complexas"
-    conceito_3: "Raciocínio jurídico-lógico bem desenvolvido"
-    conceito_4: "Raciocínio brilhante com articulação perfeita"
-
-  comunicacao:
-    conceito_0: "Comunicação incompreensível ou com graves erros"
-    conceito_1: "Comunicação deficiente que dificulta compreensão"
-    conceito_2: "Comunicação compreensível mas poderia ser mais clara"
-    conceito_3: "Comunicação clara e eficaz"
-    conceito_4: "Comunicação impecável com fluidez e precisão"
-
-  vernaculo:
-    conceito_0: "Erros graves que comprometem a compreensão"
-    conceito_1: "Múltiplos erros que prejudicam a leitura"
-    conceito_2: "Alguns erros que não prejudicam significativamente"
-    conceito_3: "Uso correto com eventuais deslizes menores"
-    conceito_4: "Domínio exemplar da língua portuguesa"
-
-  linguagem_juridica:
-    conceito_0: "Uso inadequado ou ausência de terminologia jurídica"
-    conceito_1: "Terminologia básica com imprecisões significativas"
-    conceito_2: "Uso adequado com algumas imprecisões pontuais"
-    conceito_3: "Terminologia precisa e adequada ao contexto"
-    conceito_4: "Domínio exemplar da linguagem jurídica técnica"
+  paragrafacao:
+    conceito_0: "Não organiza o texto em parágrafos ou apresenta blocos ilegíveis"
+    conceito_1: "Parágrafos muito longos ou curtos, sem coerência estrutural"
+    conceito_2: "Estrutura com parágrafos identificáveis, mas com transições frágeis"
+    conceito_3: "Parágrafos bem distribuídos, com boa coesão e clareza"
+    conceito_4: "Parágrafos perfeitamente estruturados, coesos e alinhados às ideias centrais"
 
  
