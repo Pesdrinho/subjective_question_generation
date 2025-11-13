@@ -6,39 +6,28 @@
 # Estes quesitos são determinísticos e sempre os mesmos
 
 quesitos_fixos:
-  argumentacao:
-    conceito_0: "Ausência total de argumentação ou argumentação incoerente"
-    conceito_1: "Argumentação precária com falhas lógicas significativas"
-    conceito_2: "Argumentação razoável com lógica, mas com algumas lacunas"
-    conceito_3: "Argumentação consistente e bem estruturada"
-    conceito_4: "Argumentação impecável com profundidade analítica"
+  cabecalho:
+    conceito_0: "Não apresenta cabeçalho ou apresenta dados incompatíveis"
+    conceito_1: "Apresenta cabeçalho completo com identificação do parecer"
 
-  raciocinio:
-    conceito_0: "Raciocínio inexistente ou desconexo com o tema"
-    conceito_1: "Raciocínio confuso ou parcialmente desvinculado"
-    conceito_2: "Raciocínio claro mas com dificuldade em ideias complexas"
-    conceito_3: "Raciocínio jurídico-lógico bem desenvolvido"
-    conceito_4: "Raciocínio brilhante com articulação perfeita"
+  ementa:
+    conceito_0: "Não apresenta ementa ou apresenta síntese inadequada"
+    conceito_1: "Apresenta ementa clara e alinhada ao conteúdo do parecer"
 
-  comunicacao:
-    conceito_0: "Comunicação incompreensível ou com graves erros"
-    conceito_1: "Comunicação deficiente que dificulta compreensão"
-    conceito_2: "Comunicação compreensível mas poderia ser mais clara"
-    conceito_3: "Comunicação clara e eficaz"
-    conceito_4: "Comunicação impecável com fluidez e precisão"
+  relatorio:
+    conceito_0: "Não apresenta relatório ou descreve os fatos de forma incoerente"
+    conceito_1: "Apresenta relatório objetivo com os fatos relevantes"
 
-  vernaculo:
-    conceito_0: "Erros graves que comprometem a compreensão"
-    conceito_1: "Múltiplos erros que prejudicam a leitura"
-    conceito_2: "Alguns erros que não prejudicam significativamente"
-    conceito_3: "Uso correto com eventuais deslizes menores"
-    conceito_4: "Domínio exemplar da língua portuguesa"
+  fundamentacao_juridica:
+    conceito_0: "Não apresenta fundamentação jurídica ou o faz de forma inadequada"
+    conceito_1: "Desenvolve fundamentação jurídica consistente"
 
-  linguagem_juridica:
-    conceito_0: "Uso inadequado ou ausência de terminologia jurídica"
-    conceito_1: "Terminologia básica com imprecisões significativas"
-    conceito_2: "Uso adequado com algumas imprecisões pontuais"
-    conceito_3: "Terminologia precisa e adequada ao contexto"
-    conceito_4: "Domínio exemplar da linguagem jurídica técnica"
+  conclusao:
+    conceito_0: "Não apresenta conclusão ou ela é desconectada da análise"
+    conceito_1: "Apresenta conclusão compatível com a fundamentação"
+
+  fechamento:
+    conceito_0: "Não apresenta fechamento adequado (local, data e assinatura)"
+    conceito_1: "Finaliza o parecer com fechamento adequado"
 
  

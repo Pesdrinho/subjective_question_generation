@@ -12,7 +12,7 @@ quesitos_fixos:
     conceito_0: "Não apresenta petição de interposição específica"
     conceito_1: "Apresenta petição de interposição específica"
     
-  enderecamento_interposicao:
+  enderecamento_cabecalho_interposicao:
     conceito_0: "Não apresenta endereçamento adequado ao Presidente do tribunal a quo"
     conceito_1: "Apresenta endereçamento correto ao Presidente do tribunal a quo"
     
@@ -44,7 +44,7 @@ quesitos_fixos:
     conceito_0: "Não apresenta razões recursais específicas"
     conceito_1: "Apresenta razões recursais específicas"
     
-  enderecamento_razoes:
+  enderecamento_cabecalho_razoes:
     conceito_0: "Não apresenta endereçamento adequado ao Superior Tribunal de Justiça"
     conceito_1: "Apresenta endereçamento correto ao Superior Tribunal de Justiça"
     
@@ -64,7 +64,7 @@ quesitos_fixos:
     conceito_0: "Não demonstra relevância da questão federal"
     conceito_1: "Demonstra relevância da questão federal"
     
-  direito:
+  do_direito:
     conceito_0: "Não desenvolve ou desenvolve inadequadamente as teses jurídicas"
     conceito_1: "Desenvolve adequadamente as teses jurídicas"
     
