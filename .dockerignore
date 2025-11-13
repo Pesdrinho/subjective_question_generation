@@ -64,3 +64,5 @@ subjective_question_generation/logs/
 subjective_question_generation/__pycache__/
 subjective_question_generation/.pytest_cache/ 
 
+outputs/
+flow_states/
