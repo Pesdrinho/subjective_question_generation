@@ -117,7 +117,7 @@ def _validar_prompts_carregados(prompts: Dict[str, str]) -> bool:
 
 def _validar_quesitos_carregados(quesitos_dict: Dict[str, Any]) -> bool:
     """
-    Valida se os quesitos fixos foram carregados corretamente.
+    Valida estrutura mínima dos quesitos fixos carregados.
     
     Args:
         quesitos_dict: Dicionário com quesitos carregados
@@ -125,20 +125,21 @@ def _validar_quesitos_carregados(quesitos_dict: Dict[str, Any]) -> bool:
     Returns:
         True se válidos, False caso contrário
     """
-    quesitos_essenciais = [
-        "argumentacao",
-        "raciocinio", 
-        "comunicacao",
-        "vernaculo",
-        "linguagem_juridica"
-    ]
+    if not quesitos_dict:
+        logger.error("❌ Nenhum quesito fixo carregado do YAML")
+        return False
     
-    for quesito_name in quesitos_essenciais:
-        if quesito_name not in quesitos_dict:
-            logger.warning(f"⚠️ Quesito fixo não encontrado: {quesito_name}")
-            # Não é erro fatal - pode usar valores padrão
+    for nome, criterios in quesitos_dict.items():
+        if not isinstance(criterios, dict):
+            logger.error(f"❌ Estrutura inválida para o quesito fixo '{nome}' (esperado dict)")
+            return False
+        
+        if "conceito_0" not in criterios or "conceito_1" not in criterios:
+            logger.warning(
+                f"⚠️ Quesito '{nome}' sem conceitos mínimos definidos (conceito_0/conceito_1)"
+            )
     
-    logger.info("✅ Quesitos fixos validados")
+    logger.info(f"✅ {len(quesitos_dict)} quesitos fixos carregados com estrutura válida")
     return True
 
 

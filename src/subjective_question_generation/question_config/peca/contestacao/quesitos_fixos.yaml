@@ -14,45 +14,39 @@ subtipo: "peca"
 # Quesitos FORMAIS = Quesitos FIXOS para contestação
 # Baseados na estrutura formal obrigatória das contestações
 quesitos_fixos:
-  enderecamento:
-    conceito_0: "Não apresenta endereçamento ou está completamente inadequado"
-    conceito_1: "Apresenta endeçamento"
+  enderecamento_cabecalho:
+    conceito_0: "Não apresenta endereçamento ou apresenta cabeçalho incompatível"
+    conceito_1: "Apresenta endereçamento e cabeçalho adequados"
 
   qualificacao:
     conceito_0: "Não apresenta qualificação adequada das partes"
-    conceito_1: "Apresenta qualificação adequada das partes"
+    conceito_1: "Apresenta qualificação completa das partes"
 
   identificacao_peca:
-    conceito_0: "Não identifica a peça ou identifica incorretamente"
-    conceito_1: "Apresenta identificação adequada da peça"
+    conceito_0: "Não identifica a peça como contestação"
+    conceito_1: "Identifica corretamente a peça como contestação"
 
-  relatorio:
-    conceito_0: "Não apresenta relatório ou está completamente inadequado"
-    conceito_1: "Apresenta relatório"
+  fatos:
+    conceito_0: "Não expõe os fatos relevantes ou o faz de forma equivocada"
+    conceito_1: "Relata os fatos relevantes de maneira coerente"
 
   tempestividade:
-    conceito_0: "Não aborda tempestividade ou aborda incorretamente"
-    conceito_1: "Aborda tempestividade"
+    nao_aplica: "Não se aplica"
+    conceito_0: "Não demonstra a tempestividade ou o faz de forma incorreta"
+    conceito_1: "Demonstra corretamente a tempestividade"
 
-  preliminares:
-    conceito_0: "Não apresenta preliminares ou apresenta incorretamente"
-    conceito_1: "Apresenta preliminares"
-
-  prejudiciais_merito:
-    conceito_0: "Não apresenta prejudiciais quando cabíveis"
-    conceito_1: "Apresenta prejudiciais quando cabíveis"
-
-  defesa_merito:
-    conceito_0: "Não apresenta defesa de mérito ou está inadequada"
-    conceito_1: "Apresenta defesa de mérito"
+  do_direito:
+    nao_aplica: "Não se aplica"
+    conceito_0: "Não apresenta fundamentação jurídica ou ela é inadequada"
+    conceito_1: "Apresenta fundamentação jurídica pertinente"
 
   pedidos:
-    conceito_0: "Não apresenta pedidos ou estão completamente inadequados"
-    conceito_1: "Apresenta pedidos"
+    conceito_0: "Não apresenta pedidos ou o faz de forma inadequada"
+    conceito_1: "Formula pedidos alinhados ao caso"
 
   fechamento:
-    conceito_0: "Não apresenta fechamento adequado"
-    conceito_1: "Apresenta fechamento adequado"
+    conceito_0: "Não apresenta fechamento adequado (local, data e assinatura)"
+    conceito_1: "Finaliza a peça com fechamento adequado"
 
 
 

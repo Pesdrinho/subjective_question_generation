@@ -27,8 +27,8 @@ def main():
     # Configuração de entrada
     flow_input = FlowInput(
         disciplina="Direito Constitucional",
-        tipo_questao=TipoQuestao.PADRAO,
-        #tipo_peca=TipoPeca.CONTESTACAO
+        tipo_questao=TipoQuestao.PECA,
+        tipo_peca=TipoPeca.AGRAVO_INSTRUMENTO
     )
     
     print("📋 CONFIGURAÇÃO:")

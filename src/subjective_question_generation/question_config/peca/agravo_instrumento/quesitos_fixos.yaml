@@ -6,11 +6,15 @@ tipo: "agravo_instrumento"
 nome: "Agravo de Instrumento"
 subtipo: "peca"
 
-# Quesitos formais (fixos) - 12 quesitos com conceitos dúbios (0 ou 100)
+# Quesitos formais (fixos) - 14 quesitos com conceitos binários (0 ou 100)
 quesitos_fixos:
-  enderecamento_cabecalho:
-    conceito_0: "Não apresenta endereçamento adequado ao tribunal"
-    conceito_1: "Apresenta endereçamento correto ao tribunal"
+  peticao_interposicao:
+    conceito_0: "Não apresenta petição de interposição"
+    conceito_1: "Apresenta petição de interposição adequada"
+    
+  enderecamento_cabecalho_interposicao:
+    conceito_0: "Não endereça corretamente ou omite cabeçalho na interposição"
+    conceito_1: "Endereça corretamente e apresenta cabeçalho completo na interposição"
     
   qualificacao:
     conceito_0: "Não apresenta qualificação adequada das partes"
@@ -21,39 +25,44 @@ quesitos_fixos:
     conceito_1: "Identifica claramente a peça como agravo de instrumento"
     
   pecas_obrigatorias_dados_partes:
-    conceito_0: "Não declara instrução com peças obrigatórias ou dados das partes"
-    conceito_1: "Declara adequadamente instrução com peças obrigatórias e dados das partes"
+    conceito_0: "Não relata peças obrigatórias e dados das partes"
+    conceito_1: "Relaciona corretamente peças obrigatórias e dados das partes"
     
   intimacao_contrarrazoes:
     conceito_0: "Não solicita intimação do agravado para contrarrazões"
     conceito_1: "Solicita intimação do agravado para contrarrazões"
     
-  fechamento:
-    conceito_0: "Não apresenta fechamento adequado"
-    conceito_1: "Apresenta fechamento correto"
+  fechamento_interposicao:
+    conceito_0: "Não apresenta fechamento adequado da interposição"
+    conceito_1: "Apresenta fechamento correto da interposição"
+    
+  razoes_recursais:
+    conceito_0: "Não apresenta razões recursais específicas"
+    conceito_1: "Apresenta razões recursais adequadas"
+    
+  enderecamento_cabecalho_razoes:
+    conceito_0: "Não endereça corretamente ou omite cabeçalho nas razões recursais"
+    conceito_1: "Endereça corretamente e apresenta cabeçalho completo nas razões recursais"
     
   fatos:
-    conceito_0: "Não apresenta relatório dos fatos"
-    conceito_1: "Apresenta relatório adequado dos fatos"
+    conceito_0: "Não apresenta relato adequado dos fatos"
+    conceito_1: "Apresenta relato claro e coerente dos fatos"
     
   cabimento_tempestividade_preparo:
     conceito_0: "Não demonstra ou demonstra incorretamente os requisitos de admissibilidade"
-    conceito_1: "Demonstra adequadamente todos os requisitos de admissibilidade"
+    conceito_1: "Demonstra cabimento, tempestividade e preparo adequados"
     
-  direito_preliminares_prejudiciais_merito_efeito_suspensivo:
-    conceito_0: "Não desenvolve ou desenvolve inadequadamente as teses jurídicas"
-    conceito_1: "Desenvolve adequadamente as teses jurídicas"
+  do_direito:
+    nao_aplica: "Não se aplica"
+    conceito_0: "Não desenvolve a fundamentação jurídica ou o faz de forma inadequada"
+    conceito_1: "Desenvolve fundamentação jurídica pertinente"
     
   pedidos:
     conceito_0: "Não apresenta pedidos ou apresenta de forma inadequada"
-    conceito_1: "Apresenta pedidos claros e completos"
+    conceito_1: "Apresenta pedidos claros e coerentes"
     
-  efeito_suspensivo:
-    conceito_0: "Não requer efeito suspensivo ou fundamenta inadequadamente"
-    conceito_1: "Requer efeito suspensivo com fundamentação adequada"
-    
-  estrutura_unica_peca:
-    conceito_0: "Não observa estrutura única do agravo de instrumento"
-    conceito_1: "Observa adequadamente estrutura única do agravo de instrumento"
+  fechamento_razoes:
+    conceito_0: "Não apresenta fechamento adequado das razões recursais"
+    conceito_1: "Apresenta fechamento correto das razões recursais"
 
 # ===================================================================================================== # 
