@@ -23,9 +23,6 @@ RUN chmod 777 /app/debug_logs
 # 7. Copiar pyproject.toml se existir
 COPY pyproject.toml* ./
 
-# 8. Instalar pacote em modo desenvolvimento
-RUN pip install -e .
-
 # 9. Variáveis de ambiente
 ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
