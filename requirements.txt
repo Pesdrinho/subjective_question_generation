@@ -16,7 +16,6 @@ fastapi>=0.115.14
 uvicorn>=0.20.0
 python-multipart>=0.0.6
 aiofiles>=23.0.0
-openrouter>=1.0
 regex>=2024.9.11
 pyyaml>=6.0.0,<7.0.0
 python-dotenv>=1.0.0,<2.0.0
