@@ -35,10 +35,12 @@ quesitos_fixos:
     conceito_1: "Aborda corretamente interesse, legitimidade e desnecessidade de custas"
 
   especificidades:
+    nao_aplica: "Não se aplica"
     conceito_0: "Não apresenta especificidades quando necessárias"
     conceito_1: "Apresenta as especificidades necessárias de acordo com o caso"
 
   do_direito:
+    nao_aplica: "Não se aplica"
     conceito_0: "Não apresenta fundamentação jurídica ou está inadequada"
     conceito_1: "Apresenta fundamentação jurídica adequada, incluindo antecipação de tutela e audiência de conciliação quando cabível"
 

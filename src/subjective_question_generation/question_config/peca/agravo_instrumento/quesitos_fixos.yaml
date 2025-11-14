@@ -53,6 +53,7 @@ quesitos_fixos:
     conceito_1: "Demonstra cabimento, tempestividade e preparo adequados"
     
   do_direito:
+    nao_aplica: "Não se aplica"
     conceito_0: "Não desenvolve a fundamentação jurídica ou o faz de forma inadequada"
     conceito_1: "Desenvolve fundamentação jurídica pertinente"
     

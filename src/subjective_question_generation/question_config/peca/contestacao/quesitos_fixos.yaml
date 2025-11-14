@@ -31,10 +31,12 @@ quesitos_fixos:
     conceito_1: "Relata os fatos relevantes de maneira coerente"
 
   tempestividade:
+    nao_aplica: "Não se aplica"
     conceito_0: "Não demonstra a tempestividade ou o faz de forma incorreta"
     conceito_1: "Demonstra corretamente a tempestividade"
 
   do_direito:
+    nao_aplica: "Não se aplica"
     conceito_0: "Não apresenta fundamentação jurídica ou ela é inadequada"
     conceito_1: "Apresenta fundamentação jurídica pertinente"
 

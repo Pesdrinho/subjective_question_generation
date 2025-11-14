@@ -65,6 +65,7 @@ quesitos_fixos:
     conceito_1: "Demonstra repercussão geral da questão constitucional"
     
   do_direito:
+    nao_aplica: "Não se aplica"
     conceito_0: "Não desenvolve ou desenvolve inadequadamente as teses constitucionais"
     conceito_1: "Desenvolve adequadamente as teses constitucionais"
     
