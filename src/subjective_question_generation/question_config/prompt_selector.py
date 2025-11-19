@@ -6,9 +6,11 @@ e tipo de peça processual específica.
 """
 
 import yaml
+import importlib
 from pathlib import Path
 from typing import Dict, Any, Tuple, Optional
 from loguru import logger
+from langchain.prompts import PromptTemplate
 
 from ..models.schemas import TipoQuestao, TipoPeca
 
@@ -34,44 +36,61 @@ class PromptSelector:
     
     def obter_prompts_completos(self, 
                                tipo_questao: TipoQuestao, 
-                               tipo_peca: Optional[TipoPeca] = None) -> Dict[str, str]:
+                               tipo_peca: Optional[TipoPeca] = None) -> Dict[str, Any]:
         """
-        Obtém todos os prompts necessários para geração de conteúdo.
+        Obtém todos os PromptTemplates necessários para geração de conteúdo.
         
         Args:
             tipo_questao: Tipo da questão (PADRAO, PARECER, PECA)
             tipo_peca: Tipo específico de peça (se questão for PECA)
             
         Returns:
-            Dict com todos os prompts: gerar_texto_apoio, gerar_perguntas, 
-            gerar_padrao_resposta, gerar_quesitos_variaveis
+            Dict com config contendo templates e metadados
         """
         logger.info(f"🔍 Obtendo prompts para tipo: {tipo_questao.value}")
         if tipo_peca:
             logger.info(f"⚖️ Tipo de peça: {tipo_peca.value}")
         
-        # Determinar caminho do arquivo
-        prompts_path = self._obter_caminho_prompts(tipo_questao, tipo_peca)
+        # Carregar módulo de prompts
+        prompts_module = self._carregar_modulo_prompts(tipo_questao, tipo_peca)
         
-        # Carregar prompts
-        prompts_data = self._carregar_yaml(prompts_path)
+        # Obter configuração do módulo
+        config = prompts_module.get_prompts_config()
         
         # Log das configurações carregadas
-        numero_perguntas = prompts_data.get("numero_perguntas", "não configurado")
-        numero_quesitos_variaveis = prompts_data.get("numero_quesitos_variaveis", "não configurado")
-        logger.info(f"📊 Número de perguntas (YAML): {numero_perguntas}")
-        logger.info(f"📊 Número de quesitos variáveis (YAML): {numero_quesitos_variaveis}")
+        numero_perguntas = config.get("numero_perguntas", "não configurado")
+        numero_quesitos_variaveis = config.get("numero_quesitos_variaveis", "não configurado")
+        logger.info(f"📊 Número de perguntas: {numero_perguntas}")
+        logger.info(f"📊 Número de quesitos variáveis: {numero_quesitos_variaveis}")
         
-        # Extrair prompts necessários
-        prompts = {
-            'gerar_texto_apoio': self._extrair_prompt_seguro(prompts_data, 'gerar_texto_apoio'),
-            'gerar_perguntas': self._extrair_prompt_seguro(prompts_data, 'gerar_perguntas'),
-            'gerar_padrao_resposta': self._extrair_prompt_seguro(prompts_data, 'gerar_padrao_resposta'),
-            'gerar_quesitos_variaveis': self._extrair_prompt_seguro(prompts_data, 'gerar_quesitos_variaveis')
+        logger.info(f"✅ Configuração de prompts carregada com sucesso")
+        return config
+    
+    def obter_config_prompts(self,
+                            tipo_questao: TipoQuestao,
+                            tipo_peca: Optional[TipoPeca] = None) -> Dict[str, int]:
+        """
+        Obtém as configurações numéricas dos prompts.
+        
+        Args:
+            tipo_questao: Tipo da questão
+            tipo_peca: Tipo específico de peça (se aplicável)
+            
+        Returns:
+            Dict com numero_perguntas e numero_quesitos_variaveis
+        """
+        logger.info(f"🔍 Obtendo configurações para tipo: {tipo_questao.value}")
+        
+        # Carregar módulo de prompts
+        prompts_module = self._carregar_modulo_prompts(tipo_questao, tipo_peca)
+        
+        # Obter configuração do módulo
+        config = prompts_module.get_prompts_config()
+        
+        return {
+            "numero_perguntas": config.get("numero_perguntas", 1),
+            "numero_quesitos_variaveis": config.get("numero_quesitos_variaveis", 2)
         }
-        
-        logger.info(f"✅ {len(prompts)} prompts carregados com sucesso")
-        return prompts
     
     def obter_quesitos_fixos(self, 
                            tipo_questao: TipoQuestao, 
@@ -103,11 +122,69 @@ class PromptSelector:
         logger.info(f"✅ Quesitos carregados: {len(quesitos_fixos)} fixos, {len(quesitos_especificos)} específicos")
         return quesitos_fixos, quesitos_especificos
     
+    def _obter_caminho_modulo(self, 
+                              tipo_questao: TipoQuestao, 
+                              tipo_peca: Optional[TipoPeca] = None) -> str:
+        """
+        Determina o caminho do módulo de prompts baseado no tipo.
+        
+        Args:
+            tipo_questao: Tipo da questão
+            tipo_peca: Tipo de peça (opcional)
+            
+        Returns:
+            String com caminho do módulo Python
+        """
+        base_module = "src.subjective_question_generation.question_config"
+        
+        if tipo_questao == TipoQuestao.PADRAO:
+            return f"{base_module}.padrao.prompts"
+        
+        elif tipo_questao == TipoQuestao.PARECER:
+            return f"{base_module}.parecer.prompts"
+        
+        elif tipo_questao == TipoQuestao.PECA:
+            # Para PEÇA, usar o tipo específico diretamente
+            if tipo_peca:
+                return f"{base_module}.peca.{tipo_peca.value}.prompts"
+            else:
+                # Fallback para peticao_inicial se não especificado
+                return f"{base_module}.peca.peticao_inicial.prompts"
+        
+        else:
+            # Fallback para padrão
+            return f"{base_module}.padrao.prompts"
+    
+    def _carregar_modulo_prompts(self,
+                                 tipo_questao: TipoQuestao,
+                                 tipo_peca: Optional[TipoPeca] = None):
+        """
+        Carrega dinamicamente o módulo de prompts.
+        
+        Args:
+            tipo_questao: Tipo da questão
+            tipo_peca: Tipo de peça (opcional)
+            
+        Returns:
+            Módulo Python com os prompts
+        """
+        module_path = self._obter_caminho_modulo(tipo_questao, tipo_peca)
+        
+        try:
+            logger.debug(f"🔍 Carregando módulo: {module_path}")
+            module = importlib.import_module(module_path)
+            logger.debug(f"✅ Módulo carregado com sucesso: {module_path}")
+            return module
+        except Exception as e:
+            logger.error(f"❌ Erro ao carregar módulo {module_path}: {e}")
+            raise
+    
     def _obter_caminho_prompts(self, 
                               tipo_questao: TipoQuestao, 
                               tipo_peca: Optional[TipoPeca] = None) -> Path:
         """
-        Determina o caminho do arquivo de prompts baseado no tipo.
+        Determina o caminho do arquivo de prompts YAML baseado no tipo.
+        DEPRECATED: Mantido apenas para compatibilidade com quesitos.
         
         Args:
             tipo_questao: Tipo da questão
