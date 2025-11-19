@@ -107,7 +107,7 @@ def validar_variaveis_template(
 
 
 def formatar_prompt_com_validacao(
-    template: PromptTemplate,
+    template: any,  # Pode ser PromptTemplate ou dict (após serialização)
     variaveis: Dict[str, any],
     etapa: str
 ) -> str:
@@ -115,7 +115,7 @@ def formatar_prompt_com_validacao(
     Formata prompt com validação de variáveis.
     
     Args:
-        template: PromptTemplate a formatar
+        template: PromptTemplate a formatar (ou dict se foi serializado)
         variaveis: Dict com variáveis para interpolação
         etapa: Nome da etapa (para logs)
         
@@ -126,6 +126,14 @@ def formatar_prompt_com_validacao(
         ValueError: Se variáveis obrigatórias estiverem faltando
     """
     logger.debug(f"🔍 [{etapa}] Validando variáveis do template...")
+    
+    # Se template é um dict (serializado), reconstruir PromptTemplate
+    if isinstance(template, dict):
+        logger.debug(f"🔧 [{etapa}] Template foi serializado, reconstruindo...")
+        template = PromptTemplate(
+            input_variables=template.get("input_variables", []),
+            template=template.get("template", "")
+        )
     
     valido, variaveis_faltando = validar_variaveis_template(template, variaveis)
     

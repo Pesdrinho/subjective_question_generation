@@ -174,6 +174,7 @@ def formatar_questao_simples(questao_gerada: QuestaoJuridica) -> Dict[str, Any]:
             {
                 "nome": q.nome,
                 "conceitos": {
+                    **({} if q.nao_aplica is None else {"nao_aplica": q.nao_aplica}),
                     "conceito_0": q.conceito_0,
                     "conceito_1": q.conceito_1,
                     "conceito_2": q.conceito_2,
