@@ -21,6 +21,7 @@ def extrair_quesitos_fixos_do_yaml(tipo_questao: TipoQuestao, tipo_peca: TipoPec
     for nome_quesito, conceitos in quesitos_fixos_dict.items():
         quesito = QuesitoPergunta(
             nome=nome_quesito.replace('_', ' ').title(),
+            nao_aplica=conceitos.get('nao_aplica'),  # Captura o campo nao_aplica se existir
             conceito_0=conceitos.get('conceito_0', ''),
             conceito_1=conceitos.get('conceito_1', ''),
             conceito_2=conceitos.get('conceito_2', ''),

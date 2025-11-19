@@ -48,9 +48,9 @@ def selecionar_prompts(state: FlowState, log_results: bool = True) -> None:
         
         # 1. CARREGAR PROMPTS usando o PromptSelector reconstruído
         if log_results:
-            logger.info("🔍 Carregando prompts...")
+            logger.info("🔍 Carregando configuração de prompts...")
         
-        prompts = prompt_selector.obter_prompts_completos(tipo_questao, tipo_peca)
+        config = prompt_selector.obter_prompts_completos(tipo_questao, tipo_peca)
         
         # 2. CARREGAR QUESITOS FIXOS usando o PromptSelector
         if log_results:
@@ -61,24 +61,33 @@ def selecionar_prompts(state: FlowState, log_results: bool = True) -> None:
         )
         
         # 3. SALVAR TUDO NO STATE de forma organizada
-        state.prompts = prompts
+        # Armazenar a config completa (contém templates e metadados)
+        state.prompts = config  
+        state.numero_perguntas = config["numero_perguntas"]
+        state.numero_quesitos_variaveis = config["numero_quesitos_variaveis"]
         state.quesitos_fixos_config = {"quesitos_fixos": quesitos_fixos_dict}
         state.current_step = "prompts_selected"
         
         if log_results:
             logger.info("✅ SAÍDA: Configuração carregada com sucesso")
-            logger.info("📋 PROMPTS CARREGADOS:")
-            for prompt_name, prompt_content in prompts.items():
-                preview = prompt_content[:100] + "..." if len(prompt_content) > 100 else prompt_content
-                logger.info(f"  • {prompt_name}: {len(prompt_content)} chars")
-                logger.debug(f"    Preview: {preview}")
+            logger.info("📋 PROMPT TEMPLATES CARREGADOS:")
+            templates = config.get("templates", {})
+            for prompt_name, prompt_template in templates.items():
+                logger.info(f"  • {prompt_name}: PromptTemplate")
+                logger.debug(f"    Input variables: {prompt_template.input_variables}")
+            
+            logger.info("🔢 CONFIGURAÇÕES NUMÉRICAS:")
+            logger.info(f"  • Número de perguntas: {state.numero_perguntas}")
+            logger.info(f"  • Número de quesitos variáveis: {state.numero_quesitos_variaveis}")
             
             logger.info("📊 QUESITOS CARREGADOS:")
             logger.info(f"  • Quesitos fixos: {len(quesitos_fixos_dict)} tipos")
             logger.info(f"  • Quesitos específicos: {len(quesitos_especificos_list)} itens")
             
             logger.info("💾 STATE ATUALIZADO:")
-            logger.info("  ✅ prompts (dict com 4 tipos)")
+            logger.info("  ✅ prompts (config com templates)")
+            logger.info("  ✅ numero_perguntas")
+            logger.info("  ✅ numero_quesitos_variaveis")
             logger.info("  ✅ quesitos_fixos_config (dados do YAML)")
             logger.info("  ✅ current_step = prompts_selected")
         

@@ -1,0 +1,228 @@
+"""
+Configuração de prompts para AGRAVO DE INSTRUMENTO.
+
+Este módulo define os PromptTemplates do Langchain para geração
+de questões sobre agravo de instrumento.
+"""
+
+from langchain.prompts import PromptTemplate
+
+# Configurações
+NUMERO_PERGUNTAS = 1
+NUMERO_QUESITOS_VARIAVEIS = 8
+
+# PromptTemplate para geração de texto de apoio
+PROMPT_TEXTO_APOIO = PromptTemplate(
+    input_variables=["disciplina"],
+    template="""Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve DECISÃO
+INTERLOCUTÓRIA desfavorável ao ente público para questão de concurso oral jurídico.
+
+**INSTRUÇÕES ESPECÍFICAS PARA AGRAVO DE INSTRUMENTO:**
+- Gere uma situação onde houve DECISÃO INTERLOCUTÓRIA em processo em andamento
+- Apresente decisão que se enquadre no art. 1.015 do CPC (cabimento do agravo)
+- Inclua elementos que justifiquem pedido de efeito suspensivo caso necessário
+- Inclua vícios na decisão que permitam impugnação específica
+- Apresente dados processuais completos (vara, juiz, partes, número do processo)
+- Foque em: tutela provisória, liminar, decisão urgente, prejuízo imediato
+- Utilize suas ferramentas de pesquisa para garantir atualidade
+- Precisão de referências jurisprudenciais e legislativas
+- Relevância dos temas abordados para {disciplina}
+
+O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos, listas, numeração ou marcações explícitas de tópicos.
+Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva o contexto fático-processual e a decisão interlocutória de forma integrada, sem reproduzir a decisão na íntegra.
+Não apresente respostas prontas, teses recursais completas ou conclusões explícitas sobre o que deve ser decidido; limite-se a expor o cenário e os elementos que justificam a possibilidade de agravo de instrumento, sem indicar qual seria a solução correta.
+
+**ELEMENTOS OBRIGATÓRIOS PARA AGRAVO DE INSTRUMENTO:**
+- Decisão interlocutória enquadrada no art. 1.015 do CPC
+- Processo em andamento com dados processuais completos
+- Elementos para demonstrar fumus boni iuris (em caso de pedido de efeito suspensivo ou tutela antecipada recursal)
+- Elementos para demonstrar periculum in mora (em caso de pedido de efeito suspensivo ou tutela antecipada recursal)
+- Aspectos que justifiquem pedido de efeito suspensivo (facultativo)
+- Possibilidade de aplicar teoria da taxatividade mitigada (quando não identificada nenhuma hipótese de cabimento expressamente prevista em lei.)
+- Prejuízo imediato e irreparável ao ente público
+
+**HIPÓTESES DE CABIMENTO PARA INCLUIR:**
+- Concessão ou indeferimento de tutela provisória (art. 1.015, I)
+- Julgamento parcial do mérito (art. 1.015, II)
+- Rejeição da gratuidade da justiça (art. 1.015, V)
+- Redistribuição do ônus da prova (art. 1.015, XI)
+- Outras hipóteses com urgência (taxatividade mitigada)
+
+**EXEMPLOS DE SITUAÇÕES PARA AGRAVO DE INSTRUMENTO:**
+- Liminar concedida contra o Poder Público de uma maneira geral
+- Indeferimento de pedido de tutela provisória da Fazenda Pública
+- Decisão que determina sequestro de verbas públicas
+- Liminar que suspende concurso público ou licitação
+- Decisão que concede antecipação de tutela em ação em qualquer processo
+- Liminar que interfere em políticas públicas
+- Decisão que modifica tutela provisória já concedida
+
+**OUTPUT ESPERADO:**
+[Situação fática completa com decisão interlocutória passível de agravo de instrumento]
+
+**ELEMENTOS PROCESSUAIS PRESENTES:**
+- [Dados completos da decisão interlocutória]
+- [Fundamentos da decisão passíveis de impugnação]
+- [Elementos para fumus boni iuris]
+- [Elementos para periculum in mora]
+- [Aspectos para efeito suspensivo]
+
+**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais."""
+)
+
+# PromptTemplate para geração de perguntas estruturadas
+PROMPT_PERGUNTAS = PromptTemplate(
+    input_variables=["disciplina", "numero_perguntas"],
+    template="""Com base na situação fática fornecida e disciplina '{disciplina}', você deve elaborar 
+1 comando específico para elaboração de agravo de instrumento.
+
+**ESTRUTURA ESPECÍFICA PARA AGRAVO DE INSTRUMENTO:**
+- Elabore 1 comando claro para elaboração do agravo de instrumento
+- O comando deve orientar a atuação como procurador na impugnação da decisão interlocutória
+- Exemplos: "Elabore o agravo de instrumento para reverter a decisão",  "Elabore o instrumento processual adequado para reverter a decisão",  "Elabore o instrumento processual adequado para reformara decisão"
+- Foque em: cabimento, urgência, efeito suspensivo, impugnação específica
+
+**CARACTERÍSTICAS DO COMANDO PARA AGRAVO DE INSTRUMENTO:**
+- Comando específico para IMPUGNAÇÃO DE DECISÃO INTERLOCUTÓRIA
+- Orientação para demonstrar urgência e necessidade de efeito suspensivo
+- Foco na técnica específica de agravo de instrumento
+- Ênfase na estrutura única e formalidades específicas
+
+**TÓPICOS DE AVALIAÇÃO PARA AGRAVO DE INSTRUMENTO:**
+- Análise de cabimento e art. 1.015 do CPC
+- Teoria da taxatividade mitigada (STJ Tema 1.022)
+- Análise dos requisitos do efeito suspensivo
+- Impugnação específica da decisão interlocutória
+- Demonstração de fumus boni iuris
+- Demonstração de periculum in mora
+- Aplicação das prerrogativas da Fazenda Pública
+- Técnica de agravo e urgência recursal
+
+**IMPORTANTE:** A Análise de cabimento e a Teoria da taxatividade mitigada NÃO PODEM aparecer JUNTAS.
+
+**ESTRUTURA DAS PERGUNTAS PARA AGRAVO DE INSTRUMENTO:**
+{{pergunta: [pergunta]}}
+
+**IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
+O JSON deve conter exatamente 1 comando conforme especificado."""
+)
+
+# PromptTemplate para geração de padrão de resposta
+PROMPT_PADRAO_RESPOSTA = PromptTemplate(
+    input_variables=["disciplina", "texto_apoio"],
+    template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um AGRAVO DE INSTRUMENTO para a disciplina: {disciplina}
+
+**TEXTO DE APOIO:**
+{texto_apoio}
+
+**ESPECIALIZAÇÃO PARA AGRAVO DE INSTRUMENTO:**
+
+- Foque na IMPUGNAÇÃO DA DECISÃO INTERLOCUTÓRIA, com todos os argumentos possíveis para impugnar a decisão
+- Desenvolva estratégia recursal que combine cabimento, urgência, efeito suspensivo, impugnação específica
+- Priorize: cabimento, urgência, efeito suspensivo, impugnação específica
+- Estruture recursal aplicando o princípio da eventualidade
+- Utilize prerrogativas da Fazenda Pública adequadamente
+- Demonstre técnica específica de agravo de instrumento
+- Organize recursal de forma lógica e persuasiva
+
+**ESTRUTURA OBRIGATÓRIA PARA AGRAVO DE INSTRUMENTO:**
+  Petição de Interposição
+  1. Endereçamento/cabeçalho
+  2. Qualificação
+  3. Identificação da peça
+  4. Peças obrigatórias e dados das partes
+  5. Intimação para contrarrazões
+  6. Fechamento
+  7. Razões Recursais
+  8. Endereçamento
+  9. Fatos
+  10. Cabimento. Tempestividade. Preparo
+  11. Do Direito (inclui: Preliminares*, prejudiciais*, Mérito e efeito suspensivo*)
+  12. Pedidos
+  13. Fechamento
+
+**IMPORTANTE:** A apresentação de duas peças, interposição e razões, é um requisito formal pontuado.
+
+**IMPORTANTE:** Retorne APENAS o texto do agravo de instrumento, sem nenhum outro texto adicional."""
+)
+
+# PromptTemplate para geração de quesitos variáveis
+PROMPT_QUESITOS_VARIAVEIS = PromptTemplate(
+    input_variables=["numero_quesitos_variaveis"],
+    template="""Você é um especialista em avaliação de questões jurídicas de concurso público.
+
+Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma AGRAVO_INSTRUMENTO.
+
+**INSTRUÇÕES ESPECÍFICAS:**
+
+1. Analise cuidadosamente o padrão de resposta fornecido
+2. Identifique os aspectos jurídicos e técnicos específicos da agravo_instrumento
+3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências jurídicas específicas demonstradas
+4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
+5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
+
+**FOCO DE AVALIAÇÃO PARA AGRAVO_INSTRUMENTO:**
+- Análise de cabimento e urgência do agravo
+- Fundamentação da decisão agravada
+- Demonstração do prejuízo imediato
+- Pedido de efeito suspensivo quando cabível
+- Argumentação concisa e objetiva
+- Estratégia recursal adequada ao prazo
+
+**OBSERVAÇÃO GERAL:**
+De uma maneira geral, o agravo de instrumento é mais aberto. Pois ele será cabível em face de diversas decisões.
+
+O agravo serve para reformar decisão interlocutória. Essa reforma pode ensejar urgência ou não. Se for urgente, aí surge a necessidade de pedido de efeito suspensivo ou tutela antecipada recursal. E os requisitos para esse pedido são o fumus boni iuris e o periculum in mora.
+
+**FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
+Exemplo:
+{{
+  "quesitos_variaveis": [
+    {{
+      "nome": "Nome do Primeiro Quesito",
+      "conceito_0": "Descrição do conceito 0",
+      "conceito_1": "Descrição do conceito 1", 
+      "conceito_2": "Descrição do conceito 2",
+      "conceito_3": "Descrição do conceito 3",
+      "conceito_4": "Descrição do conceito 4"
+    }},
+    {{
+      "nome": "Nome do Segundo Quesito",
+      "conceito_0": "Descrição do conceito 0",
+      "conceito_1": "Descrição do conceito 1",
+      "conceito_2": "Descrição do conceito 2", 
+      "conceito_3": "Descrição do conceito 3",
+      "conceito_4": "Descrição do conceito 4"
+    }}
+  ]
+}}
+
+**IMPORTANTE:** 
+- Retorne SOMENTE um JSON válido 
+- NÃO adicione texto, comentários ou formatação markdown
+- Use exatamente {numero_quesitos_variaveis} quesitos
+- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de agravo_instrumento"""
+)
+
+
+def get_prompts_config():
+    """
+    Retorna a configuração completa de prompts para AGRAVO DE INSTRUMENTO.
+    
+    Returns:
+        dict: Dicionário contendo:
+            - templates: Dict com os 4 PromptTemplates
+            - numero_perguntas: Número de perguntas a gerar
+            - numero_quesitos_variaveis: Número de quesitos variáveis
+    """
+    return {
+        "templates": {
+            "gerar_texto_apoio": PROMPT_TEXTO_APOIO,
+            "gerar_perguntas": PROMPT_PERGUNTAS,
+            "gerar_padrao_resposta": PROMPT_PADRAO_RESPOSTA,
+            "gerar_quesitos_variaveis": PROMPT_QUESITOS_VARIAVEIS,
+        },
+        "numero_perguntas": NUMERO_PERGUNTAS,
+        "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
+    }
+
