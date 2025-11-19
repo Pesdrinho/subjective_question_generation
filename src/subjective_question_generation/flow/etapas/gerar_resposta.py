@@ -28,26 +28,23 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
     try:
         # Obter dados necessários do state
         disciplina = state.disciplina
-        tipo_questao = state.tipo_questao
-        tipo_peca = state.tipo_peca
         texto_apoio = state.texto_apoio
         perguntas = state.perguntas
-        prompts = state.prompts or {}
-        
-        # Obter valores das variáveis dos prompts para interpolação
-        numero_perguntas, numero_quesitos_variaveis = _obter_variaveis_yaml(tipo_questao, tipo_peca)
+        prompts_config = state.prompts or {}
+        templates = prompts_config.get("templates", {})
+        numero_perguntas = state.numero_perguntas
+        numero_quesitos_variaveis = state.numero_quesitos_variaveis
         
         if log_results:
             logger.info("📥 ENTRADA RECEBIDA:")
             logger.info(f"  📚 Disciplina: {disciplina}")
-            logger.info(f"  📋 Tipo Questão: {tipo_questao.value}")
             logger.info(f"  📝 Texto apoio: {len(texto_apoio)} chars")
             logger.info(f"  ❓ Perguntas: {len(perguntas)} itens")
             logger.info(f"  📊 Número perguntas: {numero_perguntas}")
             logger.info(f"  📊 Número quesitos variáveis: {numero_quesitos_variaveis}")
         
         # Verificar se temos o prompt necessário
-        if "gerar_padrao_resposta" not in prompts and padrao_resposta is None:
+        if "gerar_padrao_resposta" not in templates:
             raise ValueError("Prompt para geração de padrão de resposta não encontrado")
         
         # Construir contexto das perguntas
@@ -57,12 +54,11 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info("📋 Gerando padrão de resposta...")
         
-        # Criar PromptTemplate e formatar com validação
-        template_resposta = criar_prompt_padrao_resposta(prompts["gerar_padrao_resposta"])
+        # Usar PromptTemplate direto do state
+        template_resposta = templates["gerar_padrao_resposta"]
         variaveis_resposta = {
             "disciplina": disciplina,
             "texto_apoio": texto_apoio,
-            "perguntas": perguntas_texto,
             "numero_perguntas": numero_perguntas,
             "numero_quesitos_variaveis": numero_quesitos_variaveis
         }
@@ -92,28 +88,4 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
         
     except Exception as e:
         logger.error(f"❌ Erro ao gerar resposta: {e}")
-        raise
-
-def _obter_variaveis_yaml(tipo_questao, tipo_peca=None):
-    """
-    Obtém as variáveis numero_perguntas e numero_quesitos_variaveis do YAML.
-    
-    Args:
-        tipo_questao: Tipo da questão
-        tipo_peca: Tipo da peça (opcional)
-        
-    Returns:
-        Tuple com (numero_perguntas, numero_quesitos_variaveis)
-    """
-    from ...question_config.prompt_selector import prompt_selector
-    
-    # Obter caminho do arquivo de prompts
-    prompts_path = prompt_selector._obter_caminho_prompts(tipo_questao, tipo_peca)
-    
-    # Carregar dados YAML
-    prompts_data = prompt_selector._carregar_yaml(prompts_path)
-    
-    numero_perguntas = prompts_data.get("numero_perguntas", 1)
-    numero_quesitos_variaveis = prompts_data.get("numero_quesitos_variaveis", 2)
-    
-    return numero_perguntas, numero_quesitos_variaveis 
+        raise 

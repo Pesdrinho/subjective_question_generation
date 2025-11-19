@@ -29,18 +29,15 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
     
     try:
         # Obter dados necessários do state
-        tipo_questao = state.tipo_questao
-        tipo_peca = state.tipo_peca
         disciplina = state.disciplina
         padrao_resposta = state.padrao_resposta
-        prompts = state.prompts or {}
-        
-        # Obter valores das variáveis dos prompts para interpolação
-        numero_perguntas, numero_quesitos_variaveis = _obter_variaveis_yaml(tipo_questao, tipo_peca)
+        prompts_config = state.prompts or {}
+        templates = prompts_config.get("templates", {})
+        numero_perguntas = state.numero_perguntas
+        numero_quesitos_variaveis = state.numero_quesitos_variaveis
         
         if log_results:
             logger.info("📥 ENTRADA RECEBIDA:")
-            logger.info(f"  📋 Tipo Questão: {tipo_questao.value}")
             logger.info(f"  📚 Disciplina: {disciplina}")
             logger.info(f"  📋 Padrão resposta: {len(padrao_resposta)} chars")
             logger.info(f"  📊 Número perguntas: {numero_perguntas}")
@@ -48,37 +45,19 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
         
         # Verificar se temos o prompt necessário
         if log_results:
-            logger.info(f"📋 Prompts disponíveis: {list(prompts.keys())}")
+            logger.info(f"📋 Templates disponíveis: {list(templates.keys())}")
             
-        prompt_key = "gerar_quesitos_variaveis"
-        prompt_found = None
-        
-        # Primeiro tentar chave exata
-        if prompt_key in prompts:
-            prompt_found = prompts[prompt_key]
-        else:
-            # ✅ BUSCA ROBUSTA: Procurar por chaves similares limpando formatação
-            for key in prompts.keys():
-                clean_key = key.strip().replace('\n', '').replace('\r', '').strip('"').strip("'")
-                if clean_key == prompt_key:
-                    prompt_found = prompts[key]
-                    logger.info(f"🔧 Chave malformada encontrada e corrigida: '{key}' -> '{prompt_key}'")
-                    break
-        
-        if not prompt_found:
-            logger.error(f"❌ Chaves disponíveis nos prompts: {list(prompts.keys())}")
+        if "gerar_quesitos_variaveis" not in templates:
+            logger.error(f"❌ Templates disponíveis: {list(templates.keys())}")
             raise ValueError("Prompt para geração de quesitos variáveis não encontrado")
         
         # GERAR QUESITOS VARIÁVEIS
         if log_results:
             logger.info("📊 Gerando quesitos variáveis...")
         
-        # Criar PromptTemplate e formatar com validação
-        template_quesitos = criar_prompt_quesitos_variaveis(prompt_found)
+        # Usar PromptTemplate direto do state
+        template_quesitos = templates["gerar_quesitos_variaveis"]
         variaveis_quesitos = {
-            "disciplina": disciplina,
-            "padrao_resposta": padrao_resposta,
-            "numero_perguntas": numero_perguntas,
             "numero_quesitos_variaveis": numero_quesitos_variaveis
         }
         prompt_quesitos = formatar_prompt_com_validacao(
@@ -119,29 +98,6 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
         logger.error(f"❌ Erro ao gerar quesitos: {e}")
         raise
 
-def _obter_variaveis_yaml(tipo_questao, tipo_peca=None):
-    """
-    Obtém as variáveis numero_perguntas e numero_quesitos_variaveis do YAML.
-    
-    Args:
-        tipo_questao: Tipo da questão
-        tipo_peca: Tipo da peça (opcional)
-        
-    Returns:
-        Tuple com (numero_perguntas, numero_quesitos_variaveis)
-    """
-    from ...question_config.prompt_selector import prompt_selector
-    
-    # Obter caminho do arquivo de prompts
-    prompts_path = prompt_selector._obter_caminho_prompts(tipo_questao, tipo_peca)
-    
-    # Carregar dados YAML
-    prompts_data = prompt_selector._carregar_yaml(prompts_path)
-    
-    numero_perguntas = prompts_data.get("numero_perguntas", 1)
-    numero_quesitos_variaveis = prompts_data.get("numero_quesitos_variaveis", 2)
-    
-    return numero_perguntas, numero_quesitos_variaveis
 
 def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> QuesitosVariaveisResponse:
     """

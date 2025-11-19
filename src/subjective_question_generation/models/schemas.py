@@ -39,6 +39,7 @@ class QuesitoCriterio(BaseModel):
 class QuesitoPergunta(BaseModel):
     """Pergunta/quesito individual para avaliação."""
     nome: str = Field(description="Nome do quesito")
+    nao_aplica: Optional[str] = Field(None, description="Conceito quando não se aplica")
     conceito_0: str = Field(description="Conceito inadequado")
     conceito_1: str = Field(description="Conceito ruim")
     conceito_2: str = Field(description="Conceito intermediário")
@@ -84,8 +85,10 @@ class FlowState(BaseModel):
     current_step: Optional[str] = None
     
     # Configuração carregada
-    prompts: Optional[Dict[str, str]] = None
+    prompts: Optional[Dict[str, Any]] = None  # Agora armazena PromptTemplates
     quesitos_fixos_config: Optional[Dict[str, Any]] = None
+    numero_perguntas: Optional[int] = None
+    numero_quesitos_variaveis: Optional[int] = None
     
     # Pesquisa contextual
     contexto_pesquisa: Optional[str] = None
