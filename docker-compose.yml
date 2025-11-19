@@ -2,7 +2,6 @@ version: '3.8'
 
 services:
   gerador-questoes-subjetivas-api:
-    # USANDO A IMAGEM NOVA E CORRETA
     image: gerador-questoes-subjetivas-image:latest
     build:
       context: .

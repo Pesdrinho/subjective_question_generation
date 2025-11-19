@@ -66,3 +66,8 @@ subjective_question_generation/.pytest_cache/
 
 outputs/
 flow_states/
+debug_logs/
+examples/
+.github/
+.cursor/
+.cursor/TASKS.md
