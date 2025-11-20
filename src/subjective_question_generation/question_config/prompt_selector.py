@@ -10,7 +10,7 @@ import importlib
 from pathlib import Path
 from typing import Dict, Any, Tuple, Optional
 from loguru import logger
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 from ..models.schemas import TipoQuestao, TipoPeca
 

@@ -8,7 +8,7 @@ para cada etapa do fluxo de geração de questões, garantindo:
 - Melhor rastreamento de erros
 """
 
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from typing import Dict, List
 from loguru import logger
 

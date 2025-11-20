@@ -5,7 +5,7 @@ Este módulo define os PromptTemplates do Langchain para geração
 de questões jurídicas do tipo PADRÃO.
 """
 
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 # Configurações
 NUMERO_PERGUNTAS = 2
