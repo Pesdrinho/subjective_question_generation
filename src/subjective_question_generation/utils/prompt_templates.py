@@ -33,6 +33,8 @@ def criar_prompt_perguntas(template_str: str) -> PromptTemplate:
     """
     Cria PromptTemplate para geração de perguntas.
     
+    IMPORTANTE: Perguntas devem ser baseadas no texto de apoio já gerado.
+    
     Args:
         template_str: String do template com placeholders
         
@@ -40,7 +42,7 @@ def criar_prompt_perguntas(template_str: str) -> PromptTemplate:
         PromptTemplate configurado
     """
     return PromptTemplate(
-        input_variables=["disciplina", "texto_apoio", "numero_perguntas", "numero_quesitos_variaveis"],
+        input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
         template=template_str
     )
 
