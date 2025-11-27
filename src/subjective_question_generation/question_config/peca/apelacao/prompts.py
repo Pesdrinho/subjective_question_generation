@@ -75,8 +75,11 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
-    template="""Com base na situação fática fornecida e disciplina {disciplina}, você deve elaborar 
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    template="""**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base na situação fática acima e disciplina {disciplina}, você deve elaborar 
 1 comando específico para elaboração de apelação.
 
 **ESTRUTURA ESPECÍFICA PARA APELAÇÃO:**
@@ -117,39 +120,27 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**ESPECIALIZAÇÃO PARA APELAÇÃO:**
+**INSTRUÇÕES ESSENCIAIS PARA APELAÇÃO:**
 
-  - Foque na DEFESA COMPLETA do ente público em processo já existente
-  - Desenvolva estratégia defensiva que combine preliminares e mérito
-  - Priorize: preliminares (sempre), prejudiciais de mérito e defesa de mérito
-  - Estruture defesa aplicando o princípio da eventualidade
-  - Utilize prerrogativas da Fazenda Pública adequadamente
-  - Demonstre técnica específica de apelação
-  - Organize defesa de forma lógica e persuasiva
+Foque na defesa completa do ente público em processo já existente com sentença desfavorável. Desenvolva estratégia recursal que combine preliminares e mérito de forma integrada. Priorize a apresentação de preliminares recursais quando identificados vícios processuais (error in procedendo), prejudiciais de mérito quando cabíveis, e defesa de mérito robusta com impugnação dos fundamentos da sentença (error in judicando). Estruture toda a peça recursal aplicando o princípio da eventualidade. Utilize adequadamente as prerrogativas processuais da Fazenda Pública. Demonstre técnica específica de apelação com fundamentação legal, doutrinária e jurisprudencial. Organize a peça de forma lógica, persuasiva e tecnicamente adequada.
 
-**ESTRUTURA OBRIGATÓRIA PARA APELAÇÃO:**
-  1. Petição de interposição
-  2. Endereçamento/cabeçalho (interposição)
-  3. Qualificação
-  4. Identificação da peça
-  5. Retratação
-  6. Intimação para contrarrazões
-  7. Remessa dos autos
-  8. Fechamento (interposição)
-  9. Razões recursais
-  10. Endereçamento/cabeçalho (razões)
-  11. Fatos
-  12. Cabimento, tempestividade, preparo, interesse, legitimidade
-  13. Do direito (preliminares, prejudiciais, mérito, efeito suspensivo)
-  14. Pedidos
-  15. Fechamento (razões)
+**ESTRUTURA ESSENCIAL DA APELAÇÃO:**
 
-**ELEMENTOS ESPECÍFICOS DA APELAÇÃO:**
-- Impugnação específica ponto a ponto
-- Aplicação do princípio da eventualidade
-- Uso das prerrogativas da Fazenda Pública
-- Preliminares fundamentadas no art. 337 do CPC
-- Defesa de mérito robusta e específica
+O padrão de resposta deve conter duas partes estruturais obrigatórias:
+
+Parte I - Petição de Interposição: contendo endereçamento ao juízo a quo, qualificação completa das partes (apelante e apelado), identificação clara da peça como apelação, pedido de retratação nos casos em que couber, solicitação de intimação da parte contrária para contrarrazões, pedido de remessa dos autos ao tribunal, e fechamento adequado.
+
+Parte II - Razões Recursais: contendo endereçamento ao tribunal competente, relatório dos fatos e do processo até a sentença, demonstração dos requisitos de admissibilidade (cabimento, tempestividade com observância do prazo diferenciado da Fazenda Pública, preparo ou sua dispensa quando aplicável, interesse recursal e legitimidade), desenvolvimento do direito com apresentação de preliminares recursais fundamentadas quando identificados vícios processuais, análise de prejudiciais de mérito como prescrição e decadência quando cabíveis, impugnação específica e fundamentada dos fundamentos da sentença recorrida tanto em preliminares quanto em mérito, análise de pedido de efeito suspensivo ou tutela recursal quando necessário com fundamentação em fumus boni iuris e periculum in mora, formulação de pedidos organizados aplicando o princípio da eventualidade, e fechamento técnico adequado.
+
+**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
+Demonstre impugnação específica dos fundamentos da sentença recorrida, aplique o princípio da eventualidade em toda a estrutura recursal, utilize adequadamente as prerrogativas da Fazenda Pública, fundamente as preliminares recursais de forma técnica quando cabíveis, desenvolva a impugnação de mérito de forma robusta e específica com citação de legislação, doutrina e jurisprudência dos tribunais superiores, analise a aplicação da teoria da causa madura quando pertinente.
+
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos dentro de cada parte
+- Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
+- Não use listas numeradas ou com marcadores
+- Não use formatação markdown excessiva
+- Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
 
 **IMPORTANTE:** Retorne APENAS o texto da apelação, sem nenhum outro texto adicional."""
 )

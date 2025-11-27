@@ -41,10 +41,13 @@ Elabore um texto de apoio que permita a formulação de perguntas para um parece
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
     template="""Você é um especialista em elaboração de questões para concursos públicos jurídicos.
 
-Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para um PARECER JURÍDICO na disciplina: {disciplina}.
+**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base no TEXTO DE APOIO acima, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para um PARECER JURÍDICO na disciplina: {disciplina}.
 
 **INSTRUÇÕES ESPECÍFICAS:**
 
@@ -83,35 +86,38 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 
 Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA estruturado como PARECER TÉCNICO para a disciplina: {disciplina}
 
-**INSTRUÇÕES ESPECÍFICAS:**
+**INSTRUÇÕES ESSENCIAIS:**
 
-1. Estruture como um parecer jurídico formal
-2. Use fundamentação doutrinária robusta
-3. Cite jurisprudência dos tribunais superiores
-4. Apresente fundamentação legal 
-5. Inclua análise crítica e interpretativa
-6. Apresente conclusão técnica clara
-7. Mantenha linguagem formal e técnica
-8. SEMPRE ofereça APENAS o texto do parecer, sem nenhum outro texto adicional
+1. Estruture como um parecer jurídico formal completo
+2. Use fundamentação doutrinária robusta com citação de autores
+3. Cite jurisprudência dos tribunais superiores (STF, STJ)
+4. Apresente fundamentação legal precisa com dispositivos aplicáveis
+5. Inclua análise crítica e interpretativa demonstrando domínio técnico
+6. Apresente conclusão técnica clara e orientação prática
+7. Mantenha linguagem formal, técnica e objetiva
 
-**ESTRUTURA DO PARECER (PADRÃO DE RESPOSTA):**
+**ESTRUTURA ESSENCIAL DO PARECER:**
 
-A seguinte estrutura é um padrão para a elaboração de pareceres jurídicos, visando servir como referência técnica para avaliação, com foco em rigor, fundamentação e clareza:
-1. Cabeçalho
-1.1. Processo Administrativo n.º (Número do processo administrativo ao qual o parecer se refere)
-1.2. Parecer n.º (Número de identificação do parecer)
-1.3. Interessado/Autoridade Consulente (Nome do interessado ou da autoridade que solicitou o parecer)
-1.4. Assunto (Breve descrição do tema jurídico tratado no parecer)
-2. Ementa
-(Resumo conciso do conteúdo do parecer, destacando os pontos principais da análise e a conclusão)
-3. Relatório
-(Resumo da consulta e das questões jurídicas apresentadas para análise. Deve contextualizar o problema e os fatos relevantes que levaram à solicitação do parecer)
-4. Fundamentação Jurídica
-(Análise legal detalhada de cada questão jurídica levantada. Inclui a base doutrinária, citando autores e conceitos relevantes; a jurisprudência aplicável, com menção a decisões de tribunais superiores como STF e STJ; e a interpretação técnica das normas pertinentes. Demonstra rigor técnico e metodológico na abordagem do tema)
-5. Conclusão
-(Resposta objetiva a cada pergunta formulada na consulta. Apresenta uma orientação prática fundamentada e recomendações técnicas, indicando a viabilidade ou legalidade das situações analisadas e as possíveis consequências jurídicas)
-6. Fechamento
-(Local, data e assinatura do responsável pelo parecer. Pode incluir a identificação do setor ou órgão emissor).
+O parecer deve conter as seguintes partes essenciais:
+
+Cabeçalho: identificando processo administrativo, número do parecer, interessado/autoridade consulente e assunto.
+
+Ementa: resumo conciso do conteúdo, destacando os pontos principais da análise e a conclusão.
+
+Relatório: resumo da consulta e das questões jurídicas apresentadas, contextualizando o problema e os fatos relevantes.
+
+Fundamentação Jurídica: análise legal detalhada de cada questão levantada, incluindo base doutrinária com citação de autores e conceitos relevantes, jurisprudência aplicável com menção a decisões dos tribunais superiores, e interpretação técnica das normas pertinentes, demonstrando rigor técnico e metodológico.
+
+Conclusão: resposta objetiva a cada pergunta formulada, orientação prática fundamentada e recomendações técnicas, indicando viabilidade ou legalidade das situações analisadas e possíveis consequências jurídicas.
+
+Fechamento: local, data e identificação do responsável pelo parecer.
+
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos dentro de cada seção
+- Mantenha apenas as divisões estruturais essenciais do parecer (cabeçalho, ementa, relatório, fundamentação, conclusão, fechamento)
+- Não use listas numeradas ou com marcadores dentro das seções
+- Não use formatação markdown excessiva
+- Seja conciso e objetivo, focando nos elementos jurídicos essenciais
 
 **IMPORTANTE:** Retorne APENAS o texto do parecer, sem nenhum outro texto adicional."""
 )

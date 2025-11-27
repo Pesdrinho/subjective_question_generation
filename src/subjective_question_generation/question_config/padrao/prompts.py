@@ -40,10 +40,13 @@ Elabore um texto de apoio que permita a formulação de perguntas técnicas e pr
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
     template="""Você é um especialista em elaboração de questões para concursos públicos jurídicos.
 
-Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.
+**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base no TEXTO DE APOIO acima, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para avaliar conhecimentos técnicos em {disciplina}.
 
 **INSTRUÇÕES ESPECÍFICAS:**
 
@@ -75,39 +78,33 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "texto_apoio", "numero_perguntas", "numero_quesitos_variaveis"],
     template="""Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.
 
-Com base no TEXTO DE APOIO e nas PERGUNTAS fornecidas, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.
+Com base no TEXTO DE APOIO fornecido, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**INFORMAÇÕES IMPORTANTES PARA A ELABORAÇÃO:**
-- Número de perguntas a serem respondidas: {numero_perguntas}
-- Número de quesitos variáveis de avaliação: {numero_quesitos_variaveis}
+**INFORMAÇÕES PARA ELABORAÇÃO:**
+- Número de perguntas a responder: {numero_perguntas}
+- Número de quesitos de avaliação: {numero_quesitos_variaveis}
 
-**INSTRUÇÕES ESPECÍFICAS:**
+**INSTRUÇÕES ESSENCIAIS:**
 
-1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa, identificando claramente a resposta de cada uma.
-2. Utilize fundamentação doutrinária e jurisprudencial sempre que aplicável, citando autores e decisões relevantes.
-3. Cite a legislação pertinente de forma precisa, indicando artigos, leis ou dispositivos normativos relacionados.
-4. Mantenha linguagem técnica, objetiva e adequada ao contexto de concursos públicos.
-5. Estruture as respostas de forma didática, clara e organizada, facilitando a avaliação por quesitos.
-6. Inclua análise crítica e contextualização quando necessário, demonstrando domínio avançado do tema.
+1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa
+2. Utilize fundamentação doutrinária e jurisprudencial, citando autores e decisões relevantes
+3. Cite a legislação pertinente de forma precisa (artigos, leis, dispositivos normativos)
+4. Mantenha linguagem técnica e objetiva, adequada ao contexto de concursos públicos
+5. Demonstre domínio avançado do tema com análise crítica quando necessário
 
-**ESTRUTURA SUGERIDA DO PADRÃO DE RESPOSTA:**
-- Resposta direta e individualizada para cada pergunta
-- Fundamentação legal (legislação aplicável)
-- Base doutrinária (autores ou conceitos relevantes)
-- Jurisprudência (quando aplicável)
-- Conclusão técnica e síntese dos principais pontos
+**ESTRUTURA DO PADRÃO DE RESPOSTA:**
 
-**FOCO PARA QUESTÕES PADRÃO:**
-- Precisão técnica e jurídica em cada resposta
-- Clareza na exposição dos conceitos e argumentos
-- Aplicação prática adequada dos institutos jurídicos
-- Cobertura completa dos temas abordados nas {numero_perguntas} perguntas
-- Atualização legislativa e jurisprudencial
+O padrão deve conter para cada pergunta: resposta direta e fundamentada, base legal aplicável, fundamentos doutrinários relevantes, jurisprudência quando aplicável, e conclusão técnica dos pontos principais.
 
-Elabore um padrão de resposta que sirva como referência técnica para avaliação de respostas dos candidatos, considerando que serão avaliados por {numero_quesitos_variaveis} quesitos variáveis de correção.
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos, sem listas numeradas ou com marcadores
+- Mantenha apenas as divisões estruturais essenciais (separação entre respostas das perguntas)
+- Não use formatação markdown (negrito, itálico, listas)
+- Apresente o texto de forma direta e contínua
+- Seja conciso e objetivo, focando nos elementos jurídicos essenciais
 
 **IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais."""
 )

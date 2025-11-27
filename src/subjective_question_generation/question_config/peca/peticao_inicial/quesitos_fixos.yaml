@@ -32,7 +32,7 @@ quesitos_fixos:
 
   interesse_legitimidade_custas:
     conceito_0: "Não aborda ou aborda inadequadamente estes institutos"
-    conceito_1: "Aborda corretamente interesse, legitimidade e desnecessidade de custas"
+    conceito_1: "Aborda corretamente interesse, legitimidade e desnecessidade recolhimento de custas iniciais"
 
   especificidades:
     nao_aplica: "Não se aplica"

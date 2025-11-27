@@ -75,8 +75,11 @@ Não apresente respostas prontas, teses defensivas completas ou conclusões expl
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
-    template="""Com base na situação fática fornecida e disciplina {disciplina}, você deve elaborar 
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    template="""**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base na situação fática acima e disciplina {disciplina}, você deve elaborar 
 1 comando específico para elaboração de contestação.
 
 **ESTRUTURA ESPECÍFICA PARA CONTESTAÇÃO:**
@@ -116,34 +119,23 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**ESPECIALIZAÇÃO PARA CONTESTAÇÃO:**
+**INSTRUÇÕES ESSENCIAIS PARA CONTESTAÇÃO:**
 
-- Foque na DEFESA COMPLETA do ente público em processo já existente
-- Desenvolva estratégia defensiva que combine preliminares e mérito
-- Priorize: preliminares (sempre), prejudiciais de mérito, defesa específica
-- Estruture defesa aplicando o princípio da eventualidade
-- Utilize prerrogativas da Fazenda Pública adequadamente
-- Demonstre técnica específica de contestação
-- Organize defesa de forma lógica e persuasiva
+Foque na defesa completa do ente público em processo já existente. Desenvolva estratégia defensiva que combine preliminares e mérito de forma integrada. Priorize a apresentação de preliminares processuais, prejudiciais de mérito quando cabíveis, e defesa específica de mérito. Estruture toda a defesa aplicando o princípio da eventualidade processual. Utilize adequadamente as prerrogativas processuais da Fazenda Pública. Demonstre técnica específica de contestação com impugnação específica dos fatos e fundamentos da inicial. Organize a defesa de forma lógica, persuasiva e tecnicamente adequada.
 
-**ESTRUTURA OBRIGATÓRIA PARA CONTESTAÇÃO:**
-1. Endereçamento ao juízo correto
-2. Qualificação completa das partes
-3. Identificação da peça como contestação
-4. Relatório dos fatos (quando não dispensado)
-5. Análise da tempestividade da própria contestação
-6. Preliminares processuais (SEMPRE)
-7. Prejudiciais de mérito (quando cabíveis)
-8. Defesa de mérito específica
-9. Pedidos organizados e estratégicos
-10. Fechamento técnico adequado
+**ESTRUTURA ESSENCIAL DA CONTESTAÇÃO:**
 
-**ELEMENTOS ESPECÍFICOS DA CONTESTAÇÃO:**
-- Impugnação específica ponto a ponto
-- Aplicação do princípio da eventualidade
-- Uso das prerrogativas da Fazenda Pública
-- Preliminares fundamentadas no art. 337 do CPC
-- Defesa de mérito robusta e específica
+O padrão de resposta deve conter os seguintes elementos estruturais essenciais: endereçamento ao juízo correto, qualificação completa das partes (contestante e contestada), identificação clara da peça como contestação, relatório dos fatos quando não dispensado pela legislação processual, análise da tempestividade da própria contestação quando pertinente, apresentação obrigatória de preliminares processuais fundamentadas no art. 337 do CPC quando identificadas no processo, análise de prejudiciais de mérito como prescrição e decadência quando cabíveis, desenvolvimento completo da defesa de mérito com impugnação específica ponto a ponto dos fatos narrados na inicial e da fundamentação jurídica apresentada, formulação de pedidos organizados e estratégicos aplicando o princípio da eventualidade, e fechamento técnico adequado da peça defensiva.
+
+**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
+Demonstre impugnação específica dos fatos com aplicação do ônus da impugnação específica, aplique o princípio da eventualidade em toda a estrutura defensiva, utilize adequadamente as prerrogativas da Fazenda Pública previstas em lei, fundamente as preliminares de forma técnica e precisa, desenvolva defesa de mérito robusta e específica com citação de legislação, doutrina e jurisprudência aplicáveis.
+
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos dentro de cada seção
+- Mantenha apenas as divisões estruturais essenciais da contestação
+- Não use listas numeradas ou com marcadores
+- Não use formatação markdown excessiva
+- Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
 
 **IMPORTANTE:** Retorne APENAS o texto da contestação, sem nenhum outro texto adicional."""
 )

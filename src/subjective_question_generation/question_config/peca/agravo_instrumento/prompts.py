@@ -72,8 +72,11 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
-    template="""Com base na situação fática fornecida e disciplina '{disciplina}', você deve elaborar 
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    template="""**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base na situação fática acima e disciplina '{disciplina}', você deve elaborar 
 1 comando específico para elaboração de agravo de instrumento.
 
 **ESTRUTURA ESPECÍFICA PARA AGRAVO DE INSTRUMENTO:**
@@ -115,33 +118,28 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**ESPECIALIZAÇÃO PARA AGRAVO DE INSTRUMENTO:**
+**INSTRUÇÕES ESSENCIAIS PARA AGRAVO DE INSTRUMENTO:**
 
-- Foque na IMPUGNAÇÃO DA DECISÃO INTERLOCUTÓRIA, com todos os argumentos possíveis para impugnar a decisão
-- Desenvolva estratégia recursal que combine cabimento, urgência, efeito suspensivo, impugnação específica
-- Priorize: cabimento, urgência, efeito suspensivo, impugnação específica
-- Estruture recursal aplicando o princípio da eventualidade
-- Utilize prerrogativas da Fazenda Pública adequadamente
-- Demonstre técnica específica de agravo de instrumento
-- Organize recursal de forma lógica e persuasiva
+Foque na impugnação completa da decisão interlocutória com todos os argumentos jurídicos cabíveis. Desenvolva estratégia recursal que combine demonstração de cabimento conforme art. 1.015 do CPC ou aplicação da teoria da taxatividade mitigada quando pertinente, análise de urgência processual, fundamentação de pedido de efeito suspensivo ou tutela antecipada recursal quando necessário, e impugnação específica dos fundamentos da decisão interlocutória. Priorize a demonstração técnica do cabimento, da urgência que justifica o recurso, e do efeito suspensivo quando aplicável. Estruture a peça aplicando o princípio da eventualidade. Utilize adequadamente as prerrogativas processuais da Fazenda Pública. Demonstre técnica específica de agravo de instrumento com fundamentação em fumus boni iuris e periculum in mora quando pertinente. Organize a peça de forma lógica, persuasiva e tecnicamente adequada.
 
-**ESTRUTURA OBRIGATÓRIA PARA AGRAVO DE INSTRUMENTO:**
-  Petição de Interposição
-  1. Endereçamento/cabeçalho
-  2. Qualificação
-  3. Identificação da peça
-  4. Peças obrigatórias e dados das partes
-  5. Intimação para contrarrazões
-  6. Fechamento
-  7. Razões Recursais
-  8. Endereçamento
-  9. Fatos
-  10. Cabimento. Tempestividade. Preparo
-  11. Do Direito (inclui: Preliminares*, prejudiciais*, Mérito e efeito suspensivo*)
-  12. Pedidos
-  13. Fechamento
+**ESTRUTURA ESSENCIAL DO AGRAVO DE INSTRUMENTO:**
 
-**IMPORTANTE:** A apresentação de duas peças, interposição e razões, é um requisito formal pontuado.
+O padrão de resposta deve conter duas partes estruturais obrigatórias:
+
+Parte I - Petição de Interposição: contendo endereçamento ao tribunal competente, qualificação completa das partes (agravante e agravado), identificação clara da peça como agravo de instrumento, indicação das peças obrigatórias que devem acompanhar o recurso conforme art. 1.017 do CPC, solicitação de intimação da parte contrária para contrarrazões, e fechamento adequado.
+
+Parte II - Razões Recursais: contendo endereçamento ao tribunal competente, relatório dos fatos e da decisão interlocutória impugnada, demonstração dos requisitos de admissibilidade com análise detalhada do cabimento (enquadramento no art. 1.015 do CPC ou fundamentação na teoria da taxatividade mitigada quando não houver hipótese expressa mas houver urgência e risco de dano irreparável ou de difícil reparação), tempestividade com observância do prazo de 15 dias, e preparo ou sua dispensa quando aplicável, desenvolvimento do direito com apresentação de preliminares quando identificados vícios na decisão interlocutória, análise de prejudiciais de mérito quando cabíveis, impugnação específica e fundamentada dos fundamentos da decisão interlocutória, demonstração de fumus boni iuris e periculum in mora para fundamentar pedido de efeito suspensivo ou tutela antecipada recursal quando necessário, formulação de pedidos organizados incluindo conhecimento do recurso, concessão de efeito suspensivo ou tutela antecipada quando pertinente, e reforma ou anulação da decisão interlocutória, e fechamento técnico adequado.
+
+**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
+Demonstre o cabimento do agravo conforme art. 1.015 do CPC ou fundamente na teoria da taxatividade mitigada quando pertinente, comprove a urgência que justifica o recurso, fundamente adequadamente o pedido de efeito suspensivo ou tutela antecipada com demonstração de fumus boni iuris (probabilidade de provimento do recurso) e periculum in mora (risco de dano irreparável ou de difícil reparação), utilize adequadamente as prerrogativas da Fazenda Pública, desenvolva impugnação específica com citação de legislação, doutrina e jurisprudência dos tribunais superiores.
+
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos dentro de cada parte
+- Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
+- Não use listas numeradas ou com marcadores
+- Não use formatação markdown excessiva
+- Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
+- A apresentação de duas peças (interposição e razões) é requisito formal importante
 
 **IMPORTANTE:** Retorne APENAS o texto do agravo de instrumento, sem nenhum outro texto adicional."""
 )

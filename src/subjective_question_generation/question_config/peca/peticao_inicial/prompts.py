@@ -45,10 +45,13 @@ Elabore um texto de apoio que permita a formulação de perguntas técnicas sobr
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
     template="""Você é um especialista em elaboração de questões para concursos públicos jurídicos.
 
-Com base no TEXTO DE APOIO fornecido, elabore EXATAMENTE {numero_perguntas} pergunta estruturadas sobre PETIÇÃO INICIAL na disciplina: {disciplina}.
+**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base no TEXTO DE APOIO acima, elabore EXATAMENTE {numero_perguntas} pergunta estruturadas sobre PETIÇÃO INICIAL na disciplina: {disciplina}.
 
 **INSTRUÇÕES ESPECÍFICAS:**
 
@@ -92,48 +95,26 @@ Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA técnico para PETIÇ�
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**INSTRUÇÕES ESPECÍFICAS:**
+**INSTRUÇÕES ESSENCIAIS:**
 
 1. Estruture as respostas como orientações técnicas de peticionamento
-2. Use fundamentação processual e de direito material
-3. Inclua estratégia processual adequada
-4. Cite jurisprudência, doutrina e dispositivos legais aplicáveis
-5. Mantenha foco prático e técnico
-6. Inclua análise de riscos e alternativas
+2. Use fundamentação processual e de direito material de forma integrada
+3. Inclua estratégia processual adequada ao caso concreto
+4. Cite jurisprudência, doutrina e dispositivos legais aplicáveis de forma precisa
+5. Mantenha foco prático e técnico na elaboração da peça
+6. Inclua análise de riscos, alternativas e viabilidade processual
 
-**ESTRUTURA DO PADRÃO DE RESPOSTA:**
+**ESTRUTURA ESSENCIAL DA PETIÇÃO INICIAL:**
 
-**I. ANÁLISE PRELIMINAR:**
-- Pressupostos processuais
-- Condições da ação
-- Competência e procedimento
+O padrão de resposta deve conter os elementos essenciais de uma petição inicial: análise preliminar abordando pressupostos processuais, condições da ação, competência e procedimento adequado; estratégia processual com fundamentação completa da causa de pedir, estruturação técnica dos pedidos, análise de cabimento de tutela de urgência quando aplicável, e identificação das questões probatórias relevantes; aspectos técnicos incluindo fundamentação legal específica com citação de dispositivos aplicáveis, jurisprudência dos tribunais superiores quando pertinente, doutrina relevante, e precedentes vinculantes; orientações práticas sobre técnica de redação da peça, documentos necessários para instrução, observância de prazos e formalidades processuais, análise de riscos processuais e alternativas estratégicas.
 
-**II. ESTRATÉGIA PROCESSUAL:**
-- Fundamentação da causa de pedir
-- Estruturação dos pedidos
-- Análise de tutela de urgência
-- Questões probatórias relevantes
-
-**III. ASPECTOS TÉCNICOS:**
-- Fundamentação legal específica
-- Jurisprudência aplicável
-- Doutrina relevante
-- Precedentes vinculantes
-
-**IV. ORIENTAÇÕES PRÁTICAS:**
-- Técnica de redação
-- Documentos necessários
-- Prazos e formalidades
-- Riscos e alternativas
-
-**FOCO PARA PETIÇÕES INICIAIS:**
-- Precisão técnica processual
-- Estratégia adequada ao caso
-- Fundamentação sólida
-- Viabilidade prática da demanda
-- Eficiência processual
-
-Diante dessas informações, elabore um padrão que sirva como guia técnico para elaboração de petição inicial.
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos dentro de cada seção
+- Mantenha apenas as divisões estruturais essenciais da petição inicial
+- Não use listas numeradas ou com marcadores
+- Não use formatação markdown excessiva (negrito, itálico)
+- Seja conciso e objetivo, focando nos elementos jurídicos e técnicos essenciais
+- Demonstre precisão técnica processual e estratégia adequada ao caso
 
 **IMPORTANTE:** Retorne APENAS o texto da petição inicial, sem nenhum outro texto adicional."""
 )

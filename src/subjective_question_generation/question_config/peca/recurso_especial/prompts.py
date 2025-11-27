@@ -59,8 +59,11 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
-    template="""Com base na situação fática apresentada, elabore uma pergunta para um RECURSO ESPECIAL na disciplina: {disciplina}
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    template="""**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base na situação fática apresentada acima, elabore uma pergunta para um RECURSO ESPECIAL na disciplina: {disciplina}
 que contemple todos os elementos formais e jurídicos necessários."""
 )
 
@@ -72,52 +75,23 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**ESTRUTURA DUAL OBRIGATÓRIA:**
+**ESTRUTURA ESSENCIAL:**
 
-**PARTE I - PETIÇÃO DE INTERPOSIÇÃO:**
-- Endereçamento ao Presidente do Tribunal a quo
-- Qualificação das partes (Recorrente e Recorrido)
-- Identificação da peça como "Recurso Especial"
-- Intimação da parte recorrida para contrarrazões
-- Jjuízo de admissibilidade e remessa ao STJ
-- Retratação (quando cabível)
-- Fechamento da interposição
+O padrão de resposta deve conter as duas partes obrigatórias do Recurso Especial:
 
-**PARTE II - RAZÕES RECURSAIS:**
-- Endereçamento ao Superior Tribunal de Justiça
-- Relatório (exposição dos fatos e do direito)
-- Dos Requisitos de Admissibilidade:
-  * Cabimento (art. 105, III, CF)
-  * Tempestividade (prazo de 30 dias úteis - Fazenda Pública)
-  * Dispensa de preparo (prerrogativa da Fazenda Pública)
-  * Prequestionamento da matéria
-  * Relevância da questão federal (EC 125/2022)
-- Do Mérito Recursal:
-  * Violação à lei federal (alínea "a") OU
-  * Dissídio jurisprudencial (alínea "c") OU
-  * Invalidação de ato local (alínea "b")
-- Do Pedido de Efeito Suspensivo:
-  * Fumus Boni Iuris (probabilidade de provimento)
-  * Periculum in Mora (risco de dano grave)
-- Dos Pedidos:
-  * Conhecimento do recurso
-  * Provimento do recurso
-  * Reforma do acórdão recorrido
-  * Inversão da sucumbência
-- Fechamento das razões
+PARTE I - Petição de Interposição: contendo endereçamento ao Presidente do Tribunal a quo, qualificação das partes (Recorrente e Recorrido), identificação clara da peça como Recurso Especial, solicitação de intimação da parte recorrida para contrarrazões, juízo de admissibilidade e remessa ao STJ, retratação quando cabível, e fechamento apropriado.
 
-**ELEMENTOS TÉCNICOS ESPECÍFICOS:**
-- Demonstração do enquadramento no art. 105, III, CF
-- Análise rigorosa dos filtros de admissibilidade
-- Comprovação do prequestionamento
-- Observância da Súmula 7 do STJ
-- Análise da relevância da questão federal
-- Argumentação sobre uniformização da lei federal
-- Técnica recursal apropriada para o STJ
-- Linguagem jurídica precisa e técnica
+PARTE II - Razões Recursais: contendo endereçamento ao Superior Tribunal de Justiça, relatório com exposição dos fatos e do direito, demonstração completa dos requisitos de admissibilidade (cabimento com base no art. 105, III, CF, tempestividade considerando prazo de 30 dias úteis para Fazenda Pública, dispensa de preparo por prerrogativa da Fazenda Pública, prequestionamento da matéria e relevância da questão federal conforme EC 125/2022), desenvolvimento do mérito recursal abordando violação à lei federal ou dissídio jurisprudencial ou invalidação de ato local, análise do pedido de efeito suspensivo quando cabível com fundamentação em fumus boni iuris e periculum in mora, pedidos de conhecimento e provimento do recurso com reforma do acórdão recorrido e inversão da sucumbência, e fechamento das razões.
 
-**OUTPUT ESPERADO:**
-[Estrutura completa de resposta para Recurso Especial com todos os elementos formais e jurídicos]
+**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
+Demonstre o enquadramento no art. 105, III, CF, realize análise rigorosa dos filtros de admissibilidade, comprove o prequestionamento da matéria, observe a Súmula 7 do STJ, analise a relevância da questão federal, fundamente a necessidade de uniformização da lei federal, utilize técnica recursal apropriada para o STJ, e mantenha linguagem jurídica precisa e técnica.
+
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos dentro de cada parte
+- Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
+- Não use listas numeradas ou com marcadores
+- Não use formatação markdown excessiva (negrito, itálico)
+- Seja conciso e objetivo, focando nos elementos jurídicos essenciais do recurso especial
 
 **IMPORTANTE:** Retorne APENAS o texto do recurso especial, sem nenhum outro texto adicional."""
 )

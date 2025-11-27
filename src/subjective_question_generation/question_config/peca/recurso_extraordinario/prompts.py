@@ -61,8 +61,11 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "numero_perguntas"],
-    template="""Com base na situação fática apresentada, elabore uma pergunta para um RECURSO EXTRAORDINÁRIO na disciplina: {disciplina}
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    template="""**TEXTO DE APOIO:**
+{texto_apoio}
+
+Com base na situação fática apresentada acima, elabore uma pergunta para um RECURSO EXTRAORDINÁRIO na disciplina: {disciplina}
 que contemple todos os elementos formais e jurídicos necessários."""
 )
 
@@ -74,55 +77,23 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**ESTRUTURA DUAL OBRIGATÓRIA:**
+**ESTRUTURA ESSENCIAL:**
 
-**PARTE I - PETIÇÃO DE INTERPOSIÇÃO:**
-- Endereçamento ao Presidente do Tribunal a quo
-- Qualificação das partes (Recorrente e Recorrido)
-- Identificação da peça como "Recurso Extraordinário"
-- Intimação da parte recorrida para contrarrazões
-- Juízo de admissibilidade e remessa ao STF
-- Retratação (quando cabível - ex: contrário à jurisprudência do STF)
-- Fechamento da interposição
+O padrão de resposta deve conter as duas partes obrigatórias do Recurso Extraordinário:
 
-**PARTE II - RAZÕES RECURSAIS:**
-- Endereçamento ao Supremo Tribunal Federal
-- Relatório (exposição dos fatos e do direito)
-- Dos Requisitos de Admissibilidade:
-  * Cabimento (art. 102, III, CF)
-  * Tempestividade (prazo de 30 dias úteis - Fazenda Pública)
-  * Dispensa de preparo (prerrogativa da Fazenda Pública)
-  * Prequestionamento da matéria constitucional
-  * Preliminar de Repercussão Geral
-- Do Mérito Recursal:
-  * Violação direta à Constituição Federal (alínea "a") OU
-  * Declaração de inconstitucionalidade (alínea "b") OU
-  * Validação de ato local inconstitucional (alínea "c") OU
-  * Conflito federativo (alínea "d")
-- Do Pedido de Efeito Suspensivo (quando necessário):
-  * Fumus Boni Iuris (probabilidade de provimento)
-  * Periculum in Mora (risco de dano grave)
-- Dos Pedidos:
-  * Conhecimento do recurso
-  * Provimento do recurso
-  * Reforma do acórdão recorrido
-  * Inversão da sucumbência
-- Fechamento das razões
+PARTE I - Petição de Interposição: contendo endereçamento ao Presidente do Tribunal a quo, qualificação das partes (Recorrente e Recorrido), identificação clara da peça como Recurso Extraordinário, solicitação de intimação da parte recorrida para contrarrazões, juízo de admissibilidade e remessa ao STF, retratação quando cabível (quando o acórdão for contrário à jurisprudência do STF), e fechamento apropriado.
 
-**ELEMENTOS TÉCNICOS ESPECÍFICOS:**
-- Demonstração do enquadramento no art. 102, III, CF
-- Análise rigorosa dos filtros de admissibilidade
-- Comprovação do prequestionamento constitucional
-- Observância da Súmula 279 do STF
-- Demonstração robusta de repercussão geral
-- Distinção clara entre violação direta e reflexa
-- Argumentação sobre supremacia constitucional
-- Análise da cláusula de reserva de plenário (quando aplicável)
-- Técnica recursal apropriada para o STF
-- Linguagem jurídica constitucional precisa e técnica
+PARTE II - Razões Recursais: contendo endereçamento ao Supremo Tribunal Federal, relatório com exposição dos fatos e do direito, demonstração completa dos requisitos de admissibilidade (cabimento com base no art. 102, III, CF, tempestividade considerando prazo de 30 dias úteis para Fazenda Pública, dispensa de preparo por prerrogativa da Fazenda Pública, prequestionamento da matéria constitucional, e preliminar de repercussão geral com demonstração da relevância econômica, política, social ou jurídica que transcende os interesses subjetivos das partes), desenvolvimento do mérito recursal demonstrando violação direta à Constituição Federal ou declaração de inconstitucionalidade ou validação de ato local inconstitucional ou conflito federativo, análise do pedido de efeito suspensivo quando cabível com fundamentação em fumus boni iuris e periculum in mora, pedidos de conhecimento e provimento do recurso com reforma do acórdão recorrido e inversão da sucumbência, e fechamento das razões.
 
-**OUTPUT ESPERADO:**
-[Estrutura completa de resposta para Recurso Extraordinário com todos os elementos formais e jurídicos]
+**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
+Demonstre o enquadramento no art. 102, III, CF com precisão, realize análise rigorosa de todos os filtros de admissibilidade, comprove o prequestionamento constitucional da matéria, observe a Súmula 279 do STF (vedação de reexame de fatos e provas), demonstre de forma robusta a repercussão geral da questão constitucional, estabeleça distinção clara entre violação direta à Constituição (admissível) e violação reflexa ou indireta (inadmissível), fundamente na supremacia constitucional, analise a aplicação da cláusula de reserva de plenário quando aplicável, utilize técnica recursal apropriada para o STF, e mantenha linguagem jurídica constitucional precisa e técnica.
+
+**FORMATO DO TEXTO:**
+- Apresente o texto em parágrafos corridos dentro de cada parte
+- Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
+- Não use listas numeradas ou com marcadores
+- Não use formatação markdown excessiva (negrito, itálico)
+- Seja conciso e objetivo, focando nos elementos jurídicos e constitucionais essenciais do recurso extraordinário
 
 **IMPORTANTE:** Retorne APENAS o texto do recurso extraordinário, sem nenhum outro texto adicional."""
 )
