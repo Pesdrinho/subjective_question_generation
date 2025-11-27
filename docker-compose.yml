@@ -9,7 +9,7 @@ services:
     # O restart fica comentado por enquanto para depuração
     # restart: always
     ports:
-      - "8080:8080"
+      - "8888:8888"
     volumes:
       - ./debug_logs:/app/debug_logs
     environment:
