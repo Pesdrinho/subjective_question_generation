@@ -25,7 +25,8 @@ from .etapas import (
     carregar_inputs,
     selecionar_prompts,
     realizar_pesquisa,
-    gerar_questoes,
+    gerar_texto_apoio,
+    gerar_perguntas,
     gerar_resposta,
     gerar_quesitos,
     formatar_questao
@@ -158,8 +159,8 @@ def run_realizar_pesquisa(state: FlowState):
     # Retornar estado atualizado preservando todos os campos
     return create_state_update(state, updates, step_name)
 
-def run_gerar_questoes(state: FlowState):
-    step_name = "gerar_questoes"
+def run_gerar_texto_apoio(state: FlowState):
+    step_name = "gerar_texto_apoio"
     
     # Converter dict para FlowState se necessário
     if isinstance(state, dict):
@@ -175,26 +176,63 @@ def run_gerar_questoes(state: FlowState):
     validate_required_fields(state, requirements["entrada"], step_name)
     
     # Executar a etapa
-    gerar_questoes(state=state, log_results=False)  # Usar nosso próprio logging
+    gerar_texto_apoio(state=state, log_results=False)  # Usar nosso próprio logging
     
     # Preparar updates com campos modificados
     updates = {
         "texto_apoio": state.texto_apoio,
-        "tipo_texto_apoio": state.tipo_texto_apoio,
-        "perguntas": state.perguntas
+        "tipo_texto_apoio": state.tipo_texto_apoio
     }
     
     # LOG: Estado depois da etapa
     logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
     logger.info(f"  📝 Texto apoio: {len(state.texto_apoio) if state.texto_apoio else 0} chars")
-    logger.info(f"  ❓ Perguntas: {len(state.perguntas) if state.perguntas else 0} itens")
-    logger.info(f"  🔍 Transmissão: texto_apoio -> perguntas ✓")
+    logger.info(f"  📊 Tipo: {state.tipo_texto_apoio}")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
     
     # Rastrear estado após execução
-    track_state(step_name, state, "Geração do texto de apoio e perguntas estruturadas da questão")
+    track_state(step_name, state, "Geração do texto de apoio (caso jurídico/situação fática)")
+    
+    # Retornar estado atualizado preservando todos os campos
+    return create_state_update(state, updates, step_name)
+
+def run_gerar_perguntas(state: FlowState):
+    step_name = "gerar_perguntas"
+    
+    # Converter dict para FlowState se necessário
+    if isinstance(state, dict):
+        state = FlowState(**state)
+    
+    # LOG: Estado antes da etapa
+    logger.info(f"📥 [{step_name}] ESTADO ANTES:")
+    logger.info(f"  📚 Disciplina: {state.disciplina}")
+    logger.info(f"  📝 Texto apoio recebido: {len(state.texto_apoio) if state.texto_apoio else 0} chars")
+    logger.info(f"  📋 Prompts disponíveis: {list(state.prompts.keys()) if state.prompts else []}")
+    
+    # Validar campos de entrada
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+    
+    # Executar a etapa
+    gerar_perguntas(state=state, log_results=False)  # Usar nosso próprio logging
+    
+    # Preparar updates com campos modificados
+    updates = {
+        "perguntas": state.perguntas
+    }
+    
+    # LOG: Estado depois da etapa
+    logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
+    logger.info(f"  ❓ Perguntas: {len(state.perguntas) if state.perguntas else 0} itens")
+    logger.info(f"  🔍 Transmissão: texto_apoio ({len(state.texto_apoio)} chars) -> perguntas ({len(state.perguntas)} itens) ✓")
+    
+    # Log da transição
+    log_state_transition(step_name, state, requirements["saida"])
+    
+    # Rastrear estado após execução
+    track_state(step_name, state, "Geração das perguntas estruturadas baseadas no texto de apoio")
     
     # Retornar estado atualizado preservando todos os campos
     return create_state_update(state, updates, step_name)
@@ -333,7 +371,8 @@ def get_questao_graph():
     workflow.add_node("carregar_inputs", run_carregar_inputs)
     workflow.add_node("selecionar_prompts", run_selecionar_prompts)
     workflow.add_node("realizar_pesquisa", run_realizar_pesquisa)
-    workflow.add_node("gerar_questoes", run_gerar_questoes)
+    workflow.add_node("gerar_texto_apoio", run_gerar_texto_apoio)
+    workflow.add_node("gerar_perguntas", run_gerar_perguntas)
     workflow.add_node("gerar_resposta", run_gerar_resposta)
     workflow.add_node("gerar_quesitos", run_gerar_quesitos)
     workflow.add_node("formatar_questao", run_formatar_questao)
@@ -342,8 +381,9 @@ def get_questao_graph():
     workflow.set_entry_point("carregar_inputs")
     workflow.add_edge("carregar_inputs", "selecionar_prompts")
     workflow.add_edge("selecionar_prompts", "realizar_pesquisa")
-    workflow.add_edge("realizar_pesquisa", "gerar_questoes")
-    workflow.add_edge("gerar_questoes", "gerar_resposta")
+    workflow.add_edge("realizar_pesquisa", "gerar_texto_apoio")
+    workflow.add_edge("gerar_texto_apoio", "gerar_perguntas")
+    workflow.add_edge("gerar_perguntas", "gerar_resposta")
     workflow.add_edge("gerar_resposta", "gerar_quesitos")
     workflow.add_edge("gerar_quesitos", "formatar_questao")
     

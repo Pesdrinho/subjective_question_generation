@@ -1,23 +1,20 @@
 """
-Etapa: Gerar Questões
+Etapa: Gerar Perguntas
 
-Gera o texto de apoio e perguntas estruturadas usando os prompts selecionados.
+Gera perguntas estruturadas baseadas no texto de apoio já gerado.
 """
 
 from loguru import logger
-from typing import List, Dict, Any
+from typing import List
 
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
-from ...utils.prompt_templates import (
-    criar_prompt_texto_apoio,
-    criar_prompt_perguntas,
-    formatar_prompt_com_validacao
-)
+from ...utils.prompt_templates import formatar_prompt_com_validacao
 
-def gerar_questoes(state: FlowState, log_results: bool = True) -> None:
+
+def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
     """
-    Gera texto de apoio e perguntas estruturadas baseadas nos prompts selecionados.
+    Gera perguntas estruturadas baseadas no texto de apoio.
     
     Args:
         state: Estado do fluxo LangGraph
@@ -25,11 +22,12 @@ def gerar_questoes(state: FlowState, log_results: bool = True) -> None:
     """
     
     if log_results:
-        logger.info("🔄 ETAPA: Gerar Questões")
+        logger.info("🔄 ETAPA: Gerar Perguntas")
     
     try:
         # Obter dados necessários do state
         disciplina = state.disciplina
+        texto_apoio = state.texto_apoio
         prompts_config = state.prompts or {}
         templates = prompts_config.get("templates", {})
         numero_perguntas = state.numero_perguntas
@@ -38,44 +36,27 @@ def gerar_questoes(state: FlowState, log_results: bool = True) -> None:
         if log_results:
             logger.info("📥 ENTRADA RECEBIDA:")
             logger.info(f"  📚 Disciplina: {disciplina}")
+            logger.info(f"  📝 Texto apoio: {len(texto_apoio)} chars")
             logger.info(f"  📋 Templates disponíveis: {list(templates.keys())}")
             logger.info(f"  📊 Número perguntas: {numero_perguntas}")
             logger.info(f"  📊 Número quesitos variáveis: {numero_quesitos_variaveis}")
+            logger.info(f"  📖 Preview do texto de apoio recebido:")
+            preview = texto_apoio[:200] + "..." if len(texto_apoio) > 200 else texto_apoio
+            logger.info(f"    {preview}")
         
-        # Verificar se temos os prompts necessários
-        if "gerar_texto_apoio" not in templates or "gerar_perguntas" not in templates:
-            raise ValueError("Prompts essenciais não encontrados: gerar_texto_apoio, gerar_perguntas")
+        # Verificar se temos o prompt necessário
+        if "gerar_perguntas" not in templates:
+            raise ValueError("Prompt essencial não encontrado: gerar_perguntas")
         
-        # 1. GERAR TEXTO DE APOIO
+        # GERAR PERGUNTAS
         if log_results:
-            logger.info("📝 Gerando texto de apoio...")
-        
-        # Usar PromptTemplate direto do state
-        template_texto_apoio = templates["gerar_texto_apoio"]
-        variaveis_texto_apoio = {
-            "disciplina": disciplina
-        }
-        prompt_texto_apoio = formatar_prompt_com_validacao(
-            template_texto_apoio,
-            variaveis_texto_apoio,
-            "gerar_texto_apoio"
-        )
-        
-        resultado_texto = gemini_flash.invoke(prompt_texto_apoio)
-        texto_apoio = resultado_texto.content.strip()
-        tipo_texto_apoio = "caso_juridico"
-        
-        if log_results:
-            logger.info(f"✅ Texto de apoio gerado: {len(texto_apoio)} caracteres")
-        
-        # 2. GERAR PERGUNTAS
-        if log_results:
-            logger.info("❓ Gerando perguntas estruturadas...")
+            logger.info("❓ Gerando perguntas estruturadas baseadas no texto de apoio...")
         
         # Usar PromptTemplate direto do state
         template_perguntas = templates["gerar_perguntas"]
         variaveis_perguntas = {
             "disciplina": disciplina,
+            "texto_apoio": texto_apoio,
             "numero_perguntas": numero_perguntas
         }
         prompt_perguntas = formatar_prompt_com_validacao(
@@ -91,27 +72,28 @@ def gerar_questoes(state: FlowState, log_results: bool = True) -> None:
         perguntas = _processar_perguntas(perguntas_raw)
         
         if log_results:
-            logger.info(f"✅ {len(perguntas)} perguntas geradas")
+            logger.info(f"✅ {len(perguntas)} perguntas geradas com sucesso")
+            logger.info(f"🔍 Verificação de conexão:")
+            logger.info(f"  📝 Texto apoio usado: {len(texto_apoio)} chars")
+            logger.info(f"  ❓ Perguntas geradas: {len(perguntas)} itens")
         
         # Salvar no estado
-        state.texto_apoio = texto_apoio
-        state.tipo_texto_apoio = tipo_texto_apoio
         state.perguntas = perguntas
         state.current_step = "questions_generated"
         
         if log_results:
-            logger.info("✅ SAÍDA: Questões geradas com sucesso")
-            logger.info(f"  📝 Texto apoio: {len(texto_apoio)} chars")
+            logger.info("✅ SAÍDA: Perguntas geradas com sucesso")
             logger.info(f"  ❓ Perguntas: {len(perguntas)} itens")
             for i, pergunta in enumerate(perguntas, 1):
                 preview = pergunta[:80] + "..." if len(pergunta) > 80 else pergunta
                 logger.info(f"    {i}. {preview}")
             logger.info(f"  📊 Current Step: {state.current_step}")
+            logger.info(f"  🔗 Transmissão: texto_apoio ({len(texto_apoio)} chars) → perguntas ({len(perguntas)} itens) ✓")
         
         # ✅ FUNÇÃO NÃO RETORNA NADA - MODIFICA O STATE DIRETAMENTE
         
     except Exception as e:
-        logger.error(f"❌ Erro ao gerar questões: {e}")
+        logger.error(f"❌ Erro ao gerar perguntas: {e}")
         raise
 
 
@@ -145,4 +127,5 @@ def _processar_perguntas(perguntas_raw: str) -> List[str]:
         if linha_limpa and len(linha_limpa) > 10:  # Filtrar linhas muito curtas
             perguntas.append(linha_limpa)
     
-    return perguntas 
+    return perguntas
+
