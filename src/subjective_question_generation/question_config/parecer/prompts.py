@@ -28,6 +28,11 @@ Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão de PAREC
 6. Apresente dilemas jurídicos que demandem posicionamento fundamentado
 7. Lembre-se que o parecer é atuação consultiva e não judicial.
 
+**GUARDRAILS DE SEGURANÇA (IMPORTANTE):**
+- Garanta precisão técnica absoluta nas teses jurídicas apresentadas.
+- Evite criar situações que contradigam frontalmente súmulas vinculantes ou jurisprudência consolidada, a menos que o objetivo seja a distinção (distinguishing).
+- O caso deve permitir uma solução técnica viável.
+
 **FOCO PARA QUESTÕES DE PARECER:**
 - Situações que exijam interpretação jurídica complexa
 - Casos com lacunas legislativas ou conflitos normativos
@@ -78,11 +83,14 @@ Retorne as {numero_perguntas} perguntas em formato de lista numerada, estruturad
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
     template="""Você é um especialista em direito e elaboração de pareceres jurídicos para órgãos públicos.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
+
+**PERGUNTAS:**
+{perguntas}
 
 Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA estruturado como PARECER TÉCNICO para a disciplina: {disciplina}
 

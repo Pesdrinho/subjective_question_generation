@@ -135,7 +135,7 @@ class PromptSelector:
         Returns:
             String com caminho do módulo Python
         """
-        base_module = "subjective_question_generation.question_config"
+        base_module = "src.subjective_question_generation.question_config"
         
         if tipo_questao == TipoQuestao.PADRAO:
             return f"{base_module}.padrao.prompts"

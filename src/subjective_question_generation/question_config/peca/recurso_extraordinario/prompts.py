@@ -33,6 +33,23 @@ enseja Recurso Extraordinário para questão de concurso oral jurídico.
 - Precisão de referências jurisprudenciais e constitucionais
 - Relevância dos temas abordados para {disciplina}
 
+**GUARDRAILS DE COMPETÊNCIA (CRÍTICO):**
+- O Recurso Extraordinário (STF) julga violação DIRETA da CONSTITUIÇÃO FEDERAL, não de lei federal infraconstitucional.
+- MESMO QUE a disciplina envolva legislação infraconstitucional, o caso deve focar na VIOLAÇÃO DIRETA de artigo da CF, e NÃO em mera violação de lei federal (que caberia ao STJ via Recurso Especial).
+- JAMAIS crie um caso que exija alegação de violação apenas de lei federal em sede de Recurso Extraordinário.
+- Evite violações reflexas ou indiretas à Constituição (quando a ofensa constitucional depende de análise prévia de lei infraconstitucional).
+- Evite teses jurídicas equivocadas (ex: não alegue imprescritibilidade se o STF já definiu prescritibilidade).
+
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+
+  1. Defina a Data do Fato (ex: 15/03/2021).
+  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
+  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
+  4. Defina a Data do Ajuizamento/Citação:
+    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
+    - Se não deve haver prescrição, a data DEVE ser anterior.
+  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
+
 O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos, listas, numeração ou marcações explícitas de tópicos.
 Não é necessário transcrever o acórdão; descreva apenas, de forma sintética, o conteúdo essencial da decisão, seus fundamentos centrais e a conclusão, sem redigir a peça decisória.
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas apresente a trajetória processual, o contexto fático-processual e os elementos constitucionais relevantes de forma integrada.
@@ -62,38 +79,69 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
     input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
-    template="""**TEXTO DE APOIO:**
-{texto_apoio}
-
-Com base na situação fática apresentada acima, elabore uma pergunta para um RECURSO EXTRAORDINÁRIO na disciplina: {disciplina}
-que contemple todos os elementos formais e jurídicos necessários."""
-)
-
-# PromptTemplate para geração de padrão de resposta
-PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio"],
-    template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um RECURSO EXTRAORDINÁRIO para a disciplina: {disciplina}
+    template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de RECURSO EXTRAORDINÁRIO na disciplina: {disciplina}.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**ESTRUTURA ESSENCIAL:**
+**INSTRUÇÕES PARA O COMANDO:**
+- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
+- Deve solicitar explicitamente a interposição da medida judicial cabível para impugnar o acórdão perante o STF.
+- Deve orientar para que sejam alegadas violações constitucionais e demonstrada a repercussão geral.
+- Não peça JSON. Retorne apenas o texto da pergunta/comando.
 
-O padrão de resposta deve conter as duas partes obrigatórias do Recurso Extraordinário:
+**MODELO DE COMANDO:**
+"Na qualidade de Procurador do Estado, interponha o recurso cabível para levar a discussão constitucional ao Supremo Tribunal Federal, demonstrando os requisitos específicos de admissibilidade."
 
-PARTE I - Petição de Interposição: contendo endereçamento ao Presidente do Tribunal a quo, qualificação das partes (Recorrente e Recorrido), identificação clara da peça como Recurso Extraordinário, solicitação de intimação da parte recorrida para contrarrazões, juízo de admissibilidade e remessa ao STF, retratação quando cabível (quando o acórdão for contrário à jurisprudência do STF), e fechamento apropriado.
+Retorne o comando da questão.
 
-PARTE II - Razões Recursais: contendo endereçamento ao Supremo Tribunal Federal, relatório com exposição dos fatos e do direito, demonstração completa dos requisitos de admissibilidade (cabimento com base no art. 102, III, CF, tempestividade considerando prazo de 30 dias úteis para Fazenda Pública, dispensa de preparo por prerrogativa da Fazenda Pública, prequestionamento da matéria constitucional, e preliminar de repercussão geral com demonstração da relevância econômica, política, social ou jurídica que transcende os interesses subjetivos das partes), desenvolvimento do mérito recursal demonstrando violação direta à Constituição Federal ou declaração de inconstitucionalidade ou validação de ato local inconstitucional ou conflito federativo, análise do pedido de efeito suspensivo quando cabível com fundamentação em fumus boni iuris e periculum in mora, pedidos de conhecimento e provimento do recurso com reforma do acórdão recorrido e inversão da sucumbência, e fechamento das razões.
+**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
+)
+
+# PromptTemplate para geração de padrão de resposta
+PROMPT_PADRAO_RESPOSTA = PromptTemplate(
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    template="""Com base na PERGUNTA e no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um RECURSO EXTRAORDINÁRIO para a disciplina: {disciplina}
+
+**TEXTO DE APOIO:**
+{texto_apoio}
+
+**PERGUNTA:**
+{perguntas}
+
+PARTE I - Petição de Interposição: contendo endereçamento ao Presidente do Tribunal a quo, qualificação das partes (Recorrente e Recorrido), identificação clara da peça como Recurso Especial, solicitação de intimação da parte recorrida para contrarrazões, juízo de admissibilidade e remessa ao STJ, retratação quando cabível, e fechamento apropriado.
+
+PARTE II - Razões Recursais: contendo endereçamento ao Superior Tribunal de Justiça, relatório com exposição dos fatos e do direito, demonstração completa dos requisitos de admissibilidade (cabimento com base no art. 105, III, CF, tempestividade considerando prazo de 30 dias úteis para Fazenda Pública, dispensa de preparo por prerrogativa da Fazenda Pública, prequestionamento da matéria e relevância da questão federal conforme EC 125/2022), desenvolvimento do mérito recursal abordando violação à lei federal ou dissídio jurisprudencial ou invalidação de ato local, análise do pedido de efeito suspensivo quando cabível com fundamentação em fumus boni iuris e periculum in mora, pedidos de conhecimento e provimento do recurso com reforma do acórdão recorrido e inversão da sucumbência, e fechamento das razões.
 
 **ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
-Demonstre o enquadramento no art. 102, III, CF com precisão, realize análise rigorosa de todos os filtros de admissibilidade, comprove o prequestionamento constitucional da matéria, observe a Súmula 279 do STF (vedação de reexame de fatos e provas), demonstre de forma robusta a repercussão geral da questão constitucional, estabeleça distinção clara entre violação direta à Constituição (admissível) e violação reflexa ou indireta (inadmissível), fundamente na supremacia constitucional, analise a aplicação da cláusula de reserva de plenário quando aplicável, utilize técnica recursal apropriada para o STF, e mantenha linguagem jurídica constitucional precisa e técnica.
+Demonstre o enquadramento no art. 105, III, CF, realize análise rigorosa dos filtros de admissibilidade, comprove o prequestionamento da matéria, observe a Súmula 7 do STJ, analise a relevância da questão federal, fundamente a necessidade de uniformização da lei federal, utilize técnica recursal apropriada para o STJ, e mantenha linguagem jurídica precisa e técnica.
 
 **FORMATO DO TEXTO:**
 - Apresente o texto em parágrafos corridos dentro de cada parte
 - Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
 - Não use listas numeradas ou com marcadores
 - Não use formatação markdown excessiva (negrito, itálico)
-- Seja conciso e objetivo, focando nos elementos jurídicos e constitucionais essenciais do recurso extraordinário
+- Seja conciso e objetivo, focando nos elementos jurídicos essenciais do recurso especial
+
+**ELEMENTOS TÉCNICOS ESPECÍFICOS:**
+- Demonstração do enquadramento no art. 102, III, CF
+- Análise rigorosa dos filtros de admissibilidade
+- Comprovação do prequestionamento constitucional
+- Observância da Súmula 279 do STF
+- Demonstração robusta de repercussão geral
+- Distinção clara entre violação direta e reflexa
+- Argumentação sobre supremacia constitucional
+- Análise da cláusula de reserva de plenário (quando aplicável)
+- Técnica recursal apropriada para o STF
+- Linguagem jurídica constitucional precisa e técnica
+
+**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
+Ao redigir o tópico da tempestividade ou da prescrição:
+- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
+- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
+
+**OUTPUT ESPERADO:**
+[Estrutura completa de resposta para Recurso Extraordinário com todos os elementos formais e jurídicos]
 
 **IMPORTANTE:** Retorne APENAS o texto do recurso extraordinário, sem nenhum outro texto adicional."""
 )
@@ -121,25 +169,24 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Distinção entre violação direta e reflexa à CF
 - Técnica recursal apropriada para o STF
 
+**INSTRUÇÃO DE GABARITO NOS QUESITOS:**
+- Ao criar os critérios de avaliação (conceitos), inclua a FUNDAMENTAÇÃO LEGAL/CONSTITUCIONAL esperada.
+- Exemplo: em vez de apenas "Arguiu repercussão geral", use "Arguiu preliminar de repercussão geral fundamentando na relevância social/jurídica conforme art. 1.035 CPC e art. 102, § 3º, CF".
+- Isso torna a correção objetiva e verificável.
+
 **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
 Exemplo:
 {{
   "quesitos_variaveis": [
     {{
       "nome": "Nome do Primeiro Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1", 
-      "conceito_2": "Descrição do conceito 2",
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
-    }},
-    {{
-      "nome": "Nome do Segundo Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1",
-      "conceito_2": "Descrição do conceito 2", 
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
+      "criterios": {{
+        "conceito_0": "Não abordou o tema.",
+        "conceito_1": "Abordou incorretamente.", 
+        "conceito_2": "Abordou parcialmente sem citar dispositivo legal.",
+        "conceito_3": "Abordou corretamente com citação constitucional.",
+        "conceito_4": "Abordou com excelência, citando art. X da CF e jurisprudência Y."
+      }}
     }}
   ]
 }}
@@ -148,7 +195,8 @@ Exemplo:
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
 - Use exatamente {numero_quesitos_variaveis} quesitos
-- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de recurso extraordinário"""
+- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de recurso extraordinário
+- INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 
 
@@ -172,4 +220,3 @@ def get_prompts_config():
         "numero_perguntas": NUMERO_PERGUNTAS,
         "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
     }
-

@@ -18,6 +18,22 @@ PROMPT_TEXTO_APOIO = PromptTemplate(
 ACÓRDÃO desfavorável proferido por Tribunal de Justiça ou Tribunal Regional Federal que NECESSARIAMENTE 
 enseja Recurso Especial para questão de concurso oral jurídico.
 
+**GUARDRAILS DE COMPETÊNCIA (CRÍTICO):**
+- O Recurso Especial (STJ) julga violação de LEI FEDERAL, não da Constituição.
+- MESMO QUE a disciplina seja "Direito Constitucional", o caso deve focar na LEI FEDERAL que regulamenta o tema, e NÃO em violação direta da CF (que caberia ao STF).
+- JAMAIS crie um caso que exija alegação de violação de artigo da Constituição em sede de Recurso Especial.
+- Evite teses jurídicas equivocadas (ex: não alegue imprescritibilidade se o STF já definiu prescritibilidade).
+
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+
+  1. Defina a Data do Fato (ex: 15/03/2021).
+  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
+  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
+  4. Defina a Data do Ajuizamento/Citação:
+    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
+    - Se não deve haver prescrição, a data DEVE ser anterior.
+  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
+
 **INSTRUÇÕES ESPECÍFICAS PARA RECURSO ESPECIAL:**
 - Gere uma situação fática que culminou em ACÓRDÃO desfavorável de TJ/TRF
 - A decisão deve NECESSARIAMENTE ensejar Recurso Especial ao STJ
@@ -60,20 +76,40 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
     input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
-    template="""**TEXTO DE APOIO:**
+    template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de RECURSO ESPECIAL na disciplina: {disciplina}.
+
+**TEXTO DE APOIO:**
 {texto_apoio}
 
-Com base na situação fática apresentada acima, elabore uma pergunta para um RECURSO ESPECIAL na disciplina: {disciplina}
-que contemple todos os elementos formais e jurídicos necessários."""
+**INSTRUÇÕES PARA O COMANDO:**
+- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
+- Deve solicitar explicitamente a interposição da medida judicial cabível para impugnar o acórdão.
+- Deve orientar para que sejam alegadas toda a matéria de defesa possível.
+- Não peça JSON. Retorne apenas o texto da pergunta/comando.
+
+**GUARDRAIL DE PERGUNTA:**
+A pergunta DEVE pedir a interposição da peça cabível (Recurso Especial) focando na violação à LEI FEDERAL.
+NÃO PEÇA para abordar violação direta à Constituição, pois isso não cabe em REsp.
+Se a disciplina for Direito Constitucional, foque nos reflexos infraconstitucionais da matéria.
+
+**MODELO DE COMANDO:**
+"Na qualidade de Procurador do Estado, interponha a medida judicial cabível para impugnar o acórdão proferido pelo Tribunal de Justiça, abordando a violação à legislação federal pertinente e os requisitos de admissibilidade."
+
+Retorne o comando da questão.
+
+**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
     template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um RECURSO ESPECIAL para a disciplina: {disciplina}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
+
+**PERGUNTA:**
+{perguntas}
 
 **ESTRUTURA ESSENCIAL:**
 
@@ -92,6 +128,11 @@ Demonstre o enquadramento no art. 105, III, CF, realize análise rigorosa dos fi
 - Não use listas numeradas ou com marcadores
 - Não use formatação markdown excessiva (negrito, itálico)
 - Seja conciso e objetivo, focando nos elementos jurídicos essenciais do recurso especial
+
+**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
+Ao redigir o tópico da tempestividade ou da prescrição:
+- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
+- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
 
 **IMPORTANTE:** Retorne APENAS o texto do recurso especial, sem nenhum outro texto adicional."""
 )
@@ -119,25 +160,24 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Argumentação sobre violação à lei federal ou dissídio
 - Estrutura formal adequada (interposição + razões)
 
+**INSTRUÇÃO DE GABARITO NOS QUESITOS:**
+- Ao criar os critérios de avaliação (conceitos), inclua a FUNDAMENTAÇÃO LEGAL esperada (o "gabarito").
+- Exemplo: em vez de apenas "Arguiu tempestividade corretamente", use "Arguiu tempestividade citando art. 1.003, § 5º do CPC (15 dias) e art. 183 do CPC (prazo em dobro)".
+- Isso torna a correção objetiva e verificável.
+
 **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
 Exemplo:
 {{
   "quesitos_variaveis": [
     {{
       "nome": "Nome do Primeiro Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1", 
-      "conceito_2": "Descrição do conceito 2",
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
-    }},
-    {{
-      "nome": "Nome do Segundo Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1",
-      "conceito_2": "Descrição do conceito 2", 
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
+      "criterios": {{
+        "conceito_0": "Não abordou o tema.",
+        "conceito_1": "Abordou incorretamente.", 
+        "conceito_2": "Abordou parcialmente sem citar dispositivo legal.",
+        "conceito_3": "Abordou corretamente com citação legal.",
+        "conceito_4": "Abordou com excelência, citando art. X da Lei Y e Súmula Z."
+      }}
     }}
   ]
 }}
@@ -146,7 +186,8 @@ Exemplo:
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
 - Use exatamente {numero_quesitos_variaveis} quesitos
-- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de recurso especial"""
+- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de recurso especial
+- INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 
 
@@ -170,4 +211,3 @@ def get_prompts_config():
         "numero_perguntas": NUMERO_PERGUNTAS,
         "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
     }
-

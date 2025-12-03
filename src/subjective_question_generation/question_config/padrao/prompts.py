@@ -27,6 +27,11 @@ Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídic
 5. O texto deve ter entre 150-300 palavras
 6. Apresente situações que exijam análise jurídica técnica
 
+**GUARDRAILS DE SEGURANÇA (IMPORTANTE):**
+- Garanta precisão técnica absoluta: não utilize teses jurídicas superadas ou inexistentes (ex: não alegue imprescritibilidade onde o STF já definiu prescritibilidade).
+- Mantenha coerência com a jurisprudência atualizada dos Tribunais Superiores.
+- Se a disciplina for Direito Constitucional, foque em temas constitucionais, mas com precisão técnica.
+
 **FOCO PARA QUESTÕES PADRÃO:**
 - Aplicação prática de institutos jurídicos
 - Situações cotidianas na prática jurídica
@@ -75,7 +80,7 @@ Retorne as {numero_perguntas} perguntas em formato de lista numerada.
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "numero_quesitos_variaveis"],
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
     template="""Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.
 
 Com base no TEXTO DE APOIO fornecido, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.
@@ -83,13 +88,12 @@ Com base no TEXTO DE APOIO fornecido, elabore um PADRÃO DE RESPOSTA técnico e 
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-**INFORMAÇÕES PARA ELABORAÇÃO:**
-- Número de perguntas a responder: {numero_perguntas}
-- Número de quesitos de avaliação: {numero_quesitos_variaveis}
+**PERGUNTAS:**
+{perguntas}
 
 **INSTRUÇÕES ESSENCIAIS:**
 
-1. Responda cada uma das {numero_perguntas} perguntas de forma sequencial e completa
+1. Responda cada uma das perguntas de forma sequencial e completa
 2. Utilize fundamentação doutrinária e jurisprudencial, citando autores e decisões relevantes
 3. Cite a legislação pertinente de forma precisa (artigos, leis, dispositivos normativos)
 4. Mantenha linguagem técnica e objetiva, adequada ao contexto de concursos públicos

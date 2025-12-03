@@ -28,6 +28,20 @@ INTERLOCUTÓRIA desfavorável ao ente público para questão de concurso oral ju
 - Precisão de referências jurisprudenciais e legislativas
 - Relevância dos temas abordados para {disciplina}
 
+**GUARDRAILS DE SEGURANÇA:**
+- O caso DEVE se enquadrar nas hipóteses de cabimento do Agravo de Instrumento (art. 1.015 CPC) ou urgência decorrente da inutilidade do julgamento futuro (Tema 988 STJ).
+- Garanta precisão técnica na descrição da decisão interlocutória.
+
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+
+  1. Defina a Data do Fato (ex: 15/03/2021).
+  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
+  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
+  4. Defina a Data do Ajuizamento/Citação:
+    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
+    - Se não deve haver prescrição, a data DEVE ser anterior.
+  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
+
 O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos, listas, numeração ou marcações explícitas de tópicos.
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva o contexto fático-processual e a decisão interlocutória de forma integrada, sem reproduzir a decisão na íntegra.
 Não apresente respostas prontas, teses recursais completas ou conclusões explícitas sobre o que deve ser decidido; limite-se a expor o cenário e os elementos que justificam a possibilidade de agravo de instrumento, sem indicar qual seria a solução correta.
@@ -73,50 +87,35 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
     input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
-    template="""**TEXTO DE APOIO:**
+    template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de AGRAVO DE INSTRUMENTO na disciplina: {disciplina}.
+
+**TEXTO DE APOIO:**
 {texto_apoio}
 
-Com base na situação fática acima e disciplina '{disciplina}', você deve elaborar 
-1 comando específico para elaboração de agravo de instrumento.
+**INSTRUÇÕES PARA O COMANDO:**
+- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
+- Deve solicitar explicitamente a interposição de recurso contra a decisão interlocutória.
+- Deve orientar para demonstrar a necessidade de reforma da decisão e, se cabível, efeito suspensivo.
+- Não peça JSON. Retorne apenas o texto da pergunta/comando.
 
-**ESTRUTURA ESPECÍFICA PARA AGRAVO DE INSTRUMENTO:**
-- Elabore 1 comando claro para elaboração do agravo de instrumento
-- O comando deve orientar a atuação como procurador na impugnação da decisão interlocutória
-- Exemplos: "Elabore o agravo de instrumento para reverter a decisão",  "Elabore o instrumento processual adequado para reverter a decisão",  "Elabore o instrumento processual adequado para reformara decisão"
-- Foque em: cabimento, urgência, efeito suspensivo, impugnação específica
+**MODELO DE COMANDO:**
+"Na qualidade de Procurador do Estado, interponha o recurso cabível contra a decisão interlocutória proferida, requerendo a atribuição de efeito suspensivo e a reforma da decisão."
 
-**CARACTERÍSTICAS DO COMANDO PARA AGRAVO DE INSTRUMENTO:**
-- Comando específico para IMPUGNAÇÃO DE DECISÃO INTERLOCUTÓRIA
-- Orientação para demonstrar urgência e necessidade de efeito suspensivo
-- Foco na técnica específica de agravo de instrumento
-- Ênfase na estrutura única e formalidades específicas
+Retorne o comando da questão.
 
-**TÓPICOS DE AVALIAÇÃO PARA AGRAVO DE INSTRUMENTO:**
-- Análise de cabimento e art. 1.015 do CPC
-- Teoria da taxatividade mitigada (STJ Tema 1.022)
-- Análise dos requisitos do efeito suspensivo
-- Impugnação específica da decisão interlocutória
-- Demonstração de fumus boni iuris
-- Demonstração de periculum in mora
-- Aplicação das prerrogativas da Fazenda Pública
-- Técnica de agravo e urgência recursal
-
-**IMPORTANTE:** A Análise de cabimento e a Teoria da taxatividade mitigada NÃO PODEM aparecer JUNTAS.
-
-**ESTRUTURA DAS PERGUNTAS PARA AGRAVO DE INSTRUMENTO:**
-{{pergunta: [pergunta]}}
-
-**IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-O JSON deve conter exatamente 1 comando conforme especificado."""
+**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
     template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um AGRAVO DE INSTRUMENTO para a disciplina: {disciplina}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
+
+**PERGUNTA:**
+{perguntas}
 
 **INSTRUÇÕES ESSENCIAIS PARA AGRAVO DE INSTRUMENTO:**
 
@@ -129,6 +128,21 @@ O padrão de resposta deve conter duas partes estruturais obrigatórias:
 Parte I - Petição de Interposição: contendo endereçamento ao tribunal competente, qualificação completa das partes (agravante e agravado), identificação clara da peça como agravo de instrumento, indicação das peças obrigatórias que devem acompanhar o recurso conforme art. 1.017 do CPC, solicitação de intimação da parte contrária para contrarrazões, e fechamento adequado.
 
 Parte II - Razões Recursais: contendo endereçamento ao tribunal competente, relatório dos fatos e da decisão interlocutória impugnada, demonstração dos requisitos de admissibilidade com análise detalhada do cabimento (enquadramento no art. 1.015 do CPC ou fundamentação na teoria da taxatividade mitigada quando não houver hipótese expressa mas houver urgência e risco de dano irreparável ou de difícil reparação), tempestividade com observância do prazo de 15 dias, e preparo ou sua dispensa quando aplicável, desenvolvimento do direito com apresentação de preliminares quando identificados vícios na decisão interlocutória, análise de prejudiciais de mérito quando cabíveis, impugnação específica e fundamentada dos fundamentos da decisão interlocutória, demonstração de fumus boni iuris e periculum in mora para fundamentar pedido de efeito suspensivo ou tutela antecipada recursal quando necessário, formulação de pedidos organizados incluindo conhecimento do recurso, concessão de efeito suspensivo ou tutela antecipada quando pertinente, e reforma ou anulação da decisão interlocutória, e fechamento técnico adequado.
+
+**GUARDRAILS DE SEGURANÇA:**
+- Garanta precisão técnica: a decisão interlocutória deve conter vícios tecnicamente defensáveis em agravo de instrumento.
+- Não invente nulidades absurdas.
+- Se a disciplina for Direito Constitucional, o erro de julgamento pode envolver má aplicação da Constituição, mas o recurso é Agravo de Instrumento (TJ/TRF), não Agravo de Instrumento Extraordinário ainda.
+
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+
+  1. Defina a Data do Fato (ex: 15/03/2021).
+  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
+  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
+  4. Defina a Data do Ajuizamento/Citação:
+    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
+    - Se não deve haver prescrição, a data DEVE ser anterior.
+  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
 
 **ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
 Demonstre o cabimento do agravo conforme art. 1.015 do CPC ou fundamente na teoria da taxatividade mitigada quando pertinente, comprove a urgência que justifica o recurso, fundamente adequadamente o pedido de efeito suspensivo ou tutela antecipada com demonstração de fumus boni iuris (probabilidade de provimento do recurso) e periculum in mora (risco de dano irreparável ou de difícil reparação), utilize adequadamente as prerrogativas da Fazenda Pública, desenvolva impugnação específica com citação de legislação, doutrina e jurisprudência dos tribunais superiores.
@@ -167,6 +181,11 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Argumentação concisa e objetiva
 - Estratégia recursal adequada ao prazo
 
+**INSTRUÇÃO DE GABARITO NOS QUESITOS:**
+- Ao criar os critérios de avaliação (conceitos), inclua a FUNDAMENTAÇÃO LEGAL esperada.
+- Exemplo: em vez de apenas "Demonstrou cabimento corretamente", use "Demonstrou cabimento com base no art. 1.015, I, do CPC (tutela provisória)".
+- Isso torna a correção objetiva e verificável.
+
 **OBSERVAÇÃO GERAL:**
 De uma maneira geral, o agravo de instrumento é mais aberto. Pois ele será cabível em face de diversas decisões.
 
@@ -178,19 +197,13 @@ Exemplo:
   "quesitos_variaveis": [
     {{
       "nome": "Nome do Primeiro Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1", 
-      "conceito_2": "Descrição do conceito 2",
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
-    }},
-    {{
-      "nome": "Nome do Segundo Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1",
-      "conceito_2": "Descrição do conceito 2", 
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
+      "criterios": {{
+        "conceito_0": "Não abordou o tema.",
+        "conceito_1": "Abordou incorretamente.", 
+        "conceito_2": "Abordou parcialmente sem citar fundamento legal.",
+        "conceito_3": "Abordou corretamente citando a lei aplicável.",
+        "conceito_4": "Abordou com excelência, citando art. X da Lei Y e jurisprudência Z."
+      }}
     }}
   ]
 }}
@@ -199,7 +212,8 @@ Exemplo:
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
 - Use exatamente {numero_quesitos_variaveis} quesitos
-- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de agravo_instrumento"""
+- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de agravo_instrumento
+- INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 
 
@@ -223,4 +237,3 @@ def get_prompts_config():
         "numero_perguntas": NUMERO_PERGUNTAS,
         "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
     }
-

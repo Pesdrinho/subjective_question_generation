@@ -27,6 +27,21 @@ Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão sobre PE
 5. O texto deve ter entre 250-400 palavras
 6. Inclua elementos sobre legitimidade, interesse e possibilidade jurídica
 
+**GUARDRAILS DE SEGURANÇA (IMPORTANTE):**
+- Garanta precisão técnica absoluta.
+- Evite teses jurídicas equivocadas ou manifestamente contrárias à jurisprudência consolidada.
+- Se a disciplina for Direito Constitucional, o fundamento da ação pode ser constitucional, mas a peça deve respeitar os requisitos formais do CPC.
+
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+
+  1. Defina a Data do Fato (ex: 15/03/2021).
+  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
+  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
+  4. Defina a Data do Ajuizamento/Citação:
+    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
+    - Se não deve haver prescrição, a data DEVE ser anterior.
+  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
+
 **FOCO PARA PETIÇÕES INICIAIS:**
 - Situações que demandem estratégia processual
 - Casos com questões de competência e procedimento
@@ -46,54 +61,37 @@ Elabore um texto de apoio que permita a formulação de perguntas técnicas sobr
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
     input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
-    template="""Você é um especialista em elaboração de questões para concursos públicos jurídicos.
+    template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de PETIÇÃO INICIAL na disciplina: {disciplina}.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-Com base no TEXTO DE APOIO acima, elabore EXATAMENTE {numero_perguntas} pergunta estruturadas sobre PETIÇÃO INICIAL na disciplina: {disciplina}.
+**INSTRUÇÕES PARA O COMANDO:**
+- O comando deve colocar o candidato na posição de Procurador/Advogado Público atuando pelo ente (autor).
+- Deve solicitar explicitamente a elaboração da petição inicial adequada ao caso.
+- Deve orientar para que sejam abordados todos os requisitos do art. 319 do CPC, tutela provisória (se houver) e mérito.
+- Não peça JSON. Retorne apenas o texto da pergunta/comando.
 
-**INSTRUÇÕES ESPECÍFICAS:**
+**MODELO DE COMANDO:**
+"Na qualidade de Procurador do Município, ajuíze a medida judicial cabível para defesa do patrimônio público, formulando os pedidos de tutela de urgência e definitivos necessários."
 
-1. Cada pergunta deve abordar aspectos técnicos de peticionamento
-2. Explore questões de estratégia processual e técnica
-3. Varie entre aspectos processuais e de direito material
-4. Inclua análise de pressupostos e condições da ação
-5. Use linguagem técnica apropriada para advocacia
-6. Cada pergunta deve permitir resposta prática e fundamentada
+Retorne o comando da questão.
 
-**ESTRUTURA DAS PERGUNTAS PARA PETIÇÃO INICIAL:**
-- Análise de estratégia processual adequada
-- Fundamentação de pedidos e causa de pedir
-- Aspectos técnicos de competência e procedimento
-- Análise de tutela de urgência
-- Questões de legitimidade e interesse processual
-
-**FOCO PARA PETIÇÕES INICIAIS:**
-- Técnica de peticionamento
-- Estratégia processual
-- Fundamentação legal adequada
-- Análise de viabilidade da demanda
-- Aspectos procedimentais específicos
-
-**ESTRUTURA DAS PERGUNTAS PARA PETIÇÃO INICIAL:**
-{{pergunta: [pergunta]}}
-
-Retorne {numero_perguntas} pergunta em formato de lista numerada, focadas na elaboração técnica de petição inicial.
-
-**IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-O JSON deve conter exatamente {numero_perguntas} perguntas conforme especificado."""
+**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
     template="""Você é um especialista em direito processual e advocacia para concursos públicos.
 
 Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA técnico para PETIÇÃO INICIAL na disciplina: {disciplina}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
+
+**PERGUNTA:**
+{perguntas}
 
 **INSTRUÇÕES ESSENCIAIS:**
 
@@ -115,6 +113,11 @@ O padrão de resposta deve conter os elementos essenciais de uma petição inici
 - Não use formatação markdown excessiva (negrito, itálico)
 - Seja conciso e objetivo, focando nos elementos jurídicos e técnicos essenciais
 - Demonstre precisão técnica processual e estratégia adequada ao caso
+
+**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
+Ao redigir o tópico da tempestividade ou da prescrição:
+- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
+- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
 
 **IMPORTANTE:** Retorne APENAS o texto da petição inicial, sem nenhum outro texto adicional."""
 )
@@ -138,6 +141,10 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 7. Aspectos Procedimentais e de Competência
 8. Documentação e Aspectos Probatórios
 
+**INSTRUÇÃO DE GABARITO NOS QUESITOS:**
+- Ao criar os critérios de avaliação (conceitos), inclua a FUNDAMENTAÇÃO LEGAL esperada.
+- Exemplo: em vez de apenas "Formulou pedido de tutela corretamente", use "Formulou pedido de tutela de urgência com base no art. 300 do CPC, demonstrando probabilidade do direito e perigo de dano".
+- Isso torna a correção objetiva e verificável.
 
 **FORMATO DE RESPOSTA OBRIGATÓRIO:**
 {{
@@ -145,11 +152,11 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
     {{
       "quesito_variavel": "Síntese da pergunta",
       "criterios": {{
-        "conceito_0": "Nível mais baixo do quesito, apresentando falhas grotescas ou ausência total",
-        "conceito_1": "Nível intermediário, com falhas de estrutura ou lógica",
-        "conceito_2": "Nível médio, com falhas de estrutura ou lógica",
-        "conceito_3": "Nível alto, demonstrando excelente conhecimento e domínio técnico",
-        "conceito_4": "Nível excelente, demonstrando conhecimento avançado e domínio técnico"
+        "conceito_0": "Não abordou o tema.",
+        "conceito_1": "Abordou incorretamente.",
+        "conceito_2": "Abordou parcialmente sem citar fundamento legal.",
+        "conceito_3": "Abordou corretamente citando a lei aplicável.",
+        "conceito_4": "Abordou com excelência, citando art. X da Lei Y e jurisprudência Z."
       }}
     }}
   ]
@@ -159,7 +166,8 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
 - Use exatamente {numero_quesitos_variaveis} quesitos
-- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para avaliação de petição inicial"""
+- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para avaliação de petição inicial
+- INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 
 
@@ -183,4 +191,3 @@ def get_prompts_config():
         "numero_perguntas": NUMERO_PERGUNTAS,
         "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
     }
-

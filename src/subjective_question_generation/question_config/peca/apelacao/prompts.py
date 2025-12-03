@@ -28,6 +28,21 @@ PROMPT_TEXTO_APOIO = PromptTemplate(
 - Precisão de referências jurisprudenciais e legislativas
 - Relevância dos temas abordados para {disciplina}
 
+**GUARDRAILS DE SEGURANÇA:**
+- Garanta precisão técnica: a sentença deve conter vícios tecnicamente defensáveis em apelação.
+- Não invente nulidades absurdas.
+- Se a disciplina for Direito Constitucional, o erro de julgamento pode envolver má aplicação da Constituição, mas o recurso é Apelação (TJ/TRF), não recurso extraordinário ainda.
+
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+
+  1. Defina a Data do Fato (ex: 15/03/2021).
+  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
+  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
+  4. Defina a Data do Ajuizamento/Citação:
+    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
+    - Se não deve haver prescrição, a data DEVE ser anterior.
+  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
+
 O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos, listas, numeração ou marcações explícitas de tópicos.
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva a situação fática, o andamento do processo e o teor da sentença de forma integrada.
 Não apresente respostas prontas, teses recursais completas ou conclusões explícitas sobre quais pedidos devem ser formulados ou acolhidos; limite-se a expor o cenário fático-processual que fundamenta a necessidade de interposição de apelação, sem sugerir qual seria a solução correta.
@@ -76,49 +91,35 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
     input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
-    template="""**TEXTO DE APOIO:**
+    template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de APELAÇÃO na disciplina: {disciplina}.
+
+**TEXTO DE APOIO:**
 {texto_apoio}
 
-Com base na situação fática acima e disciplina {disciplina}, você deve elaborar 
-1 comando específico para elaboração de apelação.
+**INSTRUÇÕES PARA O COMANDO:**
+- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
+- Deve solicitar explicitamente a interposição do recurso cabível contra a sentença.
+- Deve orientar para que sejam alegadas preliminares (nulidades) e mérito (reforma).
+- Não peça JSON. Retorne apenas o texto da pergunta/comando.
 
-**ESTRUTURA ESPECÍFICA PARA APELAÇÃO:**
-- Elabore 1 comando claro para elaboração da apelação
-- O comando deve orientar a atuação como procurador na impugnação da sentença
-- Exemplos: "Elabore a apelação para defender os interesses da Fazenda no caso." "Elabore a peça processual adequada para reforma da sentença"
+**MODELO DE COMANDO:**
+"Na qualidade de Procurador do Estado, interponha o recurso cabível contra a sentença proferida, arguindo as nulidades processuais e requerendo a reforma da decisão no mérito."
 
-- Foque em: estrutura dual, impugnação de vícios, fundamentação recursal
+Retorne o comando da questão.
 
-**CARACTERÍSTICAS DO COMANDO PARA APELAÇÃO:**
-- Comando específico para IMPUGNAÇÃO DE SENTENÇA
-- Orientação para demonstrar vícios processuais e de mérito
-- Foco na estratégia recursal e técnica de apelação
-- Ênfase na estrutura dual (interposição + razões)
-
-**TÓPICOS DE AVALIAÇÃO PARA APELAÇÃO:**
-- Estrutura dual da apelação
-- Análise dos requisitos de admissibilidade
-- Técnica recursal e teoria dos vícios
-- Manejo de preliminares recursais
-- Análise de prejudiciais de mérito
-- Discussão de mérito e impugnação da sentença
-- Pedidos de tutela de urgência e efeito suspensivo
-- Estratégia recursal e teoria da causa madura
-
-**ESTRUTURA DAS PERGUNTAS PARA APELACAO:**
-{{pergunta: [pergunta]}}
-
-**IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-O JSON deve conter exatamente 1 comando conforme especificado."""
+**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
     template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para uma APELAÇÃO para a disciplina: {disciplina}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
+
+**PERGUNTA:**
+{perguntas}
 
 **INSTRUÇÕES ESSENCIAIS PARA APELAÇÃO:**
 
@@ -141,6 +142,11 @@ Demonstre impugnação específica dos fundamentos da sentença recorrida, apliq
 - Não use listas numeradas ou com marcadores
 - Não use formatação markdown excessiva
 - Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
+
+**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
+Ao redigir o tópico da tempestividade ou da prescrição:
+- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
+- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
 
 **IMPORTANTE:** Retorne APENAS o texto da apelação, sem nenhum outro texto adicional."""
 )
@@ -170,6 +176,11 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Argumentação persuasiva e técnica
 - Estratégia recursal e timing processual
 
+**INSTRUÇÃO DE GABARITO NOS QUESITOS:**
+- Ao criar os critérios de avaliação (conceitos), inclua a FUNDAMENTAÇÃO LEGAL esperada.
+- Exemplo: em vez de apenas "Arguiu nulidade da sentença corretamente", use "Arguiu nulidade por falta de fundamentação com base no art. 489, § 1º, do CPC".
+- Isso torna a correção objetiva e verificável.
+
 **OBSERVAÇÃO GERAL:**
 A apelação também pode ensejar pedido de efeito suspensivo, mas a peculiaridade é que, por conta do art. 1.012 do cpc, a apelação ja tem efeito suspensivo como regra. Pedir efeito suspensivo necessiatq eu a situação se enquadre no art. 1012, § 1º, que diz as hipóteses em que a apelação nao terá efeito suspensivo + demonstração de fumus boni iuris e priculum in mora
 
@@ -180,21 +191,11 @@ Exemplo:
     {{
       "quesito_variavel": "Nome do Primeiro Quesito",
       "criterios": {{
-        "conceito_0": "Descrição do conceito 0",
-        "conceito_1": "Descrição do conceito 1", 
-        "conceito_2": "Descrição do conceito 2",
-        "conceito_3": "Descrição do conceito 3",
-        "conceito_4": "Descrição do conceito 4"
-      }}
-    }},
-    {{
-      "quesito_variavel": "Nome do Segundo Quesito",
-      "criterios": {{
-        "conceito_0": "Descrição do conceito 0",
-        "conceito_1": "Descrição do conceito 1",
-        "conceito_2": "Descrição do conceito 2", 
-        "conceito_3": "Descrição do conceito 3",
-        "conceito_4": "Descrição do conceito 4"
+        "conceito_0": "Não abordou o tema.",
+        "conceito_1": "Abordou incorretamente.", 
+        "conceito_2": "Abordou parcialmente sem citar fundamento legal.",
+        "conceito_3": "Abordou corretamente citando a lei aplicável.",
+        "conceito_4": "Abordou com excelência, citando art. X da Lei Y e jurisprudência Z."
       }}
     }}
   ]
@@ -203,7 +204,8 @@ Exemplo:
 **IMPORTANTE:** 
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
-- Use exatamente {numero_quesitos_variaveis} quesitos para avaliação de apelacao"""
+- Use exatamente {numero_quesitos_variaveis} quesitos para avaliação de apelacao
+- INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 
 
@@ -227,4 +229,3 @@ def get_prompts_config():
         "numero_perguntas": NUMERO_PERGUNTAS,
         "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
     }
-

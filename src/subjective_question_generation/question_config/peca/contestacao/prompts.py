@@ -28,6 +28,26 @@ JÁ FOI PROCESSADO e precisa apresentar sua defesa para questão de concurso jur
 - Precisão de referências jurisprudenciais e legislativas
 - Relevância dos temas abordados para {disciplina}
 
+**GUARDRAILS DE DATAS E PRESCRIÇÃO (CRÍTICO):**
+- Se for incluir a tese de PRESCRIÇÃO, as datas do caso DEVEM matematicamente sustentar essa alegação.
+- Exemplo: Para prescrição quinquenal (Decreto 20.910/32), a data do fato deve ser anterior a 5 anos da data do ajuizamento/citação descrita.
+- NÃO CRIE um caso onde a prescrição seja impossível matematicamente se a intenção for cobrá-la como tese de defesa.
+- Defina datas coerentes (ex: fato em 2018, ajuizamento em 2024) se quiser viabilizar a prescrição.
+
+**GUARDRAILS DE SEGURANÇA:**
+- Garanta precisão técnica: evite inventar teses de defesa absurdas ou contrárias à lei expressa, a menos que haja base jurisprudencial.
+- Se a disciplina for Direito Constitucional, as teses de defesa podem envolver constitucionalidade, mas a peça segue o rito do CPC.
+
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+
+  1. Defina a Data do Fato (ex: 15/03/2021).
+  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
+  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
+  4. Defina a Data do Ajuizamento/Citação:
+    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
+    - Se não deve haver prescrição, a data DEVE ser anterior.
+  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
+
 O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos, listas, numeração ou marcações explícitas de tópicos.
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva o processo e o contexto fático-processual de forma integrada.
 Não apresente respostas prontas, teses defensivas completas ou conclusões explícitas sobre o que deve ser acolhido ou rejeitado; limite-se a expor os fatos e elementos processuais que permitam futuras perguntas, sem sugerir qual seria a solução correta.
@@ -76,56 +96,49 @@ Não apresente respostas prontas, teses defensivas completas ou conclusões expl
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
     input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
-    template="""**TEXTO DE APOIO:**
+    template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de CONTESTAÇÃO na disciplina: {disciplina}.
+
+**TEXTO DE APOIO:**
 {texto_apoio}
 
-Com base na situação fática acima e disciplina {disciplina}, você deve elaborar 
-1 comando específico para elaboração de contestação.
+**INSTRUÇÕES PARA O COMANDO:**
+- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
+- Deve solicitar explicitamente a defesa dos interesses do ente público.
+- Deve orientar para que sejam alegadas toda a matéria de defesa possível (preliminares e mérito).
+- Não peça JSON. Retorne apenas o texto da pergunta/comando.
 
-**ESTRUTURA ESPECÍFICA PARA CONTESTAÇÃO:**
-- Elabore 1 comando claro para elaboração da contestação mais completa possível
-- O comando deve orientar a atuação como procurador na defesa do ente público
-- Exemplos: "Elabore a peça processual mais adequada à ampla defesa do ente, abordando todas as matérias possíveis"
-- Foque em: defesa processual completa, preliminares, impugnação específica
+**MODELO DE COMANDO:**
+"Na qualidade de Procurador do Município, redija a peça processual cabível para defesa dos interesses do ente público, alegando toda a matéria de defesa pertinente, processual e de mérito."
 
-**CARACTERÍSTICAS DO COMANDO PARA CONTESTAÇÃO:**
-- Comando específico para DEFESA COMPLETA em processo existente
-- Orientação para alegar TODA a matéria de defesa cabível
-- Foco na estratégia defensiva e técnica de contestação
-- Ênfase na arguição de preliminares e defesa de mérito
+MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
 
-**TÓPICOS DE AVALIAÇÃO PARA CONTESTAÇÃO:**
-- Análise e arguição de preliminares processuais
-- Técnica de contestação e impugnação específica
-- Cobertura completa da matéria de defesa
-- Fundamentação processual e aplicação do CPC
-- Análise de prescrição e decadência
-- Estratégia defensiva e princípio da eventualidade
-- Defesa específica dos interesses da Fazenda Pública
-- Organização lógica e persuasão jurídica
+Retorne o comando da questão.
 
-**ESTRUTURA DAS PERGUNTAS PARA CONTESTAÇÃO:**
-{{perguntas: [lista_de_perguntas]}}
-
-**IMPORTANTE:** Retorne APENAS o JSON, sem texto adicional, comentários ou formatação markdown.
-O JSON deve conter exatamente 1 comando conforme especificado."""
+**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio"],
     template="""Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA estruturado como CONTESTAÇÃO para a disciplina: {disciplina}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
 
+**PERGUNTA:**
+{perguntas}
+
 **INSTRUÇÕES ESSENCIAIS PARA CONTESTAÇÃO:**
 
 Foque na defesa completa do ente público em processo já existente. Desenvolva estratégia defensiva que combine preliminares e mérito de forma integrada. Priorize a apresentação de preliminares processuais, prejudiciais de mérito quando cabíveis, e defesa específica de mérito. Estruture toda a defesa aplicando o princípio da eventualidade processual. Utilize adequadamente as prerrogativas processuais da Fazenda Pública. Demonstre técnica específica de contestação com impugnação específica dos fatos e fundamentos da inicial. Organize a defesa de forma lógica, persuasiva e tecnicamente adequada.
 
+**GUARDRAILS DE PRAZO E PRESCRIÇÃO:**
+- O prazo para a Fazenda Pública contestar é EM DOBRO (art. 183, CPC/2015). NÃO utilize a regra revogada do prazo em quádruplo.
+- Ao arguir PRESCRIÇÃO, verifique se a matemática das datas (fato vs ajuizamento) permite essa tese. Se não houver prescrição matemática, não a invente, ou argua apenas se houver tese jurídica sustentável (ex: prescrição trienal x quinquenal).
+
 **ESTRUTURA ESSENCIAL DA CONTESTAÇÃO:**
 
-O padrão de resposta deve conter os seguintes elementos estruturais essenciais: endereçamento ao juízo correto, qualificação completa das partes (contestante e contestada), identificação clara da peça como contestação, relatório dos fatos quando não dispensado pela legislação processual, análise da tempestividade da própria contestação quando pertinente, apresentação obrigatória de preliminares processuais fundamentadas no art. 337 do CPC quando identificadas no processo, análise de prejudiciais de mérito como prescrição e decadência quando cabíveis, desenvolvimento completo da defesa de mérito com impugnação específica ponto a ponto dos fatos narrados na inicial e da fundamentação jurídica apresentada, formulação de pedidos organizados e estratégicos aplicando o princípio da eventualidade, e fechamento técnico adequado da peça defensiva.
+O padrão de resposta deve conter os seguintes elementos estruturais essenciais: endereçamento ao juízo correto, qualificação completa das partes (contestante e contestada), identificação clara da peça como contestação, relatório dos fatos quando não dispensado pela legislação processual, análise da tempestividade da própria contestação (considerando prazo em DOBRO), apresentação obrigatória de preliminares processuais fundamentadas no art. 337 do CPC quando identificadas no processo, análise de prejudiciais de mérito como prescrição e decadência quando cabíveis, desenvolvimento completo da defesa de mérito com impugnação específica ponto a ponto dos fatos narrados na inicial e da fundamentação jurídica apresentada, formulação de pedidos organizados e estratégicos aplicando o princípio da eventualidade, e fechamento técnico adequado da peça defensiva.
 
 **ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
 Demonstre impugnação específica dos fatos com aplicação do ônus da impugnação específica, aplique o princípio da eventualidade em toda a estrutura defensiva, utilize adequadamente as prerrogativas da Fazenda Pública previstas em lei, fundamente as preliminares de forma técnica e precisa, desenvolva defesa de mérito robusta e específica com citação de legislação, doutrina e jurisprudência aplicáveis.
@@ -136,6 +149,11 @@ Demonstre impugnação específica dos fatos com aplicação do ônus da impugna
 - Não use listas numeradas ou com marcadores
 - Não use formatação markdown excessiva
 - Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
+
+**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
+Ao redigir o tópico da tempestividade ou da prescrição:
+- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
+- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
 
 **IMPORTANTE:** Retorne APENAS o texto da contestação, sem nenhum outro texto adicional."""
 )
@@ -165,6 +183,11 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Integração entre direito material e processual
 - Qualidade técnica da fundamentação jurídica
 
+**INSTRUÇÃO DE GABARITO NOS QUESITOS:**
+- Ao criar os critérios de avaliação (conceitos), inclua a FUNDAMENTAÇÃO LEGAL esperada (o "gabarito").
+- Exemplo: em vez de apenas "Alegou prescrição corretamente", use "Alegou prescrição com base no art. 1º do Decreto 20.910/32".
+- Isso torna a correção objetiva e verificável.
+
 **OBSERVAÇÃO GERAL:**
 pode ser que a parte peça, em sua inicial, a tutela provisória (fundada na urgência ou na evidência. O mais comum é a de urgência). nesse caso, após o mérito, a parte terá que impugnar esse pedido. basicamente, demonstrar que não existe, no caso narrado, fumus boni iuris e/ou periculum in  mora
 
@@ -174,19 +197,13 @@ Exemplo:
   "quesitos_especificos": [
     {{
       "quesito_variavel": "Nome do Primeiro Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1", 
-      "conceito_2": "Descrição do conceito 2",
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
-    }},
-    {{
-      "quesito_variavel": "Nome do Segundo Quesito",
-      "conceito_0": "Descrição do conceito 0",
-      "conceito_1": "Descrição do conceito 1",
-      "conceito_2": "Descrição do conceito 2", 
-      "conceito_3": "Descrição do conceito 3",
-      "conceito_4": "Descrição do conceito 4"
+      "criterios": {{
+        "conceito_0": "Não abordou o tema.",
+        "conceito_1": "Abordou de forma incorreta.", 
+        "conceito_2": "Abordou parcialmente sem citar fundamento legal.",
+        "conceito_3": "Abordou corretamente citando a lei aplicável.",
+        "conceito_4": "Abordou com excelência, citando art. X da Lei Y e jurisprudência Z."
+      }}
     }}
   ]
 }}
@@ -195,7 +212,8 @@ Exemplo:
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
 - Use exatamente {numero_quesitos_variaveis} quesitos
-- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para avaliação de contestações"""
+- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para avaliação de contestações
+- INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 
 
@@ -219,4 +237,3 @@ def get_prompts_config():
         "numero_perguntas": NUMERO_PERGUNTAS,
         "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
     }
-
