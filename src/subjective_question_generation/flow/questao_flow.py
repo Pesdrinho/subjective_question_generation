@@ -108,7 +108,7 @@ def run_selecionar_prompts(state: FlowState):
     validate_required_fields(state, requirements["entrada"], step_name)
     
     # Executar a etapa
-    selecionar_prompts(state=state, log_results=False)  # Usar nosso próprio logging
+    selecionar_prompts(state=state, log_results=False) 
     
     # Preparar updates com campos modificados
     updates = {

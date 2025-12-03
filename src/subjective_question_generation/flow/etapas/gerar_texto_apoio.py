@@ -85,3 +85,4 @@ def gerar_texto_apoio(state: FlowState, log_results: bool = True) -> None:
         logger.error(f"❌ Erro ao gerar texto de apoio: {e}")
         raise
 
+

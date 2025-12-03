@@ -59,6 +59,7 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
         variaveis_resposta = {
             "disciplina": disciplina,
             "texto_apoio": texto_apoio,
+            "perguntas": perguntas_texto,
             "numero_perguntas": numero_perguntas,
             "numero_quesitos_variaveis": numero_quesitos_variaveis
         }

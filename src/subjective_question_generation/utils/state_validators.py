@@ -8,11 +8,11 @@ entre as diferentes etapas.
 
 from typing import Dict, Any, Optional, List
 from datetime import datetime
-from subjective_question_generation.models.schemas import FlowState, FlowInput
-from subjective_question_generation.models.schemas import TipoQuestao, TipoPeca
-from subjective_question_generation.models.schemas import QuestaoJuridica
-from subjective_question_generation.utils.constants import MATERIAS_OPCOES
-from subjective_question_generation.models.schemas import QuestionCrewOutput
+from models.schemas import FlowState, FlowInput
+from models.schemas import TipoQuestao, TipoPeca
+from models.schemas import QuestaoJuridica
+from utils.constants import MATERIAS_OPCOES
+from models.schemas import QuestionCrewOutput
 
 class FlowStateValidator:
     """
