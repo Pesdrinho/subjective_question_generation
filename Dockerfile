@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 5. Copiar código fonte (NOVA ESTRUTURA - src diretamente na raiz)
-COPY src/ /app/
+# 5. Copiar código fonte (NOVA ESTRUTURA - mantendo src como pacote)
+COPY src/ /app/src/
 
 # 6. Criar pasta de logs persistente
 RUN mkdir -p /app/debug_logs
@@ -34,4 +34,4 @@ EXPOSE 8080
 VOLUME ["/app/debug_logs"]
 
 # 12. Comando de inicialização (USANDO NOVA ESTRUTURA)
-CMD ["python", "-m", "uvicorn", "subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["python", "-m", "uvicorn", "src.subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8080"]
