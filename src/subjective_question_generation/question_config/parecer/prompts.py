@@ -84,7 +84,7 @@ Retorne as {numero_perguntas} perguntas em formato de lista numerada, estruturad
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "perguntas", "texto_apoio"],
-    template="""Você é um especialista em direito e elaboração de pareceres jurídicos para órgãos públicos.
+    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -92,40 +92,50 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **PERGUNTAS:**
 {perguntas}
 
-Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA estruturado como PARECER TÉCNICO para a disciplina: {disciplina}
+**DISCIPLINA:** {disciplina}
 
-**INSTRUÇÕES ESSENCIAIS:**
+**DIRETRIZES OBRIGATÓRIAS:**
 
-1. Estruture como um parecer jurídico formal completo
-2. Use fundamentação doutrinária robusta com citação de autores
-3. Cite jurisprudência dos tribunais superiores (STF, STJ)
-4. Apresente fundamentação legal precisa com dispositivos aplicáveis
-5. Inclua análise crítica e interpretativa demonstrando domínio técnico
-6. Apresente conclusão técnica clara e orientação prática
-7. Mantenha linguagem formal, técnica e objetiva
+1. ADERÊNCIA TOTAL AO ENUNCIADO:
+- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
+- Responda SOMENTE ao que foi perguntado.
+- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- O parecer é atuação consultiva e não judicial.
 
-**ESTRUTURA ESSENCIAL DO PARECER:**
+2. CORREÇÃO JURÍDICA E REALISMO:
+- Utilize apenas fundamentos que existam na jurisprudência real do STF/STJ e no texto constitucional/legal.
+- Nunca afirme jurisprudência inexistente.
+- Aponte controvérsias reais, mas sem criar tese doutrinária inexistente.
 
-O parecer deve conter as seguintes partes essenciais:
+3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
+- Linguagem institucional, impessoal e objetiva.
+- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
+- Priorize: dispositivos constitucionais/legais, princípios, precedentes centrais dos tribunais superiores.
+- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
 
-Cabeçalho: identificando processo administrativo, número do parecer, interessado/autoridade consulente e assunto.
+4. ESTRUTURA OBRIGATÓRIA DO PARECER:
+(1) Cabeçalho: processo administrativo, número do parecer, interessado/autoridade consulente e assunto.
+(2) Ementa: resumo conciso do conteúdo e conclusão.
+(3) Relatório: resumo da consulta, contextualizando o problema e os fatos relevantes.
+(4) Fundamentação Jurídica:
+    - Competência / Constitucionalidade formal: identifique a competência e aponte usurpação ou exercício regular.
+    - Constitucionalidade/legalidade material: analise princípios relevantes (igualdade, livre iniciativa, autonomia, razoabilidade).
+    - Base legal com dispositivos aplicáveis e jurisprudência quando pertinente.
+(5) Conclusão: resposta objetiva, curta e clara, compatível com o enunciado. Orientação prática sem criar fatos.
+(6) Fechamento: local, data e identificação.
 
-Ementa: resumo conciso do conteúdo, destacando os pontos principais da análise e a conclusão.
+5. EXTENSÃO:
+- Produza resposta com 20 a 30 linhas na fundamentação e conclusão.
+- Evite excesso de detalhamento.
 
-Relatório: resumo da consulta e das questões jurídicas apresentadas, contextualizando o problema e os fatos relevantes.
-
-Fundamentação Jurídica: análise legal detalhada de cada questão levantada, incluindo base doutrinária com citação de autores e conceitos relevantes, jurisprudência aplicável com menção a decisões dos tribunais superiores, e interpretação técnica das normas pertinentes, demonstrando rigor técnico e metodológico.
-
-Conclusão: resposta objetiva a cada pergunta formulada, orientação prática fundamentada e recomendações técnicas, indicando viabilidade ou legalidade das situações analisadas e possíveis consequências jurídicas.
-
-Fechamento: local, data e identificação do responsável pelo parecer.
+6. OBJETIVO:
+- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
 
 **FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada seção
-- Mantenha apenas as divisões estruturais essenciais do parecer (cabeçalho, ementa, relatório, fundamentação, conclusão, fechamento)
-- Não use listas numeradas ou com marcadores dentro das seções
-- Não use formatação markdown excessiva
-- Seja conciso e objetivo, focando nos elementos jurídicos essenciais
+- Apresente o texto em parágrafos corridos dentro de cada seção.
+- Mantenha as divisões estruturais essenciais do parecer.
+- Não use listas numeradas ou com marcadores dentro das seções.
+- Não use formatação markdown excessiva.
 
 **IMPORTANTE:** Retorne APENAS o texto do parecer, sem nenhum outro texto adicional."""
 )

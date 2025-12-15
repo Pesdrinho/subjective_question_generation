@@ -41,6 +41,14 @@ gemini_flash = ChatOpenAI(
     verbose=True
 )
 
+grok_4_1 = ChatOpenAI(
+    openai_api_key=os.getenv("OPENROUTER_API_KEY"),
+    openai_api_base="https://openrouter.ai/api/v1",
+    model="x-ai/grok-4.1-fast",
+    temperature=0,
+    verbose=True
+)
+
 gemini_flash_thinking = LLM(
     model="openrouter/google/gemini-2.5-flash:thinking",
     base_url="https://openrouter.ai/api/v1",

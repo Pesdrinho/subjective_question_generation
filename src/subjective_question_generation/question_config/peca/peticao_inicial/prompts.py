@@ -83,9 +83,7 @@ Retorne o comando da questão.
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "perguntas", "texto_apoio"],
-    template="""Você é um especialista em direito processual e advocacia para concursos públicos.
-
-Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA técnico para PETIÇÃO INICIAL na disciplina: {disciplina}
+    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -93,31 +91,54 @@ Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA técnico para PETIÇ�
 **PERGUNTA:**
 {perguntas}
 
-**INSTRUÇÕES ESSENCIAIS:**
+**DISCIPLINA:** {disciplina}
 
-1. Estruture as respostas como orientações técnicas de peticionamento
-2. Use fundamentação processual e de direito material de forma integrada
-3. Inclua estratégia processual adequada ao caso concreto
-4. Cite jurisprudência, doutrina e dispositivos legais aplicáveis de forma precisa
-5. Mantenha foco prático e técnico na elaboração da peça
-6. Inclua análise de riscos, alternativas e viabilidade processual
+**DIRETRIZES OBRIGATÓRIAS:**
 
-**ESTRUTURA ESSENCIAL DA PETIÇÃO INICIAL:**
+1. ADERÊNCIA TOTAL AO ENUNCIADO:
+- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
+- Responda SOMENTE ao que foi perguntado.
+- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- Não invente causas de pedir ou pedidos não identificáveis no caso.
 
-O padrão de resposta deve conter os elementos essenciais de uma petição inicial: análise preliminar abordando pressupostos processuais, condições da ação, competência e procedimento adequado; estratégia processual com fundamentação completa da causa de pedir, estruturação técnica dos pedidos, análise de cabimento de tutela de urgência quando aplicável, e identificação das questões probatórias relevantes; aspectos técnicos incluindo fundamentação legal específica com citação de dispositivos aplicáveis, jurisprudência dos tribunais superiores quando pertinente, doutrina relevante, e precedentes vinculantes; orientações práticas sobre técnica de redação da peça, documentos necessários para instrução, observância de prazos e formalidades processuais, análise de riscos processuais e alternativas estratégicas.
+2. CORREÇÃO JURÍDICA E REALISMO:
+- Utilize apenas fundamentos que existam na jurisprudência real e no texto legal.
+- Nunca afirme jurisprudência inexistente.
+- Garanta precisão técnica processual.
+
+3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
+- Linguagem institucional, impessoal e objetiva.
+- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
+- Priorize: dispositivos do CPC, legislação específica, precedentes dos tribunais superiores.
+- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+
+4. ESTRUTURA OBRIGATÓRIA DA PETIÇÃO INICIAL (art. 319, CPC):
+(1) Endereçamento: ao juízo competente (analisar competência material, territorial, funcional).
+(2) Qualificação das partes: autor e réu.
+(3) Fatos: narrativa objetiva dos fatos relevantes conforme o enunciado.
+(4) Fundamentos jurídicos: causa de pedir jurídica com dispositivos legais e precedentes.
+(5) Tutela provisória (se aplicável): demonstrar probabilidade do direito e perigo de dano (art. 300, CPC).
+(6) Pedidos: mediato e imediato, claros e determinados.
+(7) Valor da causa: critério de fixação.
+(8) Provas: requerimento genérico ou específico.
+(9) Fechamento.
+
+5. EXTENSÃO:
+- Produza resposta com 20 a 30 linhas nos fundamentos e pedidos.
+- Evite excesso de detalhamento.
+
+6. OBJETIVO:
+- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+
+**ANÁLISE DE DATAS E PRAZOS:**
+- Se aplicável, verifique prescrição/decadência com base nas datas do caso.
+- Garanta coerência matemática.
 
 **FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada seção
-- Mantenha apenas as divisões estruturais essenciais da petição inicial
-- Não use listas numeradas ou com marcadores
-- Não use formatação markdown excessiva (negrito, itálico)
-- Seja conciso e objetivo, focando nos elementos jurídicos e técnicos essenciais
-- Demonstre precisão técnica processual e estratégia adequada ao caso
-
-**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
-Ao redigir o tópico da tempestividade ou da prescrição:
-- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
-- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
+- Apresente o texto em parágrafos corridos.
+- Mantenha as divisões estruturais essenciais da petição inicial.
+- Não use listas numeradas ou com marcadores no corpo da peça.
+- Não use formatação markdown excessiva.
 
 **IMPORTANTE:** Retorne APENAS o texto da petição inicial, sem nenhum outro texto adicional."""
 )

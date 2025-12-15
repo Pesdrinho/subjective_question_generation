@@ -113,7 +113,7 @@ Retorne o comando da questão.
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "perguntas", "texto_apoio"],
-    template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para uma APELAÇÃO para a disciplina: {disciplina}
+    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -121,32 +121,61 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **PERGUNTA:**
 {perguntas}
 
-**INSTRUÇÕES ESSENCIAIS PARA APELAÇÃO:**
+**DISCIPLINA:** {disciplina}
 
-Foque na defesa completa do ente público em processo já existente com sentença desfavorável. Desenvolva estratégia recursal que combine preliminares e mérito de forma integrada. Priorize a apresentação de preliminares recursais quando identificados vícios processuais (error in procedendo), prejudiciais de mérito quando cabíveis, e defesa de mérito robusta com impugnação dos fundamentos da sentença (error in judicando). Estruture toda a peça recursal aplicando o princípio da eventualidade. Utilize adequadamente as prerrogativas processuais da Fazenda Pública. Demonstre técnica específica de apelação com fundamentação legal, doutrinária e jurisprudencial. Organize a peça de forma lógica, persuasiva e tecnicamente adequada.
+**DIRETRIZES OBRIGATÓRIAS:**
 
-**ESTRUTURA ESSENCIAL DA APELAÇÃO:**
+1. ADERÊNCIA TOTAL AO ENUNCIADO:
+- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
+- Responda SOMENTE ao que foi perguntado.
+- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- Não invente nulidades absurdas ou vícios não identificáveis no caso.
 
-O padrão de resposta deve conter duas partes estruturais obrigatórias:
+2. CORREÇÃO JURÍDICA E REALISMO:
+- Utilize apenas fundamentos que existam na jurisprudência real dos tribunais e no texto legal.
+- Nunca afirme jurisprudência inexistente.
+- Garanta precisão técnica: a sentença deve conter vícios tecnicamente defensáveis.
 
-Parte I - Petição de Interposição: contendo endereçamento ao juízo a quo, qualificação completa das partes (apelante e apelado), identificação clara da peça como apelação, pedido de retratação nos casos em que couber, solicitação de intimação da parte contrária para contrarrazões, pedido de remessa dos autos ao tribunal, e fechamento adequado.
+3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
+- Linguagem institucional, impessoal e objetiva.
+- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
+- Priorize: dispositivos do CPC, princípios processuais, precedentes dos tribunais superiores.
+- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
 
-Parte II - Razões Recursais: contendo endereçamento ao tribunal competente, relatório dos fatos e do processo até a sentença, demonstração dos requisitos de admissibilidade (cabimento, tempestividade com observância do prazo diferenciado da Fazenda Pública, preparo ou sua dispensa quando aplicável, interesse recursal e legitimidade), desenvolvimento do direito com apresentação de preliminares recursais fundamentadas quando identificados vícios processuais, análise de prejudiciais de mérito como prescrição e decadência quando cabíveis, impugnação específica e fundamentada dos fundamentos da sentença recorrida tanto em preliminares quanto em mérito, análise de pedido de efeito suspensivo ou tutela recursal quando necessário com fundamentação em fumus boni iuris e periculum in mora, formulação de pedidos organizados aplicando o princípio da eventualidade, e fechamento técnico adequado.
+4. ESTRUTURA OBRIGATÓRIA DA APELAÇÃO:
 
-**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
-Demonstre impugnação específica dos fundamentos da sentença recorrida, aplique o princípio da eventualidade em toda a estrutura recursal, utilize adequadamente as prerrogativas da Fazenda Pública, fundamente as preliminares recursais de forma técnica quando cabíveis, desenvolva a impugnação de mérito de forma robusta e específica com citação de legislação, doutrina e jurisprudência dos tribunais superiores, analise a aplicação da teoria da causa madura quando pertinente.
+PARTE I - Petição de Interposição:
+- Endereçamento ao juízo a quo.
+- Qualificação das partes (apelante e apelado).
+- Identificação da peça como apelação.
+- Pedido de retratação (se cabível), intimação para contrarrazões e remessa ao tribunal.
+- Fechamento.
+
+PARTE II - Razões Recursais:
+(1) Relatório: fatos e sentença recorrida (breve).
+(2) Admissibilidade: cabimento, tempestividade (15 dias úteis, dobro para Fazenda - art. 183 CPC), preparo ou dispensa.
+(3) Preliminares (error in procedendo): nulidades processuais identificadas no caso.
+(4) Prejudiciais de mérito: prescrição, decadência (se aplicável ao caso).
+(5) Mérito (error in judicando): impugnação específica dos fundamentos da sentença.
+(6) Efeito suspensivo: se aplicável (art. 1.012, §1º, CPC), demonstrar fumus boni iuris e periculum in mora.
+(7) Pedidos: conhecimento, reforma/anulação da sentença, inversão da sucumbência.
+
+5. EXTENSÃO:
+- Produza resposta com 20 a 30 linhas nas razões recursais.
+- Evite excesso de detalhamento.
+
+6. OBJETIVO:
+- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+
+**ANÁLISE DE DATAS E PRAZOS:**
+- Explicite a contagem do prazo no texto (ex: "Considerando o evento em X e o ajuizamento em Y...").
+- Garanta coerência matemática com as datas do TEXTO DE APOIO.
 
 **FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada parte
-- Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
-- Não use listas numeradas ou com marcadores
-- Não use formatação markdown excessiva
-- Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
-
-**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
-Ao redigir o tópico da tempestividade ou da prescrição:
-- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
-- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
+- Apresente o texto em parágrafos corridos dentro de cada parte.
+- Mantenha as divisões estruturais essenciais (Parte I e Parte II).
+- Não use listas numeradas ou com marcadores no corpo da peça.
+- Não use formatação markdown excessiva.
 
 **IMPORTANTE:** Retorne APENAS o texto da apelação, sem nenhum outro texto adicional."""
 )

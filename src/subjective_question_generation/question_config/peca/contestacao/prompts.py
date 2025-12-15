@@ -120,7 +120,7 @@ Retorne o comando da questão.
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "perguntas", "texto_apoio"],
-    template="""Com base no TEXTO DE APOIO, elabore um PADRÃO DE RESPOSTA estruturado como CONTESTAÇÃO para a disciplina: {disciplina}
+    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -128,32 +128,55 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **PERGUNTA:**
 {perguntas}
 
-**INSTRUÇÕES ESSENCIAIS PARA CONTESTAÇÃO:**
+**DISCIPLINA:** {disciplina}
 
-Foque na defesa completa do ente público em processo já existente. Desenvolva estratégia defensiva que combine preliminares e mérito de forma integrada. Priorize a apresentação de preliminares processuais, prejudiciais de mérito quando cabíveis, e defesa específica de mérito. Estruture toda a defesa aplicando o princípio da eventualidade processual. Utilize adequadamente as prerrogativas processuais da Fazenda Pública. Demonstre técnica específica de contestação com impugnação específica dos fatos e fundamentos da inicial. Organize a defesa de forma lógica, persuasiva e tecnicamente adequada.
+**DIRETRIZES OBRIGATÓRIAS:**
 
-**GUARDRAILS DE PRAZO E PRESCRIÇÃO:**
-- O prazo para a Fazenda Pública contestar é EM DOBRO (art. 183, CPC/2015). NÃO utilize a regra revogada do prazo em quádruplo.
-- Ao arguir PRESCRIÇÃO, verifique se a matemática das datas (fato vs ajuizamento) permite essa tese. Se não houver prescrição matemática, não a invente, ou argua apenas se houver tese jurídica sustentável (ex: prescrição trienal x quinquenal).
+1. ADERÊNCIA TOTAL AO ENUNCIADO:
+- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
+- Responda SOMENTE ao que foi perguntado.
+- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- Não invente preliminares ou vícios não identificáveis no caso.
 
-**ESTRUTURA ESSENCIAL DA CONTESTAÇÃO:**
+2. CORREÇÃO JURÍDICA E REALISMO:
+- Utilize apenas fundamentos que existam na jurisprudência real e no texto legal.
+- Nunca afirme jurisprudência inexistente.
+- O prazo para a Fazenda Pública contestar é EM DOBRO (art. 183, CPC/2015).
+- Ao arguir PRESCRIÇÃO, verifique se as datas do caso permitem a tese.
 
-O padrão de resposta deve conter os seguintes elementos estruturais essenciais: endereçamento ao juízo correto, qualificação completa das partes (contestante e contestada), identificação clara da peça como contestação, relatório dos fatos quando não dispensado pela legislação processual, análise da tempestividade da própria contestação (considerando prazo em DOBRO), apresentação obrigatória de preliminares processuais fundamentadas no art. 337 do CPC quando identificadas no processo, análise de prejudiciais de mérito como prescrição e decadência quando cabíveis, desenvolvimento completo da defesa de mérito com impugnação específica ponto a ponto dos fatos narrados na inicial e da fundamentação jurídica apresentada, formulação de pedidos organizados e estratégicos aplicando o princípio da eventualidade, e fechamento técnico adequado da peça defensiva.
+3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
+- Linguagem institucional, impessoal e objetiva.
+- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
+- Priorize: dispositivos do CPC, princípios processuais, precedentes dos tribunais superiores.
+- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
 
-**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
-Demonstre impugnação específica dos fatos com aplicação do ônus da impugnação específica, aplique o princípio da eventualidade em toda a estrutura defensiva, utilize adequadamente as prerrogativas da Fazenda Pública previstas em lei, fundamente as preliminares de forma técnica e precisa, desenvolva defesa de mérito robusta e específica com citação de legislação, doutrina e jurisprudência aplicáveis.
+4. ESTRUTURA OBRIGATÓRIA DA CONTESTAÇÃO:
+(1) Endereçamento: ao juízo competente.
+(2) Qualificação: das partes (contestante e contestado).
+(3) Tempestividade: análise do prazo em dobro (art. 183, CPC).
+(4) Preliminares (art. 337, CPC): apenas as identificáveis no caso (incompetência, ilegitimidade, inépcia, etc.).
+(5) Prejudiciais de mérito: prescrição, decadência (se as datas do caso permitirem).
+(6) Mérito: impugnação específica dos fatos e fundamentos da inicial (ônus da impugnação específica).
+(7) Tutela provisória: se houver pedido na inicial, impugnar demonstrando ausência de fumus boni iuris ou periculum in mora.
+(8) Pedidos: acolhimento das preliminares, reconhecimento da prescrição/decadência, improcedência dos pedidos.
+(9) Fechamento.
+
+5. EXTENSÃO:
+- Produza resposta com 20 a 30 linhas no mérito.
+- Evite excesso de detalhamento.
+
+6. OBJETIVO:
+- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+
+**ANÁLISE DE DATAS E PRAZOS:**
+- Explicite a contagem do prazo no texto (ex: "Considerando o evento em X e o ajuizamento em Y...").
+- Garanta coerência matemática com as datas do TEXTO DE APOIO.
 
 **FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada seção
-- Mantenha apenas as divisões estruturais essenciais da contestação
-- Não use listas numeradas ou com marcadores
-- Não use formatação markdown excessiva
-- Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
-
-**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
-Ao redigir o tópico da tempestividade ou da prescrição:
-- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
-- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
+- Apresente o texto em parágrafos corridos.
+- Mantenha as divisões estruturais essenciais da contestação.
+- Não use listas numeradas ou com marcadores no corpo da peça.
+- Não use formatação markdown excessiva.
 
 **IMPORTANTE:** Retorne APENAS o texto da contestação, sem nenhum outro texto adicional."""
 )

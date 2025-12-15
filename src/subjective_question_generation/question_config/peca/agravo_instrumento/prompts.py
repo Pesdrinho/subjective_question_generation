@@ -109,7 +109,7 @@ Retorne o comando da questão.
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "perguntas", "texto_apoio"],
-    template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um AGRAVO DE INSTRUMENTO para a disciplina: {disciplina}
+    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -117,43 +117,54 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **PERGUNTA:**
 {perguntas}
 
-**INSTRUÇÕES ESSENCIAIS PARA AGRAVO DE INSTRUMENTO:**
+**DISCIPLINA:** {disciplina}
 
-Foque na impugnação completa da decisão interlocutória com todos os argumentos jurídicos cabíveis. Desenvolva estratégia recursal que combine demonstração de cabimento conforme art. 1.015 do CPC ou aplicação da teoria da taxatividade mitigada quando pertinente, análise de urgência processual, fundamentação de pedido de efeito suspensivo ou tutela antecipada recursal quando necessário, e impugnação específica dos fundamentos da decisão interlocutória. Priorize a demonstração técnica do cabimento, da urgência que justifica o recurso, e do efeito suspensivo quando aplicável. Estruture a peça aplicando o princípio da eventualidade. Utilize adequadamente as prerrogativas processuais da Fazenda Pública. Demonstre técnica específica de agravo de instrumento com fundamentação em fumus boni iuris e periculum in mora quando pertinente. Organize a peça de forma lógica, persuasiva e tecnicamente adequada.
+**DIRETRIZES OBRIGATÓRIAS:**
 
-**ESTRUTURA ESSENCIAL DO AGRAVO DE INSTRUMENTO:**
+1. ADERÊNCIA TOTAL AO ENUNCIADO:
+- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
+- Responda SOMENTE ao que foi perguntado.
+- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- Não invente nulidades absurdas ou vícios não identificáveis no caso.
 
-O padrão de resposta deve conter duas partes estruturais obrigatórias:
+2. CORREÇÃO JURÍDICA E REALISMO:
+- Utilize apenas fundamentos que existam na jurisprudência real do STJ e no texto legal.
+- Nunca afirme jurisprudência inexistente.
+- Garanta precisão técnica: a decisão interlocutória deve conter vícios tecnicamente defensáveis.
 
-Parte I - Petição de Interposição: contendo endereçamento ao tribunal competente, qualificação completa das partes (agravante e agravado), identificação clara da peça como agravo de instrumento, indicação das peças obrigatórias que devem acompanhar o recurso conforme art. 1.017 do CPC, solicitação de intimação da parte contrária para contrarrazões, e fechamento adequado.
+3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
+- Linguagem institucional, impessoal e objetiva.
+- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
+- Priorize: dispositivos do CPC, princípios processuais, precedentes do STJ (ex.: Tema 988).
+- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
 
-Parte II - Razões Recursais: contendo endereçamento ao tribunal competente, relatório dos fatos e da decisão interlocutória impugnada, demonstração dos requisitos de admissibilidade com análise detalhada do cabimento (enquadramento no art. 1.015 do CPC ou fundamentação na teoria da taxatividade mitigada quando não houver hipótese expressa mas houver urgência e risco de dano irreparável ou de difícil reparação), tempestividade com observância do prazo de 15 dias, e preparo ou sua dispensa quando aplicável, desenvolvimento do direito com apresentação de preliminares quando identificados vícios na decisão interlocutória, análise de prejudiciais de mérito quando cabíveis, impugnação específica e fundamentada dos fundamentos da decisão interlocutória, demonstração de fumus boni iuris e periculum in mora para fundamentar pedido de efeito suspensivo ou tutela antecipada recursal quando necessário, formulação de pedidos organizados incluindo conhecimento do recurso, concessão de efeito suspensivo ou tutela antecipada quando pertinente, e reforma ou anulação da decisão interlocutória, e fechamento técnico adequado.
+4. ESTRUTURA OBRIGATÓRIA DO AGRAVO DE INSTRUMENTO:
 
-**GUARDRAILS DE SEGURANÇA:**
-- Garanta precisão técnica: a decisão interlocutória deve conter vícios tecnicamente defensáveis em agravo de instrumento.
-- Não invente nulidades absurdas.
-- Se a disciplina for Direito Constitucional, o erro de julgamento pode envolver má aplicação da Constituição, mas o recurso é Agravo de Instrumento (TJ/TRF), não Agravo de Instrumento Extraordinário ainda.
+PARTE I - Petição de Interposição:
+- Endereçamento ao tribunal competente.
+- Qualificação das partes (agravante e agravado).
+- Identificação da peça como agravo de instrumento.
+- Indicação das peças obrigatórias (art. 1.017 do CPC).
+- Fechamento.
 
-MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
+PARTE II - Razões Recursais:
+(1) Relatório: fatos e decisão interlocutória impugnada (breve).
+(2) Admissibilidade: cabimento (art. 1.015, CPC ou taxatividade mitigada), tempestividade (15 dias úteis, dobro para Fazenda), preparo ou dispensa.
+(3) Mérito Recursal: impugnação específica dos fundamentos da decisão. Se cabível efeito suspensivo ou tutela recursal: demonstre fumus boni iuris e periculum in mora.
+(4) Pedidos: conhecimento, efeito suspensivo (se aplicável), reforma da decisão.
 
-  1. Defina a Data do Fato (ex: 15/03/2021).
-  2. Defina o Prazo Prescricional aplicável (ex: 3 anos).
-  3. Calcule mentalmente a Data Limite (ex: 15/03/2024).
-  4. Defina a Data do Ajuizamento/Citação:
-    - Se o gabarito exige arguição de prescrição, esta data DEVE ser posterior à Data Limite (ex: escolha 10/04/2024).
-    - Se não deve haver prescrição, a data DEVE ser anterior.
-  5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
+5. EXTENSÃO:
+- Produza resposta com 20 a 30 linhas nas razões recursais.
+- Evite excesso de detalhamento.
 
-**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
-Demonstre o cabimento do agravo conforme art. 1.015 do CPC ou fundamente na teoria da taxatividade mitigada quando pertinente, comprove a urgência que justifica o recurso, fundamente adequadamente o pedido de efeito suspensivo ou tutela antecipada com demonstração de fumus boni iuris (probabilidade de provimento do recurso) e periculum in mora (risco de dano irreparável ou de difícil reparação), utilize adequadamente as prerrogativas da Fazenda Pública, desenvolva impugnação específica com citação de legislação, doutrina e jurisprudência dos tribunais superiores.
+6. OBJETIVO:
+- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
 
 **FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada parte
-- Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
-- Não use listas numeradas ou com marcadores
-- Não use formatação markdown excessiva
-- Seja conciso e objetivo, focando nos elementos jurídicos e processuais essenciais
-- A apresentação de duas peças (interposição e razões) é requisito formal importante
+- Apresente o texto em parágrafos corridos dentro de cada parte.
+- Mantenha as divisões estruturais essenciais (Parte I e Parte II).
+- Não use listas numeradas ou com marcadores no corpo da peça.
+- Não use formatação markdown excessiva.
 
 **IMPORTANTE:** Retorne APENAS o texto do agravo de instrumento, sem nenhum outro texto adicional."""
 )

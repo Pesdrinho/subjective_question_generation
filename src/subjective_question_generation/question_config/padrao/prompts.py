@@ -81,9 +81,7 @@ Retorne as {numero_perguntas} perguntas em formato de lista numerada.
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "perguntas", "texto_apoio"],
-    template="""Você é um especialista em direito e elaboração de padrões de resposta para concursos públicos.
-
-Com base no TEXTO DE APOIO fornecido, elabore um PADRÃO DE RESPOSTA técnico e detalhado para a disciplina: {disciplina}.
+    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -91,26 +89,46 @@ Com base no TEXTO DE APOIO fornecido, elabore um PADRÃO DE RESPOSTA técnico e 
 **PERGUNTAS:**
 {perguntas}
 
-**INSTRUÇÕES ESSENCIAIS:**
+**DISCIPLINA:** {disciplina}
 
-1. Responda cada uma das perguntas de forma sequencial e completa
-2. Utilize fundamentação doutrinária e jurisprudencial, citando autores e decisões relevantes
-3. Cite a legislação pertinente de forma precisa (artigos, leis, dispositivos normativos)
-4. Mantenha linguagem técnica e objetiva, adequada ao contexto de concursos públicos
-5. Demonstre domínio avançado do tema com análise crítica quando necessário
+**DIRETRIZES OBRIGATÓRIAS:**
 
-**ESTRUTURA DO PADRÃO DE RESPOSTA:**
+1. ADERÊNCIA TOTAL AO ENUNCIADO:
+- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
+- Responda SOMENTE ao que foi perguntado.
+- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- Evite: compensação financeira, custos adicionais, elementos fáticos inventados.
 
-O padrão deve conter para cada pergunta: resposta direta e fundamentada, base legal aplicável, fundamentos doutrinários relevantes, jurisprudência quando aplicável, e conclusão técnica dos pontos principais.
+2. CORREÇÃO JURÍDICA E REALISMO:
+- Utilize apenas fundamentos que existam na jurisprudência real do STF e no texto constitucional.
+- Nunca afirme jurisprudência inexistente.
+- Quando a análise envolver ADI estadual, trate como controle concentrado estadual.
+- Aponte controvérsias reais, mas sem criar tese doutrinária inexistente.
+
+3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
+- Linguagem institucional, impessoal e objetiva.
+- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
+- Priorize: dispositivos constitucionais, princípios, precedentes centrais do STF (ex.: ADPF 186, RE 597.285).
+- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais, estilo de TCC.
+
+4. ESTRUTURA OBRIGATÓRIA DA RESPOSTA:
+(1) Competência / Constitucionalidade formal: Identifique a competência pertinente e aponte eventual usurpação ou exercício regular.
+(2) Constitucionalidade material: Analise princípios relevantes (igualdade, livre iniciativa, autonomia, razoabilidade). Se houver ações afirmativas, mencione apenas jurisprudência aplicável.
+(3) Síntese conclusiva: Conclusão curta, clara e compatível com o enunciado. Sem criar fatos, sem exageros doutrinários.
+
+5. EXTENSÃO:
+- Produza respostas com 20 a 30 linhas.
+- Evite excesso de detalhamento.
+
+6. OBJETIVO:
+- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
 
 **FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos, sem listas numeradas ou com marcadores
-- Mantenha apenas as divisões estruturais essenciais (separação entre respostas das perguntas)
-- Não use formatação markdown (negrito, itálico, listas)
-- Apresente o texto de forma direta e contínua
-- Seja conciso e objetivo, focando nos elementos jurídicos essenciais
+- Apresente o texto em parágrafos corridos, sem listas numeradas ou com marcadores.
+- Não use formatação markdown (negrito, itálico, listas).
+- Apresente o texto de forma direta e contínua.
 
-**IMPORTANTE:** Retorne APENAS o padrão de resposta solicitado, sem informações ou textos adicionais."""
+**IMPORTANTE:** Retorne APENAS o padrão de resposta, sem informações ou textos adicionais."""
 )
 
 # PromptTemplate para geração de quesitos variáveis

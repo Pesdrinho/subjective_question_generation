@@ -7,7 +7,7 @@ Gera padrão de resposta baseado no texto de apoio e perguntas.
 from loguru import logger
 
 from ...models.schemas import FlowState
-from ...utils.llms import gemini_flash
+from ...utils.llms import gemini_flash, grok_4_1
 from ...utils.prompt_templates import (
     criar_prompt_padrao_resposta,
     formatar_prompt_com_validacao
@@ -69,7 +69,7 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
             "gerar_padrao_resposta"
         )
         
-        resultado_resposta = gemini_flash.invoke(prompt_resposta)
+        resultado_resposta = grok_4_1.invoke(prompt_resposta)
         padrao_resposta = resultado_resposta.content.strip()
         
         if log_results:

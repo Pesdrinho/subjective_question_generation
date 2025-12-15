@@ -103,7 +103,7 @@ Retorne o comando da questão.
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
     input_variables=["disciplina", "perguntas", "texto_apoio"],
-    template="""Com base no TEXTO DE APOIO, elabore uma estrutura completa de resposta para um RECURSO ESPECIAL para a disciplina: {disciplina}
+    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -111,28 +111,65 @@ PROMPT_PADRAO_RESPOSTA = PromptTemplate(
 **PERGUNTA:**
 {perguntas}
 
-**ESTRUTURA ESSENCIAL:**
+**DISCIPLINA:** {disciplina}
 
-O padrão de resposta deve conter as duas partes obrigatórias do Recurso Especial:
+**DIRETRIZES OBRIGATÓRIAS:**
 
-PARTE I - Petição de Interposição: contendo endereçamento ao Presidente do Tribunal a quo, qualificação das partes (Recorrente e Recorrido), identificação clara da peça como Recurso Especial, solicitação de intimação da parte recorrida para contrarrazões, juízo de admissibilidade e remessa ao STJ, retratação quando cabível, e fechamento apropriado.
+1. ADERÊNCIA TOTAL AO ENUNCIADO:
+- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
+- Responda SOMENTE ao que foi perguntado.
+- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- O REsp julga violação de LEI FEDERAL, não da Constituição.
 
-PARTE II - Razões Recursais: contendo endereçamento ao Superior Tribunal de Justiça, relatório com exposição dos fatos e do direito, demonstração completa dos requisitos de admissibilidade (cabimento com base no art. 105, III, CF, tempestividade considerando prazo de 30 dias úteis para Fazenda Pública, dispensa de preparo por prerrogativa da Fazenda Pública, prequestionamento da matéria e relevância da questão federal conforme EC 125/2022), desenvolvimento do mérito recursal abordando violação à lei federal ou dissídio jurisprudencial ou invalidação de ato local, análise do pedido de efeito suspensivo quando cabível com fundamentação em fumus boni iuris e periculum in mora, pedidos de conhecimento e provimento do recurso com reforma do acórdão recorrido e inversão da sucumbência, e fechamento das razões.
+2. CORREÇÃO JURÍDICA E REALISMO:
+- Utilize apenas fundamentos que existam na jurisprudência real do STJ e no texto legal.
+- Nunca afirme jurisprudência inexistente.
+- Observe a Súmula 7 do STJ (reexame de provas).
+- Comprove prequestionamento da matéria.
 
-**ELEMENTOS TÉCNICOS OBRIGATÓRIOS:**
-Demonstre o enquadramento no art. 105, III, CF, realize análise rigorosa dos filtros de admissibilidade, comprove o prequestionamento da matéria, observe a Súmula 7 do STJ, analise a relevância da questão federal, fundamente a necessidade de uniformização da lei federal, utilize técnica recursal apropriada para o STJ, e mantenha linguagem jurídica precisa e técnica.
+3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
+- Linguagem institucional, impessoal e objetiva.
+- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
+- Priorize: dispositivos legais federais, súmulas do STJ, precedentes qualificados.
+- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+
+4. ESTRUTURA OBRIGATÓRIA DO RECURSO ESPECIAL:
+
+PARTE I - Petição de Interposição:
+- Endereçamento ao Presidente do Tribunal a quo.
+- Qualificação das partes (Recorrente e Recorrido).
+- Identificação da peça como Recurso Especial.
+- Pedido de intimação para contrarrazões, juízo de admissibilidade e remessa ao STJ.
+- Fechamento.
+
+PARTE II - Razões Recursais:
+(1) Relatório: fatos e acórdão recorrido (breve).
+(2) Admissibilidade:
+    - Cabimento (art. 105, III, CF): alínea "a" (violação de lei federal), "b" (ato local vs lei federal) ou "c" (dissídio).
+    - Tempestividade (15 dias úteis, dobro para Fazenda - art. 183, CPC).
+    - Preparo ou dispensa (Fazenda Pública).
+    - Prequestionamento.
+    - Relevância da questão federal (EC 125/2022).
+(3) Mérito recursal: violação específica à lei federal, demonstrando o dispositivo violado e a interpretação correta.
+(4) Efeito suspensivo (se cabível): fumus boni iuris e periculum in mora.
+(5) Pedidos: conhecimento, provimento, reforma do acórdão, inversão da sucumbência.
+
+5. EXTENSÃO:
+- Produza resposta com 20 a 30 linhas nas razões recursais.
+- Evite excesso de detalhamento.
+
+6. OBJETIVO:
+- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+
+**ANÁLISE DE DATAS E PRAZOS:**
+- Explicite a contagem do prazo no texto.
+- Garanta coerência matemática com as datas do TEXTO DE APOIO.
 
 **FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada parte
-- Mantenha apenas as divisões estruturais essenciais (Parte I - Petição de Interposição e Parte II - Razões Recursais)
-- Não use listas numeradas ou com marcadores
-- Não use formatação markdown excessiva (negrito, itálico)
-- Seja conciso e objetivo, focando nos elementos jurídicos essenciais do recurso especial
-
-**ANÁLISE DE DATAS E PRAZOS NA RESPOSTA:**
-Ao redigir o tópico da tempestividade ou da prescrição:
-- Explicite a contagem do prazo no texto da peça (ex: "Considerando o evento em X e o ajuizamento em Y, decorreu o prazo de Z...").
-- Garanta que a conclusão jurídica (prescrito/não prescrito) seja matematicamente coerente com as datas fornecidas no TEXTO DE APOIO.
+- Apresente o texto em parágrafos corridos dentro de cada parte.
+- Mantenha as divisões estruturais essenciais (Parte I e Parte II).
+- Não use listas numeradas ou com marcadores no corpo da peça.
+- Não use formatação markdown excessiva.
 
 **IMPORTANTE:** Retorne APENAS o texto do recurso especial, sem nenhum outro texto adicional."""
 )
