@@ -1,7 +1,9 @@
 """
 Etapa: Gerar Quesitos
 
-Gera quesitos variáveis de avaliação baseados no padrão de resposta.
+Gera quesitos variáveis de avaliação com conceitos DETERMINÍSTICOS.
+Apenas os nomes dos quesitos são gerados pelo LLM.
+Os conceitos (0 a 4) são fixos e padronizados para garantir consistência.
 """
 
 from loguru import logger
@@ -10,14 +12,62 @@ import re
 
 from ...models.schemas import FlowState, QuesitosVariaveisResponse
 from ...utils.llms import gemini_flash
-from ...utils.prompt_templates import (
-    criar_prompt_quesitos_variaveis,
-    formatar_prompt_com_validacao
-)
+from ...utils.prompt_templates import formatar_prompt_com_validacao
+
+
+# ============================================================================
+# CONCEITOS FIXOS DETERMINÍSTICOS
+# ============================================================================
+# Estes conceitos são padronizados e aplicáveis a qualquer quesito variável.
+# Apenas o nome do quesito é determinado pelo LLM baseado no conteúdo da resposta.
+
+CONCEITOS_PADRAO = {
+    "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+    "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+    "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+    "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+    "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+}
+
+
+# ============================================================================
+# PROMPT SIMPLIFICADO PARA GERAÇÃO APENAS DOS NOMES
+# ============================================================================
+
+PROMPT_GERAR_NOMES_QUESITOS = """Você é um especialista em elaboração de critérios de avaliação para questões jurídicas de concurso público.
+
+Analise o PADRÃO DE RESPOSTA abaixo e identifique os {numero_quesitos} aspectos técnicos mais importantes que devem ser avaliados.
+
+**PADRÃO DE RESPOSTA:**
+{padrao_resposta}
+
+**TAREFA:**
+Liste EXATAMENTE {numero_quesitos} nomes de quesitos de avaliação.
+
+**REGRAS:**
+1. Cada nome deve ser curto (2-4 palavras)
+2. Cada nome deve representar um aspecto técnico específico avaliável
+3. Os nomes devem ser distintos entre si
+4. Foque nos aspectos jurídicos mais relevantes da resposta
+
+**FORMATO DE RESPOSTA:**
+Retorne APENAS um JSON no seguinte formato:
+{{
+  "nomes_quesitos": [
+    "Nome do Primeiro Quesito",
+    "Nome do Segundo Quesito"
+  ]
+}}
+
+**IMPORTANTE:** Retorne APENAS o JSON, sem nenhum texto adicional."""
+
 
 def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
     """
-    Gera quesitos variáveis de avaliação baseados no padrão de resposta.
+    Gera quesitos variáveis de avaliação com conceitos DETERMINÍSTICOS.
+    
+    O LLM gera apenas os NOMES dos quesitos.
+    Os conceitos (0-4) são fixos e padronizados.
     
     Args:
         state: Estado do fluxo LangGraph
@@ -25,279 +75,153 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
     """
     
     if log_results:
-        logger.info("🔄 ETAPA: Gerar Quesitos")
+        logger.info("🔄 ETAPA: Gerar Quesitos (DETERMINÍSTICO)")
     
     try:
         # Obter dados necessários do state
         disciplina = state.disciplina
         padrao_resposta = state.padrao_resposta
-        prompts_config = state.prompts or {}
-        templates = prompts_config.get("templates", {})
-        numero_perguntas = state.numero_perguntas
         numero_quesitos_variaveis = state.numero_quesitos_variaveis
         
         if log_results:
             logger.info("📥 ENTRADA RECEBIDA:")
             logger.info(f"  📚 Disciplina: {disciplina}")
             logger.info(f"  📋 Padrão resposta: {len(padrao_resposta)} chars")
-            logger.info(f"  📊 Número perguntas: {numero_perguntas}")
             logger.info(f"  📊 Número quesitos variáveis: {numero_quesitos_variaveis}")
         
-        # Verificar se temos o prompt necessário
+        # ===============================================
+        # GERAR APENAS OS NOMES VIA LLM
+        # ===============================================
         if log_results:
-            logger.info(f"📋 Templates disponíveis: {list(templates.keys())}")
-            
-        if "gerar_quesitos_variaveis" not in templates:
-            logger.error(f"❌ Templates disponíveis: {list(templates.keys())}")
-            raise ValueError("Prompt para geração de quesitos variáveis não encontrado")
+            logger.info("📊 Gerando NOMES dos quesitos via LLM...")
         
-        # GERAR QUESITOS VARIÁVEIS
-        if log_results:
-            logger.info("📊 Gerando quesitos variáveis...")
-        
-        # Usar PromptTemplate direto do state
-        template_quesitos = templates["gerar_quesitos_variaveis"]
-        variaveis_quesitos = {
-            "numero_quesitos_variaveis": numero_quesitos_variaveis
-        }
-        prompt_quesitos = formatar_prompt_com_validacao(
-            template_quesitos,
-            variaveis_quesitos,
-            "gerar_quesitos_variaveis"
+        prompt = PROMPT_GERAR_NOMES_QUESITOS.format(
+            numero_quesitos=numero_quesitos_variaveis,
+            padrao_resposta=padrao_resposta[:3000]  # Limitar tamanho do contexto
         )
         
-        resultado_quesitos = gemini_flash.invoke(prompt_quesitos)
-        quesitos_raw = resultado_quesitos.content.strip()
+        resultado = gemini_flash.invoke(prompt)
+        nomes_raw = resultado.content.strip()
         
-        # Processar resposta usando modelo Pydantic
-        quesitos_response = _processar_quesitos_pydantic(quesitos_raw, numero_quesitos_variaveis)
-        # Se os itens já são dicts, não tente usar model_dump
-        if hasattr(quesitos_response.quesitos_especificos[0], "model_dump"):
-            quesitos_variaveis = [quesito.model_dump() for quesito in quesitos_response.quesitos_especificos]
-        else:
-            quesitos_variaveis = list(quesitos_response.quesitos_especificos)
+        # Processar resposta do LLM
+        nomes_quesitos = _extrair_nomes_quesitos(nomes_raw, numero_quesitos_variaveis)
         
         if log_results:
-            logger.info(f"✅ {len(quesitos_variaveis)} quesitos variáveis gerados e validados")
+            logger.info(f"✅ Nomes extraídos: {nomes_quesitos}")
+        
+        # ===============================================
+        # CONSTRUIR QUESITOS COM CONCEITOS FIXOS
+        # ===============================================
+        quesitos_variaveis = []
+        
+        for i, nome in enumerate(nomes_quesitos):
+            quesito = {
+                "quesito_variavel": nome,
+                "criterios": CONCEITOS_PADRAO.copy()
+            }
+            quesitos_variaveis.append(quesito)
+            
+            if log_results:
+                logger.info(f"  📋 Quesito {i+1}: {nome}")
+        
+        # Log dos conceitos padronizados (apenas uma vez)
+        if log_results:
+            logger.info("-" * 50)
+            logger.info("📊 CONCEITOS PADRONIZADOS (aplicados a todos os quesitos):")
+            for conceito, descricao in CONCEITOS_PADRAO.items():
+                logger.info(f"  {conceito}: {descricao[:60]}...")
+            logger.info("-" * 50)
         
         # Salvar no estado
         state.quesitos_variaveis = quesitos_variaveis
         state.current_step = "quesitos_generated"
         
         if log_results:
-            logger.info("✅ SAÍDA: Quesitos gerados com sucesso")
+            logger.info("✅ SAÍDA: Quesitos gerados com sucesso (DETERMINÍSTICO)")
             logger.info(f"  📊 Quesitos variáveis: {len(quesitos_variaveis)} itens")
-            for i, quesito in enumerate(quesitos_variaveis, 1):
-                nome = quesito.get("nome", "Sem nome")
-                logger.info(f"    {i}. {nome}")
             logger.info(f"  📊 Current Step: {state.current_step}")
-        
-        # ✅ FUNÇÃO NÃO RETORNA NADA - MODIFICA O STATE DIRETAMENTE
         
     except Exception as e:
         logger.error(f"❌ Erro ao gerar quesitos: {e}")
+        import traceback
+        logger.error(f"❌ Traceback: {traceback.format_exc()}")
         raise
 
 
-def _processar_quesitos_pydantic(quesitos_raw: str, expected_count: int) -> QuesitosVariaveisResponse:
+def _extrair_nomes_quesitos(raw_response: str, expected_count: int) -> list:
     """
-    Processa quesitos usando Pydantic com fallbacks robustos.
+    Extrai os nomes dos quesitos da resposta do LLM.
     
     Args:
-        quesitos_raw: JSON bruto do LLM
+        raw_response: Resposta bruta do LLM
         expected_count: Número esperado de quesitos
         
     Returns:
-        QuesitosVariaveisResponse validado
+        Lista de nomes de quesitos
     """
     try:
-        # 1. LIMPEZA INICIAL: Remover markdown e texto extra
-        json_str = _extrair_json_limpo(quesitos_raw)
+        # Limpar markdown
+        json_str = raw_response
+        if "```json" in json_str:
+            json_str = json_str.split("```json")[1].split("```")[0]
+        elif "```" in json_str:
+            json_str = json_str.split("```")[1].split("```")[0]
         
-        # ✅ LOG DETALHADO PARA DIAGNÓSTICO
-        logger.debug(f"🔍 JSON original (primeiros 500 chars): {quesitos_raw[:500]}...")
-        logger.debug(f"🔍 JSON limpo: {json_str[:500]}...")
+        json_str = json_str.strip()
         
-        # 2. PARSE JSON
-        try:
-            data = json.loads(json_str)
-            logger.debug(f"🔍 Chaves encontradas no JSON: {list(data.keys())}")
-        except json.JSONDecodeError as e:
-            logger.error(f"❌ JSON inválido: {e}")
-            logger.error(f"🔍 Conteúdo problemático: {json_str[:500]}...")
-            
-            # FALLBACK: Tentar criar JSON básico baseado na estrutura esperada
-            logger.info("🔄 Tentando fallback com estrutura básica...")
-            data = _criar_quesitos_fallback(expected_count)
+        # Tentar parse JSON
+        data = json.loads(json_str)
         
-        # 3. NORMALIZAR DADOS SE NECESSÁRIO
-        data = _normalizar_estrutura_quesitos(data)
+        if "nomes_quesitos" in data:
+            nomes = data["nomes_quesitos"]
+        elif isinstance(data, list):
+            nomes = data
+        else:
+            # Tentar extrair de qualquer chave que contenha lista
+            for value in data.values():
+                if isinstance(value, list):
+                    nomes = value
+                    break
+            else:
+                raise ValueError("Estrutura JSON não reconhecida")
         
-        # 4. VALIDAÇÃO PYDANTIC
-        try:
-            quesitos_response = QuesitosVariaveisResponse(**data)
-        except Exception as e:
-            logger.error(f"❌ Validação Pydantic falhou: {e}")
-            logger.error(f"🔍 Dados para validação: {data}")
-            
-            # FALLBACK: Criar estrutura básica 
-            logger.info("🔄 Criando estrutura básica como fallback...")
-            fallback_data = _criar_quesitos_fallback(expected_count)
-            quesitos_response = QuesitosVariaveisResponse(**fallback_data)
+        # Garantir que temos a quantidade certa
+        if len(nomes) > expected_count:
+            nomes = nomes[:expected_count]
+        elif len(nomes) < expected_count:
+            # Completar com nomes padrão
+            nomes_padrao = [
+                "Fundamentação Jurídica",
+                "Estrutura Argumentativa",
+                "Aplicação Legal",
+                "Técnica Processual",
+                "Coerência Lógica",
+                "Precisão Terminológica",
+                "Adequação Procedimental",
+                "Completude da Resposta"
+            ]
+            while len(nomes) < expected_count:
+                idx = len(nomes)
+                if idx < len(nomes_padrao):
+                    nomes.append(nomes_padrao[idx])
+                else:
+                    nomes.append(f"Quesito {idx + 1}")
         
-        # 5. VALIDAÇÃO DE CONTAGEM
-        if not quesitos_response.validate_count(expected_count):
-            logger.warning(f"⚠️ Número de quesitos incorreto: {len(quesitos_response.quesitos_especificos)} != {expected_count}")
-            # Ajustar para o número esperado
-            if len(quesitos_response.quesitos_especificos) > expected_count:
-                quesitos_response.quesitos_especificos = quesitos_response.quesitos_especificos[:expected_count]
-            elif len(quesitos_response.quesitos_especificos) < expected_count:
-                # Duplicar o último quesito se necessário (fallback)
-                while len(quesitos_response.quesitos_especificos) < expected_count:
-                    if quesitos_response.quesitos_especificos:
-                        ultimo = quesitos_response.quesitos_especificos[-1]
-                        quesitos_response.quesitos_especificos.append(ultimo)
-                    else:
-                        raise ValueError("Nenhum quesito foi gerado")
-        
-        logger.info(f"✅ Quesitos validados: {len(quesitos_response.quesitos_especificos)} itens")
-        return quesitos_response
+        return nomes
         
     except Exception as e:
-        logger.error(f"❌ Erro no processamento Pydantic: {e}")
-        # ✅ LOG DETALHADO DO ERRO
-        import traceback
-        logger.error(f"❌ Traceback completo: {traceback.format_exc()}")
+        logger.warning(f"⚠️ Erro ao extrair nomes: {e}")
+        logger.warning(f"⚠️ Resposta raw: {raw_response[:500]}...")
         
-        # FALLBACK FINAL: Criar estrutura básica garantida
-        logger.info("🔄 Usando fallback final com estrutura garantida...")
-        fallback_data = _criar_quesitos_fallback(expected_count)
-        return QuesitosVariaveisResponse(**fallback_data)
-
-def _normalizar_estrutura_quesitos(data: dict) -> dict:
-    """
-    Normaliza diferentes estruturas de JSON para o formato esperado.
-    """
-    # Se já tem a estrutura correta, retornar
-    if "quesitos_especificos" in data:
-        return data
-    
-    # Se tem a estrutura antiga, converter
-    # ✅ CORREÇÃO: Verificar chaves com limpeza
-    quesitos_variaveis_key = None
-    for key in data.keys():
-        # Limpar chave de quebras de linha e aspas extras
-        clean_key = key.strip().strip('"').strip("'").replace('\n', '').replace('\r', '')
-        if clean_key == "quesitos_variaveis":
-            quesitos_variaveis_key = key
-            break
-    
-    if quesitos_variaveis_key:
-        especificos = []
-        for quesito in data[quesitos_variaveis_key]:
-            if isinstance(quesito, dict):
-                if "nome" in quesito:
-                    # Estrutura antiga QuesitoPergunta
-                    especifico = {
-                        "quesito_variavel": quesito.get("nome", ""),
-                        "criterios": {
-                            "conceito_0": quesito.get("conceito_0", ""),
-                            "conceito_1": quesito.get("conceito_1", ""),
-                            "conceito_2": quesito.get("conceito_2", ""),
-                            "conceito_3": quesito.get("conceito_3", ""),
-                            "conceito_4": quesito.get("conceito_4", "")
-                        }
-                    }
-                    especificos.append(especifico)
-        return {"quesitos_especificos": especificos}
-    
-    # Se não tem estrutura reconhecida, retornar como está
-    return data
-
-
-def _criar_quesitos_fallback(expected_count: int) -> dict:
-    """
-    Cria estrutura de quesitos de fallback quando o parsing falha.
-    """
-    quesitos_especificos = []
-    
-    nomes_padrao = [
-        "Estratégia Processual",
-        "Fundamentação Legal", 
-        "Técnica de Argumentação",
-        "Análise de Competência",
-        "Formulação de Pedidos",
-        "Aspectos Procedimentais",
-        "Documentação Probatória",
-        "Capacidade Persuasiva"
-    ]
-    
-    for i in range(expected_count):
-        nome = nomes_padrao[i] if i < len(nomes_padrao) else f"Quesito {i+1}"
-        
-        quesito_especifico = {
-            "quesito_variavel": nome,
-            "criterios": {
-                "conceito_0": f"Nível mais baixo: {nome} apresenta falhas grotescas ou ausência total",
-                "conceito_1": f"Nível intermediário: {nome} com falhas de estrutura ou lógica",
-                "conceito_2": f"Nível médio: {nome} com falhas de estrutura ou lógica",
-                "conceito_3": f"Nível alto: {nome} demonstrando excelente conhecimento e domínio técnico",
-                "conceito_4": f"Nível excelente: {nome} demonstrando conhecimento avançado e domínio técnico"
-            }
-        }
-        quesitos_especificos.append(quesito_especifico)
-    
-    return {"quesitos_especificos": quesitos_especificos}
-
-
-def _extrair_json_limpo(text: str) -> str:
-    """
-    Extrai JSON limpo da resposta do LLM, removendo markdown e texto extra.
-    
-    Args:
-        text: Texto bruto da resposta
-        
-    Returns:
-        JSON limpo como string
-    """
-    # Remover markdown JSON
-    if "```json" in text:
-        text = text.split("```json")[1].split("```")[0]
-    elif "```" in text:
-        text = text.split("```")[1].split("```")[0]
-    
-    # ✅ CORREÇÃO: Primeiro tentar encontrar JSON com quesitos_variaveis
-    json_pattern_variaveis = r'\{.*?"quesitos_variaveis".*?\].*?\}'
-    match = re.search(json_pattern_variaveis, text, re.DOTALL)
-    if match:
-        text = match.group()
-    else:
-        # Fallback: Tentar com quesitos_especificos
-        json_pattern_especificos = r'\{.*?"quesitos_especificos".*?\].*?\}'
-        match = re.search(json_pattern_especificos, text, re.DOTALL)
-        if match:
-            text = match.group()
-    
-    # ✅ NOVA LIMPEZA: Remover quebras de linha problemáticas dentro de chaves
-    # Corrigir problema comum de formatação onde chaves ficam malformadas
-    # Corrigir padrões como '\n  "quesitos_variaveis"' para '"quesitos_variaveis"'
-    text = re.sub(r'([{\s,])\s*\n\s*"', r'\1"', text)
-    
-    # Limpar quebras de linha e espaços extras entre tokens
-    text = re.sub(r'\s+', ' ', text.strip())
-    
-    # Garantir que comece e termine corretamente
-    text = text.strip()
-    if not text.startswith('{'):
-        # Procurar o primeiro {
-        start = text.find('{')
-        if start != -1:
-            text = text[start:]
-    
-    if not text.endswith('}'):
-        # Procurar o último }
-        end = text.rfind('}')
-        if end != -1:
-            text = text[:end+1]
-    
-    return text 
+        # Fallback com nomes padrão
+        nomes_fallback = [
+            "Fundamentação Jurídica",
+            "Estrutura Argumentativa", 
+            "Aplicação Legal",
+            "Técnica Processual",
+            "Coerência Lógica",
+            "Precisão Terminológica",
+            "Adequação Procedimental",
+            "Completude da Resposta"
+        ]
+        return nomes_fallback[:expected_count]

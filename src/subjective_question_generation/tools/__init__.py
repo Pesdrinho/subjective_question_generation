@@ -3,50 +3,52 @@ Ferramentas modulares para o sistema de geração de questões jurídicas.
 
 Este módulo centraliza todas as ferramentas customizadas,
 com tratamento robusto de dependências opcionais.
+
+VERSÃO 2.0 - Ferramentas atualizadas para LangChain 0.3.x
 """
 
-# Importações com tratamento de erro para máxima compatibilidade
+# ============================================================================
+# IMPORTAÇÕES COM TRATAMENTO DE ERRO
+# ============================================================================
+
+# SupabaseVectorTool - Ferramenta principal de RAG
+try:
+    from .supabase_vector_tool import SupabaseVectorTool, supabase_vector_tool
+    SUPABASE_AVAILABLE = True
+except Exception as e:
+    print(f"⚠️ SupabaseVectorTool não disponível: {e}")
+    SupabaseVectorTool = None
+    supabase_vector_tool = None
+    SUPABASE_AVAILABLE = False
+
+# WebSearchTool - Busca web (opcional)
 try:
     from .web_search_tool import web_search_tool
     WEB_SEARCH_AVAILABLE = True
-except ImportError as e:
+except Exception as e:
     print(f"⚠️ WebSearchTool não disponível: {e}")
     web_search_tool = None
     WEB_SEARCH_AVAILABLE = False
 
-try:
-    from .qdrant_vector_tool import QdrantVectorTool
-    QDRANT_AVAILABLE = True
-except ImportError as e:
-    print(f"⚠️ QdrantVectorTool não disponível: {e}")
-    QdrantVectorTool = None
-    QDRANT_AVAILABLE = False
+# ============================================================================
+# EXPORTS
+# ============================================================================
 
-try:
-    from .custom_tool import CustomTool
-    CUSTOM_TOOL_AVAILABLE = True
-except ImportError as e:
-    print(f"⚠️ CustomTool não disponível: {e}")
-    CustomTool = None
-    CUSTOM_TOOL_AVAILABLE = False
-
-# Exportar apenas ferramentas disponíveis
 __all__ = []
 
+if SUPABASE_AVAILABLE:
+    __all__.extend(["SupabaseVectorTool", "supabase_vector_tool"])
+    
 if WEB_SEARCH_AVAILABLE:
-    __all__.append("WebSearchTool")
-    
-if QDRANT_AVAILABLE:
-    __all__.append("QdrantVectorTool")
-    
-if CUSTOM_TOOL_AVAILABLE:
-    __all__.append("CustomTool")
+    __all__.append("web_search_tool")
 
-# Status das ferramentas
+# ============================================================================
+# STATUS DAS FERRAMENTAS
+# ============================================================================
+
 TOOLS_STATUS = {
+    "SupabaseVectorTool": SUPABASE_AVAILABLE,
     "WebSearchTool": WEB_SEARCH_AVAILABLE,
-    "QdrantVectorTool": QDRANT_AVAILABLE,
-    "CustomTool": CUSTOM_TOOL_AVAILABLE
 }
 
 def get_available_tools():
@@ -54,16 +56,14 @@ def get_available_tools():
     Retorna lista de ferramentas disponíveis.
     
     Returns:
-        Lista de classes de ferramentas disponíveis
+        Lista de ferramentas disponíveis
     """
     available = []
     
+    if SupabaseVectorTool:
+        available.append(SupabaseVectorTool)
     if web_search_tool:
         available.append(web_search_tool)
-    if QdrantVectorTool:
-        available.append(QdrantVectorTool)
-    if CustomTool:
-        available.append(CustomTool)
     
     return available
 

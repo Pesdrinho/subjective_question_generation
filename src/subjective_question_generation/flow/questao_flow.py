@@ -147,7 +147,8 @@ def run_realizar_pesquisa(state: FlowState):
     # Preparar updates com campos modificados
     updates = {
         "contexto_pesquisa": state.contexto_pesquisa,
-        "fontes_pesquisa": state.fontes_pesquisa
+        "fontes_pesquisa": state.fontes_pesquisa,
+        "referencias_rag": state.referencias_rag
     }
     
     # Log da transição
@@ -518,6 +519,7 @@ def run_flow(
             "padrao_resposta": "",
             "quesitos_variaveis": [],
             "questao_final": None,
+            "referencias_rag": [],
             "current_step": "initialized",
             "execution_id": "",
             "tempo_inicio": tempo_inicio

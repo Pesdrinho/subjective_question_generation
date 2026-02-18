@@ -50,7 +50,8 @@ def gerar_texto_apoio(state: FlowState, log_results: bool = True) -> None:
         # Usar PromptTemplate direto do state
         template_texto_apoio = templates["gerar_texto_apoio"]
         variaveis_texto_apoio = {
-            "disciplina": disciplina
+            "disciplina": disciplina,
+            "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível."
         }
         prompt_texto_apoio = formatar_prompt_com_validacao(
             template_texto_apoio,

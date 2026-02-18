@@ -13,8 +13,11 @@ NUMERO_QUESITOS_VARIAVEIS = 8
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina"],
+    input_variables=["disciplina", "contexto_pesquisa"],
     template="""Você é um especialista em direito processual e advocacia para concursos públicos.
+
+**CONTEXTO JURÍDICO RECUPERADO:**
+{contexto_pesquisa}
 
 Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão sobre PETIÇÃO INICIAL na disciplina: {disciplina}
 
@@ -42,26 +45,28 @@ MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o
     - Se não deve haver prescrição, a data DEVE ser anterior.
   5. Obrigatório: Escreva todas as datas por extenso e completas (DD/MM/AAAA) no texto final para evitar ambiguidades matemáticas.
 
-**FOCO PARA PETIÇÕES INICIAIS:**
-- Situações que demandem estratégia processual
-- Casos com questões de competência e procedimento
-- Elementos para análise de tutela provisória
-- Aspectos técnicos de peticionamento
-- Questões de direito material e processual
+FOCO PARA PETIÇÕES INICIAIS:
+Situações que demandem estratégia processual, casos com questões de competência e procedimento, elementos para análise de tutela provisória, aspectos técnicos de peticionamento e questões de direito material e processual.
 
 O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos, listas, numeração ou marcações explícitas de tópicos.
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva os fatos e o contexto processual de forma integrada.
 Não apresente respostas prontas, teses jurídicas completas ou conclusões explícitas sobre o que deve ser decidido; limite-se a expor o cenário fático e processual necessário para futuras perguntas, sem sugerir qual seria a solução correta.
 
+FORMATO OBRIGATÓRIO DO TEXTO:
+Escreva em prosa corrida, usando parágrafos contínuos. NAO use títulos, subtítulos, tópicos numerados ou marcadores. NAO use formatação markdown como **, ##, -, * ou listas. NAO use quebras de linha excessivas ou separadores visuais. O texto deve fluir naturalmente como uma narrativa única e coesa. Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
+
 Elabore um texto de apoio que permita a formulação de perguntas técnicas sobre elaboração de petição inicial em {disciplina}.
 
-**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais."""
+IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum elemento de formatação."""
 )
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
     template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de PETIÇÃO INICIAL na disciplina: {disciplina}.
+
+**CONTEXTO JURÍDICO ADICIONAL:**
+{contexto_pesquisa}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -82,65 +87,93 @@ Retorne o comando da questão.
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
-**TEXTO DE APOIO:**
+CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
+{contexto_pesquisa}
+
+TEXTO DE APOIO:
 {texto_apoio}
 
-**PERGUNTA:**
+PERGUNTA:
 {perguntas}
 
-**DISCIPLINA:** {disciplina}
+DISCIPLINA: {disciplina}
 
-**DIRETRIZES OBRIGATÓRIAS:**
+═══════════════════════════════════════════════════════════════════════════════
+🚫 GUARDRAIL CRÍTICO: PROIBIÇÃO DE RESPOSTAS GENÉRICAS OU EVASIVAS
+═══════════════════════════════════════════════════════════════════════════════
+
+REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA à pergunta formulada, elaborando a peça processual solicitada. É ABSOLUTAMENTE PROIBIDO:
+
+❌ NÃO FAÇA NUNCA:
+- Dizer "não há informação específica na base de conhecimento"
+- Afirmar "a base consultada não apresenta elementos"
+- Usar frases como "impossibilitando análise aprofundada"
+- Citar temas aleatórios ou não relacionados à pergunta
+- Gerar relatórios de falha de sistema de busca
+- Deixar de elaborar a peça processual completa
+
+✅ VOCÊ DEVE SEMPRE:
+- Elaborar a peça processual COMPLETA conforme a estrutura exigida
+- Aplicar o CPC, Constituição Federal e legislação pertinente
+- Citar dispositivos legais e jurisprudência aplicáveis
+- Desenvolver fundamentação técnica de CADA elemento da peça
+- Analisar todos os aspectos jurídicos suscitados
+
+HIERARQUIA DE FONTES (use nesta ordem):
+1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
+2. SEU CONHECIMENTO JURÍDICO (CPC, jurisprudência consolidada, legislação específica)
+3. PRINCÍPIOS GERAIS DO PROCESSO CIVIL
+
+Se o contexto recuperado for insuficiente, utilize seu conhecimento jurídico para elaborar a peça completa. Você é um modelo treinado com vasto conhecimento processual - USE-O.
+
+═══════════════════════════════════════════════════════════════════════════════
+DIRETRIZES OBRIGATÓRIAS
+═══════════════════════════════════════════════════════════════════════════════
 
 1. ADERÊNCIA TOTAL AO ENUNCIADO:
-- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
-- Responda SOMENTE ao que foi perguntado.
-- Se o enunciado é hipotético, não acrescente hipóteses novas.
-- Não invente causas de pedir ou pedidos não identificáveis no caso.
+- Jamais introduza fatos que não constem do texto de apoio.
+- Elabore a peça respondendo ao que foi solicitado.
+- Não invente causas de pedir ou pedidos não identificáveis.
 
-2. CORREÇÃO JURÍDICA E REALISMO:
-- Utilize apenas fundamentos que existam na jurisprudência real e no texto legal.
-- Nunca afirme jurisprudência inexistente.
-- Garanta precisão técnica processual.
+2. CORREÇÃO JURÍDICA E COMPLETUDE:
+- Cite artigos específicos do CPC (art. 319 e seguintes)
+- Fundamente corretamente competência, legitimidade e pedidos
+- Analise tutela provisória se aplicável
 
-3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
-- Linguagem institucional, impessoal e objetiva.
-- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
-- Priorize: dispositivos do CPC, legislação específica, precedentes dos tribunais superiores.
-- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+3. ESTILO PGE/AGU (conciso, objetivo, técnico):
+- Linguagem institucional, impessoal e objetiva
+- Priorize: dispositivos legais, precedentes aplicáveis
+- Evite: texto prolixo, repetições, evasões
 
 4. ESTRUTURA OBRIGATÓRIA DA PETIÇÃO INICIAL (art. 319, CPC):
-(1) Endereçamento: ao juízo competente (analisar competência material, territorial, funcional).
-(2) Qualificação das partes: autor e réu.
-(3) Fatos: narrativa objetiva dos fatos relevantes conforme o enunciado.
-(4) Fundamentos jurídicos: causa de pedir jurídica com dispositivos legais e precedentes.
-(5) Tutela provisória (se aplicável): demonstrar probabilidade do direito e perigo de dano (art. 300, CPC).
-(6) Pedidos: mediato e imediato, claros e determinados.
-(7) Valor da causa: critério de fixação.
-(8) Provas: requerimento genérico ou específico.
-(9) Fechamento.
+- Endereçamento ao juízo competente
+- Qualificação das partes
+- Fatos: narrativa objetiva
+- Fundamentos jurídicos: causa de pedir com dispositivos
+- Tutela provisória (se aplicável)
+- Pedidos: mediato e imediato
+- Valor da causa
+- Provas
+- Fechamento
 
-5. EXTENSÃO:
-- Produza resposta com 20 a 30 linhas nos fundamentos e pedidos.
-- Evite excesso de detalhamento.
+5. EXTENSÃO: 25 a 35 linhas nos fundamentos. Seja completo mas objetivo.
 
-6. OBJETIVO:
-- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+6. OBJETIVO: Peça processual REAL e COMPLETA.
 
-**ANÁLISE DE DATAS E PRAZOS:**
-- Se aplicável, verifique prescrição/decadência com base nas datas do caso.
-- Garanta coerência matemática.
+FORMATO DO TEXTO:
+- Prosa corrida em parágrafos
+- Divisões estruturais essenciais mantidas
+- Sem formatação markdown excessiva
+- Texto fluido e natural
 
-**FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos.
-- Mantenha as divisões estruturais essenciais da petição inicial.
-- Não use listas numeradas ou com marcadores no corpo da peça.
-- Não use formatação markdown excessiva.
-
-**IMPORTANTE:** Retorne APENAS o texto da petição inicial, sem nenhum outro texto adicional."""
+═══════════════════════════════════════════════════════════════════════════════
+LEMBRETE FINAL: Elabore a PEÇA PROCESSUAL COMPLETA.
+Se não souber algo específico, aplique o direito processual e princípios gerais.
+NUNCA gere uma resposta que seja apenas um relatório de "falta de informações".
+═══════════════════════════════════════════════════════════════════════════════"""
 )
 
 # PromptTemplate para geração de quesitos variáveis

@@ -25,6 +25,12 @@ from .schemas import (
     QuesitoPergunta
 )
 
+# Modelos de referências RAG
+from .rag_references import (
+    ReferenciaRAG,
+    ReferenciasRAGCollection
+)
+
 # Exports para compatibilidade
 __all__ = [
     # Base (redirecionados para schemas)
@@ -40,5 +46,9 @@ __all__ = [
     
     # Final output (redirecionados para schemas)
     'QuestaoJuridica',
-    'gerar_id_questao_deterministico'
+    'gerar_id_questao_deterministico',
+    
+    # Referências RAG
+    'ReferenciaRAG',
+    'ReferenciasRAGCollection'
 ] 

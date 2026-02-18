@@ -35,6 +35,7 @@ def formatar_questao(state: FlowState, log_results: bool = True) -> None:
         padrao_resposta = state.padrao_resposta
         quesitos_variaveis = state.quesitos_variaveis
         quesitos_fixos_config = state.quesitos_fixos_config
+        referencias_rag = getattr(state, 'referencias_rag', None) or []
         
         if log_results:
             logger.info("✅ ENTRADA - DADOS COLETADOS DO STATE:")
@@ -70,7 +71,8 @@ def formatar_questao(state: FlowState, log_results: bool = True) -> None:
             padrao_resposta=state.padrao_resposta,
             quesitos_variaveis=state.quesitos_variaveis,
             quesitos_fixos_config=state.quesitos_fixos_config,
-            tempo_geracao=tempo_geracao
+            tempo_geracao=tempo_geracao,
+            referencias_rag=referencias_rag
         )
         
         # Salvar questão final no estado

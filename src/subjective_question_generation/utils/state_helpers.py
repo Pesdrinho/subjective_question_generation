@@ -158,7 +158,7 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
         },
         "realizar_pesquisa": {
             "entrada": ["disciplina", "prompts"],
-            "saida": ["contexto_pesquisa", "fontes_pesquisa"]
+            "saida": ["contexto_pesquisa", "fontes_pesquisa", "referencias_rag"]
         },
         "gerar_texto_apoio": {
             "entrada": ["disciplina", "prompts", "contexto_pesquisa"],
@@ -179,7 +179,8 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
         "formatar_questao": {
             "entrada": [
                 "disciplina", "tipo_questao", "texto_apoio", "perguntas", 
-                "padrao_resposta", "quesitos_variaveis", "quesitos_fixos_config"
+                "padrao_resposta", "quesitos_variaveis", "quesitos_fixos_config",
+                "referencias_rag"
             ],
             "saida": ["questao_final"]
         }

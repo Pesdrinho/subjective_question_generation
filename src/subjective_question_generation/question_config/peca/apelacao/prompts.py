@@ -13,8 +13,11 @@ NUMERO_QUESITOS_VARIAVEIS = 8
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina"],
+    input_variables=["disciplina", "contexto_pesquisa"],
     template="""Com base na disciplina de {disciplina}, você deve gerar uma situação onde onde o ente público JÁ FOI PROCESSADO e o processo se desenvolveu até a prolação de sentença e esta foi desfavorável ao ente público
+
+**CONTEXTO JURÍDICO RECUPERADO:**
+{contexto_pesquisa}
 
 **INSTRUÇÕES ESPECÍFICAS PARA APELAÇÃO:**
 - Gere uma situação onde houve SENTENÇA DE PRIMEIRO GRAU (terminativa ou envolvendo o mérito do processo)
@@ -47,33 +50,14 @@ O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos,
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva a situação fática, o andamento do processo e o teor da sentença de forma integrada.
 Não apresente respostas prontas, teses recursais completas ou conclusões explícitas sobre quais pedidos devem ser formulados ou acolhidos; limite-se a expor o cenário fático-processual que fundamenta a necessidade de interposição de apelação, sem sugerir qual seria a solução correta.
 
-**ELEMENTOS OBRIGATÓRIOS PARA APELAÇÃO:**
-- Sentença de primeiro grau com vícios identificáveis
-- Fundamentos da sentença passíveis de impugnação
-- Elementos para preliminares recursais (error in procedendo)
-- Questões de mérito para impugnação (error in judicando)
-- Possibilidade de prejudiciais de mérito (prescrição, decadência)
-- Aspectos que permitam pedido de efeito suspensivo
-- Elementos para aplicação da teoria da causa madura
+ELEMENTOS OBRIGATÓRIOS PARA APELAÇÃO:
+O texto deve conter, de forma integrada na narrativa: sentença de primeiro grau com vícios identificáveis, fundamentos da sentença passíveis de impugnação, elementos para preliminares recursais (error in procedendo), questões de mérito para impugnação (error in judicando), possibilidade de prejudiciais de mérito (prescrição, decadência), aspectos que permitam pedido de efeito suspensivo e elementos para aplicação da teoria da causa madura.
 
-**TIPOS DE VÍCIOS PARA INCLUIR:**
-- Sentença sem fundamentação ou com fundamentação deficiente
-- Julgamento ultra, extra ou citra petita
-- Cerceamento de defesa ou instrução deficiente
-- Erro na análise de provas ou aplicação do direito
-- Contradição entre fundamentação e dispositivo
-- Omissão sobre pontos essenciais da lide
-- Nulidade por incompetência ou suspeição
-- Violação ao contraditório ou ampla defesa
+TIPOS DE VÍCIOS PARA INCLUIR:
+O caso pode envolver sentença sem fundamentação ou com fundamentação deficiente, julgamento ultra, extra ou citra petita, cerceamento de defesa ou instrução deficiente, erro na análise de provas ou aplicação do direito, contradição entre fundamentação e dispositivo, omissão sobre pontos essenciais da lide, nulidade por incompetência ou suspeição, ou violação ao contraditório ou ampla defesa.
 
-**EXEMPLOS DE SITUAÇÕES PARA APELAÇÃO:**
-- Sentença condenatória da Fazenda Pública com vícios
-- Sentença que extingue processo sem resolução de mérito
-- Decisão que defere tutela de urgência indevidamente (caso essa concessão ocorrer na própria sentença)
-- Sentença que fixa honorários fora dos parâmetros legais
-- Julgamento que desconsidera prerrogativas da Fazenda Pública
-- Sentença omissa sobre preliminares ou prejudiciais
-- Decisão que viola regime de precatórios
+FORMATO OBRIGATÓRIO DO TEXTO:
+Escreva em prosa corrida, usando parágrafos contínuos. NAO use títulos, subtítulos, tópicos numerados ou marcadores. NAO use formatação markdown como **, ##, -, * ou listas. NAO use quebras de linha excessivas ou separadores visuais. O texto deve fluir naturalmente como uma narrativa única e coesa. Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
 
 **OUTPUT ESPERADO:**
 [Situação fática completa com sentença de primeiro grau passível de recurso]
@@ -90,8 +74,11 @@ Não apresente respostas prontas, teses recursais completas ou conclusões expl�
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
     template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de APELAÇÃO na disciplina: {disciplina}.
+
+**CONTEXTO JURÍDICO ADICIONAL:**
+{contexto_pesquisa}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -112,72 +99,100 @@ Retorne o comando da questão.
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
-**TEXTO DE APOIO:**
+CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
+{contexto_pesquisa}
+
+TEXTO DE APOIO:
 {texto_apoio}
 
-**PERGUNTA:**
+PERGUNTA:
 {perguntas}
 
-**DISCIPLINA:** {disciplina}
+DISCIPLINA: {disciplina}
 
-**DIRETRIZES OBRIGATÓRIAS:**
+═══════════════════════════════════════════════════════════════════════════════
+🚫 GUARDRAIL CRÍTICO: PROIBIÇÃO DE RESPOSTAS GENÉRICAS OU EVASIVAS
+═══════════════════════════════════════════════════════════════════════════════
+
+REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA à pergunta formulada, elaborando a peça processual solicitada. É ABSOLUTAMENTE PROIBIDO:
+
+❌ NÃO FAÇA NUNCA:
+- Dizer "não há informação específica na base de conhecimento"
+- Afirmar "a base consultada não apresenta elementos"
+- Usar frases como "impossibilitando análise aprofundada"
+- Citar temas aleatórios ou não relacionados à pergunta
+- Gerar relatórios de falha de sistema de busca
+- Deixar de elaborar a peça processual completa
+
+✅ VOCÊ DEVE SEMPRE:
+- Elaborar a peça processual COMPLETA conforme a estrutura exigida
+- Aplicar o CPC, Constituição Federal e legislação pertinente
+- Citar jurisprudência dos tribunais superiores sobre cabimento
+- Desenvolver fundamentação técnica de CADA elemento da peça
+- Analisar todos os aspectos jurídicos suscitados
+
+HIERARQUIA DE FONTES (use nesta ordem):
+1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
+2. SEU CONHECIMENTO JURÍDICO (CPC, jurisprudência consolidada, doutrina processual)
+3. PRINCÍPIOS GERAIS DO PROCESSO CIVIL
+
+Se o contexto recuperado for insuficiente, utilize seu conhecimento jurídico para elaborar a peça completa. Você é um modelo treinado com vasto conhecimento processual - USE-O.
+
+═══════════════════════════════════════════════════════════════════════════════
+DIRETRIZES OBRIGATÓRIAS
+═══════════════════════════════════════════════════════════════════════════════
 
 1. ADERÊNCIA TOTAL AO ENUNCIADO:
-- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
-- Responda SOMENTE ao que foi perguntado.
-- Se o enunciado é hipotético, não acrescente hipóteses novas.
-- Não invente nulidades absurdas ou vícios não identificáveis no caso.
+- Jamais introduza fatos que não constem do texto de apoio.
+- Elabore a peça respondendo ao que foi solicitado.
+- Não invente nulidades ou vícios não identificáveis.
 
-2. CORREÇÃO JURÍDICA E REALISMO:
-- Utilize apenas fundamentos que existam na jurisprudência real dos tribunais e no texto legal.
-- Nunca afirme jurisprudência inexistente.
-- Garanta precisão técnica: a sentença deve conter vícios tecnicamente defensáveis.
+2. CORREÇÃO JURÍDICA E COMPLETUDE:
+- Cite artigos específicos do CPC (arts. 1.009-1.014)
+- Mencione precedentes relevantes dos tribunais superiores
+- Fundamente corretamente cabimento, tempestividade e mérito
 
-3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
-- Linguagem institucional, impessoal e objetiva.
-- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
-- Priorize: dispositivos do CPC, princípios processuais, precedentes dos tribunais superiores.
-- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+3. ESTILO PGE/AGU (conciso, objetivo, técnico):
+- Linguagem institucional, impessoal e objetiva
+- Priorize: dispositivos do CPC, precedentes aplicáveis
+- Evite: texto prolixo, repetições, evasões
 
 4. ESTRUTURA OBRIGATÓRIA DA APELAÇÃO:
 
 PARTE I - Petição de Interposição:
-- Endereçamento ao juízo a quo.
-- Qualificação das partes (apelante e apelado).
-- Identificação da peça como apelação.
-- Pedido de retratação (se cabível), intimação para contrarrazões e remessa ao tribunal.
-- Fechamento.
+- Endereçamento ao juízo a quo
+- Qualificação das partes
+- Identificação da peça
+- Pedido de retratação (se cabível), intimação para contrarrazões
+- Fechamento
 
 PARTE II - Razões Recursais:
-(1) Relatório: fatos e sentença recorrida (breve).
-(2) Admissibilidade: cabimento, tempestividade (15 dias úteis, dobro para Fazenda - art. 183 CPC), preparo ou dispensa.
-(3) Preliminares (error in procedendo): nulidades processuais identificadas no caso.
-(4) Prejudiciais de mérito: prescrição, decadência (se aplicável ao caso).
-(5) Mérito (error in judicando): impugnação específica dos fundamentos da sentença.
-(6) Efeito suspensivo: se aplicável (art. 1.012, §1º, CPC), demonstrar fumus boni iuris e periculum in mora.
-(7) Pedidos: conhecimento, reforma/anulação da sentença, inversão da sucumbência.
+- Relatório: fatos e sentença recorrida
+- Admissibilidade: cabimento, tempestividade (dobro Fazenda - art. 183), preparo
+- Preliminares (error in procedendo) se houver
+- Prejudiciais de mérito (prescrição, decadência) se aplicável
+- Mérito (error in judicando): impugnação específica da sentença
+- Efeito suspensivo se aplicável (art. 1.012, §1º)
+- Pedidos: conhecimento, reforma, inversão sucumbência
 
-5. EXTENSÃO:
-- Produza resposta com 20 a 30 linhas nas razões recursais.
-- Evite excesso de detalhamento.
+5. EXTENSÃO: 25 a 35 linhas nas razões. Seja completo mas objetivo.
 
-6. OBJETIVO:
-- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+6. OBJETIVO: Peça processual REAL e COMPLETA.
 
-**ANÁLISE DE DATAS E PRAZOS:**
-- Explicite a contagem do prazo no texto (ex: "Considerando o evento em X e o ajuizamento em Y...").
-- Garanta coerência matemática com as datas do TEXTO DE APOIO.
+FORMATO DO TEXTO:
+- Prosa corrida em parágrafos
+- Divisões estruturais essenciais mantidas
+- Sem formatação markdown excessiva
+- Texto fluido e natural
 
-**FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada parte.
-- Mantenha as divisões estruturais essenciais (Parte I e Parte II).
-- Não use listas numeradas ou com marcadores no corpo da peça.
-- Não use formatação markdown excessiva.
-
-**IMPORTANTE:** Retorne APENAS o texto da apelação, sem nenhum outro texto adicional."""
+═══════════════════════════════════════════════════════════════════════════════
+LEMBRETE FINAL: Elabore a PEÇA PROCESSUAL COMPLETA.
+Se não souber algo específico, aplique o direito processual e princípios gerais.
+NUNCA gere uma resposta que seja apenas um relatório de "falta de informações".
+═══════════════════════════════════════════════════════════════════════════════"""
 )
 
 # PromptTemplate para geração de quesitos variáveis

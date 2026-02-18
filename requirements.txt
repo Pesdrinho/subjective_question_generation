@@ -22,6 +22,7 @@ python-dotenv>=1.0.0,<2.0.0
 loguru>=0.7.3,<1.0.0
 
 # Dependências opcionais para funcionalidades avançadas
+supabase>=2.0.0
 qdrant-client>=1.5.0,<2.0.0
 sentence-transformers>=2.2.0,<3.0.0
 requests>=2.25.0,<3.0.0

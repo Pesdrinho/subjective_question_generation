@@ -93,6 +93,7 @@ class FlowState(BaseModel):
     # Pesquisa contextual
     contexto_pesquisa: Optional[str] = None
     fontes_pesquisa: Optional[List[str]] = None
+    referencias_rag: Optional[List[Dict[str, Any]]] = None
     
     # Conteúdo gerado
     texto_apoio: Optional[str] = None
@@ -138,6 +139,12 @@ class QuestaoJuridica(BaseModel):
     topicos_avaliacao: List[str] = Field(description="Tópicos de avaliação")
     quesitos_fixos: List[QuesitoPergunta] = Field(description="Quesitos fixos de avaliação")
     quesitos_especificos: List[QuesitoPergunta] = Field(description="Quesitos específicos")
+    
+    # Referências RAG (observabilidade)
+    referencias_rag: Optional[List[Dict[str, Any]]] = Field(
+        default=None,
+        description="Lista de referências RAG usadas na geração (documentos, scores, fontes)"
+    )
     
     # Metadados
     tempo_geracao_segundos: float = Field(description="Tempo de geração em segundos")

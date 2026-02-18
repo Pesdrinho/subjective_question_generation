@@ -3,14 +3,15 @@ Módulo de configuração e utilitários para LLMs.
 
 Este módulo centraliza as configurações e funções utilitárias
 para interação com diferentes modelos de linguagem.
+
+VERSÃO 2.0 - Sem CrewAI, apenas LangChain
 """
 
-from crewai import LLM
 import os
 from dotenv import load_dotenv
-from litellm import completion
-from typing import Any
+from typing import Any, Optional
 
+# LangChain LLMs
 from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
 
@@ -18,29 +19,19 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 load_dotenv()
 
 # ===================================================================================================== #
-#                                    LLMs a serem usados pelos agentes                                  #
+#                                    LLMs LangChain (Principais)                                       #
 # ===================================================================================================== #
 
-deepseek_chat = LLM(
-    model="openrouter/deepseek/deepseek-chat-v3-0324:free",
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY")
-)
-
-gemini_pro = LLM(
-    model="openrouter/google/gemini-2.5-pro-exp-03-25:free",
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY")
-)
-
+# Gemini Flash via OpenRouter (modelo principal para geração)
 gemini_flash = ChatOpenAI(
     openai_api_key=os.getenv("OPENROUTER_API_KEY"),
     openai_api_base="https://openrouter.ai/api/v1",
-    model="google/gemini-2.5-flash",
+    model="google/gemini-3-flash-preview",
     temperature=0,
     verbose=True
 )
 
+# Grok 4.1 via OpenRouter
 grok_4_1 = ChatOpenAI(
     openai_api_key=os.getenv("OPENROUTER_API_KEY"),
     openai_api_base="https://openrouter.ai/api/v1",
@@ -49,18 +40,7 @@ grok_4_1 = ChatOpenAI(
     verbose=True
 )
 
-gemini_flash_thinking = LLM(
-    model="openrouter/google/gemini-2.5-flash:thinking",
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY")
-)
-
-gpt4_1_nano = LLM(
-    model="openrouter/openai/gpt-4.1-nano",
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY")
-)
-
+# GPT-4o Mini via OpenRouter
 gpt4o_mini = ChatOpenAI(
     api_key=os.getenv("OPENROUTER_API_KEY"),
     base_url="https://openrouter.ai/api/v1",
@@ -69,30 +49,94 @@ gpt4o_mini = ChatOpenAI(
     verbose=True
 )
 
+# DeepSeek Chat via OpenRouter
+deepseek_chat = ChatOpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
+    model="deepseek/deepseek-chat-v3-0324:free",
+    temperature=0,
+    verbose=True
+)
+
+# Gemini Pro via OpenRouter
+gemini_pro = ChatOpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
+    model="google/gemini-2.5-pro-exp-03-25:free",
+    temperature=0,
+    verbose=True
+)
+
+# Gemini Flash Thinking via OpenRouter
+gemini_flash_thinking = ChatOpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
+    model="google/gemini-2.5-flash:thinking",
+    temperature=0,
+    verbose=True
+)
+
+# GPT-4.1 Nano via OpenRouter
+gpt4_1_nano = ChatOpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
+    model="openai/gpt-4.1-nano",
+    temperature=0,
+    verbose=True
+)
+
 # ===================================================================================================== #
-#                                    LangChain LLMs a serem usados pelos agentes                              #
+#                                    Função utilitária para chamada LLM                                #
 # ===================================================================================================== #
 
-
-
-# Função para realizar uma chamada LLM via LiteLLM
 def chamar_llm(
     model: str,
     system_content: str = "",
     user_content: str = "",
-    messages: list[dict[str, str]] | None = None,
+    messages: Optional[list[dict[str, str]]] = None,
     **kwargs: Any,
 ) -> str:
-
+    """
+    Realiza uma chamada LLM usando LangChain.
+    
+    Args:
+        model: Nome do modelo (compatível com OpenRouter)
+        system_content: Conteúdo do prompt de sistema
+        user_content: Conteúdo do prompt do usuário
+        messages: Lista de mensagens alternativa
+        **kwargs: Argumentos adicionais
+        
+    Returns:
+        str: Resposta do modelo
+    """
+    # Criar cliente dinâmico para o modelo especificado
+    llm = ChatOpenAI(
+        api_key=os.getenv("OPENROUTER_API_KEY"),
+        base_url="https://openrouter.ai/api/v1",
+        model=model,
+        temperature=kwargs.get("temperature", 0),
+    )
+    
+    # Construir mensagens
+    from langchain_core.messages import SystemMessage, HumanMessage
+    
     if messages is None:
         if not system_content or not user_content:
             raise ValueError("Você deve fornecer system_content e user_content")
-        messages = [
-            {"role": "system", "content": system_content},
-            {"role": "user", "content": user_content},
+        langchain_messages = [
+            SystemMessage(content=system_content),
+            HumanMessage(content=user_content),
         ]
-
-    response = completion(model=model, messages=messages, **kwargs)
-
-    content_str = response["choices"][0]["message"]["content"]
-    return content_str 
+    else:
+        langchain_messages = []
+        for msg in messages:
+            if msg["role"] == "system":
+                langchain_messages.append(SystemMessage(content=msg["content"]))
+            elif msg["role"] == "user":
+                langchain_messages.append(HumanMessage(content=msg["content"]))
+            # Ignorar outros roles por enquanto
+    
+    # Invocar modelo
+    response = llm.invoke(langchain_messages)
+    
+    return response.content

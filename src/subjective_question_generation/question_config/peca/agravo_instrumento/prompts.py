@@ -5,6 +5,7 @@ Este módulo define os PromptTemplates do Langchain para geração
 de questões sobre agravo de instrumento.
 """
 
+
 from langchain_core.prompts import PromptTemplate
 
 # Configurações
@@ -13,9 +14,13 @@ NUMERO_QUESITOS_VARIAVEIS = 8
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina"],
-    template="""Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve DECISÃO
+    input_variables=["disciplina", "contexto_pesquisa"],
+    template="""
+    Com base na disciplina de '{disciplina}', você deve gerar uma situação onde houve DECISÃO
 INTERLOCUTÓRIA desfavorável ao ente público para questão de concurso oral jurídico.
+
+**CONTEXTO JURÍDICO RECUPERADO:**
+{contexto_pesquisa}
 
 **INSTRUÇÕES ESPECÍFICAS PARA AGRAVO DE INSTRUMENTO:**
 - Gere uma situação onde houve DECISÃO INTERLOCUTÓRIA em processo em andamento
@@ -46,48 +51,33 @@ O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos,
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva o contexto fático-processual e a decisão interlocutória de forma integrada, sem reproduzir a decisão na íntegra.
 Não apresente respostas prontas, teses recursais completas ou conclusões explícitas sobre o que deve ser decidido; limite-se a expor o cenário e os elementos que justificam a possibilidade de agravo de instrumento, sem indicar qual seria a solução correta.
 
-**ELEMENTOS OBRIGATÓRIOS PARA AGRAVO DE INSTRUMENTO:**
-- Decisão interlocutória enquadrada no art. 1.015 do CPC
-- Processo em andamento com dados processuais completos
-- Elementos para demonstrar fumus boni iuris (em caso de pedido de efeito suspensivo ou tutela antecipada recursal)
-- Elementos para demonstrar periculum in mora (em caso de pedido de efeito suspensivo ou tutela antecipada recursal)
-- Aspectos que justifiquem pedido de efeito suspensivo (facultativo)
-- Possibilidade de aplicar teoria da taxatividade mitigada (quando não identificada nenhuma hipótese de cabimento expressamente prevista em lei.)
-- Prejuízo imediato e irreparável ao ente público
+ELEMENTOS OBRIGATÓRIOS PARA AGRAVO DE INSTRUMENTO:
+O texto deve conter, de forma integrada na narrativa: decisão interlocutória enquadrada no art. 1.015 do CPC, processo em andamento com dados processuais completos, elementos para demonstrar fumus boni iuris e periculum in mora (se aplicável), aspectos que justifiquem pedido de efeito suspensivo, possibilidade de aplicar teoria da taxatividade mitigada (quando cabível) e prejuízo imediato e irreparável ao ente público.
 
-**HIPÓTESES DE CABIMENTO PARA INCLUIR:**
-- Concessão ou indeferimento de tutela provisória (art. 1.015, I)
-- Julgamento parcial do mérito (art. 1.015, II)
-- Rejeição da gratuidade da justiça (art. 1.015, V)
-- Redistribuição do ônus da prova (art. 1.015, XI)
-- Outras hipóteses com urgência (taxatividade mitigada)
+HIPÓTESES DE CABIMENTO:
+O caso pode envolver concessão ou indeferimento de tutela provisória (art. 1.015, I), julgamento parcial do mérito (art. 1.015, II), rejeição da gratuidade da justiça (art. 1.015, V), redistribuição do ônus da prova (art. 1.015, XI) ou outras hipóteses com urgência (taxatividade mitigada).
 
-**EXEMPLOS DE SITUAÇÕES PARA AGRAVO DE INSTRUMENTO:**
-- Liminar concedida contra o Poder Público de uma maneira geral
-- Indeferimento de pedido de tutela provisória da Fazenda Pública
-- Decisão que determina sequestro de verbas públicas
-- Liminar que suspende concurso público ou licitação
-- Decisão que concede antecipação de tutela em ação em qualquer processo
-- Liminar que interfere em políticas públicas
-- Decisão que modifica tutela provisória já concedida
+FORMATO OBRIGATÓRIO DO TEXTO:
+Escreva em prosa corrida, usando parágrafos contínuos. NAO use títulos, subtítulos, tópicos numerados ou marcadores. NAO use formatação markdown como **, ##, -, * ou listas. NAO use quebras de linha excessivas ou separadores visuais. O texto deve fluir naturalmente como uma narrativa única e coesa. Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
 
-**OUTPUT ESPERADO:**
-[Situação fática completa com decisão interlocutória passível de agravo de instrumento]
+IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum elemento de formatação.
+  - [Dados completos da decisão interlocutória]
+  - [Fundamentos da decisão passíveis de impugnação]
+  - [Elementos para fumus boni iuris]
+  - [Elementos para periculum in mora]
+  - [Aspectos para efeito suspensivo]
 
-**ELEMENTOS PROCESSUAIS PRESENTES:**
-- [Dados completos da decisão interlocutória]
-- [Fundamentos da decisão passíveis de impugnação]
-- [Elementos para fumus boni iuris]
-- [Elementos para periculum in mora]
-- [Aspectos para efeito suspensivo]
+**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.
+""")
 
-**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais."""
-)
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
     template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de AGRAVO DE INSTRUMENTO na disciplina: {disciplina}.
+
+**CONTEXTO JURÍDICO ADICIONAL:**
+{contexto_pesquisa}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -108,65 +98,96 @@ Retorne o comando da questão.
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
-**TEXTO DE APOIO:**
+CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
+{contexto_pesquisa}
+
+TEXTO DE APOIO:
 {texto_apoio}
 
-**PERGUNTA:**
+PERGUNTA:
 {perguntas}
 
-**DISCIPLINA:** {disciplina}
+DISCIPLINA: {disciplina}
 
-**DIRETRIZES OBRIGATÓRIAS:**
+═══════════════════════════════════════════════════════════════════════════════
+🚫 GUARDRAIL CRÍTICO: PROIBIÇÃO DE RESPOSTAS GENÉRICAS OU EVASIVAS
+═══════════════════════════════════════════════════════════════════════════════
+
+REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA à pergunta formulada, elaborando a peça processual solicitada. É ABSOLUTAMENTE PROIBIDO:
+
+❌ NÃO FAÇA NUNCA:
+- Dizer "não há informação específica na base de conhecimento"
+- Afirmar "a base consultada não apresenta elementos"
+- Usar frases como "impossibilitando análise aprofundada"
+- Citar temas aleatórios ou não relacionados à pergunta
+- Gerar relatórios de falha de sistema de busca
+- Deixar de elaborar a peça processual completa
+
+✅ VOCÊ DEVE SEMPRE:
+- Elaborar a peça processual COMPLETA conforme a estrutura exigida
+- Aplicar o CPC, Constituição Federal e legislação pertinente
+- Citar jurisprudência do STJ sobre cabimento e procedimento
+- Desenvolver fundamentação técnica de CADA elemento da peça
+- Demonstrar fumus boni iuris e periculum in mora quando aplicável
+
+HIERARQUIA DE FONTES (use nesta ordem):
+1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
+2. SEU CONHECIMENTO JURÍDICO (CPC, jurisprudência consolidada, doutrina processual)
+3. PRINCÍPIOS GERAIS DO PROCESSO CIVIL
+
+Se o contexto recuperado for insuficiente, utilize seu conhecimento jurídico para elaborar a peça completa. Você é um modelo treinado com vasto conhecimento processual - USE-O.
+
+═══════════════════════════════════════════════════════════════════════════════
+DIRETRIZES OBRIGATÓRIAS
+═══════════════════════════════════════════════════════════════════════════════
 
 1. ADERÊNCIA TOTAL AO ENUNCIADO:
-- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
-- Responda SOMENTE ao que foi perguntado.
-- Se o enunciado é hipotético, não acrescente hipóteses novas.
-- Não invente nulidades absurdas ou vícios não identificáveis no caso.
+- Jamais introduza fatos que não constem do texto de apoio.
+- Elabore a peça respondendo ao que foi solicitado.
+- Não invente nulidades ou vícios não identificáveis.
 
-2. CORREÇÃO JURÍDICA E REALISMO:
-- Utilize apenas fundamentos que existam na jurisprudência real do STJ e no texto legal.
-- Nunca afirme jurisprudência inexistente.
-- Garanta precisão técnica: a decisão interlocutória deve conter vícios tecnicamente defensáveis.
+2. CORREÇÃO JURÍDICA E COMPLETUDE:
+- Cite artigos específicos do CPC (1.015, 1.017, etc.)
+- Mencione Tema 988 do STJ (taxatividade mitigada) se aplicável
+- Fundamente corretamente cabimento, tempestividade e mérito
 
-3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
-- Linguagem institucional, impessoal e objetiva.
-- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
-- Priorize: dispositivos do CPC, princípios processuais, precedentes do STJ (ex.: Tema 988).
-- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+3. ESTILO PGE/AGU (conciso, objetivo, técnico):
+- Linguagem institucional, impessoal e objetiva
+- Priorize: dispositivos do CPC, precedentes do STJ
+- Evite: texto prolixo, repetições, evasões
 
 4. ESTRUTURA OBRIGATÓRIA DO AGRAVO DE INSTRUMENTO:
 
 PARTE I - Petição de Interposição:
-- Endereçamento ao tribunal competente.
-- Qualificação das partes (agravante e agravado).
-- Identificação da peça como agravo de instrumento.
-- Indicação das peças obrigatórias (art. 1.017 do CPC).
-- Fechamento.
+- Endereçamento ao tribunal competente
+- Qualificação das partes
+- Identificação da peça e peças obrigatórias (art. 1.017)
+- Fechamento
 
 PARTE II - Razões Recursais:
-(1) Relatório: fatos e decisão interlocutória impugnada (breve).
-(2) Admissibilidade: cabimento (art. 1.015, CPC ou taxatividade mitigada), tempestividade (15 dias úteis, dobro para Fazenda), preparo ou dispensa.
-(3) Mérito Recursal: impugnação específica dos fundamentos da decisão. Se cabível efeito suspensivo ou tutela recursal: demonstre fumus boni iuris e periculum in mora.
-(4) Pedidos: conhecimento, efeito suspensivo (se aplicável), reforma da decisão.
+- Relatório: fatos e decisão impugnada
+- Admissibilidade: cabimento, tempestividade, preparo
+- Mérito: impugnação com fumus boni iuris e periculum in mora
+- Pedidos: conhecimento, efeito suspensivo, reforma
 
-5. EXTENSÃO:
-- Produza resposta com 20 a 30 linhas nas razões recursais.
-- Evite excesso de detalhamento.
+5. EXTENSÃO: 25 a 35 linhas nas razões. Seja completo mas objetivo.
 
-6. OBJETIVO:
-- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+6. OBJETIVO: Peça processual REAL e COMPLETA.
 
-**FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada parte.
-- Mantenha as divisões estruturais essenciais (Parte I e Parte II).
-- Não use listas numeradas ou com marcadores no corpo da peça.
-- Não use formatação markdown excessiva.
+FORMATO DO TEXTO:
+- Prosa corrida em parágrafos
+- Divisões estruturais essenciais mantidas
+- Sem formatação markdown excessiva
+- Texto fluido e natural
 
-**IMPORTANTE:** Retorne APENAS o texto do agravo de instrumento, sem nenhum outro texto adicional."""
+═══════════════════════════════════════════════════════════════════════════════
+LEMBRETE FINAL: Elabore a PEÇA PROCESSUAL COMPLETA.
+Se não souber algo específico, aplique o direito processual e princípios gerais.
+NUNCA gere uma resposta que seja apenas um relatório de "falta de informações".
+═══════════════════════════════════════════════════════════════════════════════"""
 )
 
 # PromptTemplate para geração de quesitos variáveis

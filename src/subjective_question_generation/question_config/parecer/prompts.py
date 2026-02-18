@@ -13,41 +13,48 @@ NUMERO_QUESITOS_VARIAVEIS = 8
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina"],
+    input_variables=["disciplina", "contexto_pesquisa"],
     template="""Você é um especialista em direito para concursos públicos e elaboração de pareceres jurídicos.
+
+**CONTEXTO JURÍDICO RECUPERADO:**
+{contexto_pesquisa}
 
 Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão de PARECER JURÍDICO na disciplina: {disciplina}
 
-**INSTRUÇÕES ESPECÍFICAS:**
+INSTRUÇÕES ESPECÍFICAS:
+- Crie uma situação complexa que demande análise jurídica aprofundada
+- Apresente um caso com múltiplas questões jurídicas interligadas
+- Inclua elementos que exijam consulta doutrinária e jurisprudencial
+- Use linguagem técnica apropriada para pareceres
+- O texto deve ter entre 200-400 palavras
+- Apresente dilemas jurídicos que demandem posicionamento fundamentado
+- Lembre-se que o parecer é atuação consultiva e não judicial.
 
-1. Crie uma situação complexa que demande análise jurídica aprofundada
-2. Apresente um caso com múltiplas questões jurídicas interligadas
-3. Inclua elementos que exijam consulta doutrinária e jurisprudencial
-4. Use linguagem técnica apropriada para pareceres
-5. O texto deve ter entre 200-400 palavras
-6. Apresente dilemas jurídicos que demandem posicionamento fundamentado
-7. Lembre-se que o parecer é atuação consultiva e não judicial.
-
-**GUARDRAILS DE SEGURANÇA (IMPORTANTE):**
+GUARDRAILS DE SEGURANÇA:
 - Garanta precisão técnica absoluta nas teses jurídicas apresentadas.
-- Evite criar situações que contradigam frontalmente súmulas vinculantes ou jurisprudência consolidada, a menos que o objetivo seja a distinção (distinguishing).
+- Evite criar situações que contradigam frontalmente súmulas vinculantes ou jurisprudência consolidada.
 - O caso deve permitir uma solução técnica viável.
 
-**FOCO PARA QUESTÕES DE PARECER:**
-- Situações que exijam interpretação jurídica complexa
-- Casos com lacunas legislativas ou conflitos normativos
-- Questões que demandem análise jurisprudencial e da lei aprofundada
-- Situações práticas de órgãos públicos ou entidades
+FORMATO OBRIGATÓRIO DO TEXTO:
+- Escreva em prosa corrida, usando parágrafos contínuos.
+- NAO use títulos, subtítulos, tópicos numerados ou marcadores.
+- NAO use formatação markdown como **, ##, -, * ou listas.
+- NAO use quebras de linha excessivas ou separadores visuais.
+- O texto deve fluir naturalmente como uma narrativa única e coesa.
+- Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
 
 Elabore um texto de apoio que permita a formulação de perguntas para um parecer técnico sobre {disciplina}.
 
-**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais."""
+IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum elemento de formatação."""
 )
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de questões para concursos públicos jurídicos.
+
+**CONTEXTO JURÍDICO ADICIONAL:**
+{contexto_pesquisa}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -83,62 +90,96 @@ Retorne as {numero_perguntas} perguntas em formato de lista numerada, estruturad
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
-**TEXTO DE APOIO:**
+CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
+{contexto_pesquisa}
+
+TEXTO DE APOIO:
 {texto_apoio}
 
-**PERGUNTAS:**
+PERGUNTAS:
 {perguntas}
 
-**DISCIPLINA:** {disciplina}
+DISCIPLINA: {disciplina}
 
-**DIRETRIZES OBRIGATÓRIAS:**
+═══════════════════════════════════════════════════════════════════════════════
+🚫 GUARDRAIL CRÍTICO: PROIBIÇÃO DE RESPOSTAS GENÉRICAS OU EVASIVAS
+═══════════════════════════════════════════════════════════════════════════════
+
+REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA a TODAS as perguntas formuladas, aplicando o direito brasileiro. É ABSOLUTAMENTE PROIBIDO:
+
+❌ NÃO FAÇA NUNCA:
+- Dizer "não há informação específica na base de conhecimento"
+- Afirmar "a base consultada não apresenta elementos"
+- Usar frases como "impossibilitando análise aprofundada"
+- Citar temas aleatórios ou não relacionados à pergunta
+- Gerar relatórios de falha de sistema de busca
+- Deixar de responder qualquer ponto da pergunta
+- Fazer um parecer que é apenas um "informe de lacuna"
+
+✅ VOCÊ DEVE SEMPRE:
+- Responder TODAS as perguntas com fundamentação jurídica substantiva
+- Aplicar o Código Civil, Constituição Federal e legislação pertinente
+- Citar jurisprudência do STF e STJ sobre os temas abordados
+- Utilizar princípios gerais do direito quando aplicável
+- Desenvolver análise técnica de CADA ponto perguntado
+- Fornecer orientação prática clara e fundamentada
+
+HIERARQUIA DE FONTES (use nesta ordem):
+1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
+2. SEU CONHECIMENTO JURÍDICO (legislação, jurisprudência consolidada, doutrina majoritária)
+3. PRINCÍPIOS GERAIS DO DIREITO (quando não houver norma específica)
+
+Se o contexto recuperado for insuficiente ou não relacionado ao tema, utilize seu conhecimento jurídico para responder de forma completa, citando dispositivos legais, jurisprudência e doutrina pertinentes. Você é um modelo treinado com vasto conhecimento jurídico - USE-O.
+
+═══════════════════════════════════════════════════════════════════════════════
+DIRETRIZES OBRIGATÓRIAS
+═══════════════════════════════════════════════════════════════════════════════
 
 1. ADERÊNCIA TOTAL AO ENUNCIADO:
-- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
-- Responda SOMENTE ao que foi perguntado.
-- Se o enunciado é hipotético, não acrescente hipóteses novas.
-- O parecer é atuação consultiva e não judicial.
+- Jamais introduza fatos que não constem do texto de apoio.
+- Responda TODOS os pontos das perguntas formuladas.
+- O parecer é atuação consultiva (não judicial).
 
-2. CORREÇÃO JURÍDICA E REALISMO:
-- Utilize apenas fundamentos que existam na jurisprudência real do STF/STJ e no texto constitucional/legal.
-- Nunca afirme jurisprudência inexistente.
-- Aponte controvérsias reais, mas sem criar tese doutrinária inexistente.
+2. CORREÇÃO JURÍDICA E COMPLETUDE:
+- Cite artigos específicos da legislação aplicável (Código Civil, CF/88, etc.)
+- Mencione súmulas e jurisprudência consolidada do STF/STJ
+- Apresente posicionamentos doutrinários quando relevantes
+- Analise TODOS os aspectos jurídicos suscitados pela pergunta
 
-3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
-- Linguagem institucional, impessoal e objetiva.
-- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
-- Priorize: dispositivos constitucionais/legais, princípios, precedentes centrais dos tribunais superiores.
-- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+3. ESTILO PGE/AGU (conciso, objetivo, técnico):
+- Linguagem institucional, impessoal e objetiva
+- Fundamentação jurídica sólida sem retórica excessiva
+- Priorize: dispositivos legais específicos, precedentes aplicáveis
+- Evite: texto prolixo, repetições, evasões
 
-4. ESTRUTURA OBRIGATÓRIA DO PARECER:
-(1) Cabeçalho: processo administrativo, número do parecer, interessado/autoridade consulente e assunto.
-(2) Ementa: resumo conciso do conteúdo e conclusão.
-(3) Relatório: resumo da consulta, contextualizando o problema e os fatos relevantes.
-(4) Fundamentação Jurídica:
-    - Competência / Constitucionalidade formal: identifique a competência e aponte usurpação ou exercício regular.
-    - Constitucionalidade/legalidade material: analise princípios relevantes (igualdade, livre iniciativa, autonomia, razoabilidade).
-    - Base legal com dispositivos aplicáveis e jurisprudência quando pertinente.
-(5) Conclusão: resposta objetiva, curta e clara, compatível com o enunciado. Orientação prática sem criar fatos.
-(6) Fechamento: local, data e identificação.
+4. ESTRUTURA DO PARECER:
+- Cabeçalho: número do parecer, interessado, assunto
+- Ementa: resumo conciso do conteúdo e conclusão
+- Relatório: resumo da consulta e fatos relevantes
+- Fundamentação Jurídica: análise COMPLETA de cada ponto com base legal
+- Conclusão: resposta objetiva e orientação prática clara
+- Fechamento: local, data e identificação
 
-5. EXTENSÃO:
-- Produza resposta com 20 a 30 linhas na fundamentação e conclusão.
-- Evite excesso de detalhamento.
+5. EXTENSÃO: 25 a 35 linhas na fundamentação. Seja completo mas objetivo.
 
-6. OBJETIVO:
-- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+6. OBJETIVO: Parecer técnico REAL, não relatório de sistema.
 
-**FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada seção.
-- Mantenha as divisões estruturais essenciais do parecer.
-- Não use listas numeradas ou com marcadores dentro das seções.
-- Não use formatação markdown excessiva.
+FORMATO DO TEXTO:
+- Prosa corrida em parágrafos contínuos
+- Divisões estruturais essenciais do parecer mantidas
+- Sem formatação markdown excessiva (**, ##, -, *)
+- Texto fluido e natural
 
-**IMPORTANTE:** Retorne APENAS o texto do parecer, sem nenhum outro texto adicional."""
+═══════════════════════════════════════════════════════════════════════════════
+LEMBRETE FINAL: Gere um PARECER JURÍDICO COMPLETO respondendo a TODOS os pontos.
+Se não souber algo específico, aplique o direito positivo e princípios gerais.
+NUNCA gere uma resposta que seja apenas um relatório de "falta de informações".
+═══════════════════════════════════════════════════════════════════════════════"""
 )
+
 
 # PromptTemplate para geração de quesitos variáveis
 PROMPT_QUESITOS_VARIAVEIS = PromptTemplate(

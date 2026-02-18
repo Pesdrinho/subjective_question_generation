@@ -5,39 +5,26 @@ description = "Sistema de geração de questões jurídicas com LangGraph"
 authors = [{ name = "Pedro Fernandes", email = "pedroribeirofernandes1@gmail.com" }]
 requires-python = ">=3.10,<3.15"
 dependencies = [
-    "langgraph>=0.6.6,<1.0.0",                # 0.6.6
-    "langchain>=0.3.27,<1.0.0",               # 0.3.27
-    "langchain-core>=0.3.75,<1.0.0",          # 0.3.75
-    "langchain-openai>=0.3.32,<1.0.0",        # 0.3.32
-    "langchain-community>=0.3.29,<1.0.0",     # 0.3.29
-    "langchain-google-genai>=2.1.10,<3.0.0",
+    "langgraph>=0.2.0",                
+    "langchain>=0.3.0",               
+    "langchain-community>=0.3.0",    
+    "langchain-google-genai>=2.0.0",
+    "langchain-openai>=0.2.0",
     
     # Dependências mantidas
-    "pydantic>=2.10.6,<3.0.0",                # 2.10.6
-    "fastapi>=0.115.4,<1.0.0",                # 0.115.4
-    "uvicorn>=0.34.0,<1.0.0",                 # 0.34.0
-    "python-multipart>=0.0.20,<1.0.0",        # 0.0.20
-    "aiofiles>=24.1.0,<25.0.0",               # 24.1.0 (calver)
-    "openrouter>=1.0",                        # 1.0
-    "regex>=2025.9.1",                        
-    "pyyaml>=6.0.2,<7.0.0",                   # 6.0.2
-    "python-dotenv>=1.1.1,<2.0.0",            # 1.1.1
-    "loguru>=0.7.3,<1.0.0"
+    "pydantic>=2.0.0",                
+    "fastapi",                
+    "uvicorn",                 
+    "python-multipart",        
+    "aiofiles",               
+    "regex",                        
+    "pyyaml",                   
+    "python-dotenv",            
+    "loguru",
+    "openai",
+    "supabase",
+    "sentence-transformers"
 ]
-
-
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.0.0,<8.0.0",
-    "pytest-mock>=3.10.0,<4.0.0",
-    "black>=23.0.0",
-    "flake8>=6.0.0"
-]
-
-[project.scripts]
-kickoff = "subjective_question_generation.main:kickoff"
-run_crew = "subjective_question_generation.main:kickoff"
-plot = "subjective_question_generation.main:plot"
 
 # Configuração para estrutura src/
 [tool.setuptools.packages.find]
@@ -47,5 +34,3 @@ where = ["src"]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.crewai]
-type = "flow"

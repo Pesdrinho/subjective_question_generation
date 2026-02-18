@@ -1,0 +1,480 @@
+"""
+Ferramenta de busca vetorial com Supabase para documentos jurídicos.
+
+VERSÃO STANDALONE - Não depende do LangChain para evitar incompatibilidades
+com Pydantic V1 no Python 3.14.
+
+Permite busca semântica em bases de conhecimento jurídico via Supabase pgvector.
+"""
+
+import os
+from typing import Dict, List, Optional, Any
+
+# ============================================================================
+# CONFIGURAÇÃO GLOBAL DO MÓDULO
+# ============================================================================
+
+# Configurações padrão (podem ser sobrescritas via variáveis de ambiente)
+DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
+DEFAULT_MATCH_COUNT = 10
+
+# Cache global para cliente e modelo de embedding (inicializado sob demanda)
+_supabase_client = None
+_embedding_function = None
+
+
+# ============================================================================
+# FUNÇÕES AUXILIARES
+# ============================================================================
+
+def _get_supabase_client():
+    """
+    Obtém ou inicializa o cliente Supabase.
+    Usa cache global para evitar múltiplas conexões.
+    """
+    global _supabase_client
+    
+    if _supabase_client is not None:
+        return _supabase_client
+    
+    supabase_url = os.getenv("SUPABASE_URL")
+    supabase_key = os.getenv("SUPABASE_KEY")
+    
+    if not supabase_url or not supabase_key:
+        return None
+    
+    try:
+        from supabase import create_client
+        _supabase_client = create_client(supabase_url, supabase_key)
+        return _supabase_client
+    except Exception as e:
+        print(f"⚠️ Erro ao criar cliente Supabase: {e}")
+        return None
+
+
+def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
+    """
+    Obtém ou inicializa a função de embedding.
+    Estratégia de fallback:
+    1. OpenAI Embeddings (melhor qualidade, requer API Key)
+    2. SentenceTransformers (local, gratuito)
+    """
+    global _embedding_function
+    
+    if _embedding_function is not None:
+        return _embedding_function
+    
+    # 1. Tentar OpenAI (import lazy para evitar carregar langchain_core desnecessariamente)
+    if os.getenv("OPENAI_API_KEY"):
+        try:
+            # Usar API direta da OpenAI em vez de LangChain
+            import openai
+            
+            class OpenAIEmbeddingWrapper:
+                """Wrapper para OpenAI Embeddings usando API direta."""
+                def __init__(self, model: str = "text-embedding-3-small"):
+                    self.model = model
+                    self.client = openai.OpenAI()
+                
+                def embed_query(self, text: str) -> List[float]:
+                    """Gera embedding para uma query."""
+                    response = self.client.embeddings.create(
+                        input=text,
+                        model=self.model
+                    )
+                    return response.data[0].embedding
+            
+            _embedding_function = OpenAIEmbeddingWrapper(model=embedding_model)
+            return _embedding_function
+        except Exception as e:
+            print(f"⚠️ Erro ao inicializar OpenAI Embeddings: {e}")
+
+    # 2. Tentar Sentence Transformers (Local)
+    try:
+        from sentence_transformers import SentenceTransformer
+        
+        class LocalEmbeddingWrapper:
+            """Wrapper para SentenceTransformer."""
+            def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
+                self.model = SentenceTransformer(model_name)
+            
+            def embed_query(self, text: str) -> List[float]:
+                """Gera embedding para uma query."""
+                embedding = self.model.encode(text)
+                return embedding.tolist()
+        
+        _embedding_function = LocalEmbeddingWrapper(model_name="all-MiniLM-L6-v2")
+        return _embedding_function
+        
+    except Exception as e:
+        print(f"⚠️ Erro ao inicializar SentenceTransformers: {e}")
+    
+    return None
+
+
+def _generate_embedding(text: str, embedding_model: str = DEFAULT_EMBEDDING_MODEL) -> List[float]:
+    """Gera embedding para o texto usando a função de embedding disponível."""
+    embedding_fn = _get_embedding_function(embedding_model)
+    
+    if embedding_fn is None:
+        raise RuntimeError(
+            "Modelo de embedding não inicializado. "
+            "Configure OPENAI_API_KEY ou instale sentence-transformers."
+        )
+    
+    return embedding_fn.embed_query(text)
+
+
+def _format_search_results(matches: List[Dict], query: str) -> str:
+    """
+    Formata os resultados da busca vetorial em uma string legível.
+    
+    Args:
+        matches: Lista de documentos retornados pelo Supabase
+        query: Query original da busca
+        
+    Returns:
+        String formatada com os resultados
+    """
+    if not matches:
+        return f"Nenhum documento encontrado para: '{query}'"
+    
+    formatted = f"=== BUSCA VETORIAL SUPABASE: '{query}' ===\n\n"
+    
+    for i, match in enumerate(matches[:10], 1):
+        # Extrair metadados do documento
+        meta = match.get("metadata", {}) or {}
+        
+        title = meta.get("title", "Sem título")
+        source = meta.get("source", meta.get("file_path", "Fonte desconhecida"))
+        doc_type = meta.get("type", "documento")
+        similarity = match.get("similarity", 0.0)
+        content = match.get("content", "")[:500]  # Limita conteúdo
+        
+        formatted += f"{i}. **{title}** (Similaridade: {similarity:.3f})\n"
+        formatted += f"   Tipo: {doc_type}\n"
+        formatted += f"   Fonte: {source}\n"
+        formatted += f"   Conteúdo: {content}...\n\n"
+    
+    return formatted
+
+
+def _execute_vector_search(
+    query: str,
+    match_count: int = DEFAULT_MATCH_COUNT,
+    filter_metadata: dict = None,
+    embedding_model: str = DEFAULT_EMBEDDING_MODEL
+) -> str:
+    """
+    Executa a busca vetorial no Supabase com logging detalhado.
+    
+    Args:
+        query: Texto da consulta
+        match_count: Número máximo de resultados
+        filter_metadata: Filtro JSONB para metadados (opcional)
+        embedding_model: Modelo de embedding a usar
+        
+    Returns:
+        String formatada com os resultados ou mensagem de erro
+    """
+    from loguru import logger
+    import time
+    
+    client = _get_supabase_client()
+    
+    if client is None:
+        logger.warning("⚠️ Cliente Supabase não inicializado")
+        return (
+            "Busca vetorial não disponível - Cliente Supabase não inicializado.\n"
+            "Verifique se SUPABASE_URL e SUPABASE_KEY estão configurados no ambiente.\n"
+            f"A busca seria para: '{query}'"
+        )
+    
+    try:
+        # Log dos parâmetros de busca
+        logger.debug(f"🔍 Parâmetros de busca vetorial:")
+        logger.debug(f"   Query: {query}")
+        logger.debug(f"   Match Count: {match_count}")
+        logger.debug(f"   Filter: {filter_metadata or {}}")
+        logger.debug(f"   Embedding Model: {embedding_model}")
+        
+        # Gerar embedding da query
+        tempo_embedding_inicio = time.time()
+        query_vector = _generate_embedding(query, embedding_model)
+        tempo_embedding = time.time() - tempo_embedding_inicio
+        
+        logger.debug(f"   ⏱️ Tempo para gerar embedding: {tempo_embedding:.3f}s")
+        logger.debug(f"   📊 Dimensões do embedding: {len(query_vector)}")
+        
+        # Parâmetros para a função RPC do Supabase
+        # Função: match_documents(query_embedding, match_count, filter)
+        params = {
+            "query_embedding": query_vector,
+            "match_count": match_count,
+            "filter": filter_metadata or {}
+        }
+        
+        # Executar busca via RPC
+        tempo_rpc_inicio = time.time()
+        response = client.rpc("match_documents", params).execute()
+        tempo_rpc = time.time() - tempo_rpc_inicio
+        
+        matches = response.data if response.data else []
+        
+        # Log dos resultados
+        logger.info(f"🔍 Busca vetorial concluída:")
+        logger.info(f"   📊 Documentos encontrados: {len(matches)}")
+        logger.info(f"   ⏱️ Tempo RPC: {tempo_rpc:.3f}s")
+        
+        if matches:
+            # Log de cada documento retornado
+            logger.debug("📄 Documentos retornados:")
+            for i, match in enumerate(matches[:5], 1):  # Log dos primeiros 5
+                meta = match.get("metadata", {}) or {}
+                similarity = match.get("similarity", 0.0)
+                source = meta.get("source", meta.get("file_path", "Fonte desconhecida"))
+                logger.debug(f"   {i}. Similaridade: {similarity:.4f} | Fonte: {source}")
+        
+        return _format_search_results(matches, query)
+        
+    except Exception as e:
+        logger.error(f"❌ Erro na busca vetorial: {str(e)}")
+        return f"Erro na busca vetorial Supabase para '{query}': {str(e)}"
+
+
+
+def _execute_vector_search_with_raw(
+    query: str,
+    match_count: int = DEFAULT_MATCH_COUNT,
+    filter_metadata: dict = None,
+    embedding_model: str = DEFAULT_EMBEDDING_MODEL
+) -> tuple:
+    """
+    Executa a busca vetorial e retorna tanto a string formatada quanto os resultados brutos.
+    
+    Versão estendida de _execute_vector_search que preserva os dados brutos do Supabase
+    para rastreabilidade e observabilidade (referências RAG).
+    
+    Args:
+        query: Texto da consulta
+        match_count: Número máximo de resultados
+        filter_metadata: Filtro JSONB para metadados (opcional)
+        embedding_model: Modelo de embedding a usar
+        
+    Returns:
+        Tupla (string_formatada, lista_resultados_brutos)
+        Em caso de erro, lista_resultados_brutos será uma lista vazia
+    """
+    from loguru import logger
+    import time
+    
+    client = _get_supabase_client()
+    
+    if client is None:
+        logger.warning("⚠️ Cliente Supabase não inicializado")
+        msg = (
+            "Busca vetorial não disponível - Cliente Supabase não inicializado.\n"
+            "Verifique se SUPABASE_URL e SUPABASE_KEY estão configurados no ambiente.\n"
+            f"A busca seria para: '{query}'"
+        )
+        return msg, []
+    
+    try:
+        logger.debug(f"🔍 Parâmetros de busca vetorial (with_raw):")
+        logger.debug(f"   Query: {query}")
+        logger.debug(f"   Match Count: {match_count}")
+        logger.debug(f"   Filter: {filter_metadata or {}}")
+        logger.debug(f"   Embedding Model: {embedding_model}")
+        
+        # Gerar embedding da query
+        tempo_embedding_inicio = time.time()
+        query_vector = _generate_embedding(query, embedding_model)
+        tempo_embedding = time.time() - tempo_embedding_inicio
+        
+        logger.debug(f"   ⏱️ Tempo para gerar embedding: {tempo_embedding:.3f}s")
+        logger.debug(f"   📊 Dimensões do embedding: {len(query_vector)}")
+        
+        # Parâmetros para a função RPC do Supabase
+        params = {
+            "query_embedding": query_vector,
+            "match_count": match_count,
+            "filter": filter_metadata or {}
+        }
+        
+        # Executar busca via RPC
+        tempo_rpc_inicio = time.time()
+        response = client.rpc("match_documents", params).execute()
+        tempo_rpc = time.time() - tempo_rpc_inicio
+        
+        matches = response.data if response.data else []
+        
+        # Log dos resultados
+        logger.info(f"🔍 Busca vetorial concluída (with_raw):")
+        logger.info(f"   📊 Documentos encontrados: {len(matches)}")
+        logger.info(f"   ⏱️ Tempo RPC: {tempo_rpc:.3f}s")
+        
+        if matches:
+            logger.debug("📄 Documentos retornados:")
+            for i, match in enumerate(matches[:5], 1):
+                meta = match.get("metadata", {}) or {}
+                similarity = match.get("similarity", 0.0)
+                source = meta.get("source", meta.get("file_path", "Fonte desconhecida"))
+                logger.debug(f"   {i}. Similaridade: {similarity:.4f} | Fonte: {source}")
+        
+        formatted = _format_search_results(matches, query)
+        return formatted, matches
+        
+    except Exception as e:
+        logger.error(f"❌ Erro na busca vetorial (with_raw): {str(e)}")
+        return f"Erro na busca vetorial Supabase para '{query}': {str(e)}", []
+
+
+# ============================================================================
+# FUNÇÃO PRINCIPAL (standalone, sem dependência de LangChain)
+# ============================================================================
+
+def supabase_vector_tool(query: str) -> str:
+    """
+    Ferramenta de busca vetorial semântica em documentos jurídicos via Supabase.
+    
+    Utilize para encontrar:
+    - Documentos similares semanticamente ao tema consultado
+    - Precedentes jurisprudenciais relacionados
+    - Legislação correlata
+    - Doutrina especializada sobre o tema
+    
+    Args:
+        query: Texto da consulta (mínimo 3 caracteres)
+        
+    Returns:
+        String formatada com os resultados da busca
+        
+    Exemplo:
+        resultado = supabase_vector_tool("princípio da boa-fé objetiva")
+    """
+    # Validação de input
+    if not query or not isinstance(query, str) or len(query.strip()) < 3:
+        return (
+            f"Erro: Consulta de busca inválida ou muito curta. "
+            f"Forneça um texto com pelo menos 3 caracteres. Query recebida: '{query}'"
+        )
+    
+    search_query = query.strip()
+    
+    # Executar busca vetorial
+    return _execute_vector_search(search_query)
+
+
+# ============================================================================
+# CLASSE WRAPPER (para compatibilidade com código existente)
+# ============================================================================
+
+class SupabaseVectorTool:
+    """
+    Classe wrapper para compatibilidade com código existente.
+    Versão standalone que não depende de LangChain/CrewAI.
+    """
+    
+    # Atributos para compatibilidade com interface de ferramentas
+    name: str = "supabase_vector_tool"
+    description: str = """
+    Ferramenta de busca vetorial semântica em documentos jurídicos via Supabase.
+    Utilize para encontrar:
+    - Documentos similares semanticamente ao tema consultado
+    - Precedentes jurisprudenciais relacionados
+    - Legislação correlata
+    - Doutrina especializada sobre o tema
+    """
+    
+    def __init__(
+        self,
+        supabase_url: Optional[str] = None,
+        supabase_key: Optional[str] = None,
+        embedding_model: str = DEFAULT_EMBEDDING_MODEL,
+        match_count: int = DEFAULT_MATCH_COUNT,
+        filter_metadata: dict = None
+    ):
+        """
+        Inicializa a ferramenta de busca vetorial.
+        
+        Args:
+            supabase_url: URL do projeto Supabase (opcional, usa env var)
+            supabase_key: Chave de API do Supabase (opcional, usa env var)
+            embedding_model: Modelo para gerar embeddings
+            match_count: Número máximo de resultados
+            filter_metadata: Filtro JSONB para metadados (opcional)
+        """
+        # Sobrescrever variáveis de ambiente se fornecidas
+        if supabase_url:
+            os.environ["SUPABASE_URL"] = supabase_url
+        if supabase_key:
+            os.environ["SUPABASE_KEY"] = supabase_key
+        
+        self.embedding_model = embedding_model
+        self.match_count = match_count
+        self.filter_metadata = filter_metadata
+        
+        # Inicializar cliente e embedding function sob demanda
+        self.client = _get_supabase_client()
+        self.embedding_function = _get_embedding_function(embedding_model)
+    
+    def _run(self, query: str = None, **kwargs) -> str:
+        """
+        Executa a busca vetorial (compatibilidade com interface anterior).
+        
+        Args:
+            query: Texto da consulta
+            **kwargs: Argumentos adicionais (para compatibilidade)
+            
+        Returns:
+            String formatada com os resultados
+        """
+        # Extrair query de kwargs se não fornecida diretamente
+        if not query:
+            if 'query' in kwargs:
+                query = kwargs['query']
+            elif len(kwargs) == 1:
+                query = list(kwargs.values())[0]
+            else:
+                return "Erro: Query não fornecida."
+        
+        return _execute_vector_search(
+            query=query,
+            match_count=self.match_count,
+            filter_metadata=self.filter_metadata,
+            embedding_model=self.embedding_model
+        )
+    
+    def _run_with_raw(self, query: str = None, **kwargs) -> tuple:
+        """
+        Executa a busca vetorial e retorna resultados formatados + brutos.
+        
+        Args:
+            query: Texto da consulta
+            **kwargs: Argumentos adicionais (para compatibilidade)
+            
+        Returns:
+            Tupla (string_formatada, lista_resultados_brutos)
+        """
+        if not query:
+            if 'query' in kwargs:
+                query = kwargs['query']
+            elif len(kwargs) == 1:
+                query = list(kwargs.values())[0]
+            else:
+                return "Erro: Query não fornecida.", []
+        
+        return _execute_vector_search_with_raw(
+            query=query,
+            match_count=self.match_count,
+            filter_metadata=self.filter_metadata,
+            embedding_model=self.embedding_model
+        )
+    
+    def invoke(self, query: str) -> str:
+        """Interface alternativa para invocar a ferramenta."""
+        return self._run(query=query)
+    
+    def __call__(self, query: str) -> str:
+        """Permite usar a instância como função."""
+        return self._run(query=query)

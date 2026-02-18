@@ -13,10 +13,13 @@ NUMERO_QUESITOS_VARIAVEIS = 8
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina"],
+    input_variables=["disciplina", "contexto_pesquisa"],
     template="""Com base na disciplina de {disciplina}, você deve gerar uma situação fática que resultou em um
 ACÓRDÃO desfavorável proferido por Tribunal de Justiça ou Tribunal Regional Federal que NECESSARIAMENTE 
 enseja Recurso Especial para questão de concurso oral jurídico.
+
+**CONTEXTO JURÍDICO RECUPERADO:**
+{contexto_pesquisa}
 
 **GUARDRAILS DE COMPETÊNCIA (CRÍTICO):**
 - O Recurso Especial (STJ) julga violação de LEI FEDERAL, não da Constituição.
@@ -53,30 +56,22 @@ Não é necessário transcrever o acórdão; descreva apenas, de forma sintétic
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas apresente a trajetória processual e o contexto fático-processual de forma integrada.
 Não apresente respostas prontas, teses recursais completas ou conclusões explícitas sobre como o STJ deve julgar o caso; limite-se a expor os elementos que justificam a possibilidade de interposição de Recurso Especial, sem indicar qual seria a solução correta.
 
-**ELEMENTOS ESPERADOS:**
-- Trajetória processual completa até o acórdão recorrido
-- Violação específica à lei federal claramente identificada
-- Fundamentos para prequestionamento da matéria
-- Elementos que permitam enquadramento no art. 105, III, CF
-- Prejuízo ao órgão público que justifique o recurso
+ELEMENTOS ESPERADOS:
+O texto deve conter, de forma integrada na narrativa: trajetória processual completa até o acórdão recorrido, violação específica à lei federal claramente identificada, fundamentos para prequestionamento da matéria, elementos que permitam enquadramento no art. 105, III, CF, e prejuízo ao órgão público que justifique o recurso.
 
-**OUTPUT ESPERADO:**
-[Situação fática para elaboração de Recurso Especial]
+FORMATO OBRIGATÓRIO DO TEXTO:
+Escreva em prosa corrida, usando parágrafos contínuos. NAO use títulos, subtítulos, tópicos numerados ou marcadores. NAO use formatação markdown como **, ##, -, * ou listas. NAO use quebras de linha excessivas ou separadores visuais. O texto deve fluir naturalmente como uma narrativa única e coesa. Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
 
-**ELEMENTOS PROCESSUAIS PRESENTES:**
-- [Acórdão recorrido e suas características]
-- [Violação à lei federal identificada]
-- [Prequestionamento da matéria]
-- [Enquadramento constitucional (art. 105, III, CF)]
-- [Relevância da questão federal]
-
-**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais."""
+IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum elemento de formatação."""
 )
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
     template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de RECURSO ESPECIAL na disciplina: {disciplina}.
+
+**CONTEXTO JURÍDICO ADICIONAL:**
+{contexto_pesquisa}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -102,76 +97,96 @@ Retorne o comando da questão.
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
-**TEXTO DE APOIO:**
+CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
+{contexto_pesquisa}
+
+TEXTO DE APOIO:
 {texto_apoio}
 
-**PERGUNTA:**
+PERGUNTA:
 {perguntas}
 
-**DISCIPLINA:** {disciplina}
+DISCIPLINA: {disciplina}
 
-**DIRETRIZES OBRIGATÓRIAS:**
+═══════════════════════════════════════════════════════════════════════════════
+🚫 GUARDRAIL CRÍTICO: PROIBIÇÃO DE RESPOSTAS GENÉRICAS OU EVASIVAS
+═══════════════════════════════════════════════════════════════════════════════
+
+REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA à pergunta formulada, elaborando a peça processual solicitada. É ABSOLUTAMENTE PROIBIDO:
+
+❌ NÃO FAÇA NUNCA:
+- Dizer "não há informação específica na base de conhecimento"
+- Afirmar "a base consultada não apresenta elementos"
+- Usar frases como "impossibilitando análise aprofundada"
+- Citar temas aleatórios ou não relacionados à pergunta
+- Gerar relatórios de falha de sistema de busca
+- Deixar de elaborar a peça processual completa
+
+✅ VOCÊ DEVE SEMPRE:
+- Elaborar a peça processual COMPLETA conforme a estrutura exigida
+- Aplicar o CPC, Constituição Federal e legislação pertinente
+- Citar súmulas e jurisprudência do STJ
+- Desenvolver fundamentação técnica de CADA elemento da peça
+- Demonstrar cabimento específico (art. 105, III, CF)
+
+HIERARQUIA DE FONTES (use nesta ordem):
+1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
+2. SEU CONHECIMENTO JURÍDICO (CPC, jurisprudência do STJ, legislação federal)
+3. PRINCÍPIOS GERAIS DO PROCESSO CIVIL
+
+Se o contexto recuperado for insuficiente, utilize seu conhecimento jurídico para elaborar a peça completa. Você é um modelo treinado com vasto conhecimento processual - USE-O.
+
+═══════════════════════════════════════════════════════════════════════════════
+DIRETRIZES OBRIGATÓRIAS
+═══════════════════════════════════════════════════════════════════════════════
 
 1. ADERÊNCIA TOTAL AO ENUNCIADO:
-- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
-- Responda SOMENTE ao que foi perguntado.
-- Se o enunciado é hipotético, não acrescente hipóteses novas.
+- Jamais introduza fatos que não constem do texto de apoio.
 - O REsp julga violação de LEI FEDERAL, não da Constituição.
-
-2. CORREÇÃO JURÍDICA E REALISMO:
-- Utilize apenas fundamentos que existam na jurisprudência real do STJ e no texto legal.
-- Nunca afirme jurisprudência inexistente.
 - Observe a Súmula 7 do STJ (reexame de provas).
-- Comprove prequestionamento da matéria.
 
-3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
-- Linguagem institucional, impessoal e objetiva.
-- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
-- Priorize: dispositivos legais federais, súmulas do STJ, precedentes qualificados.
-- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+2. CORREÇÃO JURÍDICA E COMPLETUDE:
+- Cite artigos específicos e leis federais violadas
+- Demonstre prequestionamento da matéria
+- Analise relevância da questão federal (EC 125/2022)
+
+3. ESTILO PGE/AGU (conciso, objetivo, técnico):
+- Linguagem institucional, impessoal e objetiva
+- Priorize: dispositivos legais, súmulas do STJ, precedentes
+- Evite: texto prolixo, repetições, evasões
 
 4. ESTRUTURA OBRIGATÓRIA DO RECURSO ESPECIAL:
 
 PARTE I - Petição de Interposição:
-- Endereçamento ao Presidente do Tribunal a quo.
-- Qualificação das partes (Recorrente e Recorrido).
-- Identificação da peça como Recurso Especial.
-- Pedido de intimação para contrarrazões, juízo de admissibilidade e remessa ao STJ.
-- Fechamento.
+- Endereçamento ao Presidente do Tribunal a quo
+- Qualificação das partes
+- Identificação da peça
+- Fechamento
 
 PARTE II - Razões Recursais:
-(1) Relatório: fatos e acórdão recorrido (breve).
-(2) Admissibilidade:
-    - Cabimento (art. 105, III, CF): alínea "a" (violação de lei federal), "b" (ato local vs lei federal) ou "c" (dissídio).
-    - Tempestividade (15 dias úteis, dobro para Fazenda - art. 183, CPC).
-    - Preparo ou dispensa (Fazenda Pública).
-    - Prequestionamento.
-    - Relevância da questão federal (EC 125/2022).
-(3) Mérito recursal: violação específica à lei federal, demonstrando o dispositivo violado e a interpretação correta.
-(4) Efeito suspensivo (se cabível): fumus boni iuris e periculum in mora.
-(5) Pedidos: conhecimento, provimento, reforma do acórdão, inversão da sucumbência.
+- Relatório: fatos e acórdão recorrido
+- Admissibilidade: cabimento (art. 105, III, CF), tempestividade, preparo, prequestionamento, relevância (EC 125/2022)
+- Mérito: violação específica à lei federal
+- Pedidos: conhecimento, provimento, reforma
 
-5. EXTENSÃO:
-- Produza resposta com 20 a 30 linhas nas razões recursais.
-- Evite excesso de detalhamento.
+5. EXTENSÃO: 25 a 35 linhas nas razões. Seja completo mas objetivo.
 
-6. OBJETIVO:
-- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+6. OBJETIVO: Peça processual REAL e COMPLETA.
 
-**ANÁLISE DE DATAS E PRAZOS:**
-- Explicite a contagem do prazo no texto.
-- Garanta coerência matemática com as datas do TEXTO DE APOIO.
+FORMATO DO TEXTO:
+- Prosa corrida em parágrafos
+- Divisões estruturais essenciais mantidas
+- Sem formatação markdown excessiva
+- Texto fluido e natural
 
-**FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos dentro de cada parte.
-- Mantenha as divisões estruturais essenciais (Parte I e Parte II).
-- Não use listas numeradas ou com marcadores no corpo da peça.
-- Não use formatação markdown excessiva.
-
-**IMPORTANTE:** Retorne APENAS o texto do recurso especial, sem nenhum outro texto adicional."""
+═══════════════════════════════════════════════════════════════════════════════
+LEMBRETE FINAL: Elabore a PEÇA PROCESSUAL COMPLETA.
+Se não souber algo específico, aplique o direito processual e princípios gerais.
+NUNCA gere uma resposta que seja apenas um relatório de "falta de informações".
+═══════════════════════════════════════════════════════════════════════════════"""
 )
 
 # PromptTemplate para geração de quesitos variáveis

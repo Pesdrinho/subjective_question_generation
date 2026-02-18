@@ -13,9 +13,12 @@ NUMERO_QUESITOS_VARIAVEIS = 8
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina"],
+    input_variables=["disciplina", "contexto_pesquisa"],
     template="""Com base na disciplina de {disciplina}, você deve gerar uma situação onde o ente público
 JÁ FOI PROCESSADO e precisa apresentar sua defesa para questão de concurso jurídico.
+
+**CONTEXTO JURÍDICO RECUPERADO:**
+{contexto_pesquisa}
 
 **INSTRUÇÕES ESPECÍFICAS PARA CONTESTAÇÃO:**
 - Gere uma situação onde o ente público JÁ FOI PROCESSADO e precisa apresentar defesa
@@ -52,51 +55,25 @@ O texto de apoio deve ser uma narrativa contínua, em parágrafos, sem títulos,
 Evite frases que expliquem a própria organização do texto (como "serão analisados os seguintes pontos" ou expressões semelhantes); apenas descreva o processo e o contexto fático-processual de forma integrada.
 Não apresente respostas prontas, teses defensivas completas ou conclusões explícitas sobre o que deve ser acolhido ou rejeitado; limite-se a expor os fatos e elementos processuais que permitam futuras perguntas, sem sugerir qual seria a solução correta.
 
-**ELEMENTOS OBRIGATÓRIOS PARA CONTESTAÇÃO:**
-- Processo já existente com dados processuais completos
-- Petição inicial com vícios ou elementos impugnáveis
-- Elementos para pelo menos uma preliminar (art. 337 CPC)
-- Questões de mérito para defesa específica
-- Possibilidade de prejudiciais de mérito (prescrição, decadência)
-- Aspectos procedimentais impugnáveis
+ELEMENTOS OBRIGATÓRIOS PARA CONTESTAÇÃO:
+O texto deve conter, de forma integrada na narrativa: processo já existente com dados processuais completos, petição inicial com vícios ou elementos impugnáveis, elementos para pelo menos uma preliminar (art. 337 CPC), questões de mérito para defesa específica, possibilidade de prejudiciais de mérito (prescrição, decadência) e aspectos procedimentais impugnáveis.
 
-**PRELIMINARES MAIS COMUNS PARA INCLUIR:**
-- Inexistência ou nulidade da citação da Fazenda Pública
-- Incompetência absoluta ou relativa do juízo
-- Indevida concessão do benefício de gratuidade de justiça
-- Ausência de legitimidade ativa ou passiva
-- Inépcia da inicial (falta de pedido, causa de pedir)
-- Litispendência ou coisa julgada
-- Defeito de representação processual
-- Impugnação ao valor da causa
+PRELIMINARES MAIS COMUNS:
+O caso pode envolver inexistência ou nulidade da citação, incompetência do juízo, indevida concessão de gratuidade, ausência de legitimidade, inépcia da inicial, litispendência, coisa julgada, defeito de representação ou impugnação ao valor da causa.
 
-**EXEMPLOS DE SITUAÇÕES PARA CONTESTAÇÃO:**
-- Ações coletivas contra entes públicos
-- Processos trabalhistas com responsabilidade subsidiária
-- Ações de cobrança ou indenização
-- Mandados de segurança contra atos administrativos
-- Ações previdenciárias contra INSS
-- Ações civis públicas por danos ambientais
-- Processos administrativos disciplinares
+FORMATO OBRIGATÓRIO DO TEXTO:
+Escreva em prosa corrida, usando parágrafos contínuos. NAO use títulos, subtítulos, tópicos numerados ou marcadores. NAO use formatação markdown como **, ##, -, * ou listas. NAO use quebras de linha excessivas ou separadores visuais. O texto deve fluir naturalmente como uma narrativa única e coesa. Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
 
-**OUTPUT ESPERADO:**
-[Situação fática detalhada de processo existente onde o ente público foi processado]
-
-**ELEMENTOS PROCESSUAIS PRESENTES:**
-- [Dados do processo existente]
-- [Preliminares cabíveis identificadas]
-- [Vícios processuais ou nulidades]
-- [Questões de prescrição ou decadência]
-- [Pontos de defesa de mérito]
-
-
-**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais."""
+IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum elemento de formatação."""
 )
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
     template="""Com base na situação fática apresentada no texto de apoio, elabore um comando (pergunta) para elaboração de CONTESTAÇÃO na disciplina: {disciplina}.
+
+**CONTEXTO JURÍDICO ADICIONAL:**
+{contexto_pesquisa}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -119,66 +96,93 @@ Retorne o comando da questão.
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
-**TEXTO DE APOIO:**
+CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
+{contexto_pesquisa}
+
+TEXTO DE APOIO:
 {texto_apoio}
 
-**PERGUNTA:**
+PERGUNTA:
 {perguntas}
 
-**DISCIPLINA:** {disciplina}
+DISCIPLINA: {disciplina}
 
-**DIRETRIZES OBRIGATÓRIAS:**
+═══════════════════════════════════════════════════════════════════════════════
+🚫 GUARDRAIL CRÍTICO: PROIBIÇÃO DE RESPOSTAS GENÉRICAS OU EVASIVAS
+═══════════════════════════════════════════════════════════════════════════════
+
+REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA à pergunta formulada, elaborando a peça processual solicitada. É ABSOLUTAMENTE PROIBIDO:
+
+❌ NÃO FAÇA NUNCA:
+- Dizer "não há informação específica na base de conhecimento"
+- Afirmar "a base consultada não apresenta elementos"
+- Usar frases como "impossibilitando análise aprofundada"
+- Citar temas aleatórios ou não relacionados à pergunta
+- Gerar relatórios de falha de sistema de busca
+- Deixar de elaborar a peça processual completa
+
+✅ VOCÊ DEVE SEMPRE:
+- Elaborar a peça processual COMPLETA conforme a estrutura exigida
+- Aplicar o CPC, Constituição Federal e legislação pertinente
+- Citar jurisprudência dos tribunais superiores sobre o tema
+- Desenvolver fundamentação técnica de CADA elemento da peça
+- Analisar todos os aspectos jurídicos suscitados
+
+HIERARQUIA DE FONTES (use nesta ordem):
+1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
+2. SEU CONHECIMENTO JURÍDICO (CPC, jurisprudência consolidada, doutrina processual)
+3. PRINCÍPIOS GERAIS DO PROCESSO CIVIL
+
+Se o contexto recuperado for insuficiente, utilize seu conhecimento jurídico para elaborar a peça completa. Você é um modelo treinado com vasto conhecimento processual - USE-O.
+
+═══════════════════════════════════════════════════════════════════════════════
+DIRETRIZES OBRIGATÓRIAS
+═══════════════════════════════════════════════════════════════════════════════
 
 1. ADERÊNCIA TOTAL AO ENUNCIADO:
-- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
-- Responda SOMENTE ao que foi perguntado.
-- Se o enunciado é hipotético, não acrescente hipóteses novas.
-- Não invente preliminares ou vícios não identificáveis no caso.
+- Jamais introduza fatos que não constem do texto de apoio.
+- Elabore a peça respondendo ao que foi solicitado.
+- Não invente preliminares ou vícios não identificáveis.
 
-2. CORREÇÃO JURÍDICA E REALISMO:
-- Utilize apenas fundamentos que existam na jurisprudência real e no texto legal.
-- Nunca afirme jurisprudência inexistente.
-- O prazo para a Fazenda Pública contestar é EM DOBRO (art. 183, CPC/2015).
-- Ao arguir PRESCRIÇÃO, verifique se as datas do caso permitem a tese.
+2. CORREÇÃO JURÍDICA E COMPLETUDE:
+- O prazo para a Fazenda Pública contestar é EM DOBRO (art. 183, CPC/2015)
+- Cite artigos específicos (arts. 335, 337 CPC)
+- Ao arguir prescrição, verifique as datas do caso
 
-3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
-- Linguagem institucional, impessoal e objetiva.
-- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
-- Priorize: dispositivos do CPC, princípios processuais, precedentes dos tribunais superiores.
-- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais.
+3. ESTILO PGE/AGU (conciso, objetivo, técnico):
+- Linguagem institucional, impessoal e objetiva
+- Priorize: dispositivos legais, precedentes aplicáveis
+- Evite: texto prolixo, repetições, evasões
 
 4. ESTRUTURA OBRIGATÓRIA DA CONTESTAÇÃO:
-(1) Endereçamento: ao juízo competente.
-(2) Qualificação: das partes (contestante e contestado).
-(3) Tempestividade: análise do prazo em dobro (art. 183, CPC).
-(4) Preliminares (art. 337, CPC): apenas as identificáveis no caso (incompetência, ilegitimidade, inépcia, etc.).
-(5) Prejudiciais de mérito: prescrição, decadência (se as datas do caso permitirem).
-(6) Mérito: impugnação específica dos fatos e fundamentos da inicial (ônus da impugnação específica).
-(7) Tutela provisória: se houver pedido na inicial, impugnar demonstrando ausência de fumus boni iuris ou periculum in mora.
-(8) Pedidos: acolhimento das preliminares, reconhecimento da prescrição/decadência, improcedência dos pedidos.
-(9) Fechamento.
+- Endereçamento ao juízo competente
+- Qualificação das partes
+- Tempestividade (prazo em dobro art. 183 CPC)
+- Preliminares (art. 337 CPC) apenas as identificáveis
+- Prejudiciais de mérito (prescrição, decadência) se aplicável
+- Mérito: impugnação específica dos fatos e fundamentos
+- Tutela provisória: impugnação se houver pedido na inicial
+- Pedidos: acolhimento preliminares, mérito, sucumbência
+- Fechamento
 
-5. EXTENSÃO:
-- Produza resposta com 20 a 30 linhas no mérito.
-- Evite excesso de detalhamento.
+5. EXTENSÃO: 25 a 35 linhas no mérito. Seja completo mas objetivo.
 
-6. OBJETIVO:
-- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+6. OBJETIVO: Peça processual REAL e COMPLETA.
 
-**ANÁLISE DE DATAS E PRAZOS:**
-- Explicite a contagem do prazo no texto (ex: "Considerando o evento em X e o ajuizamento em Y...").
-- Garanta coerência matemática com as datas do TEXTO DE APOIO.
+FORMATO DO TEXTO:
+- Prosa corrida em parágrafos
+- Divisões estruturais essenciais mantidas
+- Sem formatação markdown excessiva
+- Texto fluido e natural
 
-**FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos.
-- Mantenha as divisões estruturais essenciais da contestação.
-- Não use listas numeradas ou com marcadores no corpo da peça.
-- Não use formatação markdown excessiva.
-
-**IMPORTANTE:** Retorne APENAS o texto da contestação, sem nenhum outro texto adicional."""
+═══════════════════════════════════════════════════════════════════════════════
+LEMBRETE FINAL: Elabore a PEÇA PROCESSUAL COMPLETA.
+Se não souber algo específico, aplique o direito processual e princípios gerais.
+NUNCA gere uma resposta que seja apenas um relatório de "falta de informações".
+═══════════════════════════════════════════════════════════════════════════════"""
 )
 
 # PromptTemplate para geração de quesitos variáveis

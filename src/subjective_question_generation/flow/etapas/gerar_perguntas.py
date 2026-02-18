@@ -57,7 +57,8 @@ def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
         variaveis_perguntas = {
             "disciplina": disciplina,
             "texto_apoio": texto_apoio,
-            "numero_perguntas": numero_perguntas
+            "numero_perguntas": numero_perguntas,
+            "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível."
         }
         prompt_perguntas = formatar_prompt_com_validacao(
             template_perguntas,

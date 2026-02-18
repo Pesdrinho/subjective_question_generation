@@ -13,40 +13,52 @@ NUMERO_QUESITOS_VARIAVEIS = 2
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina"],
+    input_variables=["disciplina", "contexto_pesquisa"],
     template="""Você é um especialista em direito para concursos públicos. 
+
+**CONTEXTO JURÍDICO RECUPERADO (BASE DE CONHECIMENTO CURADA):**
+{contexto_pesquisa}
+
+**⚠️ REGRA FUNDAMENTAL - USO DO CONTEXTO RECUPERADO:**
+- Utilize as informações do "CONTEXTO JURÍDICO RECUPERADO" acima como base para criar o caso jurídico.
+- O caso criado deve ser coerente com os temas, jurisprudência e legislação presentes no contexto.
+- NÃO invente teses jurídicas ou precedentes que não estejam alinhados com o contexto recuperado.
 
 Sua tarefa é criar um TEXTO DE APOIO contextualizado para uma questão jurídica prática da disciplina: {disciplina}
 
-**INSTRUÇÕES ESPECÍFICAS:**
+INSTRUÇÕES ESPECÍFICAS:
+- Crie um caso jurídico realista e prático BASEADO nos temas do contexto recuperado
+- Inclua elementos suficientes para embasar perguntas técnicas
+- Use linguagem clara e adequada ao nível de concurso público
+- Foque nos aspectos práticos da disciplina
+- O texto deve ter entre 150-300 palavras
+- Apresente situações que exijam análise jurídica técnica
 
-1. Crie um caso jurídico realista e prático
-2. Inclua elementos suficientes para embasar perguntas técnicas
-3. Use linguagem clara e adequada ao nível de concurso público
-4. Foque nos aspectos práticos da disciplina
-5. O texto deve ter entre 150-300 palavras
-6. Apresente situações que exijam análise jurídica técnica
+GUARDRAILS DE SEGURANÇA:
+- Garanta precisão técnica absoluta: não utilize teses jurídicas superadas ou inexistentes.
+- Mantenha coerência com o CONTEXTO JURÍDICO RECUPERADO.
 
-**GUARDRAILS DE SEGURANÇA (IMPORTANTE):**
-- Garanta precisão técnica absoluta: não utilize teses jurídicas superadas ou inexistentes (ex: não alegue imprescritibilidade onde o STF já definiu prescritibilidade).
-- Mantenha coerência com a jurisprudência atualizada dos Tribunais Superiores.
-- Se a disciplina for Direito Constitucional, foque em temas constitucionais, mas com precisão técnica.
-
-**FOCO PARA QUESTÕES PADRÃO:**
-- Aplicação prática de institutos jurídicos
-- Situações cotidianas na prática jurídica
-- Casos que demandem conhecimento técnico consolidado
-- Aspectos doutrinários e jurisprudenciais relevantes
+FORMATO OBRIGATÓRIO DO TEXTO:
+- Escreva em prosa corrida, usando parágrafos contínuos.
+- NAO use títulos, subtítulos, tópicos numerados ou marcadores.
+- NAO use formatação markdown como **, ##, -, * ou listas.
+- NAO use quebras de linha excessivas ou separadores visuais.
+- O texto deve fluir naturalmente como uma narrativa única e coesa.
+- Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
 
 Elabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.
 
-**IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais."""
+IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum elemento de formatação."""
 )
+
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas"],
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de questões para concursos públicos jurídicos.
+
+**CONTEXTO JURÍDICO ADICIONAL:**
+{contexto_pesquisa}
 
 **TEXTO DE APOIO:**
 {texto_apoio}
@@ -80,56 +92,93 @@ Retorne as {numero_perguntas} perguntas em formato de lista numerada.
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio"],
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
     template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
-**TEXTO DE APOIO:**
+CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
+{contexto_pesquisa}
+
+TEXTO DE APOIO:
 {texto_apoio}
 
-**PERGUNTAS:**
+PERGUNTAS:
 {perguntas}
 
-**DISCIPLINA:** {disciplina}
+DISCIPLINA: {disciplina}
 
-**DIRETRIZES OBRIGATÓRIAS:**
+═══════════════════════════════════════════════════════════════════════════════
+🚫 GUARDRAIL CRÍTICO: PROIBIÇÃO DE RESPOSTAS GENÉRICAS OU EVASIVAS
+═══════════════════════════════════════════════════════════════════════════════
+
+REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA a TODAS as perguntas formuladas, aplicando o direito brasileiro. É ABSOLUTAMENTE PROIBIDO:
+
+❌ NÃO FAÇA NUNCA:
+- Dizer "não há informação específica na base de conhecimento"
+- Afirmar "a base consultada não apresenta elementos"
+- Usar frases como "impossibilitando análise aprofundada"
+- Citar temas aleatórios ou não relacionados à pergunta
+- Gerar relatórios de falha de sistema de busca
+- Deixar de responder qualquer ponto da pergunta
+- Gerar respostas que são apenas "informes de lacuna"
+
+✅ VOCÊ DEVE SEMPRE:
+- Responder TODAS as perguntas com fundamentação jurídica substantiva
+- Aplicar o Código Civil, Constituição Federal e legislação pertinente
+- Citar jurisprudência do STF e STJ sobre os temas abordados
+- Utilizar princípios gerais do direito quando aplicável
+- Desenvolver análise técnica de CADA ponto perguntado
+- Fornecer orientação prática clara e fundamentada
+
+HIERARQUIA DE FONTES (use nesta ordem):
+1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
+2. SEU CONHECIMENTO JURÍDICO (legislação, jurisprudência consolidada, doutrina majoritária)
+3. PRINCÍPIOS GERAIS DO DIREITO (quando não houver norma específica)
+
+Se o contexto recuperado for insuficiente ou não relacionado ao tema, utilize seu conhecimento jurídico para responder de forma completa. Você é um modelo treinado com vasto conhecimento jurídico - USE-O.
+
+═══════════════════════════════════════════════════════════════════════════════
+DIRETRIZES OBRIGATÓRIAS
+═══════════════════════════════════════════════════════════════════════════════
 
 1. ADERÊNCIA TOTAL AO ENUNCIADO:
-- Jamais introduza fatos, requisitos jurídicos ou problemas que não constem do enunciado.
-- Responda SOMENTE ao que foi perguntado.
-- Se o enunciado é hipotético, não acrescente hipóteses novas.
-- Evite: compensação financeira, custos adicionais, elementos fáticos inventados.
+- Jamais introduza fatos que não constem do texto de apoio.
+- Responda TODOS os pontos das perguntas formuladas.
+- Evite: elementos fáticos inventados, compensações não mencionadas.
 
-2. CORREÇÃO JURÍDICA E REALISMO:
-- Utilize apenas fundamentos que existam na jurisprudência real do STF e no texto constitucional.
-- Nunca afirme jurisprudência inexistente.
-- Quando a análise envolver ADI estadual, trate como controle concentrado estadual.
-- Aponte controvérsias reais, mas sem criar tese doutrinária inexistente.
+2. CORREÇÃO JURÍDICA E COMPLETUDE:
+- Cite artigos específicos da legislação aplicável
+- Mencione súmulas e jurisprudência consolidada do STF/STJ
+- Apresente posicionamentos doutrinários quando relevantes
+- Analise TODOS os aspectos jurídicos suscitados pela pergunta
 
-3. ESTILO PGE/AGU (conciso, objetivo, sem doutrina excessiva):
-- Linguagem institucional, impessoal e objetiva.
-- Uso MÍNIMO de doutrina (apenas quando absolutamente necessário).
-- Priorize: dispositivos constitucionais, princípios, precedentes centrais do STF (ex.: ADPF 186, RE 597.285).
-- Evite: texto prolixo, parágrafos longos, repetições, citações doutrinárias ornamentais, estilo de TCC.
+3. ESTILO PGE/AGU (conciso, objetivo, técnico):
+- Linguagem institucional, impessoal e objetiva
+- Fundamentação jurídica sólida sem retórica excessiva
+- Priorize: dispositivos legais específicos, precedentes aplicáveis
+- Evite: texto prolixo, repetições, evasões
 
-4. ESTRUTURA OBRIGATÓRIA DA RESPOSTA:
-(1) Competência / Constitucionalidade formal: Identifique a competência pertinente e aponte eventual usurpação ou exercício regular.
-(2) Constitucionalidade material: Analise princípios relevantes (igualdade, livre iniciativa, autonomia, razoabilidade). Se houver ações afirmativas, mencione apenas jurisprudência aplicável.
-(3) Síntese conclusiva: Conclusão curta, clara e compatível com o enunciado. Sem criar fatos, sem exageros doutrinários.
+4. ESTRUTURA DA RESPOSTA:
+- Fundamentação Legal: dispositivos e princípios aplicáveis
+- Análise Jurisprudencial: precedentes relevantes
+- Síntese conclusiva: conclusão clara e objetiva
 
-5. EXTENSÃO:
-- Produza respostas com 20 a 30 linhas.
-- Evite excesso de detalhamento.
+5. EXTENSÃO: 25 a 35 linhas. Seja completo mas objetivo.
 
-6. OBJETIVO:
-- O texto final deve parecer um ESPELHO DE CORREÇÃO OFICIAL DE BANCA, não um artigo acadêmico.
+6. OBJETIVO: Espelho de correção REAL e COMPLETO.
 
-**FORMATO DO TEXTO:**
-- Apresente o texto em parágrafos corridos, sem listas numeradas ou com marcadores.
-- Não use formatação markdown (negrito, itálico, listas).
-- Apresente o texto de forma direta e contínua.
+FORMATO DO TEXTO:
+- Prosa corrida em parágrafos contínuos
+- Sem títulos, subtítulos ou marcadores
+- Sem formatação markdown (**, ##, -, *)
+- Texto fluido e natural
 
-**IMPORTANTE:** Retorne APENAS o padrão de resposta, sem informações ou textos adicionais."""
+═══════════════════════════════════════════════════════════════════════════════
+LEMBRETE FINAL: Gere uma RESPOSTA JURÍDICA COMPLETA para TODOS os pontos.
+Se não souber algo específico, aplique o direito positivo e princípios gerais.
+NUNCA gere uma resposta que seja apenas um relatório de "falta de informações".
+═══════════════════════════════════════════════════════════════════════════════"""
 )
+
 
 # PromptTemplate para geração de quesitos variáveis
 PROMPT_QUESITOS_VARIAVEIS = PromptTemplate(

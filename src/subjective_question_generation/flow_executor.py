@@ -88,25 +88,38 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
         # PADRONIZAÇÃO DE SAÍDA
         tempo_execucao = time.time() - start_time
         
-        # Converter QuestaoJuridica para dict compatível
-        resultado_dict = questao_final.model_dump() if hasattr(questao_final, 'model_dump') else questao_final.__dict__
+        # questao_flow_run_flow retorna FlowResult, não QuestaoJuridica diretamente
+        # Precisamos extrair a questao_gerada (QuestaoJuridica) de dentro do FlowResult
+        flow_result = questao_final  # FlowResult
+        
+        if flow_result.status == "error":
+            raise Exception(flow_result.error_message or "Erro desconhecido no fluxo")
+        
+        questao_juridica = flow_result.questao_gerada  # QuestaoJuridica
+        
+        if questao_juridica is None:
+            raise Exception("Questão não foi gerada pelo fluxo")
+        
+        # Serializar apenas a QuestaoJuridica (não o FlowResult inteiro)
+        questao_dict = questao_juridica.model_dump() if hasattr(questao_juridica, 'model_dump') else questao_juridica.__dict__
         
         resultado_padronizado = {
-            "questao_gerada": resultado_dict,
+            "questao_gerada": questao_dict,
             "tempo_execucao": tempo_execucao,
             "status": "success",
             "mensagem": "Questão gerada com sucesso via LangGraph",
-            "arquivo_salvo": "",
-            "id_questao": getattr(questao_final, 'id_questao', 'N/A'),
-            "disciplina": getattr(questao_final, 'disciplina', disciplina),
-            "tipo_questao": getattr(questao_final, 'tipo_questao', tipo_questao)
+            "arquivo_salvo": flow_result.arquivo_salvo or "",
+            "id_questao": getattr(questao_juridica, 'id_questao', 'N/A'),
+            "disciplina": getattr(questao_juridica, 'disciplina', disciplina),
+            "tipo_questao": getattr(questao_juridica, 'tipo_questao', tipo_questao)
         }
         
         logger.log_step("flow_complete", "✅ Execução completa via run_flow", {
             "status": "success",
             "tempo_execucao": tempo_execucao,
             "id_questao": resultado_padronizado["id_questao"],
-            "disciplina": resultado_padronizado["disciplina"]
+            "disciplina": resultado_padronizado["disciplina"],
+            "referencias_rag_count": len(questao_dict.get("referencias_rag") or [])
         })
         
         return resultado_padronizado
