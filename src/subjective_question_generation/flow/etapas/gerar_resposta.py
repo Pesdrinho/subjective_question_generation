@@ -8,7 +8,7 @@ Inclui busca web complementar e guardrails para evitar respostas genéricas.
 from loguru import logger
 
 from ...models.schemas import FlowState
-from ...utils.llms import gemini_flash, grok_4_1
+from ...utils.llms import gemini_flash
 from ...utils.prompt_templates import (
     criar_prompt_padrao_resposta,
     formatar_prompt_com_validacao
@@ -136,7 +136,7 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
             "gerar_padrao_resposta"
         )
         
-        resultado_resposta = grok_4_1.invoke(prompt_resposta)
+        resultado_resposta = gemini_flash.invoke(prompt_resposta)
         padrao_resposta = resultado_resposta.content.strip()
         
         # ===============================================
@@ -159,7 +159,7 @@ NÃO se limite à base de conhecimento - utilize seu conhecimento jurídico para
 
 Gere a resposta completa agora, com fundamentação jurídica substancial."""
 
-            resultado_retry = grok_4_1.invoke(prompt_reforco)
+            resultado_retry = gemini_flash.invoke(prompt_reforco)
             padrao_resposta_retry = resultado_retry.content.strip()
             
             # Verificar se a nova resposta é melhor

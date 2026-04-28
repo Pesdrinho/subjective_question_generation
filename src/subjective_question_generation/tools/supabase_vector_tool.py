@@ -15,8 +15,9 @@ from typing import Dict, List, Optional, Any
 # ============================================================================
 
 # Configurações padrão (podem ser sobrescritas via variáveis de ambiente)
-DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
-DEFAULT_MATCH_COUNT = 10
+DEFAULT_EMBEDDING_MODEL = "text-embedding-3-large"
+DEFAULT_MATCH_COUNT = 5
+MIN_SIMILARITY_THRESHOLD = 0.10
 
 # Cache global para cliente e modelo de embedding (inicializado sob demanda)
 _supabase_client = None
@@ -65,7 +66,7 @@ def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
         return _embedding_function
     
     # 1. Tentar OpenAI (import lazy para evitar carregar langchain_core desnecessariamente)
-    if os.getenv("OPENAI_API_KEY"):
+    if os.getenv("OPENROUTER_API_KEY"):
         try:
             # Usar API direta da OpenAI em vez de LangChain
             import openai
@@ -80,7 +81,8 @@ def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
                     """Gera embedding para uma query."""
                     response = self.client.embeddings.create(
                         input=text,
-                        model=self.model
+                        model=self.model,
+                        dimensions=1536,
                     )
                     return response.data[0].embedding
             
@@ -127,19 +129,22 @@ def _generate_embedding(text: str, embedding_model: str = DEFAULT_EMBEDDING_MODE
 
 def _format_search_results(matches: List[Dict], query: str) -> str:
     """
-    Formata os resultados da busca vetorial em uma string legível.
+    Formata os resultados da busca vetorial com metadados estruturados.
+    
+    Cada chunk inclui metadados para rastreabilidade e citação precisa:
+    [FONTE], [DOC], [ID], [DATA], [REFERÊNCIA], [TRECHO].
     
     Args:
         matches: Lista de documentos retornados pelo Supabase
         query: Query original da busca
         
     Returns:
-        String formatada com os resultados
+        String formatada com os resultados e metadados
     """
     if not matches:
         return f"Nenhum documento encontrado para: '{query}'"
     
-    formatted = f"=== BUSCA VETORIAL SUPABASE: '{query}' ===\n\n"
+    formatted = f"=== BUSCA VETORIAL: '{query}' ({len(matches)} resultados) ===\n\n"
     
     for i, match in enumerate(matches[:10], 1):
         # Extrair metadados do documento
@@ -149,12 +154,32 @@ def _format_search_results(matches: List[Dict], query: str) -> str:
         source = meta.get("source", meta.get("file_path", "Fonte desconhecida"))
         doc_type = meta.get("type", "documento")
         similarity = match.get("similarity", 0.0)
-        content = match.get("content", "")[:500]  # Limita conteúdo
+        content = match.get("content", "")
+        doc_id = match.get("id", meta.get("doc_id", "N/D"))
+        chunk_id = meta.get("chunk_id", meta.get("chunk_index", i))
+        date = meta.get("date", meta.get("data", "N/D"))
+        tribunal = meta.get("tribunal", meta.get("orgao", ""))
+        tema = meta.get("tema", meta.get("topic", ""))
+        informativo = meta.get("informativo", meta.get("numero_informativo", ""))
         
-        formatted += f"{i}. **{title}** (Similaridade: {similarity:.3f})\n"
-        formatted += f"   Tipo: {doc_type}\n"
-        formatted += f"   Fonte: {source}\n"
-        formatted += f"   Conteúdo: {content}...\n\n"
+        # Construir referência composta
+        ref_parts = []
+        if tribunal:
+            ref_parts.append(tribunal)
+        if informativo:
+            ref_parts.append(f"Informativo nº {informativo}")
+        if tema:
+            ref_parts.append(f"Tema: {tema}")
+        referencia = " | ".join(ref_parts) if ref_parts else "N/D"
+        
+        # Formato estruturado com metadados
+        formatted += f"--- Resultado {i} (Similaridade: {similarity:.3f}) ---\n"
+        formatted += f"[FONTE] {doc_type}\n"
+        formatted += f"[DOC] {title}\n"
+        formatted += f"[ID] doc_id={doc_id} | chunk_id={chunk_id}\n"
+        formatted += f"[DATA] {date}\n"
+        formatted += f"[REFERÊNCIA] {referencia}\n"
+        formatted += f"[TRECHO] \"{content}\"\n\n"
     
     return formatted
 
@@ -206,8 +231,8 @@ def _execute_vector_search(
         logger.debug(f"   ⏱️ Tempo para gerar embedding: {tempo_embedding:.3f}s")
         logger.debug(f"   📊 Dimensões do embedding: {len(query_vector)}")
         
-        # Parâmetros para a função RPC do Supabase
-        # Função: match_documents(query_embedding, match_count, filter)
+        # Parceiros para a função RPC do Supabase
+        # Função: match_legal_documents(query_embedding, match_count, filter)
         params = {
             "query_embedding": query_vector,
             "match_count": match_count,
@@ -216,16 +241,24 @@ def _execute_vector_search(
         
         # Executar busca via RPC
         tempo_rpc_inicio = time.time()
-        response = client.rpc("match_documents", params).execute()
+        response = client.rpc("match_legal_documents", params).execute()
         tempo_rpc = time.time() - tempo_rpc_inicio
         
         matches = response.data if response.data else []
-        
+
+        # Post-filter by similarity threshold
+        total_before = len(matches)
+        matches = [m for m in matches if m.get("similarity", 0) >= MIN_SIMILARITY_THRESHOLD]
+        filtered_out = total_before - len(matches)
+
         # Log dos resultados
         logger.info(f"🔍 Busca vetorial concluída:")
-        logger.info(f"   📊 Documentos encontrados: {len(matches)}")
+        logger.info(f"   📊 Documentos encontrados: {total_before}")
+        if filtered_out > 0:
+            logger.info(f"   🚫 Filtrados por similaridade < {MIN_SIMILARITY_THRESHOLD}: {filtered_out}")
+        logger.info(f"   ✅ Documentos após filtro: {len(matches)}")
         logger.info(f"   ⏱️ Tempo RPC: {tempo_rpc:.3f}s")
-        
+
         if matches:
             # Log de cada documento retornado
             logger.debug("📄 Documentos retornados:")
@@ -234,7 +267,7 @@ def _execute_vector_search(
                 similarity = match.get("similarity", 0.0)
                 source = meta.get("source", meta.get("file_path", "Fonte desconhecida"))
                 logger.debug(f"   {i}. Similaridade: {similarity:.4f} | Fonte: {source}")
-        
+
         return _format_search_results(matches, query)
         
     except Exception as e:
@@ -303,16 +336,24 @@ def _execute_vector_search_with_raw(
         
         # Executar busca via RPC
         tempo_rpc_inicio = time.time()
-        response = client.rpc("match_documents", params).execute()
+        response = client.rpc("match_legal_documents", params).execute()
         tempo_rpc = time.time() - tempo_rpc_inicio
         
         matches = response.data if response.data else []
-        
+
+        # Post-filter by similarity threshold
+        total_before = len(matches)
+        matches = [m for m in matches if m.get("similarity", 0) >= MIN_SIMILARITY_THRESHOLD]
+        filtered_out = total_before - len(matches)
+
         # Log dos resultados
         logger.info(f"🔍 Busca vetorial concluída (with_raw):")
-        logger.info(f"   📊 Documentos encontrados: {len(matches)}")
+        logger.info(f"   📊 Documentos encontrados: {total_before}")
+        if filtered_out > 0:
+            logger.info(f"   🚫 Filtrados por similaridade < {MIN_SIMILARITY_THRESHOLD}: {filtered_out}")
+        logger.info(f"   ✅ Documentos após filtro: {len(matches)}")
         logger.info(f"   ⏱️ Tempo RPC: {tempo_rpc:.3f}s")
-        
+
         if matches:
             logger.debug("📄 Documentos retornados:")
             for i, match in enumerate(matches[:5], 1):
@@ -320,7 +361,7 @@ def _execute_vector_search_with_raw(
                 similarity = match.get("similarity", 0.0)
                 source = meta.get("source", meta.get("file_path", "Fonte desconhecida"))
                 logger.debug(f"   {i}. Similaridade: {similarity:.4f} | Fonte: {source}")
-        
+
         formatted = _format_search_results(matches, query)
         return formatted, matches
         
@@ -418,14 +459,16 @@ class SupabaseVectorTool:
         self.client = _get_supabase_client()
         self.embedding_function = _get_embedding_function(embedding_model)
     
-    def _run(self, query: str = None, **kwargs) -> str:
+    def _run(self, query: str = None, *, match_count: int | None = None, filter_metadata: dict | None = None, **kwargs) -> str:
         """
         Executa a busca vetorial (compatibilidade com interface anterior).
-        
+
         Args:
             query: Texto da consulta
+            match_count: Override for match_count (falls back to self.match_count)
+            filter_metadata: Override for filter (falls back to self.filter_metadata)
             **kwargs: Argumentos adicionais (para compatibilidade)
-            
+
         Returns:
             String formatada com os resultados
         """
@@ -437,22 +480,24 @@ class SupabaseVectorTool:
                 query = list(kwargs.values())[0]
             else:
                 return "Erro: Query não fornecida."
-        
+
         return _execute_vector_search(
             query=query,
-            match_count=self.match_count,
-            filter_metadata=self.filter_metadata,
+            match_count=match_count if match_count is not None else self.match_count,
+            filter_metadata=filter_metadata if filter_metadata is not None else self.filter_metadata,
             embedding_model=self.embedding_model
         )
-    
-    def _run_with_raw(self, query: str = None, **kwargs) -> tuple:
+
+    def _run_with_raw(self, query: str = None, *, match_count: int | None = None, filter_metadata: dict | None = None, **kwargs) -> tuple:
         """
         Executa a busca vetorial e retorna resultados formatados + brutos.
-        
+
         Args:
             query: Texto da consulta
+            match_count: Override for match_count (falls back to self.match_count)
+            filter_metadata: Override for filter (falls back to self.filter_metadata)
             **kwargs: Argumentos adicionais (para compatibilidade)
-            
+
         Returns:
             Tupla (string_formatada, lista_resultados_brutos)
         """
@@ -463,11 +508,11 @@ class SupabaseVectorTool:
                 query = list(kwargs.values())[0]
             else:
                 return "Erro: Query não fornecida.", []
-        
+
         return _execute_vector_search_with_raw(
             query=query,
-            match_count=self.match_count,
-            filter_metadata=self.filter_metadata,
+            match_count=match_count if match_count is not None else self.match_count,
+            filter_metadata=filter_metadata if filter_metadata is not None else self.filter_metadata,
             embedding_model=self.embedding_model
         )
     

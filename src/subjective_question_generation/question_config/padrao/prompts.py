@@ -38,13 +38,29 @@ GUARDRAILS DE SEGURANÇA:
 - Garanta precisão técnica absoluta: não utilize teses jurídicas superadas ou inexistentes.
 - Mantenha coerência com o CONTEXTO JURÍDICO RECUPERADO.
 
+⚠️ REGRA DE FILTRAGEM POR ÁREA (OBRIGATÓRIA):
+- Cada trecho do contexto recuperado contém uma tag [ÁREA] indicando a área do direito do documento.
+- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina desta questão: {disciplina}.
+- Se um trecho tiver [ÁREA] diferente de {disciplina}, IGNORE-O completamente — não o cite, não o use como base.
+- Se NENHUM trecho relevante for encontrado para a disciplina correta, utilize seu conhecimento jurídico próprio.
+
+⚠️ REGRAS ANTI-SPOILER (OBRIGATÓRIAS):
+- O texto de apoio deve ser EXCLUSIVAMENTE NARRATIVO e DESCRITIVO do caso, em texto corrido.
+- É PROIBIDO incluir no texto de apoio: fundamentos jurídicos, teses, enquadramentos normativos, conclusões, ou qualquer orientação sobre o que o aluno deve argumentar.
+- NUNCA use palavras conclusivas como: "logo", "portanto", "cabível", "deve-se", "aplica-se", "configura-se", "enquadra-se".
+- NUNCA antecipe artigos, incisos ou parágrafos específicos que fundamentem a solução do caso.
+- O texto deve APENAS apresentar FATOS, CIRCUNSTÂNCIAS, DATAS e a SITUAÇÃO concreta do caso.
+- NÃO incluir dados irrelevantes como número do processo, nome do juiz ou "sob a condução do Juiz...".
+
 FORMATO OBRIGATÓRIO DO TEXTO:
 - Escreva em prosa corrida, usando parágrafos contínuos.
 - NAO use títulos, subtítulos, tópicos numerados ou marcadores.
+- NAO use bullet points (●, •, -, *) em hipótese alguma.
 - NAO use formatação markdown como **, ##, -, * ou listas.
 - NAO use quebras de linha excessivas ou separadores visuais.
 - O texto deve fluir naturalmente como uma narrativa única e coesa.
 - Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
+- Se a entrada vier em bullets, converta para parágrafo único coerente preservando fatos e datas.
 
 Elabore um texto de apoio que permita a formulação de perguntas técnicas e práticas sobre {disciplina}.
 
@@ -129,6 +145,11 @@ REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA a TODAS 
 - Desenvolver análise técnica de CADA ponto perguntado
 - Fornecer orientação prática clara e fundamentada
 
+⚠️ REGRA DE FILTRAGEM POR ÁREA:
+- Os trechos do contexto recuperado contêm uma tag [ÁREA].
+- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina {disciplina}.
+- Se um trecho tiver [ÁREA] diferente, IGNORE-O completamente.
+
 HIERARQUIA DE FONTES (use nesta ordem):
 1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
 2. SEU CONHECIMENTO JURÍDICO (legislação, jurisprudência consolidada, doutrina majoritária)
@@ -158,18 +179,27 @@ DIRETRIZES OBRIGATÓRIAS
 - Evite: texto prolixo, repetições, evasões
 
 4. ESTRUTURA DA RESPOSTA:
-- Fundamentação Legal: dispositivos e princípios aplicáveis
-- Análise Jurisprudencial: precedentes relevantes
-- Síntese conclusiva: conclusão clara e objetiva
+- Gere uma resposta SEPARADA para cada pergunta, em blocos distintos.
+- NUNCA concatene respostas em um único texto.
+- Use o delimitador "--- RESPOSTA À PERGUNTA X ---" antes de cada bloco.
+- Cada resposta deve conter:
+  a) Fundamentação Legal: dispositivos e princípios aplicáveis
+  b) Análise Jurisprudencial: precedentes relevantes
+  c) Síntese conclusiva: conclusão clara e objetiva
 
-5. EXTENSÃO: 25 a 35 linhas. Seja completo mas objetivo.
+5. EXTENSÃO: 25 a 40 linhas por resposta. Seja completo mas objetivo.
+- Após a lista de perguntas, indique a sugestão de linhas: "(XX linhas)".
 
 6. OBJETIVO: Espelho de correção REAL e COMPLETO.
+
+7. VALIDAÇÃO DE DISPOSITIVOS LEGAIS:
+Sempre que citar qualquer lei, artigo, inciso ou parágrafo, verifique se a redação está correta e vigente.
 
 FORMATO DO TEXTO:
 - Prosa corrida em parágrafos contínuos
 - Sem títulos, subtítulos ou marcadores
 - Sem formatação markdown (**, ##, -, *)
+- NAO use bullet points (●, •) no corpo da resposta
 - Texto fluido e natural
 
 ═══════════════════════════════════════════════════════════════════════════════
@@ -253,4 +283,3 @@ def get_prompts_config():
         "numero_perguntas": NUMERO_PERGUNTAS,
         "numero_quesitos_variaveis": NUMERO_QUESITOS_VARIAVEIS,
     }
-

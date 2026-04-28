@@ -28,34 +28,9 @@ gemini_flash = ChatOpenAI(
     openai_api_base="https://openrouter.ai/api/v1",
     model="google/gemini-3-flash-preview",
     temperature=0,
-    verbose=True
-)
-
-# Grok 4.1 via OpenRouter
-grok_4_1 = ChatOpenAI(
-    openai_api_key=os.getenv("OPENROUTER_API_KEY"),
-    openai_api_base="https://openrouter.ai/api/v1",
-    model="x-ai/grok-4.1-fast",
-    temperature=0,
-    verbose=True
-)
-
-# GPT-4o Mini via OpenRouter
-gpt4o_mini = ChatOpenAI(
-    api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
-    model="openai/gpt-4o-mini",
-    temperature=0,
-    verbose=True
-)
-
-# DeepSeek Chat via OpenRouter
-deepseek_chat = ChatOpenAI(
-    api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
-    model="deepseek/deepseek-chat-v3-0324:free",
-    temperature=0,
-    verbose=True
+    max_tokens=4096,
+    request_timeout=120,
+    verbose=True,
 )
 
 # Gemini Pro via OpenRouter
@@ -64,7 +39,9 @@ gemini_pro = ChatOpenAI(
     base_url="https://openrouter.ai/api/v1",
     model="google/gemini-2.5-pro-exp-03-25:free",
     temperature=0,
-    verbose=True
+    max_tokens=4096,
+    request_timeout=120,
+    verbose=True,
 )
 
 # Gemini Flash Thinking via OpenRouter
@@ -73,16 +50,9 @@ gemini_flash_thinking = ChatOpenAI(
     base_url="https://openrouter.ai/api/v1",
     model="google/gemini-2.5-flash:thinking",
     temperature=0,
-    verbose=True
-)
-
-# GPT-4.1 Nano via OpenRouter
-gpt4_1_nano = ChatOpenAI(
-    api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
-    model="openai/gpt-4.1-nano",
-    temperature=0,
-    verbose=True
+    max_tokens=4096,
+    request_timeout=120,
+    verbose=True,
 )
 
 # ===================================================================================================== #
@@ -115,6 +85,8 @@ def chamar_llm(
         base_url="https://openrouter.ai/api/v1",
         model=model,
         temperature=kwargs.get("temperature", 0),
+        max_tokens=kwargs.get("max_tokens", 4096),
+        request_timeout=kwargs.get("request_timeout", 120),
     )
     
     # Construir mensagens

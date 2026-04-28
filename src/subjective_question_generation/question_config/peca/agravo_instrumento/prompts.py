@@ -27,7 +27,7 @@ INTERLOCUTÓRIA desfavorável ao ente público para questão de concurso oral ju
 - Apresente decisão que se enquadre no art. 1.015 do CPC (cabimento do agravo)
 - Inclua elementos que justifiquem pedido de efeito suspensivo caso necessário
 - Inclua vícios na decisão que permitam impugnação específica
-- Apresente dados processuais completos (vara, juiz, partes, número do processo)
+- Apresente dados processuais relevantes (vara, partes)
 - Foque em: tutela provisória, liminar, decisão urgente, prejuízo imediato
 - Utilize suas ferramentas de pesquisa para garantir atualidade
 - Precisão de referências jurisprudenciais e legislativas
@@ -57,15 +57,24 @@ O texto deve conter, de forma integrada na narrativa: decisão interlocutória e
 HIPÓTESES DE CABIMENTO:
 O caso pode envolver concessão ou indeferimento de tutela provisória (art. 1.015, I), julgamento parcial do mérito (art. 1.015, II), rejeição da gratuidade da justiça (art. 1.015, V), redistribuição do ônus da prova (art. 1.015, XI) ou outras hipóteses com urgência (taxatividade mitigada).
 
+⚠️ REGRA DE FILTRAGEM POR ÁREA (OBRIGATÓRIA):
+- Cada trecho do contexto recuperado contém uma tag [ÁREA] indicando a área do direito do documento.
+- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina desta questão: {disciplina}.
+- Se um trecho tiver [ÁREA] diferente de {disciplina}, IGNORE-O completamente — não o cite, não o use como base.
+- Se NENHUM trecho relevante for encontrado para a disciplina correta, utilize seu conhecimento jurídico próprio.
+
+⚠️ REGRAS ANTI-SPOILER (OBRIGATÓRIAS):
+- O texto de apoio deve ser EXCLUSIVAMENTE NARRATIVO e DESCRITIVO do caso, em texto corrido.
+- É PROIBIDO incluir no texto de apoio: fundamentos jurídicos, teses, enquadramentos normativos, conclusões, ou qualquer orientação sobre o que o aluno deve argumentar.
+- NUNCA use palavras conclusivas como: "logo", "portanto", "cabível", "deve-se", "aplica-se", "configura-se", "enquadra-se".
+- NUNCA antecipe artigos, incisos ou parágrafos específicos que fundamentem a solução do caso.
+- O texto deve APENAS apresentar FATOS, CIRCUNSTÂNCIAS, DATAS e a SITUAÇÃO concreta do caso.
+- NÃO incluir dados irrelevantes como número do processo, nome do juiz ou "sob a condução do Juiz...".
+
 FORMATO OBRIGATÓRIO DO TEXTO:
 Escreva em prosa corrida, usando parágrafos contínuos. NAO use títulos, subtítulos, tópicos numerados ou marcadores. NAO use formatação markdown como **, ##, -, * ou listas. NAO use quebras de linha excessivas ou separadores visuais. O texto deve fluir naturalmente como uma narrativa única e coesa. Evite qualquer elemento de formatação que não seja texto puro em parágrafos.
 
 IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum elemento de formatação.
-  - [Dados completos da decisão interlocutória]
-  - [Fundamentos da decisão passíveis de impugnação]
-  - [Elementos para fumus boni iuris]
-  - [Elementos para periculum in mora]
-  - [Aspectos para efeito suspensivo]
 
 **IMPORTANTE:** Retorne APENAS o texto de apoio solicitado, sem informações ou textos adicionais.
 """)
@@ -129,9 +138,14 @@ REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA à pergu
 ✅ VOCÊ DEVE SEMPRE:
 - Elaborar a peça processual COMPLETA conforme a estrutura exigida
 - Aplicar o CPC, Constituição Federal e legislação pertinente
-- Citar jurisprudência do STJ sobre cabimento e procedimento
+- Citar jurisprudência do STJ SOMENTE se disponível no contexto recuperado; caso contrário, referenciar artigos do CPC e Súmulas
 - Desenvolver fundamentação técnica de CADA elemento da peça
 - Demonstrar fumus boni iuris e periculum in mora quando aplicável
+
+⚠️ REGRA DE FILTRAGEM POR ÁREA:
+- Os trechos do contexto recuperado contêm uma tag [ÁREA].
+- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina {disciplina}.
+- Se um trecho tiver [ÁREA] diferente, IGNORE-O completamente.
 
 HIERARQUIA DE FONTES (use nesta ordem):
 1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
@@ -139,6 +153,13 @@ HIERARQUIA DE FONTES (use nesta ordem):
 3. PRINCÍPIOS GERAIS DO PROCESSO CIVIL
 
 Se o contexto recuperado for insuficiente, utilize seu conhecimento jurídico para elaborar a peça completa. Você é um modelo treinado com vasto conhecimento processual - USE-O.
+
+REGRA ANTI-FABRICAÇÃO DE JURISPRUDÊNCIA:
+- Cite SOMENTE jurisprudência que conste no CONTEXTO RECUPERADO ou na BUSCA WEB acima.
+- Se não houver jurisprudência específica disponível, use referências genéricas como "conforme jurisprudência consolidada do STJ" sem inventar números de processo.
+- NUNCA invente números de processo, AREsp, REsp ou HC. Números sequenciais ou redondos (ex: 1.234.567, 456.123) são sinais claros de fabricação.
+- Prefira citar Temas de Repercussão Geral ou Súmulas (verificáveis e estáveis).
+- Se o contexto trouxer referências reais (com links ou números específicos), USE-AS.
 
 ═══════════════════════════════════════════════════════════════════════════════
 DIRETRIZES OBRIGATÓRIAS
@@ -177,10 +198,14 @@ PARTE II - Razões Recursais:
 
 6. OBJETIVO: Peça processual REAL e COMPLETA.
 
+7. VALIDAÇÃO DE DISPOSITIVOS LEGAIS:
+Sempre que citar qualquer lei, artigo, inciso ou parágrafo, verifique se a redação está correta e vigente.
+
 FORMATO DO TEXTO:
 - Prosa corrida em parágrafos
 - Divisões estruturais essenciais mantidas
 - Sem formatação markdown excessiva
+- NAO use bullet points (●, •) no corpo da resposta
 - Texto fluido e natural
 
 ═══════════════════════════════════════════════════════════════════════════════
