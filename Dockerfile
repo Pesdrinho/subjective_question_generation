@@ -28,10 +28,10 @@ ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
 
 # 10. Expor porta
-EXPOSE 8080
+EXPOSE 8888
 
 # 11. Volume para logs (opcional)
 VOLUME ["/app/debug_logs"]
 
 # 12. Comando de inicialização
-CMD ["python", "-m", "uvicorn", "src.subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["python", "-m", "uvicorn", "src.subjective_question_generation.api:app", "--host", "0.0.0.0", "--port", "8888"]

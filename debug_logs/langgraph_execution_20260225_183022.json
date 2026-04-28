@@ -1,20 +1,20 @@
 {
-  "execution_start": "2025-08-19T20:09:28.072220",
+  "execution_start": "2026-02-25T18:30:22.591568",
   "component": "run_flow",
-  "execution_id": "20250819_200928_071687",
+  "execution_id": "20260225_183022_591449",
   "entries": [
     {
-      "timestamp": "2025-08-19T20:09:28.073675",
+      "timestamp": "2026-02-25T18:30:22.593152",
       "level": "INFO",
       "component": "run_flow",
       "function": "logger_init",
       "message": "JSONFlowLogger inicializado para run_flow",
       "data": null,
-      "execution_id": "20250819_200928_071687",
+      "execution_id": "20260225_183022_591449",
       "step_id": "logger_init_1"
     },
     {
-      "timestamp": "2025-08-19T20:09:28.081432",
+      "timestamp": "2026-02-25T18:30:22.593389",
       "level": "INFO",
       "component": "run_flow",
       "function": "flow_start",
@@ -22,55 +22,56 @@
       "data": {
         "input_type": "dict",
         "input_data": {
-          "disciplina": "Direito Civil",
-          "tipo_questao": "parecer",
-          "tipo_peca": null
+          "disciplina": "Direito Tributário",
+          "tipo_questao": "peca",
+          "tipo_peca": "contestacao"
         },
-        "timestamp": "2025-08-19T20:09:28.081426"
+        "timestamp": "2026-02-25T18:30:22.593387"
       },
-      "execution_id": "20250819_200928_071687",
+      "execution_id": "20260225_183022_591449",
       "step_id": "flow_start_2"
     },
     {
-      "timestamp": "2025-08-19T20:09:28.088553",
+      "timestamp": "2026-02-25T18:30:22.593634",
       "level": "INFO",
       "component": "run_flow",
       "function": "input_conversion",
       "message": "Dict extraído para parâmetros",
       "data": {
-        "disciplina": "Direito Civil",
-        "tipo_questao": "parecer",
-        "tipo_peca": null
+        "disciplina": "Direito Tributário",
+        "tipo_questao": "peca",
+        "tipo_peca": "contestacao"
       },
-      "execution_id": "20250819_200928_071687",
+      "execution_id": "20260225_183022_591449",
       "step_id": "input_conversion_3"
     },
     {
-      "timestamp": "2025-08-19T20:09:28.096007",
+      "timestamp": "2026-02-25T18:30:22.593856",
       "level": "INFO",
       "component": "run_flow",
       "function": "questao_flow_start",
       "message": "Executando via LangGraph questao_flow",
       "data": null,
-      "execution_id": "20250819_200928_071687",
+      "execution_id": "20260225_183022_591449",
       "step_id": "questao_flow_start_4"
     },
     {
-      "timestamp": "2025-08-19T20:10:00.385763",
+      "timestamp": "2026-02-25T18:31:10.586323",
       "level": "INFO",
       "component": "run_flow",
       "function": "flow_complete",
       "message": "✅ Execução completa via run_flow",
       "data": {
         "status": "success",
-        "tempo_execucao": 32.304309129714966,
-        "id_questao": "N/A",
-        "disciplina": "Direito Civil"
+        "tempo_execucao": 47.99290585517883,
+        "id_questao": "questao_peca_804e8445a031_1772055070",
+        "disciplina": "Direito Tributário",
+        "referencias_rag_count": 0
       },
-      "execution_id": "20250819_200928_071687",
+      "execution_id": "20260225_183022_591449",
       "step_id": "flow_complete_5"
     }
   ],
-  "last_updated": "2025-08-19T20:10:00.393873",
+  "last_updated": "2026-02-25T18:31:10.586754",
   "total_steps": 5
 }

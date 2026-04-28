@@ -1,20 +1,20 @@
 {
-  "execution_start": "2025-09-02T17:36:14.020134",
+  "execution_start": "2026-02-25T18:32:39.154988",
   "component": "run_flow",
-  "execution_id": "20250902_173614_019736",
+  "execution_id": "20260225_183239_154759",
   "entries": [
     {
-      "timestamp": "2025-09-02T17:36:14.020428",
+      "timestamp": "2026-02-25T18:32:39.155861",
       "level": "INFO",
       "component": "run_flow",
       "function": "logger_init",
       "message": "JSONFlowLogger inicializado para run_flow",
       "data": null,
-      "execution_id": "20250902_173614_019736",
+      "execution_id": "20260225_183239_154759",
       "step_id": "logger_init_1"
     },
     {
-      "timestamp": "2025-09-02T17:36:14.026846",
+      "timestamp": "2026-02-25T18:32:39.156003",
       "level": "INFO",
       "component": "run_flow",
       "function": "flow_start",
@@ -22,55 +22,56 @@
       "data": {
         "input_type": "dict",
         "input_data": {
-          "disciplina": "Direito Civil",
-          "tipo_questao": "padrao",
-          "tipo_peca": null
+          "disciplina": "Direito do Trabalho",
+          "tipo_questao": "peca",
+          "tipo_peca": "recurso_especial"
         },
-        "timestamp": "2025-09-02T17:36:14.026841"
+        "timestamp": "2026-02-25T18:32:39.156002"
       },
-      "execution_id": "20250902_173614_019736",
+      "execution_id": "20260225_183239_154759",
       "step_id": "flow_start_2"
     },
     {
-      "timestamp": "2025-09-02T17:36:14.032547",
+      "timestamp": "2026-02-25T18:32:39.156128",
       "level": "INFO",
       "component": "run_flow",
       "function": "input_conversion",
       "message": "Dict extraído para parâmetros",
       "data": {
-        "disciplina": "Direito Civil",
-        "tipo_questao": "padrao",
-        "tipo_peca": null
+        "disciplina": "Direito do Trabalho",
+        "tipo_questao": "peca",
+        "tipo_peca": "recurso_especial"
       },
-      "execution_id": "20250902_173614_019736",
+      "execution_id": "20260225_183239_154759",
       "step_id": "input_conversion_3"
     },
     {
-      "timestamp": "2025-09-02T17:36:14.040117",
+      "timestamp": "2026-02-25T18:32:39.156248",
       "level": "INFO",
       "component": "run_flow",
       "function": "questao_flow_start",
       "message": "Executando via LangGraph questao_flow",
       "data": null,
-      "execution_id": "20250902_173614_019736",
+      "execution_id": "20260225_183239_154759",
       "step_id": "questao_flow_start_4"
     },
     {
-      "timestamp": "2025-09-02T17:36:27.087586",
+      "timestamp": "2026-02-25T18:33:50.710999",
       "level": "INFO",
       "component": "run_flow",
       "function": "flow_complete",
       "message": "✅ Execução completa via run_flow",
       "data": {
         "status": "success",
-        "tempo_execucao": 13.060715913772583,
-        "id_questao": "N/A",
-        "disciplina": "Direito Civil"
+        "tempo_execucao": 71.55495691299438,
+        "id_questao": "questao_peca_8021cf3fa7fa_1772055230",
+        "disciplina": "Direito do Trabalho",
+        "referencias_rag_count": 0
       },
-      "execution_id": "20250902_173614_019736",
+      "execution_id": "20260225_183239_154759",
       "step_id": "flow_complete_5"
     }
   ],
-  "last_updated": "2025-09-02T17:36:27.094757",
+  "last_updated": "2026-02-25T18:33:50.711424",
   "total_steps": 5
 }

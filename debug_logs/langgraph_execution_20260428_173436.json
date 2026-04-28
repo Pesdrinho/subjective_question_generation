@@ -1,20 +1,20 @@
 {
-  "execution_start": "2025-09-02T17:39:59.383483",
+  "execution_start": "2026-04-28T17:34:36.477220",
   "component": "run_flow",
-  "execution_id": "20250902_173959_383019",
+  "execution_id": "20260428_173436_474089",
   "entries": [
     {
-      "timestamp": "2025-09-02T17:39:59.383751",
+      "timestamp": "2026-04-28T17:34:36.483849",
       "level": "INFO",
       "component": "run_flow",
       "function": "logger_init",
       "message": "JSONFlowLogger inicializado para run_flow",
       "data": null,
-      "execution_id": "20250902_173959_383019",
+      "execution_id": "20260428_173436_474089",
       "step_id": "logger_init_1"
     },
     {
-      "timestamp": "2025-09-02T17:39:59.390329",
+      "timestamp": "2026-04-28T17:34:36.486351",
       "level": "INFO",
       "component": "run_flow",
       "function": "flow_start",
@@ -23,53 +23,55 @@
         "input_type": "dict",
         "input_data": {
           "disciplina": "Direito Civil",
-          "tipo_questao": "padrao"
+          "tipo_questao": "peca",
+          "tipo_peca": "peticao_inicial"
         },
-        "timestamp": "2025-09-02T17:39:59.390324"
+        "timestamp": "2026-04-28T17:34:36.486342"
       },
-      "execution_id": "20250902_173959_383019",
+      "execution_id": "20260428_173436_474089",
       "step_id": "flow_start_2"
     },
     {
-      "timestamp": "2025-09-02T17:39:59.396331",
+      "timestamp": "2026-04-28T17:34:36.487235",
       "level": "INFO",
       "component": "run_flow",
       "function": "input_conversion",
       "message": "Dict extraído para parâmetros",
       "data": {
         "disciplina": "Direito Civil",
-        "tipo_questao": "padrao",
-        "tipo_peca": null
+        "tipo_questao": "peca",
+        "tipo_peca": "peticao_inicial"
       },
-      "execution_id": "20250902_173959_383019",
+      "execution_id": "20260428_173436_474089",
       "step_id": "input_conversion_3"
     },
     {
-      "timestamp": "2025-09-02T17:39:59.403549",
+      "timestamp": "2026-04-28T17:34:36.487881",
       "level": "INFO",
       "component": "run_flow",
       "function": "questao_flow_start",
       "message": "Executando via LangGraph questao_flow",
       "data": null,
-      "execution_id": "20250902_173959_383019",
+      "execution_id": "20260428_173436_474089",
       "step_id": "questao_flow_start_4"
     },
     {
-      "timestamp": "2025-09-02T17:40:19.347308",
+      "timestamp": "2026-04-28T17:35:24.294229",
       "level": "INFO",
       "component": "run_flow",
       "function": "flow_complete",
       "message": "✅ Execução completa via run_flow",
       "data": {
         "status": "success",
-        "tempo_execucao": 19.956938982009888,
-        "id_questao": "N/A",
-        "disciplina": "Direito Civil"
+        "tempo_execucao": 47.807530879974365,
+        "id_questao": "questao_peca_d3cee416021f_1777397724",
+        "disciplina": "Direito Civil",
+        "referencias_rag_count": 10
       },
-      "execution_id": "20250902_173959_383019",
+      "execution_id": "20260428_173436_474089",
       "step_id": "flow_complete_5"
     }
   ],
-  "last_updated": "2025-09-02T17:40:19.347714",
+  "last_updated": "2026-04-28T17:35:24.297172",
   "total_steps": 5
 }
