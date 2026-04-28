@@ -27,19 +27,7 @@ gemini_flash = ChatOpenAI(
     openai_api_key=os.getenv("OPENROUTER_API_KEY"),
     openai_api_base="https://openrouter.ai/api/v1",
     model="google/gemini-3-flash-preview",
-    temperature=0,
-    max_tokens=4096,
-    request_timeout=120,
-    verbose=True,
-)
-
-# Gemini Pro via OpenRouter
-gemini_pro = ChatOpenAI(
-    api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
-    model="google/gemini-2.5-pro-exp-03-25:free",
-    temperature=0,
-    max_tokens=4096,
+    temperature=0.5,
     request_timeout=120,
     verbose=True,
 )
@@ -49,8 +37,7 @@ gemini_flash_thinking = ChatOpenAI(
     api_key=os.getenv("OPENROUTER_API_KEY"),
     base_url="https://openrouter.ai/api/v1",
     model="google/gemini-2.5-flash:thinking",
-    temperature=0,
-    max_tokens=4096,
+    temperature=0.5,
     request_timeout=120,
     verbose=True,
 )
@@ -84,7 +71,7 @@ def chamar_llm(
         api_key=os.getenv("OPENROUTER_API_KEY"),
         base_url="https://openrouter.ai/api/v1",
         model=model,
-        temperature=kwargs.get("temperature", 0),
+        temperature=kwargs.get("temperature", 0.7),
         max_tokens=kwargs.get("max_tokens", 4096),
         request_timeout=kwargs.get("request_timeout", 120),
     )

@@ -218,3 +218,11 @@ outputs/
 flow_states/
 CLAUDE.md
 .claude/rules/formatting-legal-docs.md
+
+# Docs
+docs/
+flow_states/
+outputs/
+examples/
+scripts/
+/scripts
