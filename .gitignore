@@ -216,3 +216,5 @@ __marimo__/
 .streamlit/secrets.toml
 outputs/
 flow_states/
+CLAUDE.md
+.claude/rules/formatting-legal-docs.md
