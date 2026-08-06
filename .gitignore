@@ -226,3 +226,6 @@ outputs/
 examples/
 scripts/
 /scripts
+
+# Cursor
+.cursor
