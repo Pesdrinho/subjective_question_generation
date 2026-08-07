@@ -6,13 +6,16 @@ garantindo que o fluxo de execução mantenha consistência
 entre as diferentes etapas.
 """
 
-from typing import Dict, Any, Optional, List
-from datetime import datetime
-from models.schemas import FlowState, FlowInput
-from models.schemas import TipoQuestao, TipoPeca
-from models.schemas import QuestaoJuridica
-from utils.constants import MATERIAS_OPCOES
-from models.schemas import QuestionCrewOutput
+from typing import Optional, List
+from ..models.schemas import (
+    FlowInput,
+    FlowState,
+    QuestaoJuridica,
+    QuestionCrewOutput,
+    TipoPeca,
+    TipoQuestao,
+)
+from .constants import MATERIAS_OPCOES
 
 class FlowStateValidator:
     """
@@ -308,4 +311,4 @@ def validate_state(flow_state: FlowState) -> None:
 
 def validate_questao(questao: QuestaoJuridica, expected_type: TipoQuestao) -> None:
     """Valida questão gerada."""
-    FlowStateValidator.validate_generated_questao(questao, expected_type) 
+    FlowStateValidator.validate_generated_questao(questao, expected_type)

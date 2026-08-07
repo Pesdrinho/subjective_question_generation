@@ -1,20 +1,63 @@
-version: '3.8'
-
 services:
-  gerador-questoes-subjetivas-api:
-    image: gerador-questoes-subjetivas-image:latest
-    build:
-      context: .
-      dockerfile: Dockerfile
-    # O restart fica comentado por enquanto para depuração
-    # restart: always
-    ports:
-      - "8888:8888"
+  gerador-questoes-subjective-api:
+    image: prfernandes/subjective-question-generation:${IMAGE_TAG:-latest}
+    pull_policy: always
+    restart: unless-stopped
+    init: true
+    expose:
+      - "8888"
     volumes:
-      - ./debug_logs:/app/debug_logs
+      - debug-logs:/app/debug_logs
+      - flow-states:/app/flow_states
+      - outputs:/app/outputs
     environment:
-      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
-      - SERPER_API_KEY=${SERPER_API_KEY}
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - SUPABASE_URL=${SUPABASE_URL}
-      - SUPABASE_KEY=${SUPABASE_KEY}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is required}
+      SERPER_API_KEY: ${SERPER_API_KEY:?SERPER_API_KEY is required}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?OPENAI_API_KEY is required}
+      SUPABASE_URL: ${SUPABASE_URL:?SUPABASE_URL is required}
+      SUPABASE_KEY: ${SUPABASE_KEY:?SUPABASE_KEY is required}
+      SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET:-}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/health', timeout=3)
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    networks:
+      - JoaoMarceloNet
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${PROXY_NETWORK_NAME:-JoaoMarceloNet}
+      traefik.http.routers.gerador-questoes-subjective-api.rule: Host(`${TRAEFIK_HOSTNAME:-subjective-question-generation.joaomarcelooliveira.com.br}`)
+      traefik.http.routers.gerador-questoes-subjective-api.service: gerador-questoes-subjective-api
+      traefik.http.routers.gerador-questoes-subjective-api.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.gerador-questoes-subjective-api.tls.certresolver: ${TRAEFIK_CERT_RESOLVER:-letsencryptresolver}
+      traefik.http.services.gerador-questoes-subjective-api.loadbalancer.server.port: "8888"
+      traefik.http.services.gerador-questoes-subjective-api.loadbalancer.server.scheme: http
+      traefik.http.services.gerador-questoes-subjective-api.loadbalancer.healthcheck.path: /ready
+      traefik.http.services.gerador-questoes-subjective-api.loadbalancer.healthcheck.interval: 10s
+      traefik.http.services.gerador-questoes-subjective-api.loadbalancer.healthcheck.timeout: 3s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  JoaoMarceloNet:
+    name: ${PROXY_NETWORK_NAME:-JoaoMarceloNet}
+    external: true
+
+volumes:
+  debug-logs:
+  flow-states:
+  outputs:
