@@ -252,21 +252,29 @@ async def executar_tarefa_background(task_id: str, payload: PayloadEntrada):
         resultado = await run_flow_async(payload_dict)
 
         # ✅ CORREÇÃO: resultado é dict, não objeto FlowResult
-        # Atualizar com resultado
+        # Update the task using the actual flow outcome.
+        flow_status = resultado.get("status", "error")
+        flow_succeeded = flow_status == "success"
+        message = resultado.get("mensagem", "Erro desconhecido")
+
         tarefas_em_andamento[task_id].update(
             {
-                "status": "concluida",
+                "status": "concluida" if flow_succeeded else "erro",
                 "timestamp_conclusao": datetime.now().isoformat(),
                 "resultado": {
-                    "status": resultado.get("status", "error"),
-                    "mensagem": resultado.get("mensagem", "Erro desconhecido"),
+                    "status": flow_status,
+                    "mensagem": message,
                     "questao": resultado.get("questao_gerada", None),
                     "arquivo_salvo": resultado.get("arquivo_salvo", None),
                 },
             }
         )
 
-        api_logger.info(f"✅ Tarefa {task_id} concluída com sucesso")
+        if flow_succeeded:
+            api_logger.info(f"✅ Tarefa {task_id} concluída com sucesso")
+        else:
+            tarefas_em_andamento[task_id]["erro"] = message
+            api_logger.error(f"❌ Tarefa {task_id} concluída com erro: {message}")
 
     except Exception as e:
         # Atualizar com erro

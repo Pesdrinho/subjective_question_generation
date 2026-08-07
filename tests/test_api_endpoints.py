@@ -5,8 +5,42 @@ Script para testar endpoints da API após migração.
 import requests
 import sys
 import os
+import asyncio
+
+from subjective_question_generation import api as api_module
 
 API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8888")
+
+
+def test_background_task_reports_flow_error(monkeypatch):
+    """A failed flow must not be logged or exposed as a successful task."""
+
+    async def failed_flow(_payload):
+        return {
+            "status": "error",
+            "mensagem": "Provider credits exhausted",
+            "questao_gerada": None,
+            "arquivo_salvo": "",
+        }
+
+    task_id = "task_test_failure"
+    payload = api_module.PayloadEntrada(
+        disciplina="Direito Civil",
+        tipo_questao="padrao",
+    )
+    api_module.tarefas_em_andamento[task_id] = {"status": "iniciando"}
+    monkeypatch.setattr(api_module, "run_flow_async", failed_flow)
+
+    try:
+        asyncio.run(api_module.executar_tarefa_background(task_id, payload))
+        task = api_module.tarefas_em_andamento[task_id]
+
+        assert task["status"] == "erro"
+        assert task["erro"] == "Provider credits exhausted"
+        assert task["resultado"]["status"] == "error"
+        assert task["resultado"]["questao"] is None
+    finally:
+        api_module.tarefas_em_andamento.pop(task_id, None)
 
 
 def test_health_endpoint():
