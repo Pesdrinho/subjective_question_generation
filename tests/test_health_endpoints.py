@@ -19,11 +19,13 @@ def test_health_endpoint_reports_liveness() -> None:
 def test_readiness_endpoint_reports_ready(monkeypatch) -> None:
     for variable in REQUIRED_ENVIRONMENT_VARIABLES:
         monkeypatch.setenv(variable, "test-value")
+    monkeypatch.setenv("APP_REVISION", "test-revision")
 
     response = client.get("/ready")
 
     assert response.status_code == 200
     assert response.json()["status"] == "ready"
+    assert response.json()["revision"] == "test-revision"
 
 
 def test_readiness_endpoint_reports_missing_configuration(monkeypatch) -> None:

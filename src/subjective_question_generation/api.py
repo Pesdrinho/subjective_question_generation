@@ -344,6 +344,7 @@ async def readiness_check(response: Response):
     return {
         "status": "ready",
         "timestamp": datetime.now().isoformat(),
+        "revision": os.getenv("APP_REVISION", "unknown"),
     }
 
 

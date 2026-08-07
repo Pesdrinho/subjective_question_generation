@@ -79,6 +79,7 @@ jobs:
           push: true
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
+          build-args: APP_REVISION=${{ github.sha }}
           provenance: mode=max
           sbom: true
 
@@ -122,11 +123,13 @@ jobs:
             --env SUPABASE_KEY=ci-placeholder \
             "${CANDIDATE_IMAGE}"
 
-          for attempt in $(seq 1 60); do
+          for attempt in $(seq 1 30); do
             if curl --fail --silent --show-error \
               --max-time 5 \
               http://127.0.0.1:8888/ready \
-              | jq --exit-status '.status == "ready"' >/dev/null
+              | jq --exit-status \
+                --arg revision "${GITHUB_SHA}" \
+                '.status == "ready" and .revision == $revision' >/dev/null
             then
               echo "Candidate container readiness check passed."
               exit 0
@@ -193,14 +196,17 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          for attempt in $(seq 1 30); do
+          for attempt in $(seq 1 60); do
             if response="$(curl \
               --fail \
               --silent \
               --show-error \
               --max-time 10 \
               "${PRODUCTION_READINESS_URL}")" \
-              && jq --exit-status '.status == "ready"' <<<"${response}" >/dev/null
+              && jq --exit-status \
+                --arg revision "${GITHUB_SHA}" \
+                '.status == "ready" and .revision == $revision' \
+                <<<"${response}" >/dev/null
             then
               echo "Production readiness check passed."
               {
