@@ -20,7 +20,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          # --- AJUSTE AQUI --- Nome da imagem Docker para a API
+          # Nome da imagem Docker para a API
           images: prfernandes/subjective-question-generation
           tags: |
             type=sha,prefix=sha- # Tag com o hash do commit (ex: sha-a1b2c3d)
