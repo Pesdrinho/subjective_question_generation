@@ -1,27 +1,13 @@
-FROM python:3.11-slim@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff AS builder
-
-ENV VIRTUAL_ENV=/opt/venv
-ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
+FROM python:3.11-slim@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff
 
 WORKDIR /app
-
-RUN apt-get update && apt-get install -y \
-    --no-install-recommends \
-    gcc \
-    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN python -m venv "${VIRTUAL_ENV}" \
-    && pip install --no-cache-dir -r requirements.txt
-
-FROM python:3.11-slim@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff AS runtime
-
-ENV VIRTUAL_ENV=/opt/venv
-ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
-
-WORKDIR /app
-
-COPY --from=builder /opt/venv /opt/venv
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends gcc libgomp1 \
+    && pip install --no-cache-dir -r requirements.txt \
+    && apt-get purge --yes --auto-remove gcc \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app \

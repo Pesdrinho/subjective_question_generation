@@ -15,7 +15,6 @@ concurrency:
 
 env:
   IMAGE_NAME: prfernandes/subjective-question-generation
-  LOCAL_TEST_IMAGE: local/subjective-question-generation:${{ github.sha }}
 
 jobs:
   deploy:
@@ -51,32 +50,58 @@ jobs:
             fi
           done
 
-      - name: Generate image metadata
+      - name: Generate candidate image metadata
         id: metadata
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         with:
           images: ${{ env.IMAGE_NAME }}
-          tags: |
-            type=sha,prefix=sha-,format=short
-            type=raw,value=latest
+          tags: type=sha,prefix=sha-,format=long
+          flavor: latest=false
 
       - name: Set up Docker Buildx
+        id: buildx
         uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4
 
-      - name: Build image for pre-publish validation
+      - name: Log in to Docker Hub
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and publish candidate image
+        id: candidate
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
         with:
           context: .
           file: ./Dockerfile
-          load: true
+          platforms: linux/amd64
           pull: true
-          tags: ${{ env.LOCAL_TEST_IMAGE }}
+          push: true
+          tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          provenance: mode=max
+          sbom: true
 
-      - name: Smoke test container
+      - name: Reclaim build disk space
+        run: |
+          set -Eeuo pipefail
+
+          docker buildx prune \
+            --builder "${{ steps.buildx.outputs.name }}" \
+            --all \
+            --force || true
+          docker builder prune --all --force || true
+          docker system prune --all --force || true
+          df --human-readable /
+
+      - name: Pull candidate image
         env:
+          CANDIDATE_IMAGE: ${{ steps.metadata.outputs.tags }}
+        run: docker pull "${CANDIDATE_IMAGE}"
+
+      - name: Smoke test candidate container
+        env:
+          CANDIDATE_IMAGE: ${{ steps.metadata.outputs.tags }}
           TEST_CONTAINER: subjective-question-generation-smoke-test
         run: |
           set -Eeuo pipefail
@@ -95,7 +120,7 @@ jobs:
             --env OPENAI_API_KEY=ci-placeholder \
             --env SUPABASE_URL=https://ci-placeholder.supabase.co \
             --env SUPABASE_KEY=ci-placeholder \
-            "${LOCAL_TEST_IMAGE}"
+            "${CANDIDATE_IMAGE}"
 
           for attempt in $(seq 1 30); do
             if curl --fail --silent --show-error \
@@ -103,45 +128,35 @@ jobs:
               http://127.0.0.1:8888/ready \
               | jq --exit-status '.status == "ready"' >/dev/null
             then
-              echo "Container readiness check passed."
+              echo "Candidate container readiness check passed."
               exit 0
             fi
 
             if [ "$(docker inspect --format '{{.State.Running}}' "${TEST_CONTAINER}")" != "true" ]; then
-              echo "::error::Container stopped before becoming ready."
+              echo "::error::Candidate container stopped before becoming ready."
               docker logs "${TEST_CONTAINER}"
               exit 1
             fi
 
-            echo "Waiting for container readiness (${attempt}/30)..."
+            echo "Waiting for candidate readiness (${attempt}/30)..."
             sleep 2
           done
 
-          echo "::error::Container did not become ready within 60 seconds."
+          echo "::error::Candidate container did not become ready within 60 seconds."
           docker logs "${TEST_CONTAINER}"
           exit 1
 
-      - name: Log in to Docker Hub
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Promote candidate image to latest
+        env:
+          IMAGE_DIGEST: ${{ steps.candidate.outputs.digest }}
+        run: |
+          set -Eeuo pipefail
 
-      - name: Build and publish image
-        id: publish
-        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
-        with:
-          context: .
-          file: ./Dockerfile
-          platforms: linux/amd64
-          pull: true
-          push: true
-          tags: ${{ steps.metadata.outputs.tags }}
-          labels: ${{ steps.metadata.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-          provenance: mode=max
-          sbom: true
+          docker buildx imagetools create \
+            --tag "${IMAGE_NAME}:latest" \
+            "${IMAGE_NAME}@${IMAGE_DIGEST}"
+
+          docker buildx imagetools inspect "${IMAGE_NAME}:latest"
 
       - name: Trigger Portainer stack redeploy
         env:
@@ -190,7 +205,7 @@ jobs:
               echo "Production readiness check passed."
               {
                 echo "### Production deployment"
-                echo "- Image digest: \`${{ steps.publish.outputs.digest }}\`"
+                echo "- Image digest: \`${{ steps.candidate.outputs.digest }}\`"
               } >> "${GITHUB_STEP_SUMMARY}"
               exit 0
             fi
