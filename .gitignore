@@ -224,8 +224,12 @@ docs/
 flow_states/
 outputs/
 examples/
-scripts/
-/scripts
+
+# scripts/ é código do projeto e precisa ser versionado: o CLAUDE.md
+# documenta `python scripts/vectorize_legal_docs.py`, e o harness de
+# medição é o instrumento que sustenta a comparação antes/depois da
+# migração de fontes jurídicas. Ignorar só os artefatos de execução.
+scripts/**/__pycache__/
 
 # Cursor
 .cursor

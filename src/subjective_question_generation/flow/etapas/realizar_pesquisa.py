@@ -62,7 +62,11 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
         # Inicializar ferramenta de busca vetorial
         try:
             from ...models.rag_references import ReferenciasRAGCollection
-            from ...tools.supabase_vector_tool import SupabaseVectorTool
+            from ...tools.supabase_vector_tool import (
+                METADATA_DISCIPLINE_KEY,
+                SupabaseVectorTool,
+                normalizar_disciplina,
+            )
             vector_tool = SupabaseVectorTool()
 
             # Build multiple queries aligned with vectorized summary format
@@ -81,8 +85,15 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
 
             tempo_inicio_busca = time.time()
 
-            # Metadata filter by discipline
-            filter_metadata = {"area_direito": disciplina}
+            # Filtro por matéria.
+            #
+            # A chave era `area_direito`, que pertence à tabela
+            # `legal_documents`. A base que a RPC consulta é `documents`, que
+            # grava `disciplina` em caixa de título — o filtro antigo nunca
+            # casava nada. Ver METADATA_DISCIPLINE_KEY.
+            filter_metadata = {
+                METADATA_DISCIPLINE_KEY: normalizar_disciplina(disciplina)
+            }
 
             # Execute each query, aggregate & deduplicate results
             all_formatted_parts: list[str] = []

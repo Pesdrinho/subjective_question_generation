@@ -14,8 +14,25 @@ from typing import Dict, List, Optional
 # CONFIGURAÇÃO GLOBAL DO MÓDULO
 # ============================================================================
 
-# Configurações padrão (podem ser sobrescritas via variáveis de ambiente)
-DEFAULT_EMBEDDING_MODEL = "text-embedding-3-large"
+# Modelo de embedding — contrato com a base vetorial, não preferência.
+#
+# A RPC `match_legal_documents` lê a tabela `documents`, construída pelo
+# `oral_question_generation` com **text-embedding-3-small** em 1.536 dimensões
+# nativas (o ADR-5 daquele repositório). Este serviço vinha consultando com
+# `text-embedding-3-large` truncado em 1.536: mesma dimensionalidade, espaço
+# vetorial diferente.
+#
+# Medido em 17/08/2026, embutindo um documento com o próprio conteúdo:
+#
+#   text-embedding-3-small          auto-similaridade 1,0000  ✅ encontra-se
+#   text-embedding-3-large (1536)   auto-similaridade 0,0486  ❌ não se encontra
+#
+# Como 0,0486 fica abaixo de MIN_SIMILARITY_THRESHOLD, **toda** busca vetorial
+# devolvia zero — o RAG não contribuía nada, em silêncio.
+#
+# Trocar este modelo sem revetorizar a base repete exatamente esse defeito.
+DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
+
 DEFAULT_MATCH_COUNT = 5
 MIN_SIMILARITY_THRESHOLD = 0.10
 
@@ -23,32 +40,47 @@ MIN_SIMILARITY_THRESHOLD = 0.10
 # expõe em /embeddings com contrato compatível com o da OpenAI.
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
-# Contrato com a base vetorial, não preferência.
-#
-# ⚠️ Hoje há DUAS tabelas no Supabase, com dimensões incompatíveis:
-#
-#   legal_documents   893 linhas · 3072 dims · text-embedding-3-large
-#                     é o corpus jurídico real, gerado por
-#                     scripts/vectorize_legal_docs.py a partir de docs/*.md
-#   documents        2166 linhas · 1536 dims · sem embedding_model, sem
-#                     source_file — outro corpus, sem relação com este serviço
-#
-# A RPC `match_legal_documents` aceita consulta de 1.536 e recusa uma de 3.072
-# ("different vector dimensions 1536 and 3072"), ou seja: ela lê `documents`,
-# NÃO `legal_documents`. O corpus jurídico nunca foi consultado, e é por isso
-# que a similaridade máxima observada é ~0,04 — vetor praticamente ortogonal —
-# contra o corte de 0,10 em MIN_SIMILARITY_THRESHOLD.
-#
-# Enquanto a RPC não apontar para `legal_documents`, este valor precisa
-# continuar em 1.536 para não levantar erro de dimensão. Depois da correção
-# passa a 3.072. Configurável por ambiente para permitir a virada sem deploy
-# de código.
+# Dimensionalidade. Nativa do text-embedding-3-small, então não é preciso
+# passar `dimensions` na chamada — e não se deve: truncar cria outro espaço.
 EMBEDDING_DIMENSIONS = int(os.getenv("EMBEDDING_DIMENSIONS", "1536"))
 
-# Nome da função RPC. Configurável para que a virada para a versão corrigida
-# (ver scripts/sql/02_corrigir_busca_vetorial.sql) seja mudança de ambiente,
-# e não deploy de código — e para que voltar atrás seja igualmente barato.
+# Há duas tabelas no mesmo Supabase, e a RPC lê a primeira:
+#
+#   documents        2166 linhas · text-embedding-3-small · 12 disciplinas
+#                    corpus do oral_question_generation (o `source` do metadata
+#                    aponta para o repositório dele). É o que a busca usa.
+#   legal_documents   893 linhas · text-embedding-3-large 3072 · 5 disciplinas
+#                    gerado por scripts/vectorize_legal_docs.py a partir de
+#                    docs/*.md. Não é consultado hoje, por decisão de
+#                    17/08/2026: `documents` está mais atualizado e cobre mais
+#                    matérias.
 SUPABASE_RPC_FUNCTION = os.getenv("SUPABASE_RPC_FUNCTION", "match_legal_documents")
+
+# Chave de metadata pela qual se filtra por matéria.
+#
+# `documents` grava `disciplina` (e `area`) em caixa de título. O serviço vinha
+# filtrando por `area_direito`, que é a chave da OUTRA tabela — o filtro nunca
+# casava nada. Como a RPC compara por contenção JSONB, a comparação é exata:
+# a normalização precisa acontecer antes, em `normalizar_disciplina`.
+METADATA_DISCIPLINE_KEY = os.getenv("METADATA_DISCIPLINE_KEY", "disciplina")
+
+# Variantes de caixa entre `utils.constants.MATERIAS` e o que está gravado.
+# Só os casos em que `.title()` não resolve sozinho.
+_DISCIPLINAS_GRAVADAS = {
+    "direito do trabalho": "Direito Do Trabalho",
+    "direito processual do trabalho": "Direito Processual Do Trabalho",
+}
+
+
+def normalizar_disciplina(disciplina: str) -> str:
+    """
+    Converte o nome usado pelo serviço para a grafia gravada na base.
+
+    `MATERIAS` escreve "Direito do Trabalho"; a ingestão gravou
+    "Direito Do Trabalho". A RPC filtra por contenção JSONB, que é sensível a
+    caixa, então sem esta conversão essas duas matérias voltariam vazias.
+    """
+    return _DISCIPLINAS_GRAVADAS.get((disciplina or "").strip().lower(), disciplina)
 
 # Cache global para cliente e modelo de embedding (inicializado sob demanda)
 _supabase_client = None
@@ -114,9 +146,10 @@ def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
             ferramenta parecer configurada enquanto batia numa conta sem
             crédito, e toda busca vetorial devolvia zero.
 
-            `dimensions` NÃO é opcional: o `text-embedding-3-large` é
-            nativamente de 3.072, e a consulta precisa ter exatamente a mesma
-            dimensão da coluna que a RPC consulta. Ver EMBEDDING_DIMENSIONS.
+            `dimensions` só é enviado quando difere do nativo do modelo. Para
+            o `text-embedding-3-small`, 1.536 JÁ é o nativo — pedir truncagem
+            seria inócuo na melhor hipótese e, se o valor divergisse, criaria
+            um espaço vetorial incompatível com a base.
             """
 
             def __init__(self, model: str = DEFAULT_EMBEDDING_MODEL):
@@ -129,12 +162,31 @@ def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
                 )
 
             def embed_query(self, text: str) -> List[float]:
+                # `dimensions` só quando o modelo escolhido não for nativamente
+                # da dimensionalidade da base. Ver a docstring acima.
+                extras = (
+                    {}
+                    if self.model.endswith("text-embedding-3-small")
+                    else {"dimensions": EMBEDDING_DIMENSIONS}
+                )
                 response = self.client.embeddings.create(
                     input=text,
                     model=self.model,
-                    dimensions=EMBEDDING_DIMENSIONS,
+                    **extras,
                 )
-                return response.data[0].embedding
+                vetor = response.data[0].embedding
+
+                # Falha explícita em vez de busca silenciosamente vazia: um
+                # vetor de dimensão errada passa pela RPC e devolve
+                # similaridade aleatória, que é como este defeito passou
+                # despercebido até 17/08/2026.
+                if len(vetor) != EMBEDDING_DIMENSIONS:
+                    raise RuntimeError(
+                        f"embedding de {len(vetor)} dimensões, esperado "
+                        f"{EMBEDDING_DIMENSIONS} — modelo {self.model!r} é "
+                        "incompatível com a base vetorial"
+                    )
+                return vetor
 
         _embedding_function = OpenRouterEmbeddingWrapper(model=embedding_model)
         return _embedding_function
