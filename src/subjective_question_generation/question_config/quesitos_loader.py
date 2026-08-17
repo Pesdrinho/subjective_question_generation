@@ -3,10 +3,11 @@ Carregador de quesitos para questões jurídicas.
 Extrai quesitos dos arquivos YAML e converte para modelos Pydantic.
 """
 
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 from loguru import logger
 
-from ..models.schemas import QuesitoPergunta, TipoQuestao, TipoPeca, QuesitosVariaveisResponse
+from ..models.schemas import QuesitoPergunta, TipoPeca, TipoQuestao
 from .prompt_selector import prompt_selector
 
 

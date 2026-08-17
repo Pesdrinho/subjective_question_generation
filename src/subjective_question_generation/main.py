@@ -6,12 +6,11 @@ usando FlowManager unificado.
 """
 
 import logging
-from typing import Optional, Dict, Any
 from datetime import datetime
+from typing import Any, Dict
 
-from .models.schemas import FlowInput
 from .flow_executor import run_flow
-from .flow import FlowManager
+from .models.schemas import FlowInput
 
 # Configurar logging
 logging.basicConfig(
@@ -34,7 +33,7 @@ def executar_fluxo_principal(flow_input: FlowInput) -> Dict[str, Any]:
     Returns:
         Resultado da execução com questão gerada
     """
-    logger.info(f"🚀 INICIANDO GERAÇÃO DE QUESTÃO")
+    logger.info("🚀 INICIANDO GERAÇÃO DE QUESTÃO")
     logger.info(f"📚 Disciplina: {flow_input.disciplina}")
     logger.info(f"📋 Tipo de questão: {flow_input.tipo_questao.value.upper()}")
     if flow_input.tipo_peca:
@@ -56,7 +55,7 @@ def executar_fluxo_principal(flow_input: FlowInput) -> Dict[str, Any]:
         return resultado
         
     except Exception as e:
-        error_msg = f"Erro na execução: {str(e)}"
+        error_msg = f"Erro na execução: {e!s}"
         logger.error(error_msg)
         
         # Criar output de erro
@@ -89,7 +88,7 @@ def executar_fluxo_por_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
         return run_flow(payload)
         
     except Exception as e:
-        error_msg = f"Erro na execução por payload: {str(e)}"
+        error_msg = f"Erro na execução por payload: {e!s}"
         logger.error(error_msg)
         
         # Criar output de erro

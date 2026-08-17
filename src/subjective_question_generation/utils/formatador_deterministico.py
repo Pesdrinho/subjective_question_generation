@@ -5,12 +5,11 @@ Converte dados gerados em QuestaoJuridica estruturada.
 
 import hashlib
 import time
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 from loguru import logger
 
-from ..models.schemas import (
-    QuestaoJuridica, QuesitoPergunta, TipoQuestao, TipoPeca
-)
+from ..models.schemas import QuesitoPergunta, QuestaoJuridica, TipoPeca, TipoQuestao
 from ..question_config.quesitos_loader import obter_quesitos_para_formatacao
 
 
@@ -24,7 +23,7 @@ def formatar_questao_juridica_deterministicamente(
     quesitos_variaveis: List[Dict[str, Any]],
     quesitos_fixos_config: Dict[str, Any],
     tempo_geracao: float,
-    referencias_rag: List[Dict[str, Any]] = None
+    referencias_rag: List[Dict[str, Any]] | None = None
 ) -> QuestaoJuridica:
     """
     Formata uma questão jurídica de forma determinística.

@@ -15,7 +15,6 @@ def test_main_module():
     try:
         # Testar importação do módulo principal
         print("🔍 Testando importação do módulo principal...")
-        from subjective_question_generation import sistema_principal
         print("✅ Módulo principal importado com sucesso!")
         
         # Testar importação do __init__

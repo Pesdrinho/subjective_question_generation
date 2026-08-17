@@ -6,14 +6,14 @@ CRÍTICO: Todos os arquivos (api.py, main.py, run.py) devem usar
 APENAS a função run_flow() definida neste módulo.
 """
 
-from typing import Union, Dict, Any
-import time
 import asyncio
+import time
 from datetime import datetime
+from typing import Any, Dict, Union
 
-from .models.schemas import FlowInput, TipoQuestao, TipoPeca
 from .flow.questao_flow import run_flow as questao_flow_run_flow
 from .flow_logging.json_logger import JSONFlowLogger
+from .models.schemas import FlowInput, TipoPeca, TipoQuestao
 
 
 def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
@@ -164,7 +164,7 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
 
         logger.log_step(
             "flow_error",
-            f"❌ Erro na execução via run_flow: {str(e)}",
+            f"❌ Erro na execução via run_flow: {e!s}",
             {
                 "error_type": type(e).__name__,
                 "error_message": str(e),
@@ -178,7 +178,7 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
             "questao_gerada": None,
             "tempo_execucao": tempo_execucao,
             "status": "error",
-            "mensagem": f"Erro na execução: {str(e)}",
+            "mensagem": f"Erro na execução: {e!s}",
             "arquivo_salvo": "",
             "id_questao": "ERROR",
             "disciplina": "N/A",

@@ -8,7 +8,7 @@ Permite busca semântica em bases de conhecimento jurídico via Supabase pgvecto
 """
 
 import os
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional
 
 # ============================================================================
 # CONFIGURAÇÃO GLOBAL DO MÓDULO
@@ -151,7 +151,6 @@ def _format_search_results(matches: List[Dict], query: str) -> str:
         meta = match.get("metadata", {}) or {}
         
         title = meta.get("title", "Sem título")
-        source = meta.get("source", meta.get("file_path", "Fonte desconhecida"))
         doc_type = meta.get("type", "documento")
         similarity = match.get("similarity", 0.0)
         content = match.get("content", "")
@@ -187,7 +186,7 @@ def _format_search_results(matches: List[Dict], query: str) -> str:
 def _execute_vector_search(
     query: str,
     match_count: int = DEFAULT_MATCH_COUNT,
-    filter_metadata: dict = None,
+    filter_metadata: dict | None = None,
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
 ) -> str:
     """
@@ -202,8 +201,9 @@ def _execute_vector_search(
     Returns:
         String formatada com os resultados ou mensagem de erro
     """
-    from loguru import logger
     import time
+
+    from loguru import logger
     
     client = _get_supabase_client()
     
@@ -217,7 +217,7 @@ def _execute_vector_search(
     
     try:
         # Log dos parâmetros de busca
-        logger.debug(f"🔍 Parâmetros de busca vetorial:")
+        logger.debug("🔍 Parâmetros de busca vetorial:")
         logger.debug(f"   Query: {query}")
         logger.debug(f"   Match Count: {match_count}")
         logger.debug(f"   Filter: {filter_metadata or {}}")
@@ -252,7 +252,7 @@ def _execute_vector_search(
         filtered_out = total_before - len(matches)
 
         # Log dos resultados
-        logger.info(f"🔍 Busca vetorial concluída:")
+        logger.info("🔍 Busca vetorial concluída:")
         logger.info(f"   📊 Documentos encontrados: {total_before}")
         if filtered_out > 0:
             logger.info(f"   🚫 Filtrados por similaridade < {MIN_SIMILARITY_THRESHOLD}: {filtered_out}")
@@ -271,15 +271,15 @@ def _execute_vector_search(
         return _format_search_results(matches, query)
         
     except Exception as e:
-        logger.error(f"❌ Erro na busca vetorial: {str(e)}")
-        return f"Erro na busca vetorial Supabase para '{query}': {str(e)}"
+        logger.error(f"❌ Erro na busca vetorial: {e!s}")
+        return f"Erro na busca vetorial Supabase para '{query}': {e!s}"
 
 
 
 def _execute_vector_search_with_raw(
     query: str,
     match_count: int = DEFAULT_MATCH_COUNT,
-    filter_metadata: dict = None,
+    filter_metadata: dict | None = None,
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
 ) -> tuple:
     """
@@ -298,8 +298,9 @@ def _execute_vector_search_with_raw(
         Tupla (string_formatada, lista_resultados_brutos)
         Em caso de erro, lista_resultados_brutos será uma lista vazia
     """
-    from loguru import logger
     import time
+
+    from loguru import logger
     
     client = _get_supabase_client()
     
@@ -313,7 +314,7 @@ def _execute_vector_search_with_raw(
         return msg, []
     
     try:
-        logger.debug(f"🔍 Parâmetros de busca vetorial (with_raw):")
+        logger.debug("🔍 Parâmetros de busca vetorial (with_raw):")
         logger.debug(f"   Query: {query}")
         logger.debug(f"   Match Count: {match_count}")
         logger.debug(f"   Filter: {filter_metadata or {}}")
@@ -347,7 +348,7 @@ def _execute_vector_search_with_raw(
         filtered_out = total_before - len(matches)
 
         # Log dos resultados
-        logger.info(f"🔍 Busca vetorial concluída (with_raw):")
+        logger.info("🔍 Busca vetorial concluída (with_raw):")
         logger.info(f"   📊 Documentos encontrados: {total_before}")
         if filtered_out > 0:
             logger.info(f"   🚫 Filtrados por similaridade < {MIN_SIMILARITY_THRESHOLD}: {filtered_out}")
@@ -366,8 +367,8 @@ def _execute_vector_search_with_raw(
         return formatted, matches
         
     except Exception as e:
-        logger.error(f"❌ Erro na busca vetorial (with_raw): {str(e)}")
-        return f"Erro na busca vetorial Supabase para '{query}': {str(e)}", []
+        logger.error(f"❌ Erro na busca vetorial (with_raw): {e!s}")
+        return f"Erro na busca vetorial Supabase para '{query}': {e!s}", []
 
 
 # ============================================================================
@@ -433,7 +434,7 @@ class SupabaseVectorTool:
         supabase_key: Optional[str] = None,
         embedding_model: str = DEFAULT_EMBEDDING_MODEL,
         match_count: int = DEFAULT_MATCH_COUNT,
-        filter_metadata: dict = None
+        filter_metadata: dict | None = None
     ):
         """
         Inicializa a ferramenta de busca vetorial.
@@ -459,7 +460,7 @@ class SupabaseVectorTool:
         self.client = _get_supabase_client()
         self.embedding_function = _get_embedding_function(embedding_model)
     
-    def _run(self, query: str = None, *, match_count: int | None = None, filter_metadata: dict | None = None, **kwargs) -> str:
+    def _run(self, query: str | None = None, *, match_count: int | None = None, filter_metadata: dict | None = None, **kwargs) -> str:
         """
         Executa a busca vetorial (compatibilidade com interface anterior).
 
@@ -477,7 +478,7 @@ class SupabaseVectorTool:
             if 'query' in kwargs:
                 query = kwargs['query']
             elif len(kwargs) == 1:
-                query = list(kwargs.values())[0]
+                query = next(iter(kwargs.values()))
             else:
                 return "Erro: Query não fornecida."
 
@@ -488,7 +489,7 @@ class SupabaseVectorTool:
             embedding_model=self.embedding_model
         )
 
-    def _run_with_raw(self, query: str = None, *, match_count: int | None = None, filter_metadata: dict | None = None, **kwargs) -> tuple:
+    def _run_with_raw(self, query: str | None = None, *, match_count: int | None = None, filter_metadata: dict | None = None, **kwargs) -> tuple:
         """
         Executa a busca vetorial e retorna resultados formatados + brutos.
 
@@ -505,7 +506,7 @@ class SupabaseVectorTool:
             if 'query' in kwargs:
                 query = kwargs['query']
             elif len(kwargs) == 1:
-                query = list(kwargs.values())[0]
+                query = next(iter(kwargs.values()))
             else:
                 return "Erro: Query não fornecida.", []
 

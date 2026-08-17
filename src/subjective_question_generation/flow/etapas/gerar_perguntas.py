@@ -4,8 +4,9 @@ Etapa: Gerar Perguntas
 Gera perguntas estruturadas baseadas no texto de apoio já gerado.
 """
 
-from loguru import logger
 from typing import List
+
+from loguru import logger
 
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
@@ -40,7 +41,7 @@ def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
             logger.info(f"  📋 Templates disponíveis: {list(templates.keys())}")
             logger.info(f"  📊 Número perguntas: {numero_perguntas}")
             logger.info(f"  📊 Número quesitos variáveis: {numero_quesitos_variaveis}")
-            logger.info(f"  📖 Preview do texto de apoio recebido:")
+            logger.info("  📖 Preview do texto de apoio recebido:")
             preview = texto_apoio[:200] + "..." if len(texto_apoio) > 200 else texto_apoio
             logger.info(f"    {preview}")
         
@@ -74,7 +75,7 @@ def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
         
         if log_results:
             logger.info(f"✅ {len(perguntas)} perguntas geradas com sucesso")
-            logger.info(f"🔍 Verificação de conexão:")
+            logger.info("🔍 Verificação de conexão:")
             logger.info(f"  📝 Texto apoio usado: {len(texto_apoio)} chars")
             logger.info(f"  ❓ Perguntas geradas: {len(perguntas)} itens")
         

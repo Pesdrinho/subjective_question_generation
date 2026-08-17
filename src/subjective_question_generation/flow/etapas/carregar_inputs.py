@@ -6,9 +6,11 @@ Converte FlowInput para FlowState e inicializa metadados básicos do fluxo.
 
 import time
 import uuid
+
 from loguru import logger
 
-from ...models.schemas import FlowState, FlowInput
+from ...models.schemas import FlowInput, FlowState
+
 
 def carregar_inputs(state: FlowState, flow_input: FlowInput = None, log_results: bool = True) -> None:
     """

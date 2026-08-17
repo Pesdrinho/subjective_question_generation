@@ -7,7 +7,7 @@ armazenamento de questões jurídicas para provas orais de concursos públicos.
 """
 
 # Modelos unificados
-from .models.schemas import FlowInput, QuestaoJuridica, TipoQuestao, TipoPeca
+from .models.schemas import FlowInput, QuestaoJuridica, TipoPeca, TipoQuestao
 
 # Função principal legada (compatibilidade) - IMPORT DESATIVADO (Py3.14 Incompatível)
 # from .main import executar_fluxo_principal
@@ -23,12 +23,10 @@ __all__ = [
     # Modelos principais (schemas unificados)
     'FlowInput',
     'QuestaoJuridica',
-    'TipoQuestao',
     'TipoPeca',
-    
+    'TipoQuestao',
     # Função principal legada (compatibilidade)
     'executar_fluxo_principal',
-    
     # FUNÇÃO ÚNICA PARA EXECUÇÃO (PRINCIPAL)
     'run_flow',
     'run_flow_async'

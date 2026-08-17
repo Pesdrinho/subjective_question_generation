@@ -6,12 +6,12 @@ This script runs all the tests and demonstrates the enhanced logging
 capabilities showing detailed execution snippets and flow visualization.
 """
 
-import sys
 import os
 import subprocess
+import sys
 import time
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 # Add src to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
@@ -74,7 +74,7 @@ def run_tests():
             print(f"⏱️  {test_file} - TIMEOUT (>300s)")
             results[test_file] = {"returncode": -1, "execution_time": 300, "error": "timeout"}
         except Exception as e:
-            print(f"💥 {test_file} - ERROR: {str(e)}")
+            print(f"💥 {test_file} - ERROR: {e!s}")
             results[test_file] = {"returncode": -1, "execution_time": 0, "error": str(e)}
     
     return results
@@ -85,8 +85,8 @@ def demo_enhanced_logging():
     
     try:
         from src.subjective_question_generation.flow_executor import run_flow
-        from src.subjective_question_generation.models.flow_models import FlowInput
         from src.subjective_question_generation.models.base import TipoQuestao
+        from src.subjective_question_generation.models.flow_models import FlowInput
         
         print("📝 Creating sample FlowInput for demonstration...")
         
@@ -115,7 +115,7 @@ def demo_enhanced_logging():
             
         except Exception as e:
             execution_time = time.time() - start_time
-            print(f"\n⚠️  Workflow execution failed (expected in demo): {str(e)}")
+            print(f"\n⚠️  Workflow execution failed (expected in demo): {e!s}")
             print(f"⏱️  Execution time: {execution_time:.2f}s")
             print("📝 Enhanced logging was demonstrated above!")
             

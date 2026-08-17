@@ -5,11 +5,12 @@ Coordena a execução do QuestaoFlow usando FlowInput e FlowOutput.
 """
 
 import time
-from typing import Dict, Any
+from typing import Any, Dict
 
 from ..flow_logging import FlowLogger
 from ..models.schemas import FlowInput
 from .questao_flow import run_flow
+
 
 class FlowManager:
     """
@@ -71,7 +72,7 @@ class FlowManager:
                 
         except Exception as e:
             tempo_total = time.time() - start_time
-            self.logger.error(f"❌ Erro no flow: {str(e)}")
+            self.logger.error(f"❌ Erro no flow: {e!s}")
             
             return {
                 "questao_gerada": {"erro": str(e)},

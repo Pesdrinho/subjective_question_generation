@@ -5,43 +5,45 @@ Implementação simplificada e manutenível usando LangGraph puro.
 Cada etapa é modular e independente para facilitar manutenção.
 """
 
-import os
 import json
-from datetime import datetime
-from dotenv import load_dotenv
-from loguru import logger
 import time
+from datetime import datetime
 from pathlib import Path
 
-from langgraph.graph import StateGraph, END
+from dotenv import load_dotenv
+from langgraph.graph import END, StateGraph
+from loguru import logger
 
+# Importar rastreador de estado
+from ..flow_logging.state_tracker import track_state
 from ..models.schemas import (
-    FlowState, FlowInput, QuestaoJuridica, TipoQuestao, TipoPeca,
-    FlowResult
+    FlowInput,
+    FlowResult,
+    FlowState,
+    QuestaoJuridica,
+    TipoPeca,
+    TipoQuestao,
+)
+
+# Importar utilitários para gestão de estado
+from ..utils.state_helpers import (
+    create_state_update,
+    get_step_requirements,
+    log_state_transition,
+    validate_required_fields,
 )
 
 # Importar as funções das etapas
 from .etapas import (
     carregar_inputs,
-    selecionar_prompts,
-    realizar_pesquisa,
-    gerar_texto_apoio,
+    formatar_questao,
     gerar_perguntas,
-    gerar_resposta,
     gerar_quesitos,
-    formatar_questao
+    gerar_resposta,
+    gerar_texto_apoio,
+    realizar_pesquisa,
+    selecionar_prompts,
 )
-
-# Importar utilitários para gestão de estado
-from ..utils.state_helpers import (
-    log_state_transition,
-    validate_required_fields,
-    create_state_update,
-    get_step_requirements
-)
-
-# Importar rastreador de estado
-from ..flow_logging.state_tracker import track_state
 
 load_dotenv()
 
@@ -265,7 +267,7 @@ def run_gerar_resposta(state: FlowState):
     # LOG: Estado depois da etapa
     logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
     logger.info(f"  📋 Padrão resposta: {len(state.padrao_resposta) if state.padrao_resposta else 0} chars")
-    logger.info(f"  🔍 Transmissão: texto_apoio + perguntas -> padrao_resposta ✓")
+    logger.info("  🔍 Transmissão: texto_apoio + perguntas -> padrao_resposta ✓")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -302,7 +304,7 @@ def run_gerar_quesitos(state: FlowState):
     # LOG: Estado depois da etapa
     logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
     logger.info(f"  📊 Quesitos variáveis: {len(state.quesitos_variaveis) if state.quesitos_variaveis else 0} itens")
-    logger.info(f"  🔍 Transmissão: padrao_resposta -> quesitos_variaveis ✓")
+    logger.info("  🔍 Transmissão: padrao_resposta -> quesitos_variaveis ✓")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -343,13 +345,13 @@ def run_formatar_questao(state: FlowState):
     # LOG: Estado depois da etapa
     logger.info(f"📤 [{step_name}] ESTADO DEPOIS:")
     if state.questao_final:
-        logger.info(f"  ✅ Questão final formatada com sucesso")
+        logger.info("  ✅ Questão final formatada com sucesso")
         logger.info(f"  🆔 ID: {state.questao_final.id_questao}")
         logger.info(f"  📊 Quesitos fixos: {len(state.questao_final.quesitos_fixos)} itens")
         logger.info(f"  📊 Quesitos específicos: {len(state.questao_final.quesitos_especificos)} itens")
-        logger.info(f"  🔍 Transmissão: todos os dados -> questao_final ✓")
+        logger.info("  🔍 Transmissão: todos os dados -> questao_final ✓")
     else:
-        logger.error(f"  ❌ Questão final não foi gerada")
+        logger.error("  ❌ Questão final não foi gerada")
     
     # Log da transição
     log_state_transition(step_name, state, requirements["saida"])
@@ -449,7 +451,7 @@ def _salvar_output_json(questao_final: QuestaoJuridica, tempo_execucao: float) -
 def run_flow(
     disciplina: str = "Direito Civil",
     tipo_questao: str = "padrao",
-    tipo_peca: str = None,
+    tipo_peca: str | None = None,
 ) -> FlowResult:
     """
     Função única para execução do fluxo de geração de questões jurídicas.
@@ -496,7 +498,7 @@ def run_flow(
         # Inicializar rastreamento de estado
         from ..flow_logging.state_tracker import initialize_state_tracking
         execution_id = f"flow_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        state_tracker = initialize_state_tracking(execution_id)
+        initialize_state_tracking(execution_id)
         logger.info(f"🎯 Rastreamento de estado inicializado - ID: {execution_id}")
         
         # Obter e executar grafo

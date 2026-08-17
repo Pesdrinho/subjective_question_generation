@@ -183,7 +183,7 @@ def gerar_texto_apoio(state: FlowState, log_results: bool = True) -> None:
 
         if log_results:
             logger.info(f"Texto de apoio gerado: {len(texto_apoio)} caracteres")
-            logger.info(f"Preview do texto de apoio:")
+            logger.info("Preview do texto de apoio:")
             preview = texto_apoio[:300] + "..." if len(texto_apoio) > 300 else texto_apoio
             logger.info(f"  {preview}")
 

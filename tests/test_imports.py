@@ -26,7 +26,7 @@ def test_basic_imports():
         return False
     
     try:
-        from crewai import Agent, Crew, Process, Task, LLM
+        from crewai import LLM, Agent, Crew, Process, Task
         print("  ✅ crewai.core")
     except ImportError as e:
         print(f"  ❌ crewai.core: {e}")
@@ -107,7 +107,9 @@ def test_crews_imports():
     print("\n🔍 Testando importações das crews...")
     
     try:
-        from src.subjective_question_generation.crews.question_crew.question_crew import QuestionCrew
+        from src.subjective_question_generation.crews.question_crew.question_crew import (
+            QuestionCrew,
+        )
         print("  ✅ QuestionCrew")
     except ImportError as e:
         print(f"  ❌ QuestionCrew: {e}")
@@ -130,7 +132,7 @@ def test_flow_imports():
     print("\n🔍 Testando importações do flow...")
     
     try:
-        from src.subjective_question_generation.flow import QuestaoFlow, FlowManager
+        from src.subjective_question_generation.flow import FlowManager, QuestaoFlow
         print("  ✅ flow")
     except ImportError as e:
         print(f"  ❌ flow: {e}")
@@ -181,7 +183,7 @@ def main():
             failed += 1
     
     print("\n" + "=" * 60)
-    print(f"📊 RESULTADO FINAL:")
+    print("📊 RESULTADO FINAL:")
     print(f"  ✅ Testes passaram: {passed}")
     print(f"  ❌ Testes falharam: {failed}")
     

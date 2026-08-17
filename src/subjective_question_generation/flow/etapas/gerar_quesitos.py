@@ -6,14 +6,12 @@ Apenas os nomes dos quesitos são gerados pelo LLM.
 Os conceitos (0 a 4) são fixos e padronizados para garantir consistência.
 """
 
-from loguru import logger
 import json
-import re
 
-from ...models.schemas import FlowState, QuesitosVariaveisResponse
+from loguru import logger
+
+from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
-from ...utils.prompt_templates import formatar_prompt_com_validacao
-
 
 # ============================================================================
 # CONCEITOS FIXOS DETERMINÍSTICOS

@@ -2,14 +2,18 @@
 Gerenciador centralizado de logs para o sistema.
 """
 
-from typing import Dict, Any, Optional
-from .json_logger import JSONFlowLogger
+from typing import ClassVar, Dict
+
 from .flow_logger import FlowLogger
+from .json_logger import JSONFlowLogger
+
 
 class LogManager:
     """Gerenciador centralizado de logging."""
-    
-    _instances: Dict[str, JSONFlowLogger] = {}
+
+    # Registro compartilhado por processo, deliberadamente: é o que faz
+    # get_logger devolver a mesma instância para o mesmo componente.
+    _instances: ClassVar[Dict[str, JSONFlowLogger]] = {}
     
     @classmethod
     def get_logger(cls, component_name: str) -> JSONFlowLogger:

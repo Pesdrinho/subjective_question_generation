@@ -5,14 +5,14 @@ Sistema unificado que carrega prompts e quesitos baseado no tipo de questão
 e tipo de peça processual específica.
 """
 
-import yaml
 import importlib
 from pathlib import Path
-from typing import Dict, Any, Tuple, Optional
-from loguru import logger
-from langchain_core.prompts import PromptTemplate
+from typing import Any, Dict, Optional, Tuple
 
-from ..models.schemas import TipoQuestao, TipoPeca
+import yaml
+from loguru import logger
+
+from ..models.schemas import TipoPeca, TipoQuestao
 
 
 class PromptSelector:
@@ -63,7 +63,7 @@ class PromptSelector:
         logger.info(f"📊 Número de perguntas: {numero_perguntas}")
         logger.info(f"📊 Número de quesitos variáveis: {numero_quesitos_variaveis}")
         
-        logger.info(f"✅ Configuração de prompts carregada com sucesso")
+        logger.info("✅ Configuração de prompts carregada com sucesso")
         return config
     
     def obter_config_prompts(self,

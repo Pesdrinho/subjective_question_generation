@@ -6,8 +6,8 @@ Este script faz uma verificação abrangente de todas as dependências
 e possíveis pontos de falha no sistema.
 """
 
-import sys
 import os
+import sys
 from pathlib import Path
 
 # Adicionar src ao path
@@ -154,7 +154,7 @@ def check_specific_imports():
             exec(import_statement)
             print(f"   ✅ {name}")
         except Exception as e:
-            print(f"   ❌ {name}: {str(e)}")
+            print(f"   ❌ {name}: {e!s}")
             failed_imports.append((name, str(e)))
     
     return len(failed_imports) == 0, failed_imports
@@ -183,7 +183,7 @@ def check_yaml_configs():
                     yaml.safe_load(f)
                 print(f"   ✅ {yaml_file}")
             except Exception as e:
-                print(f"   ❌ {yaml_file}: {str(e)}")
+                print(f"   ❌ {yaml_file}: {e!s}")
                 yaml_issues.append((yaml_file, str(e)))
         else:
             print(f"   ❌ {yaml_file}: Arquivo não encontrado")

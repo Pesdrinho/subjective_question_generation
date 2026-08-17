@@ -6,7 +6,8 @@ garantindo que o fluxo de execução mantenha consistência
 entre as diferentes etapas.
 """
 
-from typing import Optional, List
+from typing import List, Optional
+
 from ..models.schemas import (
     FlowInput,
     FlowState,
@@ -16,6 +17,7 @@ from ..models.schemas import (
     TipoQuestao,
 )
 from .constants import MATERIAS_OPCOES
+
 
 class FlowStateValidator:
     """

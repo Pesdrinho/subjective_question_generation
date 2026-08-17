@@ -7,6 +7,7 @@ quando a busca vetorial não retorna informações suficientes.
 
 import time
 from typing import List, Tuple
+
 from loguru import logger
 
 from ...tools.web_search_tool import web_search_tool
@@ -148,7 +149,7 @@ def realizar_busca_web_complementar(
                 fontes.append(f"Web Search: {query[:50]}...")
                 logger.info(f"  ✅ {len(resultado)} caracteres obtidos")
             else:
-                logger.info(f"  ⚠️ Sem resultados relevantes")
+                logger.info("  ⚠️ Sem resultados relevantes")
                 
         except Exception as e:
             logger.warning(f"  ❌ Erro na busca: {e}")
@@ -191,8 +192,11 @@ def enriquecer_contexto_para_resposta(
     Returns:
         Contexto enriquecido para uso na geração da resposta
     """
-    # Realizar busca web complementar
-    contexto_web, fontes_web = realizar_busca_web_complementar(
+    # Realizar busca web complementar.
+    # As fontes são descartadas de propósito aqui: esta função só devolve texto,
+    # e o rastro das fontes web fica em state.fontes_pesquisa, preenchido por
+    # realizar_pesquisa.
+    contexto_web, _fontes_web = realizar_busca_web_complementar(
         perguntas=perguntas,
         disciplina=disciplina,
         contexto_vetorial=contexto_vetorial,

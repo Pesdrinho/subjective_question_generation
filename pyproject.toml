@@ -3,34 +3,96 @@ name = "subjective-question-generation"
 version = "1.0.0"
 description = "Sistema de geração de questões jurídicas com LangGraph"
 authors = [{ name = "Pedro Fernandes", email = "pedroribeirofernandes1@gmail.com" }]
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.15"
+
+# Mantenha em sincronia com requirements.txt, que é o que o Dockerfile instala.
 dependencies = [
-    "langgraph>=0.2.0",                
-    "langchain>=0.3.0",               
-    "langchain-community>=0.3.0",    
-    "langchain-google-genai>=2.0.0",
-    "langchain-openai>=0.2.0",
-    
-    # Dependências mantidas
-    "pydantic>=2.0.0",                
-    "fastapi",                
-    "uvicorn",                 
-    "python-multipart",        
-    "aiofiles",               
-    "regex",                        
-    "pyyaml",                   
-    "python-dotenv",            
-    "loguru",
-    "openai",
-    "supabase",
-    "sentence-transformers"
+    "langgraph>=1.0.8,<2.0.0",
+    "langchain-core>=1.0.0,<2.0.0",
+    "langchain-openai>=1.0.0,<2.0.0",
+
+    "pydantic>=2.0.0,<3.0.0",
+    "fastapi>=0.115.14",
+    "uvicorn>=0.20.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+    "pyyaml>=6.0.0,<7.0.0",
+    "loguru>=0.7.3,<1.0.0",
+
+    "supabase>=2.0.0",
+    "openai>=1.0.0",
+    "sentence-transformers>=5.0.0,<6.0.0",
+
+    # Teto <0.29 imposto por supabase/postgrest — ver comentário em requirements.txt.
+    "httpx>=0.28.1,<0.29.0",
+    "requests>=2.25.0,<3.0.0",
 ]
 
-# Configuração para estrutura src/
-[tool.setuptools.packages.find]
-where = ["src"]
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0,<10.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.10.0,<4.0.0",
+    "respx>=0.21.0",
+    "ruff>=0.6.0",
+]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/subjective_question_generation"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+extend-exclude = [".venv", "outputs", "debug_logs", "flow_states", "docs"]
+
+[tool.ruff.lint]
+# `UP` (pyupgrade) fica deliberadamente de fora por enquanto: sozinho são 223
+# achados, todos reescrita de anotação (`Dict` -> `dict`, `Optional[X]` ->
+# `X | None`) em praticamente todo arquivo. Seria um diff mecânico gigante
+# colidindo com cada fase da migração. Vale como commit próprio, depois.
+select = [
+    "E",     # pycodestyle
+    "F",     # pyflakes — import/variável não usados, nome indefinido
+    "I",     # isort
+    "B",     # flake8-bugbear
+    "ASYNC", # flake8-async — passa a valer a partir da F0.5
+    "RUF",
+]
+ignore = [
+    "E501",   # comprimento de linha: os prompts têm linhas longas de propósito
+    "B008",   # chamada em default de argumento — padrão do FastAPI (Depends)
+    "RUF001", # unicode ambíguo: as mensagens de log usam emoji e ℹ de propósito
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Prompts são blocos de texto, não código.
+"src/subjective_question_generation/question_config/**/prompts.py" = ["E", "W"]
+# Suíte legada: 10 dos 16 arquivos importam módulos que não existem mais
+# (`models.base`, `models.flow_models`, `langgraph_agents.*`, `crews.*`) e nem
+# são coletados hoje. Vão ser substituídos pelos testes portados do repo oral.
+# Excluí-los agora deixa o gate de lint verde sobre o código que roda, em vez
+# de exigir a limpeza de código morto como pré-requisito da F0.
+"tests/test_crews*.py" = ["F", "I", "B", "E", "RUF"]
+"tests/test_flow_manager.py" = ["F", "I", "B", "E", "RUF"]
+"tests/test_state_validation.py" = ["F", "I", "B", "E", "RUF"]
+"tests/test_langgraph_*.py" = ["F", "I", "B", "E", "RUF"]
+"tests/test_migration_*.py" = ["F", "I", "B", "E", "RUF"]
+"tests/conftest.py" = ["F", "I", "B", "E", "RUF"]
+# Scripts ajustam sys.path antes de importar o pacote: o import depois do
+# preâmbulo é o padrão correto, não um descuido.
+"scripts/*.py" = ["E402"]
+# Sondas de disponibilidade de dependência: o import É o teste.
+"tests/diagnostic.py" = ["F401"]
+"tests/test_imports.py" = ["F401", "E402"]
+# Runners, não suítes.
+"tests/run_all_tests.py" = ["B007", "RUF013"]
+"tests/test_runner.py" = ["B007", "RUF013"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["subjective_question_generation"]

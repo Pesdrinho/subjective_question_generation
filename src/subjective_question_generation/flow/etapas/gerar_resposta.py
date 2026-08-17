@@ -9,11 +9,8 @@ from loguru import logger
 
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
-from ...utils.prompt_templates import (
-    criar_prompt_padrao_resposta,
-    formatar_prompt_com_validacao
-)
-from .realizar_busca_web import enriquecer_contexto_para_resposta, _avaliar_qualidade_contexto
+from ...utils.prompt_templates import formatar_prompt_com_validacao
+from .realizar_busca_web import enriquecer_contexto_para_resposta
 
 
 def _verificar_resposta_generica(resposta: str) -> bool:

@@ -8,16 +8,17 @@ processo que run.py para garantir correspondência total.
 VERSÃO  FASE 3: Interface API com run.py
 """
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Response, status
-from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
-import time
 import logging
 import os
+import time
 from datetime import datetime
+from typing import Any, Dict, Optional
 
-from .models.schemas import TipoQuestao, TipoPeca
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Response, status
+from pydantic import BaseModel, Field
+
 from .flow_executor import run_flow_async
+from .models.schemas import TipoPeca, TipoQuestao
 from .utils.constants import MATERIAS, MATERIAS_OPCOES
 
 # Configurar logging específico para API
@@ -148,7 +149,7 @@ async def gerar_questao(payload: PayloadEntrada):
     except HTTPException:
         raise
     except Exception as e:
-        error_msg = f"Erro na API: {str(e)}"
+        error_msg = f"Erro na API: {e!s}"
         api_logger.error(error_msg)
 
         return RespostaAPI(

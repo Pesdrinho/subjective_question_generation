@@ -4,10 +4,13 @@ Seletor de prompts simplificado para questões jurídicas.
 Sistema condicional simples para selecionar prompts baseado no tipo de questão.
 """
 
-import yaml
 from pathlib import Path
-from typing import Dict, Any, Optional
-from ..models.schemas import TipoQuestao, TipoPeca
+from typing import Any, Dict, Optional
+
+import yaml
+
+from ..models.schemas import TipoPeca, TipoQuestao
+
 
 class SimplePromptSelector:
     """
@@ -75,7 +78,7 @@ class SimplePromptSelector:
         ]
         
         for chave in chaves_possiveis:
-            if chave in prompts_data and prompts_data[chave]:
+            if prompts_data.get(chave):
                 return prompts_data[chave]
         
         return 'Gere um texto de apoio contextualizado para a questão jurídica solicitada.'
@@ -99,7 +102,7 @@ class SimplePromptSelector:
         ]
         
         for chave in chaves_possiveis:
-            if chave in prompts_data and prompts_data[chave]:
+            if prompts_data.get(chave):
                 return prompts_data[chave]
         
         return 'Elabore um padrão de resposta técnico e detalhado para a questão jurídica fornecida.'

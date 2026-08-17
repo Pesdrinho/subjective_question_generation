@@ -10,45 +10,36 @@ from subjective_question_generation.schemas import FlowInput, QuestaoJuridica, e
 """
 
 # IMPORTS DE COMPATIBILIDADE - Redirecionando para schemas unificados
-from .schemas import (
-    TipoQuestao,
-    TipoPeca,
-    TopicoAvaliacao,
-    QuesitoCriterio,
-    FlowInput,
-    QuestaoJuridica,
-    gerar_id_questao_deterministico
-)
+# Modelos de referências RAG
+from .rag_references import ReferenciaRAG, ReferenciasRAGCollection
 
 # Mantidos apenas para compatibilidade com código legado
 from .schemas import (
-    QuesitoPergunta
-)
-
-# Modelos de referências RAG
-from .rag_references import (
-    ReferenciaRAG,
-    ReferenciasRAGCollection
+    FlowInput,
+    QuesitoCriterio,
+    QuesitoPergunta,
+    QuestaoJuridica,
+    TipoPeca,
+    TipoQuestao,
+    TopicoAvaliacao,
+    gerar_id_questao_deterministico,
 )
 
 # Exports para compatibilidade
 __all__ = [
-    # Base (redirecionados para schemas)
-    'TipoQuestao',
-    'TipoPeca', 
-    'TopicoAvaliacao',
-    'QuesitoCriterio',
-    'QuesitosFixos',
-    'QuesitoPergunta',
-    
     # Flow models (redirecionados para schemas)
     'FlowInput',
-    
+    'QuesitoCriterio',
+    'QuesitoPergunta',
+    'QuesitosFixos',
     # Final output (redirecionados para schemas)
     'QuestaoJuridica',
-    'gerar_id_questao_deterministico',
-    
     # Referências RAG
     'ReferenciaRAG',
-    'ReferenciasRAGCollection'
+    'ReferenciasRAGCollection',
+    'TipoPeca',
+    # Base (redirecionados para schemas)
+    'TipoQuestao',
+    'TopicoAvaliacao',
+    'gerar_id_questao_deterministico'
 ] 

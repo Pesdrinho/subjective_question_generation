@@ -8,12 +8,17 @@ VERSÃO 2.0 - Sem CrewAI, apenas LangChain
 """
 
 import os
-from dotenv import load_dotenv
 from typing import Any, Optional
 
+from dotenv import load_dotenv
+
 # LangChain LLMs
+#
+# Os dois modelos abaixo falam com o Gemini através do OpenRouter, que expõe
+# API compatível com a da OpenAI — daí ChatOpenAI, e não ChatGoogleGenerativeAI.
+# O import de langchain_google_genai existia aqui sem uso e foi removido junto
+# com a dependência, que é pesada (arrasta google-genai e grpc).
 from langchain_openai import ChatOpenAI
-from langchain_google_genai import ChatGoogleGenerativeAI
 
 # Carregar variáveis de ambiente
 load_dotenv()
@@ -77,7 +82,7 @@ def chamar_llm(
     )
     
     # Construir mensagens
-    from langchain_core.messages import SystemMessage, HumanMessage
+    from langchain_core.messages import HumanMessage, SystemMessage
     
     if messages is None:
         if not system_content or not user_content:

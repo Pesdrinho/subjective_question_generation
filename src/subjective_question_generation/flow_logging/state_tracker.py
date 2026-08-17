@@ -9,10 +9,11 @@ import json
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, List, Optional
+
 from loguru import logger
 
-from ..models.schemas import FlowState, QuestaoJuridica
+from ..models.schemas import FlowState
 
 
 class FlowStateTracker:
@@ -23,7 +24,7 @@ class FlowStateTracker:
     salvando todas as informações em arquivo para análise posterior.
     """
     
-    def __init__(self, execution_id: str = None, output_dir: str = "flow_states"):
+    def __init__(self, execution_id: str | None = None, output_dir: str = "flow_states"):
         """
         Inicializar o rastreador de estado.
         
@@ -53,7 +54,7 @@ class FlowStateTracker:
         self, 
         step_name: str, 
         state: FlowState,
-        step_description: str = None
+        step_description: str | None = None
     ) -> None:
         """
         Rastrear e salvar o estado após uma etapa.
@@ -84,7 +85,7 @@ class FlowStateTracker:
         self, 
         step_name: str, 
         state: FlowState,
-        step_description: str = None
+        step_description: str | None = None
     ) -> Dict[str, Any]:
         """Criar snapshot abrangente do estado."""
         current_time = datetime.now()
@@ -320,7 +321,7 @@ class FlowStateTracker:
 _global_tracker: Optional[FlowStateTracker] = None
 
 
-def initialize_state_tracking(execution_id: str = None) -> FlowStateTracker:
+def initialize_state_tracking(execution_id: str | None = None) -> FlowStateTracker:
     """
     Inicializar rastreamento global de estado.
     
@@ -335,7 +336,7 @@ def initialize_state_tracking(execution_id: str = None) -> FlowStateTracker:
     return _global_tracker
 
 
-def track_state(step_name: str, state: FlowState, description: str = None) -> None:
+def track_state(step_name: str, state: FlowState, description: str | None = None) -> None:
     """
     Rastrear estado usando o tracker global.
     

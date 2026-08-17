@@ -1,10 +1,8 @@
 from fastapi.testclient import TestClient
-
 from src.subjective_question_generation.api import (
     REQUIRED_ENVIRONMENT_VARIABLES,
     app,
 )
-
 
 client = TestClient(app)
 

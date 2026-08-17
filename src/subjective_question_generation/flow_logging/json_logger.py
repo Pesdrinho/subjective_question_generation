@@ -5,10 +5,11 @@ Salva logs tanto no terminal quanto em arquivos com data.
 
 import json
 import logging
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, Optional
-from dataclasses import dataclass, asdict
+from typing import Any, Dict, Optional
+
 
 @dataclass
 class LogEntry:

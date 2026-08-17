@@ -2,10 +2,11 @@
 Script para testar endpoints da API após migração.
 """
 
-import requests
-import sys
-import os
 import asyncio
+import os
+import sys
+
+import requests
 
 from subjective_question_generation import api as api_module
 

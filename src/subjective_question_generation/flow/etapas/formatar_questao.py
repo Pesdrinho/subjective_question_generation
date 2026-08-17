@@ -5,10 +5,12 @@ Formata a questão jurídica final usando o formatador determinístico.
 """
 
 import time
+
 from loguru import logger
 
-from ...models.schemas import FlowState, QuestaoJuridica
+from ...models.schemas import FlowState
 from ...utils.formatador_deterministico import formatar_questao_juridica_deterministicamente
+
 
 def formatar_questao(state: FlowState, log_results: bool = True) -> None:
     """
@@ -26,11 +28,7 @@ def formatar_questao(state: FlowState, log_results: bool = True) -> None:
         # Coletar todas as informações do state
         disciplina = state.disciplina
         tipo_questao = state.tipo_questao
-        tipo_peca = getattr(state, 'tipo_peca', None)
-        execution_id = getattr(state, 'execution_id', 'unknown')
-        tempo_inicio = getattr(state, 'tempo_inicio', 0)
         texto_apoio = state.texto_apoio
-        tipo_texto_apoio = getattr(state, 'tipo_texto_apoio', 'caso_juridico')
         perguntas = state.perguntas
         padrao_resposta = state.padrao_resposta
         quesitos_variaveis = state.quesitos_variaveis

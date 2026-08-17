@@ -7,9 +7,10 @@ do fluxo de dados entre as etapas do LangGraph.
 
 import json
 from datetime import datetime
-from typing import Any, Dict, List, Optional
-from loguru import logger
 from pathlib import Path
+from typing import Any, Dict, List
+
+from loguru import logger
 
 from ..models.schemas import FlowState
 
@@ -68,7 +69,7 @@ class EnhancedFlowLogger:
         self, 
         step_name: str, 
         state: FlowState,
-        modified_fields: List[str] = None
+        modified_fields: List[str] | None = None
     ) -> None:
         """
         Log do fim de uma etapa do fluxo.
@@ -122,7 +123,7 @@ class EnhancedFlowLogger:
             last_step = self.step_history[-1]
             logger.error(f"  💡 Possível causa: Etapa '{last_step}' não forneceu esses campos")
     
-    def save_execution_debug(self, execution_id: str = None) -> str:
+    def save_execution_debug(self, execution_id: str | None = None) -> str:
         """
         Salvar log de debug completo da execução.
         

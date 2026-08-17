@@ -7,12 +7,11 @@ LÓGICA UNIFICADA E MODULAR para carregar:
 - Baseado no tipo de questão (padrao, parecer, peca + tipo_peca)
 """
 
-import yaml
-from pathlib import Path
-from loguru import logger
-from typing import Dict, Any, Tuple
+from typing import Any, Dict
 
-from ...models.schemas import FlowState, TipoQuestao, TipoPeca
+from loguru import logger
+
+from ...models.schemas import FlowState
 from ...question_config.prompt_selector import prompt_selector
 
 
@@ -44,7 +43,7 @@ def selecionar_prompts(state: FlowState, log_results: bool = True) -> None:
             if tipo_peca:
                 logger.info(f"  ⚖️ Tipo Peça: {tipo_peca.value}")
             else:
-                logger.info(f"  ⚖️ Tipo Peça: N/A (questão genérica)")
+                logger.info("  ⚖️ Tipo Peça: N/A (questão genérica)")
         
         # 1. CARREGAR PROMPTS usando o PromptSelector reconstruído
         if log_results:

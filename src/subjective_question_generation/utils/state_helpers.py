@@ -4,15 +4,17 @@ Utilitários para auxiliar na gestão de estado do fluxo LangGraph.
 Funções para propagação automática de dados e logging estruturado entre etapas.
 """
 
-from typing import Dict, Any, Optional, List
+from typing import Any, Dict, List
+
 from loguru import logger
+
 from ..models.schemas import FlowState
 
 
 def log_state_transition(
     step_name: str, 
     state: FlowState, 
-    modified_fields: List[str] = None,
+    modified_fields: List[str] | None = None,
     show_full_state: bool = False
 ) -> None:
     """

@@ -5,14 +5,15 @@ Este script executa a suíte completa de testes e gera um relatório
 detalhado sobre a prontidão do sistema para produção.
 """
 
-import pytest
-import sys
-import os
 import json
+import os
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Any
+from typing import Any, Dict
+
+import pytest
 
 # Adicionar o diretório src ao path
 current_dir = Path(__file__).parent
@@ -179,7 +180,7 @@ class TestReportGenerator:
         
         # Resumo geral
         readiness = self.results["production_readiness"]
-        report.append(f"\n📊 RESUMO GERAL:")
+        report.append("\n📊 RESUMO GERAL:")
         report.append(f"   Status: {readiness['status']}")
         report.append(f"   Confiança: {readiness['confidence']}")
         report.append(f"   Taxa de Sucesso: {readiness['pass_rate']:.1%}")
@@ -188,7 +189,7 @@ class TestReportGenerator:
         report.append(f"   Suítes Falhas: {readiness['failed_suites']}")
         
         # Detalhes por suíte
-        report.append(f"\n🧪 DETALHES DOS TESTES:")
+        report.append("\n🧪 DETALHES DOS TESTES:")
         for suite_name, suite_result in self.results["test_suites"].items():
             status_icon = "✅" if suite_result["status"] == "PASS" else "❌"
             report.append(f"   {status_icon} {suite_result['description']}")
@@ -197,7 +198,7 @@ class TestReportGenerator:
             report.append(f"      Duração: {suite_result['duration']}s")
         
         # Recomendações
-        report.append(f"\n💡 RECOMENDAÇÕES:")
+        report.append("\n💡 RECOMENDAÇÕES:")
         for rec in self.results["recommendations"]:
             report.append(f"   {rec}")
         
@@ -285,18 +286,18 @@ def main():
     total_duration = time.time() - total_start_time
     
     # Analisar prontidão para produção
-    print(f"\n🔍 ANALISANDO PRONTIDÃO PARA PRODUÇÃO...")
+    print("\n🔍 ANALISANDO PRONTIDÃO PARA PRODUÇÃO...")
     reporter.analyze_production_readiness()
     
     # Gerar e exibir relatório
-    print(f"\n📋 GERANDO RELATÓRIO...")
+    print("\n📋 GERANDO RELATÓRIO...")
     report_content = reporter.generate_report()
     print("\n" + report_content)
     
     # Salvar relatório
     try:
         txt_file, json_file = reporter.save_report()
-        print(f"\n💾 RELATÓRIOS SALVOS:")
+        print("\n💾 RELATÓRIOS SALVOS:")
         print(f"   📄 Texto: {txt_file}")
         print(f"   📊 JSON: {json_file}")
     except Exception as e:

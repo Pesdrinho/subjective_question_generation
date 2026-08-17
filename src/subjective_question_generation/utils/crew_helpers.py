@@ -5,13 +5,14 @@ Este módulo fornece utilitários compartilhados entre todas as crews
 para eliminar duplicação de código e centralizar lógica comum.
 """
 
-import os
-import yaml
 import json
-from pathlib import Path
-from datetime import datetime
-from typing import Dict, Any, List, Optional
 import logging
+import os
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import yaml
 
 logger = logging.getLogger(__name__)
 
@@ -261,5 +262,5 @@ def salvar_questao_em_arquivo(questao, disciplina: str) -> str:
         return str(filepath)
         
     except Exception as e:
-        logger.error(f"Erro ao salvar questão: {str(e)}")
+        logger.error(f"Erro ao salvar questão: {e!s}")
         return f"erro_ao_salvar_{timestamp}.json" 

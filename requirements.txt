@@ -1,33 +1,44 @@
-# ===== DEPENDÊNCIAS LANGGRAPH (NOVAS) =====
-langgraph>=0.2.50
-langchain>=0.3.0
-langchain-core>=0.3.0  
-langchain-openai>=0.2.0
-langchain-community>=0.3.0
-langchain-google-genai>=2.1.10,<3.0.0
+# Espelho de [project.dependencies] em pyproject.toml.
+# O Dockerfile instala a partir DESTE arquivo, então divergência entre os dois
+# só aparece no build. Alterou um, altere o outro.
 
-# ===== MANTER CREWAI FLOWS (SEM CREWS) =====
-# Manter apenas funcionalidade de Flows, não Crews
-crewai>=0.118.0,<1.0.0
+# ===== LangGraph / LangChain =====
+# Pin de major: em langgraph 0.2.x o kwarg de add_node é `retry=`, não
+# `retry_policy=`. Sem o piso, o build do container instalaria 0.2.x e o
+# RetryPolicy dos nós gerativos quebraria só lá.
+langgraph>=1.0.8,<2.0.0
+langchain-core>=1.0.0,<2.0.0
+langchain-openai>=1.0.0,<2.0.0
 
-# ===== DEPENDÊNCIAS PRINCIPAIS MANTIDAS =====
+# ===== Núcleo =====
 pydantic>=2.0.0,<3.0.0
 fastapi>=0.115.14
 uvicorn>=0.20.0
-python-multipart>=0.0.6
-aiofiles>=23.0.0
-regex>=2024.9.11
-pyyaml>=6.0.0,<7.0.0
 python-dotenv>=1.0.0,<2.0.0
+pyyaml>=6.0.0,<7.0.0
 loguru>=0.7.3,<1.0.0
 
-# Dependências opcionais para funcionalidades avançadas
+# ===== RAG e embeddings =====
 supabase>=2.0.0
-qdrant-client>=1.5.0,<2.0.0
-sentence-transformers>=2.2.0,<3.0.0
-requests>=2.25.0,<3.0.0
-beautifulsoup4>=4.9.0,<5.0.0
+openai>=1.0.0
+sentence-transformers>=5.0.0,<6.0.0
 
-# Dependências de desenvolvimento e teste (opcional)
-pytest>=7.0.0,<8.0.0
-pytest-mock>=3.10.0,<4.0.0 
+# ===== HTTP =====
+# Clientes das fontes jurídicas oficiais (Senado, Planalto, STJ,
+# jurisprudencias.ai) são httpx.AsyncClient.
+#
+# O teto <0.29 NÃO é escolha nossa: supabase/postgrest declaram
+# `httpx>=0.26,<0.29`. O `httpx>=0.27,<1.0` sugerido em
+# docs/tranferencia-subjetivas/03-integracao-langgraph.md §2 permitiria 0.29+ e
+# quebraria o supabase.
+httpx>=0.28.1,<0.29.0
+requests>=2.25.0,<3.0.0
+
+# ===== Desenvolvimento e teste =====
+pytest>=9.0.0,<10.0.0
+pytest-asyncio>=0.23.0
+pytest-mock>=3.10.0,<4.0.0
+# Mock de transporte httpx: permite testar os clientes das fontes sem rede e,
+# no caso da jurisprudencias.ai, sem consumir a cota de 5 buscas/dia.
+respx>=0.21.0
+ruff>=0.6.0

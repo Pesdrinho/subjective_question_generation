@@ -7,11 +7,11 @@ VERSÃO 2.0 - LangGraph Puro
 - Função única run_flow em questao_flow.py
 """
 
-from .questao_flow import run_flow, get_questao_graph
 from .flow_manager import FlowManager
+from .questao_flow import get_questao_graph, run_flow
 
 __all__ = [
-    "run_flow",          # FUNÇÃO PRINCIPAL (usar esta)
+    "FlowManager",        # Compatibilidade legada
     "get_questao_graph", # Para casos especiais
-    "FlowManager"        # Compatibilidade legada
+    "run_flow"          # FUNÇÃO PRINCIPAL (usar esta)
 ]

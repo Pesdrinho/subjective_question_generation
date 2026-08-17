@@ -6,6 +6,7 @@ Inclui logs detalhados das queries e resultados da busca vetorial.
 """
 
 import time
+
 from loguru import logger
 
 from ...models.schemas import FlowState
@@ -38,8 +39,8 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
         
         # Inicializar ferramenta de busca vetorial
         try:
-            from ...tools.supabase_vector_tool import SupabaseVectorTool
             from ...models.rag_references import ReferenciasRAGCollection
+            from ...tools.supabase_vector_tool import SupabaseVectorTool
             vector_tool = SupabaseVectorTool()
 
             # Build multiple queries aligned with vectorized summary format
@@ -174,7 +175,7 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
                         web_results_parts.append(f"--- Busca Web {idx}: {wq[:60]} ---\n{resultado_web}")
                         logger.info(f"  ✅ {len(resultado_web)} chars obtidos")
                     else:
-                        logger.info(f"  ⚠️ Sem resultados relevantes")
+                        logger.info("  ⚠️ Sem resultados relevantes")
                 except Exception as e_web:
                     logger.warning(f"  ❌ Erro na busca web: {e_web}")
 

@@ -6,7 +6,8 @@ Schemas Pydantic para todas as entidades do sistema.
 
 import time
 from enum import Enum
-from typing import List, Optional, Dict, Any
+from typing import Any, Dict, List, Optional
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -185,7 +186,7 @@ class FlowResult(BaseModel):
 
 
 def gerar_id_questao_deterministico(
-    disciplina: str, tipo_questao: TipoQuestao, hash_content: str = None
+    disciplina: str, tipo_questao: TipoQuestao, hash_content: str | None = None
 ) -> str:
     """
     Gera um ID determinístico para questão jurídica.

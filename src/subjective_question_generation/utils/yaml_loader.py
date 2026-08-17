@@ -1,6 +1,7 @@
 import os
+from typing import Any, Dict
+
 import yaml
-from typing import Dict, Any
 
 
 def load_yaml(file_path: str) -> Dict[str, Any]:
@@ -20,7 +21,7 @@ def load_yaml(file_path: str) -> Dict[str, Any]:
         try:
             return yaml.safe_load(file)
         except yaml.YAMLError as e:
-            raise ValueError(f"Erro ao carregar arquivo YAML: {e}")
+            raise ValueError(f"Erro ao carregar arquivo YAML: {e}") from e
 
 
 def get_crew_config_path(crew_name: str, config_type: str) -> str:

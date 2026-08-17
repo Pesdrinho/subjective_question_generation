@@ -5,11 +5,11 @@ Ponto de entrada principal para geração de questões jurídicas.
 Executa o fluxo completo usando FlowInput/FlowOutput via run_flow.
 """
 
-import os
 from dotenv import load_dotenv
 
-from .models.schemas import FlowInput, TipoQuestao, TipoPeca
 from .flow.questao_flow import run_flow
+from .models.schemas import FlowInput, TipoPeca, TipoQuestao
+
 
 def main():
     """
@@ -44,7 +44,7 @@ def main():
     
     # Exibir resultado
     if resultado.status == "success":
-        print(f"✅ Questão gerada com sucesso!")
+        print("✅ Questão gerada com sucesso!")
         print(f"⏱️ Tempo: {resultado.tempo_execucao:.2f}s")
         if resultado.questao_gerada:
             print(f"🆔 ID: {resultado.questao_gerada.id_questao}")

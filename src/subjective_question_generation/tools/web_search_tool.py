@@ -3,10 +3,11 @@ Ferramenta de busca web para pesquisa de informações jurídicas,
 adaptada para ser compatível com LangChain e LangGraph.
 """
 
-import os
 import json
+import os
+from typing import Dict, List
+
 import requests
-from typing import List, Dict
 
 # MUDANÇA: Importando o decorador 'tool' da LangChain
 from langchain_core.tools import tool
@@ -116,4 +117,4 @@ def web_search_tool(query: str) -> str:
         search_results = _search_with_serper(search_query, api_key)
         return _format_results(search_results, search_query)
     except Exception as e:
-        return f"Ocorreu um erro ao executar a busca web para '{search_query}': {str(e)}"
+        return f"Ocorreu um erro ao executar a busca web para '{search_query}': {e!s}"
