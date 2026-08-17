@@ -45,6 +45,11 @@ OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 # de código.
 EMBEDDING_DIMENSIONS = int(os.getenv("EMBEDDING_DIMENSIONS", "1536"))
 
+# Nome da função RPC. Configurável para que a virada para a versão corrigida
+# (ver scripts/sql/02_corrigir_busca_vetorial.sql) seja mudança de ambiente,
+# e não deploy de código — e para que voltar atrás seja igualmente barato.
+SUPABASE_RPC_FUNCTION = os.getenv("SUPABASE_RPC_FUNCTION", "match_legal_documents")
+
 # Cache global para cliente e modelo de embedding (inicializado sob demanda)
 _supabase_client = None
 _embedding_function = None
@@ -81,10 +86,10 @@ def _get_supabase_client():
 
 def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
     """
-    Obtém ou inicializa a função de embedding.
-    Estratégia de fallback:
-    1. OpenAI Embeddings (melhor qualidade, requer API Key)
-    2. SentenceTransformers (local, gratuito)
+    Obtém ou inicializa a função de embedding, via OpenRouter.
+
+    Sem fallback: qualquer outro modelo produziria vetores em espaço
+    incompatível com a base — ver o comentário no fim desta função.
     """
     global _embedding_function
     
@@ -109,9 +114,9 @@ def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
             ferramenta parecer configurada enquanto batia numa conta sem
             crédito, e toda busca vetorial devolvia zero.
 
-            `dimensions=1536` NÃO é opcional: o `text-embedding-3-large` é
-            nativamente de 3.072, e a coluna pgvector do Supabase guarda 1.536.
-            Mudar esse número invalida a base vetorial inteira.
+            `dimensions` NÃO é opcional: o `text-embedding-3-large` é
+            nativamente de 3.072, e a consulta precisa ter exatamente a mesma
+            dimensão da coluna que a RPC consulta. Ver EMBEDDING_DIMENSIONS.
             """
 
             def __init__(self, model: str = DEFAULT_EMBEDDING_MODEL):
@@ -272,7 +277,7 @@ def _execute_vector_search(
         
         # Executar busca via RPC
         tempo_rpc_inicio = time.time()
-        response = client.rpc("match_legal_documents", params).execute()
+        response = client.rpc(SUPABASE_RPC_FUNCTION, params).execute()
         tempo_rpc = time.time() - tempo_rpc_inicio
         
         matches = response.data if response.data else []
@@ -368,7 +373,7 @@ def _execute_vector_search_with_raw(
         
         # Executar busca via RPC
         tempo_rpc_inicio = time.time()
-        response = client.rpc("match_legal_documents", params).execute()
+        response = client.rpc(SUPABASE_RPC_FUNCTION, params).execute()
         tempo_rpc = time.time() - tempo_rpc_inicio
         
         matches = response.data if response.data else []
