@@ -47,7 +47,15 @@ packages = ["src/subjective_question_generation"]
 line-length = 100
 target-version = "py311"
 src = ["src", "tests", "scripts"]
-extend-exclude = [".venv", "outputs", "debug_logs", "flow_states", "docs"]
+extend-exclude = [
+    ".venv",
+    "outputs",
+    "debug_logs",
+    "flow_states",
+    "docs",
+    # Suíte da arquitetura CrewAI anterior, não coletada. Ver tests/legacy/README.md.
+    "tests/legacy",
+]
 
 [tool.ruff.lint]
 # `UP` (pyupgrade) fica deliberadamente de fora por enquanto: sozinho são 223
@@ -73,17 +81,10 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Prompts são blocos de texto, não código.
 "src/subjective_question_generation/question_config/**/prompts.py" = ["E", "W"]
-# Suíte legada: 10 dos 16 arquivos importam módulos que não existem mais
-# (`models.base`, `models.flow_models`, `langgraph_agents.*`, `crews.*`) e nem
-# são coletados hoje. Vão ser substituídos pelos testes portados do repo oral.
-# Excluí-los agora deixa o gate de lint verde sobre o código que roda, em vez
-# de exigir a limpeza de código morto como pré-requisito da F0.
-"tests/test_crews*.py" = ["F", "I", "B", "E", "RUF"]
-"tests/test_flow_manager.py" = ["F", "I", "B", "E", "RUF"]
-"tests/test_state_validation.py" = ["F", "I", "B", "E", "RUF"]
-"tests/test_langgraph_*.py" = ["F", "I", "B", "E", "RUF"]
-"tests/test_migration_*.py" = ["F", "I", "B", "E", "RUF"]
+# Fixtures da era CrewAI ainda referenciadas por arquivos legados.
 "tests/conftest.py" = ["F", "I", "B", "E", "RUF"]
+# Verificações estruturais da migração: comparam arquivos, não comportamento.
+"tests/test_migration_*.py" = ["F", "I", "B", "E", "RUF"]
 # Scripts ajustam sys.path antes de importar o pacote: o import depois do
 # preâmbulo é o padrão correto, não um descuido.
 "scripts/*.py" = ["E402"]

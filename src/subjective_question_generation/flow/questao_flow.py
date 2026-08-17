@@ -44,6 +44,7 @@ from .etapas import (
     realizar_pesquisa,
     selecionar_prompts,
 )
+from .resiliencia import POLITICA_GERACAO
 
 load_dotenv()
 
@@ -370,15 +371,20 @@ def get_questao_graph():
     """Constrói e compila o grafo de geração de questões."""
     workflow = StateGraph(FlowState)
 
-    # Adicionar os nós ao grafo
+    # Nós determinísticos: falham por dado faltando, e repetir não traz o dado
+    # de volta.
     workflow.add_node("carregar_inputs", run_carregar_inputs)
     workflow.add_node("selecionar_prompts", run_selecionar_prompts)
     workflow.add_node("realizar_pesquisa", run_realizar_pesquisa)
-    workflow.add_node("gerar_texto_apoio", run_gerar_texto_apoio)
-    workflow.add_node("gerar_perguntas", run_gerar_perguntas)
-    workflow.add_node("gerar_resposta", run_gerar_resposta)
-    workflow.add_node("gerar_quesitos", run_gerar_quesitos)
     workflow.add_node("formatar_questao", run_formatar_questao)
+
+    # Nós que chamam LLM: repetição vale a pena porque a falha é quase sempre
+    # do provedor, e perder um deles descarta a geração inteira já paga.
+    # Ver flow/resiliencia.py.
+    workflow.add_node("gerar_texto_apoio", run_gerar_texto_apoio, retry_policy=POLITICA_GERACAO)
+    workflow.add_node("gerar_perguntas", run_gerar_perguntas, retry_policy=POLITICA_GERACAO)
+    workflow.add_node("gerar_resposta", run_gerar_resposta, retry_policy=POLITICA_GERACAO)
+    workflow.add_node("gerar_quesitos", run_gerar_quesitos, retry_policy=POLITICA_GERACAO)
 
     # Definir as arestas (a sequência de execução)
     workflow.set_entry_point("carregar_inputs")
