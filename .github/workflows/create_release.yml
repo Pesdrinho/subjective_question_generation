@@ -118,7 +118,6 @@ jobs:
             --publish 127.0.0.1:8888:8888 \
             --env OPENROUTER_API_KEY=ci-placeholder \
             --env SERPER_API_KEY=ci-placeholder \
-            --env OPENAI_API_KEY=ci-placeholder \
             --env SUPABASE_URL=https://ci-placeholder.supabase.co \
             --env SUPABASE_KEY=ci-placeholder \
             "${CANDIDATE_IMAGE}"

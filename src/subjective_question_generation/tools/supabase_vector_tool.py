@@ -19,6 +19,32 @@ DEFAULT_EMBEDDING_MODEL = "text-embedding-3-large"
 DEFAULT_MATCH_COUNT = 5
 MIN_SIMILARITY_THRESHOLD = 0.10
 
+# Todo acesso a modelo passa pelo OpenRouter — inclusive embeddings, que ele
+# expõe em /embeddings com contrato compatível com o da OpenAI.
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+
+# Contrato com a base vetorial, não preferência.
+#
+# ⚠️ Hoje há DUAS tabelas no Supabase, com dimensões incompatíveis:
+#
+#   legal_documents   893 linhas · 3072 dims · text-embedding-3-large
+#                     é o corpus jurídico real, gerado por
+#                     scripts/vectorize_legal_docs.py a partir de docs/*.md
+#   documents        2166 linhas · 1536 dims · sem embedding_model, sem
+#                     source_file — outro corpus, sem relação com este serviço
+#
+# A RPC `match_legal_documents` aceita consulta de 1.536 e recusa uma de 3.072
+# ("different vector dimensions 1536 and 3072"), ou seja: ela lê `documents`,
+# NÃO `legal_documents`. O corpus jurídico nunca foi consultado, e é por isso
+# que a similaridade máxima observada é ~0,04 — vetor praticamente ortogonal —
+# contra o corte de 0,10 em MIN_SIMILARITY_THRESHOLD.
+#
+# Enquanto a RPC não apontar para `legal_documents`, este valor precisa
+# continuar em 1.536 para não levantar erro de dimensão. Depois da correção
+# passa a 3.072. Configurável por ambiente para permitir a virada sem deploy
+# de código.
+EMBEDDING_DIMENSIONS = int(os.getenv("EMBEDDING_DIMENSIONS", "1536"))
+
 # Cache global para cliente e modelo de embedding (inicializado sob demanda)
 _supabase_client = None
 _embedding_function = None
@@ -65,65 +91,70 @@ def _get_embedding_function(embedding_model: str = DEFAULT_EMBEDDING_MODEL):
     if _embedding_function is not None:
         return _embedding_function
     
-    # 1. Tentar OpenAI (import lazy para evitar carregar langchain_core desnecessariamente)
-    if os.getenv("OPENROUTER_API_KEY"):
-        try:
-            # Usar API direta da OpenAI em vez de LangChain
-            import openai
-            
-            class OpenAIEmbeddingWrapper:
-                """Wrapper para OpenAI Embeddings usando API direta."""
-                def __init__(self, model: str = "text-embedding-3-small"):
-                    self.model = model
-                    self.client = openai.OpenAI()
-                
-                def embed_query(self, text: str) -> List[float]:
-                    """Gera embedding para uma query."""
-                    response = self.client.embeddings.create(
-                        input=text,
-                        model=self.model,
-                        dimensions=1536,
-                    )
-                    return response.data[0].embedding
-            
-            _embedding_function = OpenAIEmbeddingWrapper(model=embedding_model)
-            return _embedding_function
-        except Exception as e:
-            print(f"⚠️ Erro ao inicializar OpenAI Embeddings: {e}")
+    chave = os.getenv("OPENROUTER_API_KEY")
+    if not chave:
+        print("⚠️ OPENROUTER_API_KEY ausente: embeddings indisponíveis.")
+        return None
 
-    # 2. Tentar Sentence Transformers (Local)
     try:
-        from sentence_transformers import SentenceTransformer
-        
-        class LocalEmbeddingWrapper:
-            """Wrapper para SentenceTransformer."""
-            def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
-                self.model = SentenceTransformer(model_name)
-            
+        import openai
+
+        class OpenRouterEmbeddingWrapper:
+            """
+            Embeddings via OpenRouter.
+
+            Antes este wrapper chamava `openai.OpenAI()` sem argumentos, o que
+            lê `OPENAI_API_KEY` e vai direto para api.openai.com — enquanto o
+            guard acima testava `OPENROUTER_API_KEY`. O descasamento fazia a
+            ferramenta parecer configurada enquanto batia numa conta sem
+            crédito, e toda busca vetorial devolvia zero.
+
+            `dimensions=1536` NÃO é opcional: o `text-embedding-3-large` é
+            nativamente de 3.072, e a coluna pgvector do Supabase guarda 1.536.
+            Mudar esse número invalida a base vetorial inteira.
+            """
+
+            def __init__(self, model: str = DEFAULT_EMBEDDING_MODEL):
+                # O OpenRouter aceita o id com e sem o prefixo do provedor;
+                # o prefixo é a forma canônica dele.
+                self.model = model if "/" in model else f"openai/{model}"
+                self.client = openai.OpenAI(
+                    api_key=chave,
+                    base_url=OPENROUTER_BASE_URL,
+                )
+
             def embed_query(self, text: str) -> List[float]:
-                """Gera embedding para uma query."""
-                embedding = self.model.encode(text)
-                return embedding.tolist()
-        
-        _embedding_function = LocalEmbeddingWrapper(model_name="all-MiniLM-L6-v2")
+                response = self.client.embeddings.create(
+                    input=text,
+                    model=self.model,
+                    dimensions=EMBEDDING_DIMENSIONS,
+                )
+                return response.data[0].embedding
+
+        _embedding_function = OpenRouterEmbeddingWrapper(model=embedding_model)
         return _embedding_function
-        
     except Exception as e:
-        print(f"⚠️ Erro ao inicializar SentenceTransformers: {e}")
-    
-    return None
+        print(f"⚠️ Erro ao inicializar embeddings via OpenRouter: {e}")
+        return None
+
+    # NÃO existe fallback local.
+    #
+    # Havia um, para `all-MiniLM-L6-v2`, que produz vetores de 384 dimensões
+    # contra a coluna de 1.536 do Supabase — ele nunca poderia casar com a base
+    # e só servia para transformar "embeddings fora do ar" em resultado
+    # silenciosamente inútil. Sem embedding compatível, a busca falha de forma
+    # explícita e a etapa registra a degradação.
 
 
 def _generate_embedding(text: str, embedding_model: str = DEFAULT_EMBEDDING_MODEL) -> List[float]:
     """Gera embedding para o texto usando a função de embedding disponível."""
     embedding_fn = _get_embedding_function(embedding_model)
-    
+
     if embedding_fn is None:
         raise RuntimeError(
-            "Modelo de embedding não inicializado. "
-            "Configure OPENAI_API_KEY ou instale sentence-transformers."
+            "Modelo de embedding não inicializado. Configure OPENROUTER_API_KEY."
         )
-    
+
     return embedding_fn.embed_query(text)
 
 

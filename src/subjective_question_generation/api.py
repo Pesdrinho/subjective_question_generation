@@ -33,10 +33,11 @@ app = FastAPI(
     version="1.0",
 )
 
+# Todo acesso a modelo passa pelo OpenRouter — geração E embeddings. A
+# OPENAI_API_KEY saiu daqui junto com a última chamada direta a api.openai.com.
 REQUIRED_ENVIRONMENT_VARIABLES = (
     "OPENROUTER_API_KEY",
     "SERPER_API_KEY",
-    "OPENAI_API_KEY",
     "SUPABASE_URL",
     "SUPABASE_KEY",
 )
