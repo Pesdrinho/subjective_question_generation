@@ -46,12 +46,17 @@ def executar_fluxo_principal(flow_input: FlowInput) -> Dict[str, Any]:
         logger.info("🔗 Executando via run_flow (função unificada)...")
         resultado = run_flow(flow_input)
         
-        # Log final
+        # Log final.
+        #
+        # `flow_executor.run_flow` devolve DICT, não objeto. O acesso por
+        # atributo que estava aqui levantava AttributeError sempre, e o except
+        # abaixo o convertia em resultado de erro — ou seja, este caminho
+        # nunca reportou sucesso, mesmo quando a questão era gerada.
         execution_time = (datetime.now() - start_time).total_seconds()
         logger.info(f"✅ EXECUÇÃO COMPLETA EM {execution_time:.2f}s")
-        logger.info(f"📋 Status: {resultado.status}")
-        logger.info(f"💬 Mensagem: {resultado.mensagem}")
-        
+        logger.info(f"📋 Status: {resultado.get('status')}")
+        logger.info(f"💬 Mensagem: {resultado.get('mensagem')}")
+
         return resultado
         
     except Exception as e:

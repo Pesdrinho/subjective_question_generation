@@ -95,6 +95,71 @@ class TestFalhaNaoDerrubaOFluxo:
         assert "RuntimeError" in estado.fontes_com_falha["busca_vetorial"]
 
 
+class TestFalhaQueNaoLevanta:
+    """
+    A SupabaseVectorTool devolve a falha embutida numa string em vez de
+    levantar — é o modo de falha mais comum (chave de embedding sem crédito,
+    Supabase fora, RPC ausente). Como não passa por nenhum `except`, era o
+    caminho que degradava sem deixar rastro nenhum.
+    """
+
+    def test_erro_devolvido_como_texto_fica_registrado(self, estado, monkeypatch):
+        modulo = _modulo()
+
+        class _FerramentaComErro:
+            # A etapa loga `.client` e `.embedding_function` antes de buscar.
+            client = object()
+            embedding_function = object()
+
+            def _run_with_raw(self, **_kwargs):
+                msg = (
+                    "Erro na busca vetorial Supabase para 'x': Error code: 429 - "
+                    "{'error': {'code': 'credit_balance_exhausted'}}"
+                )
+                return msg, []
+
+        import importlib
+
+        # De novo pelo módulo, e não pela string pontilhada: `tools/__init__.py`
+        # reexporta e sombreia o nome do submódulo.
+        modulo_ferramenta = importlib.import_module(
+            "subjective_question_generation.tools.supabase_vector_tool"
+        )
+
+        monkeypatch.setattr(modulo, "_construir_query_otimizada", lambda *_a, **_k: ["consulta"])
+        monkeypatch.setattr(modulo_ferramenta, "SupabaseVectorTool", _FerramentaComErro)
+
+        realizar_pesquisa(estado, log_results=False)
+
+        registrados = [v for k, v in estado.fontes_com_falha.items() if k.startswith("busca_vetorial")]
+        assert registrados, f"a falha não foi registrada: {estado.fontes_com_falha}"
+        assert any("429" in v for v in registrados)
+
+    def test_falha_total_nao_produz_referencias_fantasma(self, estado, monkeypatch):
+        """Zero referências é o resultado honesto — não uma lista com a mensagem de erro."""
+        import importlib
+
+        modulo = _modulo()
+        modulo_ferramenta = importlib.import_module(
+            "subjective_question_generation.tools.supabase_vector_tool"
+        )
+
+        class _FerramentaComErro:
+            client = object()
+            embedding_function = object()
+
+            def _run_with_raw(self, **_kwargs):
+                return "Erro na busca vetorial Supabase para 'x': timeout", []
+
+        monkeypatch.setattr(modulo, "_construir_query_otimizada", lambda *_a, **_k: ["c1", "c2"])
+        monkeypatch.setattr(modulo_ferramenta, "SupabaseVectorTool", _FerramentaComErro)
+
+        realizar_pesquisa(estado, log_results=False)
+
+        assert estado.referencias_rag == []
+        assert "Base de Conhecimento Supabase" not in (estado.fontes_pesquisa or [])
+
+
 class TestContextoDeFallback:
     def test_contexto_nunca_fica_vazio(self, estado, monkeypatch):
         """

@@ -11,6 +11,28 @@ from loguru import logger
 
 from ...models.schemas import FlowState
 
+_MARCAS_DE_ERRO_DA_FERRAMENTA = (
+    "Erro na busca vetorial",
+    "Busca vetorial não disponível",
+)
+
+
+def _e_erro_da_ferramenta(texto: str) -> bool:
+    return bool(texto) and any(m in texto for m in _MARCAS_DE_ERRO_DA_FERRAMENTA)
+
+
+def _resumir_erro_da_ferramenta(contexto: str) -> str:
+    """
+    Extrai a linha de erro que a SupabaseVectorTool embutiu no texto.
+
+    Ela devolve mensagens longas, às vezes com o payload inteiro do provedor.
+    Para o registro de degradação basta a primeira linha que descreve a falha.
+    """
+    for linha in contexto.splitlines():
+        if "Erro na busca vetorial" in linha or "Busca vetorial não disponível" in linha:
+            return linha.strip()[:300]
+    return "busca vetorial indisponível (motivo não identificado na resposta da ferramenta)"
+
 
 def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
     """
@@ -77,6 +99,17 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
                     filter_metadata=filter_metadata,
                 )
 
+                # A ferramenta não levanta: ela devolve a falha embutida na
+                # string de resultado. E como a string só é preservada quando
+                # há documento novo (ver `if novos` abaixo), uma falha total
+                # descartava a própria mensagem de erro — foi assim que a
+                # busca vetorial ficou fora do ar sem que nada registrasse.
+                if _e_erro_da_ferramenta(resultado_busca):
+                    motivo = _resumir_erro_da_ferramenta(resultado_busca)
+                    logger.error(f"  ❌ Busca vetorial falhou: {motivo}")
+                    state.fontes_com_falha[f"busca_vetorial[{idx}]"] = motivo
+                    continue
+
                 # Deduplicate by source_file / file_path
                 novos = []
                 for match in resultados_brutos:
@@ -117,13 +150,18 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
             fontes_pesquisa = ["Base de Conhecimento Supabase"] if all_raw_matches else []
             referencias_rag = [ref.model_dump() for ref in colecao_rag.referencias]
 
-            # Check for error messages
+            # A SupabaseVectorTool NÃO levanta: ela devolve a falha embutida
+            # numa string. É o modo de falha mais comum (chave de embedding sem
+            # crédito, Supabase fora, RPC ausente) e, justamente por não
+            # levantar, não passa por nenhum `except` — então precisa ser
+            # detectado e registrado aqui, ou a degradação vira silêncio.
             if contexto_pesquisa and (
                 "Busca vetorial não disponível" in contexto_pesquisa
                 or "Erro na busca vetorial" in contexto_pesquisa
             ):
                 logger.warning("⚠️ Busca vetorial retornou erro ou não está disponível")
                 fontes_pesquisa = ["Busca Vetorial Indisponível"]
+                state.fontes_com_falha["busca_vetorial"] = _resumir_erro_da_ferramenta(contexto_pesquisa)
             elif all_raw_matches:
                 logger.info("✅ Busca vetorial concluída com sucesso")
 

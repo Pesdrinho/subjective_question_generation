@@ -1,0 +1,75 @@
+{
+  "execution_start": "2026-08-17T17:51:45.998104",
+  "component": "run_flow",
+  "execution_id": "20260817_175145_997956",
+  "entries": [
+    {
+      "timestamp": "2026-08-17T17:51:45.998214",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260817_175145_997956",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-17T17:51:45.998378",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Constitucional",
+          "tipo_questao": "padrao",
+          "tipo_peca": null
+        },
+        "timestamp": "2026-08-17T17:51:45.998376"
+      },
+      "execution_id": "20260817_175145_997956",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-17T17:51:45.998523",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Constitucional",
+        "tipo_questao": "padrao",
+        "tipo_peca": null
+      },
+      "execution_id": "20260817_175145_997956",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-17T17:51:45.998657",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260817_175145_997956",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-17T17:51:46.011384",
+      "level": "ERROR",
+      "component": "run_flow",
+      "function": "flow_error",
+      "message": "❌ Erro na execução via run_flow: No module named 'src'",
+      "data": {
+        "error_type": "Exception",
+        "error_message": "No module named 'src'",
+        "tempo_execucao": 0.01300811767578125
+      },
+      "execution_id": "20260817_175145_997956",
+      "step_id": "flow_error_5"
+    }
+  ],
+  "last_updated": "2026-08-17T17:51:46.011468",
+  "total_steps": 5
+}

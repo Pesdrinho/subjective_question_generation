@@ -135,8 +135,15 @@ class PromptSelector:
         Returns:
             String com caminho do módulo Python
         """
-        base_module = "src.subjective_question_generation.question_config"
-        
+        # Derivado do próprio módulo, não escrito à mão.
+        #
+        # Antes era o literal "src.subjective_question_generation.question_config",
+        # que só resolve quando a RAIZ DO REPOSITÓRIO está no sys.path — algo
+        # que acontece por acaso quando se roda a partir da raiz, e falha com
+        # "No module named 'src'" em qualquer outro ponto de entrada (scripts/,
+        # pacote instalado, ferramenta rodando de outro diretório).
+        base_module = __package__
+
         if tipo_questao == TipoQuestao.PADRAO:
             return f"{base_module}.padrao.prompts"
         

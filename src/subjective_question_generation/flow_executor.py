@@ -14,6 +14,7 @@ from typing import Any, Dict, Union
 from .flow.questao_flow import run_flow as questao_flow_run_flow
 from .flow_logging.json_logger import JSONFlowLogger
 from .models.schemas import FlowInput, TipoPeca, TipoQuestao
+from .utils.uso_tokens import medidor_atual
 
 
 def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
@@ -143,6 +144,9 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
             "id_questao": getattr(questao_juridica, "id_questao", "N/A"),
             "disciplina": getattr(questao_juridica, "disciplina", disciplina),
             "tipo_questao": getattr(questao_juridica, "tipo_questao", tipo_questao),
+            # Consumo por etapa. Este é o caminho que a API executa, então é
+            # aqui que a medição precisa aparecer para o harness de baseline.
+            "uso_tokens": flow_result.uso_tokens,
         }
 
         logger.log_step(
@@ -174,6 +178,11 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
         )
 
         # Retornar resultado de erro padronizado
+        # Uma execução que morreu no meio já consumiu token. Omitir isso
+        # subestima o custo do lote — e o lote de baseline é caro em execuções,
+        # não em dólares.
+        medidor = medidor_atual()
+
         return {
             "questao_gerada": None,
             "tempo_execucao": tempo_execucao,
@@ -183,6 +192,7 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
             "id_questao": "ERROR",
             "disciplina": "N/A",
             "tipo_questao": "N/A",
+            "uso_tokens": medidor.resumo() if medidor else None,
         }
 
 
