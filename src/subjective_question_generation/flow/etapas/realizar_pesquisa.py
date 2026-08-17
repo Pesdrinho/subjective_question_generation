@@ -128,17 +128,28 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
                 logger.info("✅ Busca vetorial concluída com sucesso")
 
         except Exception as e:
+            # Este é o tratamento que de fato dispara quando a busca vetorial
+            # falha — o `except` externo é praticamente inalcançável. Por isso
+            # é aqui que a degradação precisa ficar registrada.
             logger.warning(f"⚠️ Falha ao usar SupabaseVectorTool: {e}")
-            logger.info("ℹ️ Usando contexto fallback.")
+            logger.info("ℹ️ Seguindo em modo degradado, sem base vetorial.")
 
-            contexto_pesquisa = f"""
-            Nota: Busca vetorial indisponível.
-            Contexto relevante para {disciplina}:
-            - Legislação aplicável
-            - Jurisprudência recente
-            - Doutrina consolidada
-            """
-            fontes_pesquisa = ["Fallback Manual"]
+            state.fontes_com_falha["busca_vetorial"] = f"{type(e).__name__}: {e}"
+
+            # O fallback anterior listava "Legislação aplicável / Jurisprudência
+            # recente / Doutrina consolidada", que o modelo lê como convite a
+            # preencher de memória — exatamente o que produz citação inventada.
+            # O retorno certo é uma instrução de escopo.
+            contexto_pesquisa = (
+                f"⚠️ A BUSCA VETORIAL FALHOU NESTA EXECUÇÃO ({type(e).__name__}).\n"
+                f"Nenhum material foi recuperado sobre {disciplina}.\n\n"
+                "INSTRUÇÕES:\n"
+                "1. NÃO cite acórdão, súmula, informativo ou número de processo.\n"
+                "2. NÃO invente número de artigo ou de lei.\n"
+                "3. Trate os pontos pela regra geral da disciplina, sem atribuir "
+                "a fonte específica o que não foi recuperado."
+            )
+            fontes_pesquisa = ["Busca Vetorial Indisponível"]
             referencias_rag = []
 
         # ===============================================
@@ -178,6 +189,7 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
                         logger.info("  ⚠️ Sem resultados relevantes")
                 except Exception as e_web:
                     logger.warning(f"  ❌ Erro na busca web: {e_web}")
+                    state.fontes_com_falha[f"busca_web[{idx}]"] = f"{type(e_web).__name__}: {e_web}"
 
             if web_results_parts:
                 contexto_pesquisa += "\n\n=== BUSCA WEB COMPLEMENTAR ===\n" + "\n\n".join(web_results_parts)
@@ -189,6 +201,7 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
 
         except Exception as e:
             logger.warning(f"⚠️ Busca web complementar falhou: {e}")
+            state.fontes_com_falha["busca_web"] = f"{type(e).__name__}: {e}"
 
         # Atualizar estado com resultados da pesquisa
         state.contexto_pesquisa = contexto_pesquisa.strip()
@@ -204,15 +217,35 @@ def realizar_pesquisa(state: FlowState, log_results: bool = True) -> None:
             logger.info(f"  📊 Current Step: {state.current_step}")
         
     except Exception as e:
-        logger.error(f"❌ Erro ao realizar pesquisa: {e}")
-        
-        # Em caso de erro, definir valores padrão
-        state.contexto_pesquisa = ""
-        state.fontes_pesquisa = []
+        # NÃO re-levantar.
+        #
+        # Esta etapa é pesquisa de contexto, não produção de conteúdo: uma
+        # falha aqui degrada a qualidade, não impede a geração. Derrubar o
+        # fluxo inteiro por instabilidade do Supabase descarta tudo o que já
+        # foi feito — e, a partir da Fase 4, descartaria também a pesquisa em
+        # fonte oficial, que é paga e tem cota diária.
+        #
+        # O que não pode acontecer é a falha virar silêncio: ela fica
+        # registrada em `fontes_com_falha`, vai para o JSON final e aparece na
+        # métrica de degradação.
+        logger.error(f"❌ Erro ao realizar pesquisa, seguindo em modo degradado: {e}")
+
+        state.fontes_com_falha["pesquisa_contextual"] = f"{type(e).__name__}: {e}"
+
+        # Contexto de fallback, nunca string vazia: vazio é lido pelo modelo
+        # como licença para completar de memória.
+        state.contexto_pesquisa = (
+            f"⚠️ A pesquisa contextual falhou nesta execução ({type(e).__name__}).\n"
+            f"Não há material recuperado sobre {state.disciplina}.\n\n"
+            "INSTRUÇÕES:\n"
+            "1. NÃO cite acórdão, súmula, informativo ou número de processo.\n"
+            "2. NÃO invente número de artigo ou de lei.\n"
+            "3. Trate os pontos pela regra geral da disciplina, sem atribuir a "
+            "fonte específica o que não foi recuperado."
+        )
+        state.fontes_pesquisa = ["Pesquisa Indisponível"]
+        state.referencias_rag = []
         state.current_step = "research_failed"
-        
-        # Re-raise para que o fluxo trate o erro adequadamente
-        raise
 
 
 def _construir_query_otimizada(disciplina: str, tipo_questao: str, tipo_peca=None) -> list[str]:

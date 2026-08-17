@@ -32,6 +32,7 @@ from ..utils.state_helpers import (
     log_state_transition,
     validate_required_fields,
 )
+from ..utils.uso_tokens import iniciar_medicao, medidor_atual
 
 # Importar as funções das etapas
 from .etapas import (
@@ -148,10 +149,13 @@ def run_realizar_pesquisa(state: FlowState):
     realizar_pesquisa(state=state, log_results=False)  # Usar nosso próprio logging
     
     # Preparar updates com campos modificados
+    # Todo campo alterado precisa aparecer aqui: o LangGraph descarta em
+    # silêncio chave devolvida que não seja campo declarado do FlowState.
     updates = {
         "contexto_pesquisa": state.contexto_pesquisa,
         "fontes_pesquisa": state.fontes_pesquisa,
-        "referencias_rag": state.referencias_rag
+        "referencias_rag": state.referencias_rag,
+        "fontes_com_falha": state.fontes_com_falha,
     }
     
     # Log da transição
@@ -506,6 +510,10 @@ def run_flow(
         execution_id = f"flow_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         initialize_state_tracking(execution_id)
         logger.info(f"🎯 Rastreamento de estado inicializado - ID: {execution_id}")
+
+        # Zerar a contagem de tokens desta execução. Precisa vir antes do
+        # grafo: quem contabiliza são os nós.
+        medidor = iniciar_medicao()
         
         # Obter e executar grafo
         app = get_questao_graph()
@@ -545,7 +553,8 @@ def run_flow(
                 status="error",
                 tempo_execucao=tempo_execucao,
                 error_message="Questão final não foi gerada pelo fluxo",
-                error_type="ValueError"
+                error_type="ValueError",
+                uso_tokens=medidor.resumo(),
             )
 
         # Calcular tempo final
@@ -573,14 +582,19 @@ def run_flow(
         logger.info(f"  📋 Padrão Resposta: {len(questao_final.padrao_resposta)} chars")
         logger.info(f"  📊 Quesitos: {len(questao_final.quesitos_especificos)}")
         logger.info(f"  ⏱️ Tempo Total: {tempo_execucao:.2f}s")
+        logger.info(
+            f"  🪙 Tokens: {medidor.tokens_entrada} entrada + {medidor.tokens_saida} saída "
+            f"= {medidor.tokens_total} em {len(medidor.chamadas)} chamada(s)"
+        )
         if arquivo_salvo:
             logger.info(f"  💾 Output salvo: {arquivo_salvo}")
-        
+
         return FlowResult(
             status="success",
             questao_gerada=questao_final,
             tempo_execucao=tempo_execucao,
-            arquivo_salvo=str(arquivo_salvo)  # ✅ FIXO: Converter Path para string
+            arquivo_salvo=str(arquivo_salvo),  # ✅ FIXO: Converter Path para string
+            uso_tokens=medidor.resumo(),
         )
         
     except Exception as e:
@@ -591,9 +605,14 @@ def run_flow(
         import traceback
         logger.error(f"❌ Traceback: {traceback.format_exc()}")
         
+        # `medidor_atual()` em vez da variável local: este except também pega
+        # falhas anteriores a `iniciar_medicao()`, como validação do FlowInput.
+        medidor_parcial = medidor_atual()
+
         return FlowResult(
             status="error",
             tempo_execucao=tempo_execucao,
             error_message=str(e),
-            error_type=type(e).__name__
-        ) 
+            error_type=type(e).__name__,
+            uso_tokens=medidor_parcial.resumo() if medidor_parcial else None,
+        )

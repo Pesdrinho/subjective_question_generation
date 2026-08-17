@@ -160,7 +160,12 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
         },
         "realizar_pesquisa": {
             "entrada": ["disciplina", "prompts"],
-            "saida": ["contexto_pesquisa", "fontes_pesquisa", "referencias_rag"]
+            "saida": [
+                "contexto_pesquisa",
+                "fontes_pesquisa",
+                "referencias_rag",
+                "fontes_com_falha",
+            ]
         },
         "gerar_texto_apoio": {
             "entrada": ["disciplina", "prompts", "contexto_pesquisa"],

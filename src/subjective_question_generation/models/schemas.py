@@ -106,6 +106,14 @@ class FlowState(BaseModel):
     fontes_pesquisa: Optional[List[str]] = None
     referencias_rag: Optional[List[Dict[str, Any]]] = None
 
+    # Degradação explícita: fonte -> motivo da falha.
+    #
+    # Existe para que "a fonte falhou" nunca se confunda com "a fonte não tinha
+    # nada" nem com "a fonte respondeu". Um relatório que colapsa os três mente
+    # sobre a saúde do sistema — foi o defeito que escondeu, no serviço oral,
+    # que a pesquisa oficial simplesmente não estava sendo chamada.
+    fontes_com_falha: Dict[str, str] = Field(default_factory=dict)
+
     # Conteúdo gerado
     texto_apoio: Optional[str] = None
     tipo_texto_apoio: Optional[str] = None
@@ -179,6 +187,12 @@ class FlowResult(BaseModel):
         None, description="Questão gerada"
     )
     arquivo_salvo: Optional[str] = Field(None, description="Caminho do arquivo salvo")
+
+    # Preenchido também no caminho de erro: uma geração que falhou no meio já
+    # consumiu token, e esconder isso subestima o custo real do lote.
+    uso_tokens: Optional[Dict[str, Any]] = Field(
+        None, description="Consumo de tokens da execução, por etapa"
+    )
 
     # Erro
     error_message: Optional[str] = Field(None, description="Mensagem de erro")

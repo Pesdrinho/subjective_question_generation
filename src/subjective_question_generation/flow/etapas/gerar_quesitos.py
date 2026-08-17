@@ -12,6 +12,7 @@ from loguru import logger
 
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
+from ...utils.uso_tokens import invocar_com_medicao
 
 # ============================================================================
 # CONCEITOS FIXOS DETERMINÍSTICOS
@@ -98,7 +99,7 @@ def gerar_quesitos(state: FlowState, log_results: bool = True) -> None:
             padrao_resposta=padrao_resposta[:3000]  # Limitar tamanho do contexto
         )
         
-        resultado = gemini_flash.invoke(prompt)
+        resultado = invocar_com_medicao(gemini_flash, prompt, "gerar_quesitos")
         nomes_raw = resultado.content.strip()
         
         # Processar resposta do LLM

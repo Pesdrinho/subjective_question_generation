@@ -11,6 +11,7 @@ from loguru import logger
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
 from ...utils.prompt_templates import formatar_prompt_com_validacao
+from ...utils.uso_tokens import invocar_com_medicao
 
 
 def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
@@ -67,7 +68,7 @@ def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
             "gerar_perguntas"
         )
         
-        resultado_perguntas = gemini_flash.invoke(prompt_perguntas)
+        resultado_perguntas = invocar_com_medicao(gemini_flash, prompt_perguntas, "gerar_perguntas")
         perguntas_raw = resultado_perguntas.content.strip()
         
         # Processar perguntas (assumindo formato de lista numerada)

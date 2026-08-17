@@ -12,6 +12,7 @@ from loguru import logger
 from ...models.schemas import FlowState
 from ...utils.llms import gemini_flash
 from ...utils.prompt_templates import formatar_prompt_com_validacao
+from ...utils.uso_tokens import invocar_com_medicao
 
 MIN_TEXTO_APOIO_LENGTH = 500
 MAX_RETRIES = 2
@@ -85,7 +86,7 @@ def _invocar_llm_com_retry(prompt: str, log_results: bool = True) -> str:
     """
     for attempt in range(1 + MAX_RETRIES):
         try:
-            resultado = gemini_flash.invoke(prompt)
+            resultado = invocar_com_medicao(gemini_flash, prompt, "gerar_texto_apoio")
             texto = resultado.content.strip() if resultado.content else ""
         except Exception as e:
             if attempt < MAX_RETRIES:
