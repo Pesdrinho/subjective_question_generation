@@ -10,10 +10,20 @@ services:
       - debug-logs:/app/debug_logs
       - flow-states:/app/flow_states
       - outputs:/app/outputs
+      # Cache das fontes jurídicas oficiais. NÃO é otimização: o plano gratuito
+      # da jurisprudencias.ai dá 5 buscas por dia, menos que um dia de trabalho.
+      # Sem volume, cada redeploy zera o cache e a cota estoura no primeiro turno.
+      - research-cache:/app/.cache/research
     environment:
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is required}
       SERPER_API_KEY: ${SERPER_API_KEY:?SERPER_API_KEY is required}
       EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1536}
+      SUPABASE_RPC_FUNCTION: ${SUPABASE_RPC_FUNCTION:-match_legal_documents}
+      RESEARCH_CACHE_DIR: ${RESEARCH_CACHE_DIR:-/app/.cache/research}
+      USE_EVIDENCE_PIPELINE: ${USE_EVIDENCE_PIPELINE:-true}
+      EVIDENCE_POLICY: ${EVIDENCE_POLICY:-corpus_anchored}
+      JURISPRUDENCIA_AI_API_KEY: ${JURISPRUDENCIA_AI_API_KEY:-}
+      JURISPRUDENCIA_AI_TRIBUNAIS: ${JURISPRUDENCIA_AI_TRIBUNAIS:-stf,stj}
       SUPABASE_URL: ${SUPABASE_URL:?SUPABASE_URL is required}
       SUPABASE_KEY: ${SUPABASE_KEY:?SUPABASE_KEY is required}
       SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET:-}
@@ -61,3 +71,4 @@ volumes:
   debug-logs:
   flow-states:
   outputs:
+  research-cache:

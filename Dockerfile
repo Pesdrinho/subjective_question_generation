@@ -15,6 +15,7 @@ RUN groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app \
     && install -d --owner app --group app --mode 0750 \
         /app/debug_logs \
+        /app/.cache/research \
         /app/flow_states \
         /app/outputs
 
@@ -28,7 +29,7 @@ ENV APP_REVISION=${APP_REVISION}
 
 EXPOSE 8888
 
-VOLUME ["/app/debug_logs"]
+VOLUME ["/app/debug_logs", "/app/.cache/research"]
 
 USER app
 
