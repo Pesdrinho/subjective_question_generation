@@ -1,0 +1,77 @@
+{
+  "execution_start": "2026-08-17T19:48:02.627803",
+  "component": "run_flow",
+  "execution_id": "20260817_194802_627676",
+  "entries": [
+    {
+      "timestamp": "2026-08-17T19:48:02.627922",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260817_194802_627676",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-17T19:48:02.628101",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Constitucional",
+          "tipo_questao": "padrao",
+          "tipo_peca": null
+        },
+        "timestamp": "2026-08-17T19:48:02.628099"
+      },
+      "execution_id": "20260817_194802_627676",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-17T19:48:02.628239",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Constitucional",
+        "tipo_questao": "padrao",
+        "tipo_peca": null
+      },
+      "execution_id": "20260817_194802_627676",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-17T19:48:02.628375",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260817_194802_627676",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-17T19:48:27.823520",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 25.195383071899414,
+        "id_questao": "questao_padrao_2a84e88ea4de_1787006907",
+        "disciplina": "Direito Constitucional",
+        "referencias_rag_count": 9
+      },
+      "execution_id": "20260817_194802_627676",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2026-08-17T19:48:27.824118",
+  "total_steps": 5
+}

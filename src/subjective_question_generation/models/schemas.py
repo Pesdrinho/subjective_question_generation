@@ -106,6 +106,17 @@ class FlowState(BaseModel):
     fontes_pesquisa: Optional[List[str]] = None
     referencias_rag: Optional[List[Dict[str, Any]]] = None
 
+    # Normas citadas no texto gerado, com o que se apurou sobre cada uma.
+    #
+    # O gatilho é o texto produzido, não a decisão de um agente: em execução
+    # real do serviço oral, o agente chamou a ferramenta de legislação numa
+    # geração e não chamou na seguinte. O requisito é sobre o texto.
+    #
+    # `situacao`/`revogado` nascem `None` — "não apurado" —, e só deixam de
+    # ser quando o Senado entrar. `None` e `False` significam coisas
+    # diferentes: o segundo é "apurado e está vigente".
+    legislacao_consultada: List[Dict[str, Any]] = Field(default_factory=list)
+
     # Degradação explícita: fonte -> motivo da falha.
     #
     # Existe para que "a fonte falhou" nunca se confunda com "a fonte não tinha
@@ -123,6 +134,23 @@ class FlowState(BaseModel):
 
     # Resultado final
     questao_final: Optional["QuestaoJuridica"] = None
+
+    @property
+    def dispositivos_revogados(self) -> List[str]:
+        """
+        Dispositivos citados que a apuração marcou como revogados.
+
+        Só a revogação **total** do artigo conta: revogar um inciso ou um
+        parágrafo não invalida o caput. O art. 8º da Lei 8.112/1990 tem o
+        inciso III revogado e o caput em pleno vigor — tratar os dois casos
+        como um só faria o gate reprovar toda questão que cite o artigo, e
+        reprovação errada é pior que ausência de gate.
+        """
+        return [
+            f"{d.get('norma')} art. {d.get('artigo')}"
+            for d in self.legislacao_consultada
+            if d.get("revogado")
+        ]
 
 
 class QuestionCrewOutput(BaseModel):

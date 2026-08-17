@@ -44,6 +44,7 @@ from .etapas import (
     gerar_texto_apoio,
     realizar_pesquisa,
     selecionar_prompts,
+    verificar_legislacao_citada,
 )
 from .resiliencia import POLITICA_GERACAO
 
@@ -367,6 +368,28 @@ def run_formatar_questao(state: FlowState):
     # Retornar estado atualizado preservando todos os campos
     return create_state_update(state, updates, step_name)
 
+def run_verificar_legislacao_citada(state: FlowState):
+    step_name = "verificar_legislacao_citada"
+
+    if isinstance(state, dict):
+        state = FlowState(**state)
+
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+
+    verificar_legislacao_citada(state=state)
+
+    updates = {
+        "legislacao_consultada": state.legislacao_consultada,
+        "fontes_com_falha": state.fontes_com_falha,
+    }
+
+    log_state_transition(step_name, state, requirements["saida"])
+    track_state(step_name, state, "Apuração determinística das normas citadas no texto gerado")
+
+    return create_state_update(state, updates, step_name)
+
+
 # ===============================================
 # CONSTRUÇÃO E EXECUÇÃO DO GRAFO
 # ===============================================
@@ -381,6 +404,9 @@ def get_questao_graph():
     workflow.add_node("selecionar_prompts", run_selecionar_prompts)
     workflow.add_node("realizar_pesquisa", run_realizar_pesquisa)
     workflow.add_node("formatar_questao", run_formatar_questao)
+    # Varredura determinística do texto gerado. Sem LLM e, nesta fase, sem
+    # rede: por isso não precisa de política de repetição.
+    workflow.add_node("verificar_legislacao_citada", run_verificar_legislacao_citada)
 
     # Nós que chamam LLM: repetição vale a pena porque a falha é quase sempre
     # do provedor, e perder um deles descarta a geração inteira já paga.
@@ -397,7 +423,10 @@ def get_questao_graph():
     workflow.add_edge("realizar_pesquisa", "gerar_texto_apoio")
     workflow.add_edge("gerar_texto_apoio", "gerar_perguntas")
     workflow.add_edge("gerar_perguntas", "gerar_resposta")
-    workflow.add_edge("gerar_resposta", "gerar_quesitos")
+    # Entre a resposta e os quesitos: é preciso que o texto já exista para
+    # varrê-lo, e o resultado precisa estar disponível antes da formatação.
+    workflow.add_edge("gerar_resposta", "verificar_legislacao_citada")
+    workflow.add_edge("verificar_legislacao_citada", "gerar_quesitos")
     workflow.add_edge("gerar_quesitos", "formatar_questao")
     
     # A formatação é o último passo

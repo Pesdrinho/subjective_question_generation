@@ -13,6 +13,7 @@ from .gerar_resposta import gerar_resposta
 from .gerar_texto_apoio import gerar_texto_apoio
 from .realizar_pesquisa import realizar_pesquisa
 from .selecionar_prompts import selecionar_prompts
+from .verificar_legislacao import verificar_legislacao_citada
 
 __all__ = [
     "carregar_inputs",
@@ -22,5 +23,6 @@ __all__ = [
     "gerar_resposta",
     "gerar_texto_apoio",
     "realizar_pesquisa",
-    "selecionar_prompts"
-] 
+    "selecionar_prompts",
+    "verificar_legislacao_citada",
+]
