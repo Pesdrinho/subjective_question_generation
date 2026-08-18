@@ -27,8 +27,8 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from datetime import datetime
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 from ...models.evidence import EvidenceItem
