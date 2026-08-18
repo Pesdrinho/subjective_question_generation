@@ -159,7 +159,7 @@ def test_api_response_format():
                 print(f"❌ {element} não encontrado")
                 all_found = False
 
-        return all_found
+        assert all_found, 'nem todos os itens esperados foram encontrados'
 
     except Exception as e:
         print(f"❌ Erro ao verificar formato da API: {e}")
@@ -193,7 +193,7 @@ def test_payload_validation():
                 print(f"❌ {element} não encontrado")
                 all_found = False
 
-        return all_found
+        assert all_found, 'nem todos os itens esperados foram encontrados'
 
     except Exception as e:
         print(f"❌ Erro ao verificar validação: {e}")
@@ -239,7 +239,7 @@ def test_run_flow_integration():
         if all_found:
             print("✅ Nenhuma referência antiga encontrada")
 
-        return all_found
+        assert all_found, 'nem todos os itens esperados foram encontrados'
 
     except Exception as e:
         print(f"❌ Erro ao verificar integração: {e}")
@@ -274,7 +274,7 @@ def test_fastapi_structure():
                 print(f"❌ {element} não encontrado")
                 all_found = False
 
-        return all_found
+        assert all_found, 'nem todos os itens esperados foram encontrados'
 
     except Exception as e:
         print(f"❌ Erro ao verificar FastAPI: {e}")
@@ -308,7 +308,7 @@ def check_api_startup():
                 print(f"❌ {req} não encontrado")
                 all_found = False
 
-        return all_found
+        assert all_found, 'nem todos os itens esperados foram encontrados'
 
     except Exception as e:
         print(f"❌ Erro ao verificar startup: {e}")

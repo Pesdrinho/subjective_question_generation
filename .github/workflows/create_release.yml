@@ -17,11 +17,46 @@ env:
   IMAGE_NAME: prfernandes/subjective-question-generation
 
 jobs:
+  quality:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          set -Eeuo pipefail
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      # Rápido e sem Docker: dá o retorno em segundos e cobre `scripts/`, que
+      # não entra na imagem.
+      - name: Lint
+        run: ruff check src tests scripts
+
+      # A suíte roda DE NOVO dentro da imagem, no estágio `testing` do
+      # Dockerfile. Não é redundância: aqui ela usa as versões que o pip
+      # resolveu agora; lá, exatamente as que a imagem instalou. A divergência
+      # entre as duas é o defeito que este passo existe para pegar.
+      - name: Test
+        run: pytest -m "not network and not llm" -q
+
   deploy:
     name: Validate, publish and deploy
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: production
+    needs: quality
 
     steps:
       - name: Check out repository
@@ -68,12 +103,25 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Constrói o estágio `testing`, que roda lint e suíte num `RUN`. Se a
+      # suíte falhar, o build falha e nada é publicado.
+      - name: Run the suite inside the image
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
+        with:
+          context: .
+          file: ./Dockerfile
+          target: testing
+          platforms: linux/amd64
+          push: false
+          load: false
+
       - name: Build and publish candidate image
         id: candidate
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
         with:
           context: .
           file: ./Dockerfile
+          target: production
           platforms: linux/amd64
           pull: true
           push: true

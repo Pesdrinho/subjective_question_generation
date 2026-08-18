@@ -1,0 +1,21 @@
+# Dependências de desenvolvimento e teste.
+#
+# Separadas de requirements.txt porque o Dockerfile instala aquele na imagem de
+# produção: manter pytest, respx e ruff lá pesava a imagem e ampliava a
+# superfície sem necessidade.
+#
+# O estágio `testing` do Dockerfile instala AMBOS, para que a suíte rode contra
+# exatamente as versões de produção — que é o ponto de rodar os testes dentro
+# da imagem.
+
+-r requirements.txt
+
+pytest>=9.0.0,<10.0.0
+pytest-asyncio>=0.23.0
+pytest-mock>=3.10.0,<4.0.0
+
+# Mock de transporte httpx: permite testar os clientes das fontes sem rede e,
+# no caso da jurisprudencias.ai, sem consumir a cota de 5 buscas/dia.
+respx>=0.21.0
+
+ruff>=0.6.0

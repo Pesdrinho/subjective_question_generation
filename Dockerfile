@@ -1,4 +1,7 @@
-FROM python:3.11-slim@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff
+# =============================================================================
+# base — dependências de produção e o código do serviço
+# =============================================================================
+FROM python:3.11-slim@sha256:90744cff8f32887f075c47d747a173ff333e9e98801667af93c357fa9f5e28ff AS base
 
 ARG APP_REVISION=unknown
 
@@ -26,6 +29,44 @@ ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV APP_REVISION=${APP_REVISION}
+
+
+# =============================================================================
+# testing — lint e suíte, contra as dependências REAIS da imagem
+# =============================================================================
+#
+# Este estágio existe por um motivo concreto. Até 18/08/2026, `requirements.txt`
+# declarava `langgraph>=0.2.50` enquanto o ambiente local tinha 1.0.8 — e em
+# 0.2.x o kwarg de `add_node` é `retry=`, não `retry_policy=`. Um trabalho
+# assim passa em toda a suíte local e quebra **só no container**, em produção.
+#
+# Rodar a suíte aqui dentro é o que fecha essa lacuna: ela exercita exatamente
+# as versões que a imagem instalou, não as do `.venv` de quem escreveu o código.
+#
+# Os testes rodam num `RUN`, então **falha de teste falha o build**. Não há
+# como publicar uma imagem cuja suíte não passa.
+FROM base AS testing
+
+COPY requirements-dev.txt .
+RUN pip install --no-cache-dir -r requirements-dev.txt
+
+COPY pytest.ini ./
+COPY tests/ /app/tests/
+
+# Lint sobre o que está DENTRO da imagem. `scripts/` não é copiado para cá —
+# ele é lintado no job rápido do CI, fora do Docker.
+RUN ruff check src tests
+
+# Marcadores `network` e `llm` ficam de fora: o CI não tem credencial nem
+# acesso às fontes, e teste que depende de rede num pipeline vira falha
+# intermitente — que é como se ensina uma equipe a ignorar o CI.
+RUN pytest -m "not network and not llm" --no-header -q
+
+
+# =============================================================================
+# production — imagem final, sem ferramenta de teste
+# =============================================================================
+FROM base AS production
 
 EXPOSE 8888
 

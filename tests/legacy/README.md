@@ -39,3 +39,18 @@ claro é `test_models_preservation`, que importa `models.crew_outputs` e
 `False`. Ele afirmava o oposto da realidade e passava.
 
 Eles inflavam a contagem da suíte sem verificar nada.
+
+## Terceira leva (18/08/2026) — `test_migration_structural.py`
+
+Encontrado ao rodar a suíte **dentro da imagem Docker**, que é onde o defeito
+aparece: os testes usam `return all_found` em vez de `assert`, e a conversão da
+segunda leva só tratou `return True` / `return False`.
+
+Seis dos nove testes do arquivo eram vazios. Pior, `test_dockerfile_updated`
+afirma um Dockerfile que **não deve mais existir** — ele exige
+`COPY src/ /app/`, `RUN mkdir -p /app/debug_logs` e um `VOLUME` de um caminho
+só, todos anteriores à imagem atual, que roda como usuário não-root, cria os
+diretórios com `install -d --owner app` e é multi-estágio.
+
+Um teste que exige a versão antiga da infraestrutura é pior que nenhum: se
+alguém o "consertasse" fazendo-o passar, reverteria as melhorias.
