@@ -25,3 +25,17 @@ real virá dos ~2.500 linhas portadas do `oral_question_generation` a partir da
 Fase 1 (ver `docs/tranferencia-subjetivas/PROGRESSO.md`).
 
 Quando os testes portados estiverem no lugar, esta pasta pode ser removida.
+
+## Segunda leva (18/08/2026) — testes que passavam sem testar nada
+
+`test_migration_validation.py` e `test_imports.py` foram movidos numa auditoria
+de qualidade da suíte. Eles não usavam `assert`: faziam `return True` ou
+`return False`, e o pytest, ao ver retorno não-nulo, marcava o teste como
+**passou** — emitindo apenas um `PytestReturnNotNoneWarning`.
+
+Ao converter os `return` em `assert`, **13 dos 24 testes falharam**. O caso mais
+claro é `test_models_preservation`, que importa `models.crew_outputs` e
+`models.base` — módulos que não existem —, captura o `ImportError` e devolve
+`False`. Ele afirmava o oposto da realidade e passava.
+
+Eles inflavam a contagem da suíte sem verificar nada.

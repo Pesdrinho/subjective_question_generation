@@ -1,0 +1,61 @@
+{
+  "execution_start": "2026-08-18T15:59:52.016009",
+  "component": "run_flow",
+  "execution_id": "20260818_155952_015775",
+  "entries": [
+    {
+      "timestamp": "2026-08-18T15:59:52.017376",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260818_155952_015775",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-18T15:59:52.017641",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Processual Civil",
+          "tipo_questao": "peca",
+          "tipo_peca": "peticao_inicial"
+        },
+        "timestamp": "2026-08-18T15:59:52.017638"
+      },
+      "execution_id": "20260818_155952_015775",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-18T15:59:52.017874",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Processual Civil",
+        "tipo_questao": "peca",
+        "tipo_peca": "peticao_inicial"
+      },
+      "execution_id": "20260818_155952_015775",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-18T15:59:52.018099",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260818_155952_015775",
+      "step_id": "questao_flow_start_4"
+    }
+  ],
+  "last_updated": "2026-08-18T15:59:52.018183",
+  "total_steps": 4
+}

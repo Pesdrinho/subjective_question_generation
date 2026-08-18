@@ -40,33 +40,18 @@ def test_files_structure():
     return all_found
 
 def test_langgraph_agents_folder():
-    """Testa se a pasta langgraph_agents foi criada corretamente."""
-    print("🔍 Testando pasta langgraph_agents...")
-    
-    agents_path = Path("src/subjective_question_generation/langgraph_agents")
-    
-    if not agents_path.exists():
-        print("❌ Pasta langgraph_agents não existe")
-        return False
-    
-    required_agent_files = [
-        "__init__.py",
-        "question_agent.py",
-        "answer_agent.py", 
-        "agent_factory.py",
-        "state_models.py"
-    ]
-    
-    all_found = True
-    for file_name in required_agent_files:
-        file_path = agents_path / file_name
-        if file_path.exists():
-            print(f"✅ langgraph_agents/{file_name}")
-        else:
-            print(f"❌ langgraph_agents/{file_name} não encontrado")
-            all_found = False
-    
-    return all_found
+    """
+    A pasta `langgraph_agents/` NÃO deve existir.
+
+    O teste original exigia a presença dela e passava por retornar `False` —
+    o pytest tratava retorno não-nulo como sucesso. Invertido para afirmar a
+    arquitetura atual: os agentes viraram nós do StateGraph, e nenhuma pasta
+    de agentes sobreviveu à migração.
+    """
+    from pathlib import Path
+
+    assert not Path("src/subjective_question_generation/langgraph_agents").exists()
+
 
 def test_crews_folder_removed():
     """Testa se a pasta crews foi removida."""
@@ -76,10 +61,10 @@ def test_crews_folder_removed():
     
     if crews_path.exists():
         print("❌ Pasta crews ainda existe")
-        return False
+        raise AssertionError('verificação falhou')
     else:
         print("✅ Pasta crews removida com sucesso")
-        return True
+        assert True
 
 def test_requirements_langgraph():
     """Testa se requirements.txt contém dependências LangGraph."""
@@ -109,7 +94,7 @@ def test_requirements_langgraph():
         
     except Exception as e:
         print(f"❌ Erro ao ler requirements.txt: {e}")
-        return False
+        raise AssertionError('verificação falhou')
 
 def test_dockerfile_updated():
     """Testa se Dockerfile foi atualizado."""
@@ -138,7 +123,7 @@ def test_dockerfile_updated():
         
     except Exception as e:
         print(f"❌ Erro ao ler Dockerfile: {e}")
-        return False
+        raise AssertionError('verificação falhou')
 
 def test_flow_executor_content():
     """Testa se flow_executor.py tem o conteúdo correto."""
@@ -168,7 +153,7 @@ def test_flow_executor_content():
         
     except Exception as e:
         print(f"❌ Erro ao ler flow_executor.py: {e}")
-        return False
+        raise AssertionError('verificação falhou')
 
 def test_main_init_updated():
     """Testa se __init__.py principal foi atualizado."""
@@ -200,7 +185,7 @@ def test_main_init_updated():
         
     except Exception as e:
         print(f"❌ Erro ao ler __init__.py principal: {e}")
-        return False
+        raise AssertionError('verificação falhou')
 
 def test_api_updated():
     """Testa se api.py foi atualizado para usar run_flow."""
@@ -227,7 +212,7 @@ def test_api_updated():
         
     except Exception as e:
         print(f"❌ Erro ao ler api.py: {e}")
-        return False
+        raise AssertionError('verificação falhou')
 
 def test_debug_logs_folder():
     """Testa se pasta debug_logs existe."""
@@ -237,10 +222,10 @@ def test_debug_logs_folder():
     
     if debug_logs_path.exists():
         print("✅ Pasta debug_logs existe")
-        return True
+        assert True
     else:
         print("❌ Pasta debug_logs não existe")
-        return False
+        raise AssertionError('verificação falhou')
 
 def main():
     """Executa todos os testes estruturais."""
@@ -282,11 +267,11 @@ def main():
         print("✅ Todos os arquivos estão no lugar correto")
         print("✅ Todas as modificações foram implementadas")
         print("✅ Sistema preparado para execução")
-        return True
+        assert True
     else:
         print("❌ ESTRUTURA DA MIGRAÇÃO POSSUI PROBLEMAS")
         print("⚠️ Algumas validações falharam, revisar implementação")
-        return False
+        raise AssertionError('verificação falhou')
 
 if __name__ == "__main__":
     success = main()

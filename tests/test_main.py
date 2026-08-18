@@ -21,13 +21,13 @@ def test_main_module():
         from subjective_question_generation import __version__
         print(f"✅ Versão: {__version__}")
         
-        return True
+        assert True
         
     except Exception as e:
         print(f"❌ Erro na importação do módulo principal: {e}")
         import traceback
         traceback.print_exc()
-        return False
+        raise AssertionError(f'importação do módulo principal falhou: {e}') from e
 
 if __name__ == "__main__":
     success = test_main_module()

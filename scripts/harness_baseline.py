@@ -108,14 +108,18 @@ def _jurisprudencia_usada(questao: dict[str, Any]) -> bool | None:
     """
     A âncora recuperada chegou ao texto de apoio gerado?
 
-    Devolve None enquanto não houver âncora — antes da Fase 4 não existe
-    material oficial, e responder "não" confundiria "ainda não implementado"
-    com "implementado e ignorado", que é exatamente a distinção que esta
-    métrica precisa preservar.
+    Devolve `None` enquanto não houver âncora: responder "não" confundiria
+    "ainda não implementado" com "implementado e ignorado", que é exatamente a
+    distinção que esta métrica existe para preservar.
+
+    **Antes da fase de injeção, esta linha deve dar ~0.** A âncora é
+    recuperada, escolhida e congelada, mas nenhum prompt a lê — então qualquer
+    sobreposição é coincidência de vocabulário jurídico. Esse zero é o número
+    de partida contra o qual a injeção será medida, e é o mesmo zero que, no
+    serviço oral, revelou que a pesquisa era paga e ignorada.
     """
     evidencias = questao.get("evidencias_auditoria") or {}
-    ancora = (evidencias.get("evidencia") or {}).get("ancora") or {}
-    texto_ancora = ancora.get("texto") or ""
+    texto_ancora = evidencias.get("ancora_renderizada") or ""
 
     if not texto_ancora.strip():
         return None

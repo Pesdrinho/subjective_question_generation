@@ -23,30 +23,30 @@ def test_basic_imports():
         print("  ✅ crewai")
     except ImportError as e:
         print(f"  ❌ crewai: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     try:
         from crewai import LLM, Agent, Crew, Process, Task
         print("  ✅ crewai.core")
     except ImportError as e:
         print(f"  ❌ crewai.core: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     try:
         from crewai.tools import BaseTool
         print("  ✅ crewai.tools.BaseTool")
     except ImportError as e:
         print(f"  ❌ crewai.tools.BaseTool: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     try:
         from crewai.flow import Flow, listen, start
         print("  ✅ crewai.flow")
     except ImportError as e:
         print(f"  ❌ crewai.flow: {e}")
-        return False
+        assert False, 'verificação falhou'
     
-    return True
+    assert True
 
 def test_project_imports():
     """Testa importações do projeto."""
@@ -57,30 +57,30 @@ def test_project_imports():
         print("  ✅ models.base")
     except ImportError as e:
         print(f"  ❌ models.base: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     try:
         from src.subjective_question_generation.models.flow_models import FlowState
         print("  ✅ models.flow_models")
     except ImportError as e:
         print(f"  ❌ models.flow_models: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     try:
         from src.subjective_question_generation.logging import FlowLogger
         print("  ✅ logging")
     except ImportError as e:
         print(f"  ❌ logging: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     try:
         from src.subjective_question_generation.utils.llms import gpt4o_mini
         print("  ✅ llms")
     except ImportError as e:
         print(f"  ❌ llms: {e}")
-        return False
+        assert False, 'verificação falhou'
     
-    return True
+    assert True
 
 def test_tools_imports():
     """Testa importações das ferramentas."""
@@ -98,9 +98,9 @@ def test_tools_imports():
             
     except ImportError as e:
         print(f"  ❌ tools: {e}")
-        return False
+        assert False, 'verificação falhou'
     
-    return True
+    assert True
 
 def test_crews_imports():
     """Testa importações das crews."""
@@ -113,19 +113,19 @@ def test_crews_imports():
         print("  ✅ QuestionCrew")
     except ImportError as e:
         print(f"  ❌ QuestionCrew: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     try:
         from src.subjective_question_generation.crews.answer_crew.answer_crew import AnswerCrew
         print("  ✅ AnswerCrew")
     except ImportError as e:
         print(f"  ❌ AnswerCrew: {e}")
-        return False
+        assert False, 'verificação falhou'
     
     # FormatterCrew REMOVIDA - substituída por formatação determinística
     print("  ✅ FormatterCrew: REMOVIDA (formatação determinística)")
     
-    return True
+    assert True
 
 def test_flow_imports():
     """Testa importações do flow."""
@@ -136,9 +136,9 @@ def test_flow_imports():
         print("  ✅ flow")
     except ImportError as e:
         print(f"  ❌ flow: {e}")
-        return False
+        assert False, 'verificação falhou'
     
-    return True
+    assert True
 
 def test_main_imports():
     """Testa importações principais."""
@@ -152,7 +152,7 @@ def test_main_imports():
     #     print(f"  ❌ main_refatorado: {e}")
     #     return False
     
-    return True
+    assert True
 
 def main():
     """Executa todos os testes de importação."""
@@ -189,11 +189,11 @@ def main():
     
     if failed == 0:
         print("\n🎉 Todas as importações estão funcionando corretamente!")
-        return True
+        assert True
     else:
         print("\n⚠️ Alguns problemas de importação foram encontrados.")
         print("   Verifique as dependências e instale os pacotes necessários.")
-        return False
+        assert False, 'verificação falhou'
 
 if __name__ == "__main__":
     success = main()

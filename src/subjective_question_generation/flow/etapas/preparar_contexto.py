@@ -62,6 +62,72 @@ TERMOS_POR_PECA: dict[str, str] = {
 }
 
 
+# Formato aceito para a consulta formulada. Um modelo que devolve um parágrafo
+# não formulou uma consulta — e mandar o parágrafo para uma busca conjuntiva
+# devolve zero resultados.
+MIN_PALAVRAS_CONSULTA = 3
+MAX_PALAVRAS_CONSULTA = 14
+
+# Como descrever a modalidade ao formulador. O recorte útil muda: para peça é
+# processual, para parecer é material.
+_DESCRICAO_MODALIDADE = {
+    "padrao": "questão dissertativa de segunda fase",
+    "parecer": "parecer jurídico",
+    "peca": "peça processual",
+}
+
+
+async def formular_consulta_jurisprudencia(state: FlowState) -> str:
+    """
+    Pede ao modelo os termos de busca.
+
+    Divisão deliberada de responsabilidade: **o modelo formula a consulta**,
+    porque conhece o recorte temático e produz termos melhores que o nome cru
+    da disciplina — que casa com quase todo acórdão do acervo. Mas **quem
+    decide buscar é o fluxo**: deixar essa decisão ao modelo foi o que produziu,
+    no serviço oral, execuções sem nenhuma consulta a fonte oficial.
+
+    Falha aqui não interrompe: cai para a disciplina, que é a consulta que o
+    pipeline já usava.
+    """
+    modalidade = _DESCRICAO_MODALIDADE.get(
+        getattr(state.tipo_questao, "value", str(state.tipo_questao)), "questão"
+    )
+    if state.tipo_questao == TipoQuestao.PECA and state.tipo_peca:
+        subtipo = getattr(state.tipo_peca, "value", str(state.tipo_peca)).replace("_", " ")
+        modalidade = f"{modalidade} do tipo {subtipo}"
+
+    instrucao = (
+        f"Você prepara a busca de jurisprudência para uma {modalidade} de concurso "
+        f"público na disciplina: {state.disciplina}.\n\n"
+        "Escreva UMA consulta de busca para um acervo de acórdãos brasileiros.\n"
+        "Regras:\n"
+        "- 3 a 7 palavras, na linguagem do acórdão (termos do instituto jurídico);\n"
+        "- escolha um ponto controvertido concreto e atual da disciplina;\n"
+        "- sem nomes de tribunal, sem datas, sem operadores, sem aspas;\n"
+        "- responda APENAS com a consulta, sem explicação.\n\n"
+        "Consulta:"
+    )
+
+    try:
+        from ...utils.llms import gemini_flash
+        from ...utils.uso_tokens import invocar_com_medicao
+
+        resposta = invocar_com_medicao(gemini_flash, instrucao, "formular_consulta")
+        consulta = " ".join(str(resposta.content).strip().splitlines()[0].split())
+        consulta = consulta.strip().strip('"').strip("'").strip(".")
+
+        if MIN_PALAVRAS_CONSULTA <= len(consulta.split()) <= MAX_PALAVRAS_CONSULTA:
+            logger.info(f"🧠 Consulta de jurisprudência formulada: '{consulta}'")
+            return consulta
+
+        logger.warning(f"⚠️ Consulta descartada (fora do formato): '{consulta[:80]}'")
+    except Exception as e:
+        logger.warning(f"⚠️ Não foi possível formular consulta: {e}")
+
+    return state.disciplina
+
+
 def _pipeline_ligado() -> bool:
     return os.getenv("USE_EVIDENCE_PIPELINE", "true").strip().lower() != "false"
 
@@ -156,6 +222,12 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
         return
 
     inicio = time.time()
+
+    # A consulta é formulada ANTES da busca, e guardada no estado: é ela que
+    # aparece no `research_query` do bundle e no relatório de auditoria.
+    if not state.consulta_jurisprudencia:
+        state.consulta_jurisprudencia = await formular_consulta_jurisprudencia(state)
+
     consulta = montar_consulta_de_pesquisa(state)
 
     try:

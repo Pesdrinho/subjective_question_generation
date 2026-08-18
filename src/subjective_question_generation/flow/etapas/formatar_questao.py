@@ -25,11 +25,12 @@ def _montar_auditoria(state) -> dict | None:
     """
     legislacao = list(getattr(state, "legislacao_consultada", None) or [])
     falhas = dict(getattr(state, "fontes_com_falha", None) or {})
+    evidencia = getattr(state, "resumo_evidencia", None)
 
-    if not legislacao and not falhas:
+    if not legislacao and not falhas and not evidencia:
         return None
 
-    return {
+    bloco: dict = {
         "fontes_juridicas": {
             "legislacao": [
                 {
@@ -51,6 +52,23 @@ def _montar_auditoria(state) -> dict | None:
         # do sistema.
         "degradacao": {"fontes_com_falha": falhas},
     }
+
+    if evidencia:
+        # O bundle congelado: identificação verificável da âncora, política,
+        # lastro e readiness. Sem este bloco o trabalho de pesquisa fica preso
+        # no estado e não há como medir se ele chegou à questão — que é
+        # exatamente a métrica que decide o projeto.
+        bloco["evidencia"] = evidencia
+        bloco["consulta_jurisprudencia"] = getattr(state, "consulta_jurisprudencia", None)
+        # A âncora **renderizada**, pronta para o prompt.
+        #
+        # ⚠️ Nome deliberadamente honesto: até a fase de injeção, ela é
+        # renderizada e NÃO chega a prompt nenhum. Chamá-la de "enviada ao
+        # prompt" hoje seria mentira — e é exatamente essa confusão que fez o
+        # serviço oral acreditar por semanas que a pesquisa estava integrada.
+        bloco["ancora_renderizada"] = getattr(state, "material_ancora", "") or None
+
+    return bloco
 
 
 def formatar_questao(state: FlowState, log_results: bool = True) -> None:

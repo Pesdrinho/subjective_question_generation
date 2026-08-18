@@ -21,11 +21,11 @@ def test_imports():
         from subjective_question_generation.langgraph_agents import QuestionAgent, AnswerAgent
         from subjective_question_generation.question_config.simple_prompt_selector import simple_prompt_selector
         print("✅ Todos os imports funcionando")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro nos imports: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def test_models_preservation():
     """Testa se modelos Pydantic foram preservados."""
@@ -52,11 +52,11 @@ def test_models_preservation():
         )
         
         print(f"✅ Modelos preservados: {type(question_output).__name__}, {type(answer_output).__name__}")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro na preservação de modelos: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def test_question_config_preservation():
     """Testa se sistema question_config foi preservado."""
@@ -76,11 +76,11 @@ def test_question_config_preservation():
         assert 'answer_crew_prompt' in prompts
         
         print("✅ Sistema question_config preservado")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro na preservação do question_config: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def test_run_flow_function():
     """Testa função run_flow com execução real."""
@@ -107,11 +107,11 @@ def test_run_flow_function():
         assert hasattr(resultado, 'tempo_execucao'), "FlowOutput deve ter atributo 'tempo_execucao'"
         
         print(f"✅ run_flow funcionando - Status: {resultado.status}")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro na função run_flow: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def test_logging_system():
     """Testa sistema de logging JSON."""
@@ -130,11 +130,11 @@ def test_logging_system():
         assert len(log_files) > 0, "Arquivo de log deve ser criado"
         
         print(f"✅ Sistema de logging funcionando - {len(log_files)} arquivos de log")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro no sistema de logging: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def test_crewai_flows_interface():
     """Testa se interface CrewAI Flows foi preservada."""
@@ -155,11 +155,11 @@ def test_crewai_flows_interface():
         assert hasattr(flow, 'executar_answer_crew'), "QuestaoFlow deve ter método executar_answer_crew"
         
         print("✅ Interface CrewAI Flows preservada")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro na interface CrewAI Flows: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def test_langgraph_agents_structure():
     """Testa se estrutura dos agentes LangGraph está correta."""
@@ -178,11 +178,11 @@ def test_langgraph_agents_structure():
         workflow = LangGraphAgentFactory.create_question_generation_workflow()
         
         print("✅ Estrutura LangGraph Agents funcionando")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro na estrutura LangGraph Agents: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def test_flow_executor_integration():
     """Testa integração do flow_executor com outros componentes."""
@@ -206,11 +206,11 @@ def test_flow_executor_integration():
         assert hasattr(resultado, 'status'), "Deve retornar FlowOutput válido"
         
         print("✅ Integração flow_executor funcionando")
-        return True
+        assert True
     except Exception as e:
         print(f"❌ Erro na integração flow_executor: {e}")
         traceback.print_exc()
-        return False
+        assert False, 'verificação falhou'
 
 def main():
     """Executa todos os testes de validação."""
@@ -248,10 +248,10 @@ def main():
     
     if passed == total:
         print("🎉 MIGRAÇÃO VALIDADA COM SUCESSO!")
-        return True
+        assert True
     else:
         print("❌ MIGRAÇÃO POSSUI PROBLEMAS - REVISAR")
-        return False
+        assert False, 'verificação falhou'
 
 if __name__ == "__main__":
     success = main()
