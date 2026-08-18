@@ -9,6 +9,7 @@ from typing import List
 from loguru import logger
 
 from ...models.schemas import FlowState
+from ...question_config.blocos_evidencia import bloco_para_prompt
 from ...utils.llms import gemini_flash
 from ...utils.prompt_templates import formatar_prompt_com_validacao
 from ...utils.uso_tokens import invocar_com_medicao
@@ -60,7 +61,10 @@ def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
             "disciplina": disciplina,
             "texto_apoio": texto_apoio,
             "numero_perguntas": numero_perguntas,
-            "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível."
+            "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível.",
+            # Mesma âncora do texto de apoio, com o mesmo anti-spoiler: o
+            # comando não pode entregar a tese ao candidato.
+            "bloco_evidencia": bloco_para_prompt("perguntas", state),
         }
         prompt_perguntas = formatar_prompt_com_validacao(
             template_perguntas,

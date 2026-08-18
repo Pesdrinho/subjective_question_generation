@@ -8,6 +8,7 @@ Inclui busca web complementar e guardrails para evitar respostas genéricas.
 from loguru import logger
 
 from ...models.schemas import FlowState
+from ...question_config.blocos_evidencia import bloco_para_prompt
 from ...utils.llms import gemini_flash
 from ...utils.prompt_templates import formatar_prompt_com_validacao
 from ...utils.uso_tokens import invocar_com_medicao
@@ -126,7 +127,11 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
             "perguntas": perguntas_texto,
             "numero_perguntas": numero_perguntas,
             "numero_quesitos_variaveis": numero_quesitos_variaveis,
-            "contexto_pesquisa": contexto_enriquecido if contexto_enriquecido else "Nenhum contexto adicional disponível."
+            "contexto_pesquisa": contexto_enriquecido if contexto_enriquecido else "Nenhum contexto adicional disponível.",
+            # Aqui a âncora vem SEM anti-spoiler e COM as regras de citação:
+            # este é o espelho de correção, onde a tese e a identificação do
+            # julgado devem aparecer. Junto vai a legislação verificada.
+            "bloco_evidencia": bloco_para_prompt("padrao_resposta", state),
         }
         prompt_resposta = formatar_prompt_com_validacao(
             template_resposta,
@@ -143,35 +148,52 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
         if _verificar_resposta_generica(padrao_resposta):
             logger.warning("⚠️ Resposta detectada como genérica. Aplicando guardrail de regeneração...")
             
-            # Adicionar instrução adicional ao prompt para forçar uso do conhecimento do modelo
+            # ⚠️ Este reforço foi REESCRITO.
+            #
+            # A versão anterior pedia explicitamente que o modelo IGNORASSE a
+            # base ("NÃO se limite à base de conhecimento - utilize seu
+            # conhecimento jurídico para citar os artigos relevantes...").
+            # Isso resolvia o sintoma — resposta curta e evasiva — criando a
+            # doença: citação sem lastro. Conhecimento pré-treinado sobre
+            # número de processo é, invariavelmente, invenção.
+            #
+            # Com fonte oficial no contexto, resposta evasiva deixa de ser
+            # problema de prompt e passa a ser sinal de **bundle magro**. O
+            # reforço certo aponta para o material, não para longe dele.
             prompt_reforco = prompt_resposta + """
 
-⚠️ INSTRUÇÃO CRÍTICA ADICIONAL:
-A resposta anterior foi detectada como genérica ou evasiva. 
-Você DEVE gerar uma resposta COMPLETA E SUBSTANTIVA aplicando o direito positivo brasileiro.
-NÃO se limite à base de conhecimento - utilize seu conhecimento jurídico para:
-1. Citar os artigos relevantes do Código Civil, Constituição ou legislação específica
-2. Aplicar princípios gerais do direito quando necessário
-3. Referenciar jurisprudência consolidada dos tribunais superiores (STF/STJ)
-4. Fornecer análise técnica detalhada de TODOS os pontos da pergunta
+⚠️ INSTRUÇÃO ADICIONAL — a resposta anterior foi evasiva.
 
-Gere a resposta completa agora, com fundamentação jurídica substancial."""
+Você TEM material suficiente no contexto acima. Use o documento-âncora e os
+dispositivos verificados para desenvolver CADA ponto da pergunta.
+
+Estruture a resposta em torno do que a fonte diz, não em torno do que falta:
+1. Parta da controvérsia identificada no documento-âncora.
+2. Fundamente com os dispositivos do bloco de legislação verificada.
+3. Desenvolva a análise técnica de TODOS os pontos perguntados.
+
+NÃO invente número de processo, de artigo ou de súmula para preencher lacuna.
+Se um ponto não tem lastro no material, trate-o pela regra geral da disciplina
+e siga — dizer menos com lastro é melhor que dizer mais sem."""
 
             resultado_retry = invocar_com_medicao(gemini_flash, prompt_reforco, "gerar_resposta:retry")
             padrao_resposta_retry = resultado_retry.content.strip()
             
-            # Verificar se a nova resposta é melhor
-            if len(padrao_resposta_retry) > len(padrao_resposta) * 1.2:
-                logger.info("✅ Resposta regenerada com mais conteúdo")
-                padrao_resposta = padrao_resposta_retry
-            elif not _verificar_resposta_generica(padrao_resposta_retry):
-                logger.info("✅ Resposta regenerada passou na verificação de qualidade")
+            # Critério de aceite: deixar de ser evasiva — NÃO ficar mais
+            # longa.
+            #
+            # A versão anterior aceitava a nova resposta quando ela crescia
+            # 20%, e podia escolher uma resposta mais longa e igualmente
+            # evasiva. Comprimento não é lastro; com fonte oficial no contexto,
+            # o que interessa é se a resposta parou de fugir do material.
+            if not _verificar_resposta_generica(padrao_resposta_retry):
+                logger.info("✅ Resposta regenerada deixou de ser evasiva")
                 padrao_resposta = padrao_resposta_retry
             else:
-                logger.warning("⚠️ Resposta regenerada ainda não é ideal, mantendo a melhor versão")
-                # Manter a mais longa entre as duas
-                if len(padrao_resposta_retry) > len(padrao_resposta):
-                    padrao_resposta = padrao_resposta_retry
+                logger.warning(
+                    "⚠️ Resposta regenerada continua evasiva — provável sinal de "
+                    "bundle magro, não de prompt. Mantendo a original."
+                )
         
         if log_results:
             logger.info(f"✅ Padrão de resposta gerado: {len(padrao_resposta)} caracteres")

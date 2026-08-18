@@ -10,6 +10,7 @@ import time
 from loguru import logger
 
 from ...models.schemas import FlowState
+from ...question_config.blocos_evidencia import bloco_para_prompt
 from ...utils.llms import gemini_flash
 from ...utils.prompt_templates import formatar_prompt_com_validacao
 from ...utils.uso_tokens import invocar_com_medicao
@@ -167,7 +168,10 @@ def gerar_texto_apoio(state: FlowState, log_results: bool = True) -> None:
         template_texto_apoio = templates["gerar_texto_apoio"]
         variaveis_texto_apoio = {
             "disciplina": disciplina,
-            "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível."
+            "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível.",
+            # A âncora entra como O TEMA. É esta linha que fecha a lacuna entre
+            # pesquisar em fonte oficial e a questão derivar dela.
+            "bloco_evidencia": bloco_para_prompt("texto_apoio", state),
         }
         prompt_texto_apoio = formatar_prompt_com_validacao(
             template_texto_apoio,

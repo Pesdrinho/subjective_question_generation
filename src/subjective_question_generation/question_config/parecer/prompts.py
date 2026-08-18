@@ -13,8 +13,10 @@ NUMERO_QUESITOS_VARIAVEIS = 8
 
 # PromptTemplate para geração de texto de apoio
 PROMPT_TEXTO_APOIO = PromptTemplate(
-    input_variables=["disciplina", "contexto_pesquisa"],
-    template="""Você é um especialista em direito para concursos públicos e elaboração de pareceres jurídicos.
+    input_variables=["disciplina", "contexto_pesquisa", "bloco_evidencia"],
+    template="""
+{bloco_evidencia}
+Você é um especialista em direito para concursos públicos e elaboração de pareceres jurídicos.
 
 **CONTEXTO JURÍDICO RECUPERADO:**
 {contexto_pesquisa}
@@ -66,8 +68,10 @@ IMPORTANTE: Retorne APENAS o texto de apoio em prosa corrida, sem nenhum element
 
 # PromptTemplate para geração de perguntas estruturadas
 PROMPT_PERGUNTAS = PromptTemplate(
-    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa"],
-    template="""Você é um especialista em elaboração de questões para concursos públicos jurídicos.
+    input_variables=["disciplina", "texto_apoio", "numero_perguntas", "contexto_pesquisa", "bloco_evidencia"],
+    template="""
+{bloco_evidencia}
+Você é um especialista em elaboração de questões para concursos públicos jurídicos.
 
 **CONTEXTO JURÍDICO ADICIONAL:**
 {contexto_pesquisa}
@@ -106,8 +110,10 @@ Retorne as {numero_perguntas} perguntas em formato de lista numerada, estruturad
 
 # PromptTemplate para geração de padrão de resposta
 PROMPT_PADRAO_RESPOSTA = PromptTemplate(
-    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa"],
-    template="""Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
+    input_variables=["disciplina", "perguntas", "texto_apoio", "contexto_pesquisa", "bloco_evidencia"],
+    template="""
+{bloco_evidencia}
+Você é um especialista em elaboração de espelhos de correção para concursos públicos jurídicos no estilo PGE/AGU.
 
 CONTEXTO JURÍDICO (BASE DE CONHECIMENTO + BUSCA WEB):
 {contexto_pesquisa}
