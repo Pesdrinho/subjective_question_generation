@@ -17,6 +17,17 @@ from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 
 
+def _limpar_referencia(bruto: Any) -> Optional[str]:
+    """
+    Remove o negrito markdown com que a ingestão gravou a referência.
+
+    O acervo traz `**Constituição Federal de 1988 (Direito de Reunião)**`; os
+    asteriscos atrapalham a comparação por substring dos validadores.
+    """
+    texto = str(bruto or "").strip().strip("*").strip()
+    return texto or None
+
+
 class ReferenciaRAG(BaseModel):
     """
     Referência individual recuperada pelo RAG do Supabase.
@@ -77,6 +88,27 @@ class ReferenciaRAG(BaseModel):
         description="Disciplina associada ao documento"
     )
 
+    # Identidade GRANULAR do chunk, distinta do arquivo que o contém.
+    #
+    # A ingestão grava `metadata.referencia` — "Constituição Federal de 1988
+    # (Direito de Reunião)" — enquanto `document_name` é o relatório inteiro
+    # ("Relatório de Extração Direito Constitucional (Infos 1003-1007)").
+    #
+    # É a precedência do doc 07 §4: *um nome amplo de relatório é contêiner,
+    # não identidade do chunk*. Ele reúne doutrina, norma e jurisprudência ao
+    # mesmo tempo, então ancorar pelo arquivo deixaria passar precedente sem
+    # relação. Os validadores comparam por `titulo_caso`; sem ele, dois chunks
+    # do mesmo relatório pareceriam o mesmo documento-âncora e a checagem de
+    # mistura de julgados nunca dispararia.
+    titulo_caso: Optional[str] = Field(
+        default=None,
+        description="Identidade granular do chunk (o caso ou a norma)"
+    )
+    referencia_caso: Optional[str] = Field(
+        default=None,
+        description="Referência processual/normativa, quando destacada"
+    )
+
 
 class ReferenciasRAGCollection(BaseModel):
     """
@@ -135,6 +167,12 @@ class ReferenciasRAGCollection(BaseModel):
                 tribunal=metadata.get("tribunal"),
                 area_juridica=metadata.get("area"),
                 disciplina=metadata.get("disciplina"),
+                # Precedência: identidade explícita e granular primeiro; o nome
+                # do relatório é o último recurso, não a primeira escolha.
+                titulo_caso=_limpar_referencia(
+                    metadata.get("titulo_caso") or metadata.get("referencia")
+                ),
+                referencia_caso=_limpar_referencia(metadata.get("referencia")),
             )
             self.referencias.append(referencia)
             self.total_documentos_recuperados += 1
