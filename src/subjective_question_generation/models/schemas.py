@@ -155,6 +155,18 @@ class FlowState(BaseModel):
     # que a pesquisa oficial simplesmente não estava sendo chamada.
     fontes_com_falha: Dict[str, str] = Field(default_factory=dict)
 
+    # Veredicto dos gates de qualidade, em modo observação.
+    #
+    # Um dicionário só, e não três campos, porque os três pontos de plumbing
+    # (declaração aqui, chave no `updates` do nó, entrada em
+    # `get_step_requirements`) precisam ser mantidos em sincronia — e cada campo
+    # novo é uma chance a mais de o LangGraph descartar a escrita em silêncio.
+    #
+    # Guarda o veredicto e a contagem, não o texto validado: o padrão de
+    # resposta já está no estado, e duplicá-lo aqui infla o snapshot que o
+    # `track_state` grava a cada nó.
+    auditoria_validacao: Optional[Dict[str, Any]] = None
+
     # Conteúdo gerado
     texto_apoio: Optional[str] = None
     tipo_texto_apoio: Optional[str] = None

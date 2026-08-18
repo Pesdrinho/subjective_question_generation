@@ -246,6 +246,13 @@ _QUESITOS_ESTRUTURAIS = frozenset(
 )
 
 
+# Rótulo da issue que registra que NÃO HAVIA material contra o qual validar.
+#
+# Não é um termo controlado como os demais: é a declaração de que a validação
+# não pôde ser feita. Ver a nota em `validar_escopo_documental`.
+LABEL_LASTRO_AUSENTE = "lastro_ausente"
+
+
 def _e_estrutural(nome: str) -> bool:
     chave = _normalize(nome).replace("_", " ").strip()
     return chave in _QUESITOS_ESTRUTURAIS
@@ -346,6 +353,34 @@ def validar_escopo_documental(
 
     support_text = _normalize("\n".join(partes))
     if not support_text.strip():
+        # ⚠️ Sem material recuperado, este validador não tem contra o que
+        # comparar — e o retorno anterior (`is_valid=True`, zero issues) era
+        # indistinguível de "varreu tudo e não achou extrapolação".
+        #
+        # Um gate que não mede nada e reporta verde é o pior desfecho
+        # possível: ele desaparece do relatório exatamente na execução em que
+        # a fonte caiu, que é quando o risco de o modelo completar de memória é
+        # MAIOR, não menor. Ausência de dado é registrada como ausência de
+        # dado — a mesma decisão do gate de vigência (doc 04 §2).
+        #
+        # Severidade `warning`, e não `bloqueante`: fonte indisponível é fato
+        # de disponibilidade, não defeito da questão. Bloquear aqui reprovaria
+        # toda geração feita com as fontes fora do ar — e reprovação errada é o
+        # que ensina a equipe a desligar o gate.
+        result.add_issue(
+            ScopeIssue(
+                section="lastro",
+                label=LABEL_LASTRO_AUSENTE,
+                evidence="",
+                severity="warning",
+                reason=(
+                    "Nenhum material recuperado (corpus, jurisprudência ou "
+                    "legislação) nesta geração: não houve contra o que validar "
+                    "o escopo documental. A ausência de issues NÃO significa "
+                    "ausência de extrapolação."
+                ),
+            )
+        )
         return result
 
     sections: list[tuple[str, str]] = [("texto_apoio", texto_apoio or "")]

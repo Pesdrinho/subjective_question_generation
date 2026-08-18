@@ -819,9 +819,140 @@ chamada", que era o defeito que tornava a pesquisa invisível.
 
 | ID | Entrega | Status | Data | Commit | Testes | Evidência |
 |---|---|---|---|---|---|---|
-| F8.1 | Gate de norma revogada | pendente | — | — | — | — |
-| F8.2 | Gate de lastro | pendente | — | — | — | — |
-| F8.3 | `lastro_ausente` em vez de retorno verde silencioso | pendente | — | — | — | — |
+| F8.3 | `lastro_ausente` em vez de retorno verde silencioso | concluído | 2026-08-18 | — | `test_document_scope_validator.py` → **10 passed** (antes 4) | 6 testes novos, ver nota F8.3 |
+| F8.1 | Gate de norma revogada | concluído | 2026-08-18 | — | `test_gates_observacao.py` → **35 passed** | 3 estados distintos, ver nota F8 |
+| F8.2 | Gate de lastro + os dois validadores ligados ao fluxo | concluído | 2026-08-18 | — | idem; suíte → **336 passed** (na imagem) | 3 gerações reais, ver nota F8 |
+| F8.4 | Nó `avaliar_gates` no grafo | concluído | 2026-08-18 | — | 5 testes de plumbing + 3 de contrato com o harness | entre `gerar_quesitos` e `formatar_questao` |
+
+**Nota F8.3.** `document_scope_validator.py` devolvia `is_valid=True` com zero
+issues quando o texto de suporte estava vazio — indistinguível de "varreu tudo
+e está limpo". Agora emite uma issue `lastro_ausente` explícita.
+
+Severidade **warning**, e não bloqueante, de propósito: fonte indisponível é
+fato de disponibilidade, não defeito da questão. Bloquear ali reprovaria toda
+geração feita com as fontes fora do ar. Há teste afirmando *warning*, e outro
+afirmando que a issue **não** aparece quando só a legislação conferida
+respondeu — o lastro é a união das fontes, e declarar ausência ali seria
+mentira.
+
+### ⚠️ O que a F8 encontrou: os validadores da F5 nunca eram chamados
+
+`validar_citacoes` e `validar_escopo_documental` foram portados, adaptados por
+modalidade e cobertos por teste na F5 — e **não havia um único call site em
+`src/`** fora das próprias definições.
+
+Do outro lado, `harness_baseline.py` já sabia ler
+`evidencias_auditoria.citacoes.sem_lastro` e
+`evidencias_auditoria.escopo_documental.issues[].severidade` desde a F0.5.
+Nada escrevia essas duas chaves. Por isso as linhas "Citações sem lastro" e
+"Issues bloqueantes de escopo" seguiam *não medido*: não faltava métrica,
+faltava a chamada.
+
+É a lição 0 do checklist na outra direção — *guardar a evidência no estado não
+é integrá-la* virou *portar o validador não é ligá-lo*. A F8 é para a F5 o que
+a F6 foi para a F4.
+
+**Nota F8 — o nó, os gates e três descobertas.**
+
+`flow/etapas/avaliar_gates.py` roda entre `gerar_quesitos` (o validador de
+escopo varre os quesitos) e `formatar_questao` (que projeta o bloco na saída, e
+segue puramente formatador). `validation/gates.py` tem os quatro gates como
+**funções puras** `(dado apurado) -> GateResult`, testáveis sem montar grafo.
+
+`GateResult` separa `aprovado` de `apurado`, e é essa separação que implementa a
+decisão 2 do doc 04 §2:
+
+| aprovado | apurado | significado |
+|---|---|---|
+| True | True | apurou e está limpo |
+| True | **False** | **não havia o que apurar** — não é aprovação por mérito |
+| False | True | apurou e encontrou o defeito |
+
+`MODO_OBSERVACAO` é constante de módulo, **não variável de ambiente**: virar o
+bloqueio é decisão de política tomada sobre a série histórica, e deve ser um
+commit revisável, não um valor que alguém liga em produção sem ninguém ver. Há
+teste montando os quatro cenários de reprovação e afirmando que nenhum devolve
+`bloqueante=True`.
+
+O gate de revogada distingue três ausências que "aprovado" sozinho colapsaria:
+nenhuma norma citada, normas citadas sem vigência apurada (fonte fora do ar ou
+citação sem dispositivo) e normas apuradas e vigentes. Só a terceira é
+aprovação por mérito. E só a revogação **total** conta — há teste com o art. 8º
+da Lei 8.112/1990, o caso do doc 01 §2.
+
+### 🔎 Descoberta 1: o bundle não era relido, e a citação da âncora virava invenção
+
+A primeira verificação real deu `sem_lastro: 1` numa peça — `art. 183` do CPC,
+marcado como invenção. Investigado: `.env` traz
+`RESEARCH_CACHE_DIR=/app/.cache/research`, o caminho **do container**. Numa
+execução local `_persistir_bundle` falha com `OSError`, devolve `None`, e o nó
+não tem de onde reler os julgados.
+
+A citação do próprio acórdão que ancorou a questão passava então a ser contada
+como invenção — o falso positivo mais caro que este gate pode produzir, e
+exatamente o defeito do `Decreto 20.910/32` na F2b.
+
+A correção não foi mexer no cache. O lastro passou a ser a **união de duas
+vias**: o bundle relido do disco, quando disponível, e a **âncora renderizada**,
+que já vive no estado (`material_ancora`) e é, por definição, o texto que os
+quatro prompts receberam. A segunda não depende de disco nenhum.
+
+Uma trava junto: `SEM_ANCORA_OFICIAL` — a instrução que substitui a âncora
+quando nada foi recuperado — é explicitamente rejeitada como lastro. Sem isso o
+gate lastrearia citações no próprio aviso de que não há lastro.
+
+O bloco de auditoria passou a registrar `vias_de_lastro` com as duas
+disponibilidades. `sem_lastro` sem esse denominador é um número que superestima
+a invenção justamente quando uma via falhou — e quem lê o painel não teria como
+saber.
+
+> **Pendência de configuração, não de código.** `RESEARCH_CACHE_DIR` no `.env`
+> local aponta para o caminho do container, então nenhuma execução local
+> persiste bundle. Em produção o caminho é gravável e a via do disco funciona.
+> Hoje isso aparece no JSON (`vias_de_lastro.bundle_relido_do_disco: false`) em
+> vez de passar despercebido.
+
+### 🔎 Descoberta 2: o estágio `testing` não continha o harness
+
+`docker build --target testing` reprovou os três testes de contrato com
+`FileNotFoundError: /app/scripts/harness_baseline.py`. O `scripts/` não era
+copiado para a imagem — por decisão da F0.6, já que ele não vai para produção.
+
+Desligar os três testes seria tirar do gate do build exatamente a verificação
+de que a métrica não voltou a "não medido". `scripts/` passou a ser copiado no
+estágio `testing` (só nele; `production` segue sem), e o `ruff` de dentro da
+imagem agora cobre os três diretórios.
+
+### 🔎 Descoberta 3: as chaves do harness são contrato
+
+`ScopeIssue.as_dict()` emite `severity`, em inglês.
+`harness_baseline._issues_bloqueantes_escopo` conta
+`i.get("severidade") == "bloqueante"`. Projetar o dict cru na saída devolveria
+**zero** — *medido e deu zero* — para uma questão com issue bloqueante. Pior
+que não medir, e sem erro visível em lugar nenhum.
+
+O nó traduz as chaves explicitamente, e três testes carregam o
+`harness_baseline.py` de verdade e afirmam que ele lê o que o bloco emite.
+Um deles trava o estado anterior: sem o nó, as duas linhas voltam a `None`.
+
+**Verificado em 3 gerações reais**, uma por caminho:
+
+| Execução | `insufficient_evidence` | `unsupported_legal_citation` | Escopo |
+|---|---|---|---|
+| Administrativo · `padrao` (sem âncora) | **∅ não apurado** | ✓ 2/2 lastreadas | ✓ 0 issues |
+| Proc. Civil · `peca/agravo` (antes da correção) | ✓ 1.803 palavras | **✗ 1 de 6 sem lastro** | ✓ 2 avisos |
+| Proc. Civil · `peca/agravo` (depois) | ✓ 2.584 palavras | ✓ **7/7 lastreadas** | ✓ 0 issues |
+
+A primeira linha é o comportamento que a fase existia para garantir: sem bundle
+congelado, o gate diz **não apurado** em vez de verde. A terceira mostra a
+âncora creditada como fonte (`fontes_jurisprudenciais_usadas: ["CARTA ROGATÓRIA
+22380"]`), lista que vinha vazia antes da correção.
+
+> **A decisão de política que os dados sustentam.** Zero dispositivos revogados
+> em três lotes de dez, e agora zero issues bloqueantes de escopo nas três
+> execuções desta verificação. Não há sinal que justifique bloquear. Os gates
+> nascem e **permanecem** em observação; a decisão volta à mesa na F9, com a
+> série do painel.
 
 ### F9 — Medição final e decisão de política
 
@@ -923,6 +1054,12 @@ Leitura da coluna pós-F2b:
 *não medido* = o módulo responsável ainda não foi portado. **Não é zero**: zero
 seria medido e deu zero. A linha de base honesta precisa dessa distinção.
 
+> **Duas linhas saem de *não medido* na coluna Final.** "Citações sem lastro" e
+> "Issues bloqueantes de escopo" passaram a ser produzidas pelo nó
+> `avaliar_gates` da F8. Elas estavam vazias porque os validadores da F5 nunca
+> eram chamados, e não porque faltasse métrica — o harness já sabia lê-las
+> desde a F0.5. Ver a nota da F8.
+
 > **A linha em negrito é a que importa.** Ela mede se a integração está de
 > fato acontecendo. No serviço oral, foi ela que revelou que a pesquisa em
 > fonte oficial era paga e ignorada — bundle perfeito, âncora escolhida,
@@ -992,6 +1129,9 @@ próxima pessoa não "corrija" de volta.
 | 6 | 03 §4.1 | `model_copy(update={"full_text": recorte})` na âncora truncada | Idem + `sha256=""` e `metadata["truncated"]=True` | `model_copy` não revalida: a cópia truncada manteria o sha256 do texto íntegro. Se ela alcançar o estado, o verificador atesta um hash que não corresponde ao texto |
 | 7 | 04 §2 | 20 gates de publicação | Só `citation_validator` + `document_scope_validator` | Decisão registrada na seção 4 |
 | 8 | 03 §8 | `RESEARCH_CACHE_DIR=/data/cache/research` | `/app/.cache/research`, volume nomeado `research-cache` | O container roda como uid 10001 com diretórios criados via `install -d --owner app --mode 0750`. Um caminho fora de `/app` sem o mesmo tratamento não seria gravável |
+| 9 | 04 §2 | `gate_revoked_law_use(ctx, politica)` recebe a política | `gate_norma_revogada(legislacao_consultada)`, com `MODO_OBSERVACAO` como constante de módulo | Política por parâmetro convida a virar variável de ambiente. Ligar o bloqueio é decisão tomada sobre a série histórica do painel e deve ser **commit revisável**, não valor que alguém muda em produção sem revisão. Há teste que falha se a constante virar `False` |
+| 10 | 04 §2 | Dois gates nesta fase (revogada e lastro) | Quatro: acrescentados `unsupported_legal_citation` e `document_scope_extrapolation` | Não é ampliação de escopo: são os dois validadores da F5, que estavam portados e nunca chamados. Sem ligá-los, duas linhas do painel continuariam *não medido* — e a F8 entregaria gate sem entregar medição |
+| 11 | 02 §3 / 07 §1 | O lastro de jurisprudência vem do bundle | União de duas vias: bundle relido do disco **e** `material_ancora` | O bundle não viaja no estado (desvio 2) e sua persistência pode falhar — falhou na primeira verificação real. A âncora renderizada está sempre no estado e é, por definição, o texto que os prompts receberam. Sem ela, a citação do acórdão que ancorou a questão é contada como invenção |
 
 ---
 

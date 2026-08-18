@@ -53,9 +53,18 @@ RUN pip install --no-cache-dir -r requirements-dev.txt
 COPY pytest.ini ./
 COPY tests/ /app/tests/
 
-# Lint sobre o que está DENTRO da imagem. `scripts/` não é copiado para cá —
-# ele é lintado no job rápido do CI, fora do Docker.
-RUN ruff check src tests
+# `scripts/` entra SÓ neste estágio (a imagem de produção não o carrega).
+#
+# O harness de medição é contrato, não ferramenta auxiliar: os testes de
+# `test_gates_observacao.py::TestContratoComOHarness` carregam
+# `harness_baseline.py` e afirmam que ele consegue ler as chaves que o bloco de
+# auditoria emite. Sem o diretório aqui, esses três testes falham por
+# `FileNotFoundError` — e desligá-los tiraria do gate do build exatamente a
+# verificação de que a métrica não voltou a "não medido".
+COPY scripts/ /app/scripts/
+
+# Lint sobre o que está DENTRO da imagem.
+RUN ruff check src tests scripts
 
 # Marcadores `network` e `llm` ficam de fora: o CI não tem credencial nem
 # acesso às fontes, e teste que depende de rede num pipeline vira falha

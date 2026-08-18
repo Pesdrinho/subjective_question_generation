@@ -5,6 +5,7 @@ Cada etapa é uma função independente que recebe o estado,
 realiza uma operação específica e retorna os dados modificados.
 """
 
+from .avaliar_gates import avaliar_gates
 from .carregar_inputs import carregar_inputs
 from .formatar_questao import formatar_questao
 from .gerar_perguntas import gerar_perguntas
@@ -17,6 +18,7 @@ from .selecionar_prompts import selecionar_prompts
 from .verificar_legislacao import verificar_legislacao_citada
 
 __all__ = [
+    "avaliar_gates",
     "carregar_inputs",
     "formatar_questao",
     "gerar_perguntas",

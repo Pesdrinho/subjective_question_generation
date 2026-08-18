@@ -37,6 +37,7 @@ from ..utils.uso_tokens import iniciar_medicao, medidor_atual
 
 # Importar as funções das etapas
 from .etapas import (
+    avaliar_gates,
     carregar_inputs,
     formatar_questao,
     gerar_perguntas,
@@ -370,6 +371,27 @@ def run_formatar_questao(state: FlowState):
     # Retornar estado atualizado preservando todos os campos
     return create_state_update(state, updates, step_name)
 
+def run_avaliar_gates(state: FlowState):
+    step_name = "avaliar_gates"
+
+    if isinstance(state, dict):
+        state = FlowState(**state)
+
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+
+    avaliar_gates(state=state, log_results=True)
+
+    updates = {
+        "auditoria_validacao": state.auditoria_validacao,
+    }
+
+    log_state_transition(step_name, state, requirements["saida"])
+    track_state(step_name, state, "Avaliação dos gates de qualidade em modo observação")
+
+    return create_state_update(state, updates, step_name)
+
+
 async def run_preparar_contexto_geracao(state: FlowState):
     step_name = "preparar_contexto_geracao"
 
@@ -437,6 +459,9 @@ def get_questao_graph():
     # Varredura determinística do texto gerado. Sem LLM e, nesta fase, sem
     # rede: por isso não precisa de política de repetição.
     workflow.add_node("verificar_legislacao_citada", run_verificar_legislacao_citada)
+    # Gates em modo observação. Determinístico e sem rede: lê o bundle já
+    # persistido em disco, não volta às fontes. Ver flow/etapas/avaliar_gates.py.
+    workflow.add_node("avaliar_gates", run_avaliar_gates)
     # Pesquisa em fonte oficial e congelamento. Roda ANTES da geração porque a
     # questão deve derivar do material recuperado; depois, ele serviria no
     # máximo para conferir o que o modelo já tinha inventado.
@@ -462,7 +487,10 @@ def get_questao_graph():
     # varrê-lo, e o resultado precisa estar disponível antes da formatação.
     workflow.add_edge("gerar_resposta", "verificar_legislacao_citada")
     workflow.add_edge("verificar_legislacao_citada", "gerar_quesitos")
-    workflow.add_edge("gerar_quesitos", "formatar_questao")
+    # Depois dos quesitos porque o validador de escopo os varre também; antes da
+    # formatação porque é lá que o bloco de auditoria é projetado na saída.
+    workflow.add_edge("gerar_quesitos", "avaliar_gates")
+    workflow.add_edge("avaliar_gates", "formatar_questao")
     
     # A formatação é o último passo
     workflow.add_edge("formatar_questao", END)

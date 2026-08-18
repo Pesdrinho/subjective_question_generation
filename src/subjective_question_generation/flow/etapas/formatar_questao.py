@@ -26,8 +26,9 @@ def _montar_auditoria(state) -> dict | None:
     legislacao = list(getattr(state, "legislacao_consultada", None) or [])
     falhas = dict(getattr(state, "fontes_com_falha", None) or {})
     evidencia = getattr(state, "resumo_evidencia", None)
+    validacao = getattr(state, "auditoria_validacao", None)
 
-    if not legislacao and not falhas and not evidencia:
+    if not legislacao and not falhas and not evidencia and not validacao:
         return None
 
     bloco: dict = {
@@ -67,6 +68,19 @@ def _montar_auditoria(state) -> dict | None:
         # prompt" hoje seria mentira — e é exatamente essa confusão que fez o
         # serviço oral acreditar por semanas que a pesquisa estava integrada.
         bloco["ancora_renderizada"] = getattr(state, "material_ancora", "") or None
+
+    if validacao:
+        # Os gates, e os dois blocos que o harness lê. As chaves `citacoes` e
+        # `escopo_documental` estão no topo, e não aninhadas sob `validacao`,
+        # porque é onde `harness_baseline` as procura desde a F0.5 — mover o
+        # nome faz a métrica voltar a `None` sem nenhum erro visível.
+        bloco["gates"] = validacao.get("gates")
+        if validacao.get("citacoes"):
+            bloco["citacoes"] = validacao["citacoes"]
+        if validacao.get("escopo_documental"):
+            bloco["escopo_documental"] = validacao["escopo_documental"]
+        if validacao.get("erro"):
+            bloco["validacao_erro"] = validacao["erro"]
 
     return bloco
 

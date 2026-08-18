@@ -2,6 +2,7 @@ from subjective_question_generation.models.evidence import EvidenceItem
 from subjective_question_generation.models.rag_references import ReferenciasRAGCollection
 from subjective_question_generation.models.schemas import QuesitoPergunta
 from subjective_question_generation.utils.document_scope_validator import (
+    LABEL_LASTRO_AUSENTE,
     validar_escopo_documental,
 )
 
@@ -105,6 +106,100 @@ def test_nao_sinaliza_termo_quando_presente_no_documento():
     )
 
     assert resultado.is_valid
+
+
+class TestLastroAusente:
+    """
+    Sem material recuperado, o validador precisa DIZER que não validou.
+
+    O retorno antecipado anterior devolvia `is_valid=True` com zero issues —
+    indistinguível de "varreu tudo e está limpo". É o pior desfecho para um
+    gate: ele some do relatório exatamente na execução em que a fonte caiu.
+    """
+
+    def _sem_lastro(self, **kwargs):
+        base = dict(
+            texto_apoio="A prefeitura contratou empresa terceirizada.",
+            perguntas=["Analise a responsabilidade civil do Estado no caso."],
+            padrao_resposta="Aplica-se o art. 37, §6º, da Constituição Federal.",
+            quesitos_especificos=[],
+            referencias_rag=None,
+        )
+        base.update(kwargs)
+        return validar_escopo_documental(**base)
+
+    def test_registra_issue_em_vez_de_aprovar_em_silencio(self):
+        resultado = self._sem_lastro()
+
+        assert not resultado.is_valid
+        assert [i.label for i in resultado.issues] == [LABEL_LASTRO_AUSENTE]
+
+    def test_a_issue_e_warning_e_nao_bloqueante(self):
+        """
+        Fonte indisponível é fato de disponibilidade, não defeito da questão.
+
+        Bloquear aqui reprovaria toda geração feita com as fontes fora do ar —
+        e reprovação errada é o que ensina a equipe a desligar o gate.
+        """
+        resultado = self._sem_lastro()
+
+        assert resultado.issues[0].severity == "warning"
+        assert not resultado.has_blocking_issues
+
+    def test_vale_tambem_para_colecao_rag_vazia(self):
+        """Coleção presente porém vazia é o mesmo caso de `None`."""
+        resultado = self._sem_lastro(referencias_rag=ReferenciasRAGCollection())
+
+        assert [i.label for i in resultado.issues] == [LABEL_LASTRO_AUSENTE]
+
+    def test_pergunta_em_padrao_nao_vira_bloqueante_por_falta_de_lastro(self):
+        """
+        A regressão que a severidade protege.
+
+        Em `padrao` a pergunta é a seção bloqueante, e o texto usado aqui cita
+        `art. 37` e a Constituição — termos controlados. Se a ausência de
+        lastro fosse tratada como extrapolação comum, esta geração seria
+        reprovada por a fonte estar fora do ar.
+        """
+        resultado = self._sem_lastro(tipo_questao="padrao")
+
+        assert not resultado.has_blocking_issues
+
+    def test_nao_dispara_quando_ha_lastro(self):
+        """A issue é sobre ausência de material, não sobre qualidade dele."""
+        resultado = validar_escopo_documental(
+            texto_apoio="A prefeitura fiscalizou contrato com empresa terceirizada.",
+            perguntas=["Analise a terceirização no caso."],
+            padrao_resposta="A fiscalização contratual aparece no documento-base.",
+            quesitos_especificos=[],
+            referencias_rag=_refs(
+                "A Administração deve fiscalizar a empresa terceirizada e responde "
+                "por falha na fiscalização contratual em caso de terceirização."
+            ),
+        )
+
+        assert LABEL_LASTRO_AUSENTE not in {i.label for i in resultado.issues}
+
+    def test_legislacao_sozinha_ja_conta_como_lastro(self):
+        """
+        O lastro é a união de TODAS as fontes (doc 04 §1, correção 3).
+
+        Se só a legislação conferida responder, houve material contra o que
+        validar — e afirmar `lastro_ausente` ali seria mentira.
+        """
+        resultado = self._sem_lastro(
+            legislacao=[
+                {
+                    "texto": (
+                        "Art. 37, §6º As pessoas jurídicas de direito público "
+                        "responderão pelos danos que seus agentes causarem a "
+                        "terceiros, na qualidade de responsabilidade civil do estado."
+                    )
+                }
+            ]
+        )
+
+        assert LABEL_LASTRO_AUSENTE not in {i.label for i in resultado.issues}
 
 
 def test_tribunal_do_julgado_compõe_o_lastro_de_escopo():

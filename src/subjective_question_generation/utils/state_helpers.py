@@ -198,6 +198,10 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
             "entrada": ["disciplina", "prompts", "quesitos_fixos_config"],
             "saida": ["quesitos_variaveis"]
         },
+        "avaliar_gates": {
+            "entrada": ["texto_apoio", "perguntas", "padrao_resposta"],
+            "saida": ["auditoria_validacao"]
+        },
         "formatar_questao": {
             "entrada": [
                 "disciplina", "tipo_questao", "texto_apoio", "perguntas", 
