@@ -54,8 +54,24 @@
       "data": null,
       "execution_id": "20260818_155952_015775",
       "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-18T16:00:31.405049",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 39.387372970581055,
+        "id_questao": "questao_peca_e120cf35d4b0_1787079631",
+        "disciplina": "Direito Processual Civil",
+        "referencias_rag_count": 9
+      },
+      "execution_id": "20260818_155952_015775",
+      "step_id": "flow_complete_5"
     }
   ],
-  "last_updated": "2026-08-18T15:59:52.018183",
-  "total_steps": 4
+  "last_updated": "2026-08-18T16:00:31.405447",
+  "total_steps": 5
 }
