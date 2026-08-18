@@ -12,6 +12,46 @@ from ...models.schemas import FlowState
 from ...utils.formatador_deterministico import formatar_questao_juridica_deterministicamente
 
 
+def _montar_auditoria(state) -> dict | None:
+    """
+    Projeta o rastro das fontes oficiais na saída.
+
+    Guarda a **identificação verificável**, não o texto: o inteiro teor já
+    está no material consultado, e duplicá-lo aqui infla a saída sem
+    acrescentar rastreabilidade.
+
+    Devolve `None` quando nada foi consultado — ausência de dado precisa ser
+    distinguível de "consultado e não havia nada".
+    """
+    legislacao = list(getattr(state, "legislacao_consultada", None) or [])
+    falhas = dict(getattr(state, "fontes_com_falha", None) or {})
+
+    if not legislacao and not falhas:
+        return None
+
+    return {
+        "fontes_juridicas": {
+            "legislacao": [
+                {
+                    "norma": d.get("norma"),
+                    "artigo": d.get("artigo"),
+                    "situacao": d.get("situacao"),
+                    "revogado": d.get("revogado"),
+                    "urn": d.get("urn"),
+                    "url_texto": d.get("url_texto"),
+                    "texto_obtido": d.get("texto_obtido", False),
+                }
+                for d in legislacao
+            ],
+            "dispositivos_revogados": list(state.dispositivos_revogados),
+        },
+        # Quatro estados nunca colapsados: consultada e produziu, consultada e
+        # vazia, falhou, pulada. Um relatório que os funde mente sobre a saúde
+        # do sistema.
+        "degradacao": {"fontes_com_falha": falhas},
+    }
+
+
 def formatar_questao(state: FlowState, log_results: bool = True) -> None:
     """
     Formata a questão jurídica final usando todas as informações coletadas.
@@ -70,7 +110,8 @@ def formatar_questao(state: FlowState, log_results: bool = True) -> None:
             quesitos_variaveis=state.quesitos_variaveis,
             quesitos_fixos_config=state.quesitos_fixos_config,
             tempo_geracao=tempo_geracao,
-            referencias_rag=referencias_rag
+            referencias_rag=referencias_rag,
+            evidencias_auditoria=_montar_auditoria(state),
         )
         
         # Salvar questão final no estado

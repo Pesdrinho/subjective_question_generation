@@ -23,9 +23,10 @@ e não regenera nada. É deliberado:
 - um gate que reprova no primeiro dia, sem série histórica, reprova em massa
   por erro de apuração — e ensina a equipe a desligá-lo.
 
-A consulta de vigência ao Senado e do texto consolidado ao Planalto entra na
-fase seguinte. Por ora, o que se registra é **o que o modelo citou**, que já é
-a métrica "normas citadas por questão" da linha de base.
+Duas fontes se compõem: o **Senado** diz se o dispositivo ainda vale (ele
+publica o grafo de alterações e revogações, mas não serve texto de lei) e o
+**Planalto** diz qual é a redação vigente (ele consolida o texto, mas não diz o
+que foi revogado). A falha de uma não anula a outra.
 
 Ver docs/tranferencia-subjetivas/03-integracao-langgraph.md §4.2.
 """
@@ -37,14 +38,20 @@ import os
 from loguru import logger
 
 from ...models.schemas import FlowState
-from ...research.sources.senado_legis import extrair_citacoes_de_norma
+from ...research.legislacao import consultar_legislacao, formatar_norma
+from ...research.sources.planalto import PlanaltoClient
+from ...research.sources.senado_legis import (
+    SenadoLegisClient,
+    extrair_citacoes_de_norma,
+)
 
 # Teto de normas apuradas por geração.
 #
-# Não é sobre custo — nesta fase não há chamada de rede. É sobre ruído: um
-# padrão de resposta que cita quinze normas quase sempre está enumerando
-# legislação de passagem, e apurar todas polui o relatório sem acrescentar
-# lastro. As primeiras são as que sustentam o argumento.
+# Cada norma custa até duas requisições (Senado + Planalto), então o teto é
+# também orçamento de latência. Mas a razão principal é ruído: um padrão de
+# resposta que cita quinze normas quase sempre está enumerando legislação de
+# passagem, e apurar todas polui o relatório sem acrescentar lastro. As
+# primeiras são as que sustentam o argumento.
 LIMITE_CITACOES = 12
 
 
@@ -75,9 +82,10 @@ def _texto_gerado(state: FlowState) -> str:
     return "\n".join(p for p in partes if p)
 
 
-def verificar_legislacao_citada(state: FlowState, log_results: bool = True) -> None:
+async def verificar_legislacao_citada(state: FlowState, log_results: bool = True) -> None:
     """
-    Varre o texto gerado e registra cada norma citada.
+    Varre o texto gerado, apura a vigência de cada norma citada e obtém o texto
+    consolidado do dispositivo.
 
     Nunca levanta: esta etapa é observação. Uma falha aqui não pode custar uma
     geração já paga — ela vira registro em `fontes_com_falha`.
@@ -102,31 +110,45 @@ def verificar_legislacao_citada(state: FlowState, log_results: bool = True) -> N
         # distinguindo-as: a segunda não é erro, é citação genérica.
         identificaveis = [c for c in citacoes if c.identificavel]
 
-        state.legislacao_consultada = [
-            {
-                "norma": c.rotulo,
-                "sigla": c.sigla,
-                "numero": c.numero,
-                "ano": c.ano,
-                "artigo": c.artigo,
-                "urn": c.urn,
-                # Preenchidos na fase seguinte, quando Senado e Planalto entrarem.
-                # `None` é "não apurado"; `False` seria "apurado e está vigente".
-                "situacao": None,
-                "revogado": None,
-                "texto_obtido": False,
-            }
-            for c in identificaveis
-        ]
-
         if log_results:
             logger.info(
                 f"📜 {len(identificaveis)} norma(s) identificável(is) "
                 f"de {len(citacoes)} citação(ões) no texto gerado"
             )
-            for d in state.legislacao_consultada:
-                artigo = f", art. {d['artigo']}" if d["artigo"] else ""
-                logger.info(f"   · {d['norma']}{artigo}")
+
+        # Um par de clientes para a execução inteira, não um por citação: abrir
+        # conexão por norma desperdiça handshake e impede o circuit breaker de
+        # acumular histórico entre elas.
+        async with SenadoLegisClient() as senado, PlanaltoClient() as planalto:
+            for citacao in identificaveis:
+                try:
+                    dados = await consultar_legislacao(
+                        senado, planalto, str(citacao), citacao.artigo or ""
+                    )
+                except Exception as e:
+                    # Falha de UMA norma não interrompe as demais.
+                    logger.warning(f"   ⚠️ {citacao}: {e}")
+                    state.fontes_com_falha[f"legislacao[{citacao}]"] = f"{type(e).__name__}: {e}"
+                    continue
+
+                state.legislacao_consultada.append(dados)
+
+                if log_results:
+                    artigo = f", art. {dados['artigo']}" if dados.get("artigo") else ""
+                    situacao = dados.get("situacao") or "vigência não apurada"
+                    marca = "🚫" if dados.get("revogado") else "·"
+                    logger.info(f"   {marca} {dados['norma']}{artigo}: {situacao}")
+
+        state.contexto_legislacao = "\n\n".join(
+            formatar_norma(d) for d in state.legislacao_consultada
+        )
+
+        if state.dispositivos_revogados:
+            # Registra, não bloqueia. Primeiro se mede a taxa real sobre
+            # execuções reais; depois se decide barrar.
+            logger.warning(
+                f"🚫 Dispositivo revogado citado: {', '.join(state.dispositivos_revogados)}"
+            )
 
     except Exception as e:
         # Observação não pode derrubar geração.

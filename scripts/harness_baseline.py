@@ -162,6 +162,21 @@ def _normas_citadas(questao: dict[str, Any]) -> int | None:
     return len(legislacao) if isinstance(legislacao, list) else None
 
 
+def _normas_com_vigencia_apurada(questao: dict[str, Any]) -> int | None:
+    """
+    Quantas normas o Senado conseguiu responder.
+
+    Separado de `_normas_citadas` porque "citou 5 normas" e "apurou a vigência
+    de 5 normas" são coisas diferentes: a diferença entre as duas mede a
+    indisponibilidade da fonte, não a qualidade da questão.
+    """
+    auditoria = questao.get("evidencias_auditoria") or {}
+    legislacao = (auditoria.get("fontes_juridicas") or {}).get("legislacao")
+    if not isinstance(legislacao, list):
+        return None
+    return sum(1 for d in legislacao if d.get("situacao"))
+
+
 def medir(config: dict[str, Any], resultado: dict[str, Any], duracao: float) -> dict[str, Any]:
     questao = resultado.get("questao_gerada") or {}
     uso = resultado.get("uso_tokens") or {}
@@ -187,6 +202,7 @@ def medir(config: dict[str, Any], resultado: dict[str, Any], duracao: float) -> 
         "jurisprudencia_recuperada_usada": _jurisprudencia_usada(questao),
         "citacoes_sem_lastro": _citacoes_sem_lastro(questao),
         "normas_citadas": _normas_citadas(questao),
+        "normas_com_vigencia_apurada": _normas_com_vigencia_apurada(questao),
         "dispositivos_revogados_citados": _dispositivos_revogados(questao),
         "issues_bloqueantes_escopo": _issues_bloqueantes_escopo(questao),
     }
@@ -224,6 +240,9 @@ def agregar(execucoes: list[dict[str, Any]]) -> dict[str, Any]:
         ),
         "citacoes_sem_lastro_media": _media([e["citacoes_sem_lastro"] for e in execucoes]),
         "normas_citadas_media": _media([e["normas_citadas"] for e in execucoes]),
+        "normas_com_vigencia_apurada_media": _media(
+            [e["normas_com_vigencia_apurada"] for e in execucoes]
+        ),
         "dispositivos_revogados_media": _media(
             [e["dispositivos_revogados_citados"] for e in execucoes]
         ),

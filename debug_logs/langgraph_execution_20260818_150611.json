@@ -1,0 +1,61 @@
+{
+  "execution_start": "2026-08-18T15:06:11.245003",
+  "component": "run_flow",
+  "execution_id": "20260818_150611_244807",
+  "entries": [
+    {
+      "timestamp": "2026-08-18T15:06:11.246015",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260818_150611_244807",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-18T15:06:11.246341",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Administrativo",
+          "tipo_questao": "parecer",
+          "tipo_peca": null
+        },
+        "timestamp": "2026-08-18T15:06:11.246338"
+      },
+      "execution_id": "20260818_150611_244807",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-18T15:06:11.246652",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Administrativo",
+        "tipo_questao": "parecer",
+        "tipo_peca": null
+      },
+      "execution_id": "20260818_150611_244807",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-18T15:06:11.246907",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260818_150611_244807",
+      "step_id": "questao_flow_start_4"
+    }
+  ],
+  "last_updated": "2026-08-18T15:06:11.246997",
+  "total_steps": 4
+}

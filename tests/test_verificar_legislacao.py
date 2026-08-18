@@ -24,6 +24,32 @@ from subjective_question_generation.research.sources.senado_legis import (
 
 pytestmark = pytest.mark.unit
 
+SENADO = "https://legis.senado.leg.br/dadosabertos/legislacao"
+PLANALTO = "https://www.planalto.gov.br/ccivil_03"
+
+
+@pytest.fixture
+def fontes_mockadas(respx_mock):
+    """
+    Intercepta Senado e Planalto.
+
+    Sem isto, cada teste do nó bate nas duas APIs de verdade — lento, instável
+    e dependente de rede. `respx` substitui o transporte do httpx, então
+    exercita o cliente inteiro (retry, circuit breaker, parsing) sem sair da
+    máquina.
+    """
+    import httpx
+
+    from .conftest_fontes import HTML_PLANALTO, payload_senado_sem_alteracoes
+
+    respx_mock.get(url__startswith=SENADO).mock(
+        return_value=httpx.Response(200, json=payload_senado_sem_alteracoes())
+    )
+    respx_mock.get(url__startswith=PLANALTO).mock(
+        return_value=httpx.Response(200, content=HTML_PLANALTO)
+    )
+    return respx_mock
+
 
 def estado(**over) -> FlowState:
     dados = {
@@ -104,48 +130,88 @@ class TestExtracaoDeNormas:
 
 
 class TestNoEmModoObservacao:
-    def test_registra_as_normas_citadas(self):
+    async def test_registra_as_normas_citadas(self, fontes_mockadas):
         s = estado()
-        verificar_legislacao_citada(s, log_results=False)
+        await verificar_legislacao_citada(s, log_results=False)
 
         normas = {(d["sigla"], d["numero"]) for d in s.legislacao_consultada}
         assert ("LEI", 8112) in normas
         assert ("CON", None) in normas
 
-    def test_situacao_nasce_nao_apurada(self):
+    async def test_vigencia_e_apurada_quando_a_fonte_responde(self, fontes_mockadas):
         """
-        `None` é "não apurado"; `False` seria "apurado e está vigente".
-        Confundi-los faria o relatório afirmar vigência que ninguém conferiu.
+        `None` significa "não apurado" e `False`, "apurado e está vigente".
+        Confundi-los faria o relatório afirmar vigência que ninguém conferiu —
+        e é o que este teste garante que não acontece quando o Senado responde.
         """
         s = estado()
-        verificar_legislacao_citada(s, log_results=False)
+        await verificar_legislacao_citada(s, log_results=False)
+
+        apuradas = [d for d in s.legislacao_consultada if d.get("artigo")]
+        assert apuradas, "nenhuma norma com artigo foi apurada"
+        assert all(d["revogado"] is False for d in apuradas)
+        assert all(d["situacao"] for d in apuradas)
+
+    async def test_vigencia_fica_nao_apurada_quando_a_fonte_falha(self, respx_mock):
+        """A distinção precisa sobreviver à indisponibilidade."""
+        import httpx
+
+        respx_mock.get(url__startswith=SENADO).mock(return_value=httpx.Response(503))
+        respx_mock.get(url__startswith=PLANALTO).mock(return_value=httpx.Response(503))
+
+        s = estado()
+        await verificar_legislacao_citada(s, log_results=False)
 
         assert all(d["situacao"] is None for d in s.legislacao_consultada)
         assert all(d["revogado"] is None for d in s.legislacao_consultada)
 
-    def test_nao_ha_dispositivo_revogado_sem_apuracao(self):
-        s = estado()
-        verificar_legislacao_citada(s, log_results=False)
-        assert s.dispositivos_revogados == []
+    async def test_dispositivo_revogado_e_sinalizado(self, respx_mock):
+        """O número que justifica o resto do projeto."""
+        import httpx
 
-    def test_varre_enunciado_perguntas_e_resposta(self):
+        from .conftest_fontes import HTML_PLANALTO, payload_senado_artigo_revogado
+
+        respx_mock.get(url__startswith=SENADO).mock(
+            return_value=httpx.Response(200, json=payload_senado_artigo_revogado())
+        )
+        respx_mock.get(url__startswith=PLANALTO).mock(
+            return_value=httpx.Response(200, content=HTML_PLANALTO)
+        )
+
+        s = estado()
+        await verificar_legislacao_citada(s, log_results=False)
+
+        assert s.dispositivos_revogados, "revogação não foi sinalizada"
+
+    async def test_contexto_de_legislacao_e_renderizado(self, fontes_mockadas):
+        """
+        Vai para o estado pronto para o prompt, e não recalculado por etapa:
+        todos os nós que o consumirem precisam ver o MESMO material.
+        """
+        s = estado()
+        await verificar_legislacao_citada(s, log_results=False)
+
+        assert "LEGISLAÇÃO —" in s.contexto_legislacao
+        assert "TEXTO CONSOLIDADO (Planalto)" in s.contexto_legislacao
+
+    async def test_varre_enunciado_perguntas_e_resposta(self, fontes_mockadas):
         """A citação inventada aparece em qualquer um dos três."""
         s = estado(
             texto_apoio="Caso regido pela Lei 9.784/1999.",
             perguntas=["Considere o Decreto-Lei 4.657/1942."],
             padrao_resposta="Aplica-se a Lei 8.429/1992.",
         )
-        verificar_legislacao_citada(s, log_results=False)
+        await verificar_legislacao_citada(s, log_results=False)
 
         numeros = {d["numero"] for d in s.legislacao_consultada}
         assert {9784, 4657, 8429} <= numeros
 
-    def test_texto_vazio_nao_explode(self):
+    async def test_texto_vazio_nao_explode(self, fontes_mockadas):
         s = estado(texto_apoio="", perguntas=[], padrao_resposta="")
-        verificar_legislacao_citada(s, log_results=False)
+        await verificar_legislacao_citada(s, log_results=False)
         assert s.legislacao_consultada == []
 
-    def test_falha_vira_registro_e_nao_excecao(self, monkeypatch):
+    async def test_falha_vira_registro_e_nao_excecao(self, monkeypatch, fontes_mockadas):
         """Observação não pode custar uma geração já paga."""
         import importlib
 
@@ -159,14 +225,14 @@ class TestNoEmModoObservacao:
         monkeypatch.setattr(modulo, "extrair_citacoes_de_norma", explode)
 
         s = estado()
-        verificar_legislacao_citada(s, log_results=False)  # não deve levantar
+        await verificar_legislacao_citada(s, log_results=False)  # não deve levantar
 
         assert "verificacao_legislacao" in s.fontes_com_falha
         assert "regex quebrou" in s.fontes_com_falha["verificacao_legislacao"]
 
 
 class TestInterruptorDeRollback:
-    def test_desligado_vira_passthrough(self, monkeypatch):
+    async def test_desligado_vira_passthrough(self, monkeypatch):
         """
         Sem este interruptor a injeção da âncora nos prompts seria
         inentregável em produção: não haveria como desligar sem redeploy.
@@ -174,16 +240,16 @@ class TestInterruptorDeRollback:
         monkeypatch.setenv("USE_EVIDENCE_PIPELINE", "false")
 
         s = estado()
-        verificar_legislacao_citada(s, log_results=False)
+        await verificar_legislacao_citada(s, log_results=False)
 
         assert s.legislacao_consultada == []
 
     @pytest.mark.parametrize("valor", ["true", "TRUE", "1", "", "qualquer-coisa"])
-    def test_qualquer_valor_diferente_de_false_mantem_ligado(self, monkeypatch, valor):
+    async def test_qualquer_valor_diferente_de_false_mantem_ligado(self, monkeypatch, valor, fontes_mockadas):
         monkeypatch.setenv("USE_EVIDENCE_PIPELINE", valor)
 
         s = estado()
-        verificar_legislacao_citada(s, log_results=False)
+        await verificar_legislacao_citada(s, log_results=False)
 
         assert s.legislacao_consultada
 
@@ -206,11 +272,11 @@ class TestPlumbingDoGrafo:
         assert ("gerar_resposta", "verificar_legislacao_citada") in arestas
         assert ("verificar_legislacao_citada", "gerar_quesitos") in arestas
 
-    def test_sobrevive_ao_round_trip_do_estado(self):
+    async def test_sobrevive_ao_round_trip_do_estado(self, fontes_mockadas):
         from subjective_question_generation.utils.state_helpers import create_state_update
 
         s = estado()
-        verificar_legislacao_citada(s, log_results=False)
+        await verificar_legislacao_citada(s, log_results=False)
         antes = s.legislacao_consultada
 
         d = create_state_update(s, {"legislacao_consultada": antes}, "verificar_legislacao_citada")

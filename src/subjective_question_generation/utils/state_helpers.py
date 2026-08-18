@@ -181,7 +181,7 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
         },
         "verificar_legislacao_citada": {
             "entrada": ["texto_apoio", "perguntas", "padrao_resposta"],
-            "saida": ["legislacao_consultada", "fontes_com_falha"]
+            "saida": ["legislacao_consultada", "contexto_legislacao", "fontes_com_falha"]
         },
         "gerar_quesitos": {
             "entrada": ["disciplina", "prompts", "quesitos_fixos_config"],
@@ -191,7 +191,7 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
             "entrada": [
                 "disciplina", "tipo_questao", "texto_apoio", "perguntas", 
                 "padrao_resposta", "quesitos_variaveis", "quesitos_fixos_config",
-                "referencias_rag"
+                "referencias_rag", "legislacao_consultada"
             ],
             "saida": ["questao_final"]
         }

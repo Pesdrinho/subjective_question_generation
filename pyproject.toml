@@ -87,6 +87,11 @@ ignore = [
 # Scripts ajustam sys.path antes de importar o pacote: o import depois do
 # preâmbulo é o padrão correto, não um descuido.
 "scripts/*.py" = ["E402"]
+# Módulos portados quase literalmente do `oral_question_generation`, onde foram
+# construídos e medidos em produção. Divergir deles por preferência de estilo
+# encarece sincronizar correções futuras entre os dois repositórios — o ganho
+# não paga o custo. Regras de correção (F, B, ASYNC) continuam valendo.
+"src/subjective_question_generation/research/sources/*.py" = ["RUF007"]
 # Sondas de disponibilidade de dependência: o import É o teste.
 "tests/diagnostic.py" = ["F401"]
 "tests/test_imports.py" = ["F401", "E402"]

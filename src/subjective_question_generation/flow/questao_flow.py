@@ -369,7 +369,7 @@ def run_formatar_questao(state: FlowState):
     # Retornar estado atualizado preservando todos os campos
     return create_state_update(state, updates, step_name)
 
-def run_verificar_legislacao_citada(state: FlowState):
+async def run_verificar_legislacao_citada(state: FlowState):
     step_name = "verificar_legislacao_citada"
 
     if isinstance(state, dict):
@@ -378,10 +378,11 @@ def run_verificar_legislacao_citada(state: FlowState):
     requirements = get_step_requirements()[step_name]
     validate_required_fields(state, requirements["entrada"], step_name)
 
-    verificar_legislacao_citada(state=state)
+    await verificar_legislacao_citada(state=state)
 
     updates = {
         "legislacao_consultada": state.legislacao_consultada,
+        "contexto_legislacao": state.contexto_legislacao,
         "fontes_com_falha": state.fontes_com_falha,
     }
 

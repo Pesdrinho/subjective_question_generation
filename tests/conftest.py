@@ -488,4 +488,10 @@ def test_file_cleanup():
             if os.path.exists(filepath):
                 os.unlink(filepath)
         except Exception:
-            pass  # Ignorar erros de limpeza 
+            pass  # Ignorar erros de limpeza
+
+# Isolamento do cache das fontes oficiais — ver tests/conftest_rede.py.
+from .conftest_rede import (  # noqa: F401,E402
+    cache_de_fontes_isolado,
+    sem_espera_de_retry,
+)

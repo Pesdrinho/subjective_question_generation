@@ -117,6 +117,11 @@ class FlowState(BaseModel):
     # diferentes: o segundo é "apurado e está vigente".
     legislacao_consultada: List[Dict[str, Any]] = Field(default_factory=list)
 
+    # As mesmas normas já renderizadas para o prompt (vigência + texto
+    # consolidado). Guardado no estado, e não recalculado a cada etapa, para
+    # que todos os nós que o consumirem vejam EXATAMENTE o mesmo material.
+    contexto_legislacao: str = ""
+
     # Degradação explícita: fonte -> motivo da falha.
     #
     # Existe para que "a fonte falhou" nunca se confunda com "a fonte não tinha
@@ -197,6 +202,22 @@ class QuestaoJuridica(BaseModel):
     referencias_rag: Optional[List[Dict[str, Any]]] = Field(
         default=None,
         description="Lista de referências RAG usadas na geração (documentos, scores, fontes)",
+    )
+
+    # Rastro das fontes jurídicas oficiais.
+    #
+    # Campo SEPARADO de `referencias_rag`, e não uma extensão dele: aquele
+    # modelo valida `score_similaridade` em [0, 1], e fonte oficial não produz
+    # score de similaridade. Sobrecarregá-lo levantaria no último nó, depois de
+    # toda chamada de LLM já paga.
+    #
+    # Guarda a identificação verificável, não o texto: o inteiro teor já está
+    # no bundle, e duplicá-lo aqui infla a saída sem acrescentar
+    # rastreabilidade. É o bloco que permite responder, meses depois, "de onde
+    # veio esta afirmação?".
+    evidencias_auditoria: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="Auditoria das fontes jurídicas oficiais consultadas",
     )
 
     # Metadados
