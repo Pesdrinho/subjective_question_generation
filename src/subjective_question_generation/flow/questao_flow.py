@@ -5,6 +5,7 @@ Implementação simplificada e manutenível usando LangGraph puro.
 Cada etapa é modular e independente para facilitar manutenção.
 """
 
+import asyncio
 import json
 import time
 from datetime import datetime
@@ -487,19 +488,24 @@ def _salvar_output_json(questao_final: QuestaoJuridica, tempo_execucao: float) -
 # FUNÇÃO DE ENTRADA DO FLUXO
 # ===============================================
 
-def run_flow(
+async def arun_flow(
     disciplina: str = "Direito Civil",
     tipo_questao: str = "padrao",
     tipo_peca: str | None = None,
 ) -> FlowResult:
     """
-    Função única para execução do fluxo de geração de questões jurídicas.
-    
-    Esta é a ÚNICA função que deve ser usada em toda a aplicação:
-    - run.py
-    - api.py
-    - testes
-    - qualquer outro lugar que execute o fluxo
+    Execução do fluxo de geração de questões jurídicas.
+
+    **Assíncrona é a forma primitiva**; `run_flow` é a fachada síncrona.
+
+    A inversão existe porque os clientes das fontes jurídicas oficiais são
+    `httpx.AsyncClient`, e um único nó `async` no grafo torna `app.invoke()`
+    inválido — o grafo inteiro passa a exigir `ainvoke`. Isso elimina também o
+    `ThreadPoolExecutor` que o `flow_executor` usava para não bloquear o loop.
+
+    Nós síncronos continuam funcionando sob `ainvoke`: o LangGraph os envolve
+    em `RunnableCallable` e os despacha ao executor padrão, sem bloquear o
+    event loop.
     
     Args:
         disciplina: Disciplina jurídica (ex: "Direito Civil")
@@ -571,7 +577,7 @@ def run_flow(
         }
 
         logger.info("⚡ Iniciando execução do grafo LangGraph...")
-        final_state = app.invoke(initial_state)
+        final_state = await app.ainvoke(initial_state)
 
         # Extrair questão final do estado
         questao_final = final_state.get("questao_final")
@@ -645,3 +651,28 @@ def run_flow(
             error_type=type(e).__name__,
             uso_tokens=medidor_parcial.resumo() if medidor_parcial else None,
         )
+
+
+def run_flow(
+    disciplina: str = "Direito Civil",
+    tipo_questao: str = "padrao",
+    tipo_peca: str | None = None,
+) -> FlowResult:
+    """
+    Fachada síncrona de `arun_flow`, para pontos de entrada sem event loop
+    (`run.py`, `scripts/`, testes síncronos).
+
+    **Inválida dentro de um event loop.** Quem já está num contexto assíncrono
+    — a API, por exemplo — deve aguardar `arun_flow` diretamente. A guarda
+    abaixo existe porque `asyncio.run()` dentro de um loop em execução levanta
+    um RuntimeError cuja mensagem não indica o que fazer.
+    """
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(arun_flow(disciplina, tipo_questao, tipo_peca))
+
+    raise RuntimeError(
+        "run_flow é síncrono e não pode ser chamado de dentro de um event loop. "
+        "Use `await arun_flow(...)`."
+    )

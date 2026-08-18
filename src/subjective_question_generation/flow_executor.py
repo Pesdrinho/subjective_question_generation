@@ -11,18 +11,21 @@ import time
 from datetime import datetime
 from typing import Any, Dict, Union
 
-from .flow.questao_flow import run_flow as questao_flow_run_flow
+from .flow.questao_flow import arun_flow as questao_flow_arun_flow
 from .flow_logging.json_logger import JSONFlowLogger
 from .models.schemas import FlowInput, TipoPeca, TipoQuestao
 from .utils.uso_tokens import medidor_atual
 
 
-def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
+async def arun_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
     """
-    FUNÇÃO ÚNICA para executar qualquer fluxo do sistema.
+    Ponto único de execução de fluxo — a forma assíncrona é a primitiva.
 
-    TODOS os pontos de entrada (api.py, main.py, run.py) devem
-    usar APENAS esta função para execução de workflows.
+    TODOS os pontos de entrada (api.py, main.py, run.py) passam por aqui ou
+    pela fachada síncrona `run_flow`.
+
+    Assíncrona porque os clientes das fontes jurídicas oficiais são
+    `httpx.AsyncClient`: um nó `async` no grafo obriga o LangGraph a `ainvoke`.
 
     Args:
         flow_input: FlowInput ou dict com parâmetros de entrada
@@ -107,7 +110,7 @@ def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
         # EXECUÇÃO VIA NOVO FLUXO LANGGRAPH
         logger.log_step("questao_flow_start", "Executando via LangGraph questao_flow")
 
-        questao_final = questao_flow_run_flow(
+        questao_final = await questao_flow_arun_flow(
             disciplina=disciplina,
             tipo_questao=tipo_questao,
             tipo_peca=tipo_peca,
@@ -217,20 +220,36 @@ def _dict_to_flow_input(data: Dict[str, Any]) -> FlowInput:
     return FlowInput(**data)
 
 
-# FUNÇÃO ASYNC PARA COMPATIBILIDADE
 async def run_flow_async(
     flow_input: Union[FlowInput, Dict[str, Any]],
 ) -> Dict[str, Any]:
     """
-    Versão assíncrona da run_flow para compatibilidade com código async.
+    Nome histórico de `arun_flow`, mantido porque `api.py` o usa nos três
+    endpoints.
 
-    Args:
-        flow_input: FlowInput ou dict com parâmetros
-
-    Returns:
-        dict: Resultado da execução
+    Antes despachava a execução síncrona para um `ThreadPoolExecutor`
+    (`loop.run_in_executor`). Isso deixou de ser necessário quando o grafo
+    passou a `ainvoke`: agora o await é direto, sem thread intermediária —
+    e `asyncio.get_event_loop()` dentro de corrotina, que ali estava e é
+    depreciado desde o Python 3.12, desapareceu junto.
     """
-    # Executar run_flow em thread separada para não bloquear event loop
-    loop = asyncio.get_event_loop()
-    resultado = await loop.run_in_executor(None, run_flow, flow_input)
-    return resultado
+    return await arun_flow(flow_input)
+
+
+def run_flow(flow_input: Union[FlowInput, Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Fachada síncrona, para pontos de entrada sem event loop (`main.py`,
+    scripts, testes síncronos).
+
+    **Inválida dentro de um event loop** — quem já está em contexto assíncrono
+    deve aguardar `arun_flow`.
+    """
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(arun_flow(flow_input))
+
+    raise RuntimeError(
+        "run_flow é síncrono e não pode ser chamado de dentro de um event loop. "
+        "Use `await arun_flow(...)`."
+    )

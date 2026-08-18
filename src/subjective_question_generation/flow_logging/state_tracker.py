@@ -5,6 +5,7 @@ Salva o estado completo após cada etapa do grafo para visualização detalhada
 da evolução da questão jurídica sendo gerada.
 """
 
+import contextvars
 import json
 import time
 from datetime import datetime
@@ -318,7 +319,19 @@ class FlowStateTracker:
 
 
 # Instância global para uso fácil
-_global_tracker: Optional[FlowStateTracker] = None
+# Rastreador da execução corrente.
+#
+# `ContextVar`, e não global de módulo: desde que o grafo passou a `ainvoke`,
+# duas gerações podem estar em voo no mesmo processo (a API já expõe
+# `/gerar-questao-async`). Com um global, elas gravariam o rastro uma da outra
+# no mesmo arquivo, e o registro de estado deixaria de servir para auditar
+# qualquer uma das duas.
+#
+# A variável sobrevive ao salto para nó síncrono do LangGraph, porque o
+# despacho ao executor passa por `copy_context().run`.
+_tracker_atual: contextvars.ContextVar[Optional[FlowStateTracker]] = contextvars.ContextVar(
+    "flow_state_tracker", default=None
+)
 
 
 def initialize_state_tracking(execution_id: str | None = None) -> FlowStateTracker:
@@ -331,9 +344,9 @@ def initialize_state_tracking(execution_id: str | None = None) -> FlowStateTrack
     Returns:
         Instância do FlowStateTracker
     """
-    global _global_tracker
-    _global_tracker = FlowStateTracker(execution_id)
-    return _global_tracker
+    tracker = FlowStateTracker(execution_id)
+    _tracker_atual.set(tracker)
+    return tracker
 
 
 def track_state(step_name: str, state: FlowState, description: str | None = None) -> None:
@@ -345,16 +358,30 @@ def track_state(step_name: str, state: FlowState, description: str | None = None
         state: Estado atual
         description: Descrição opcional
     """
-    if _global_tracker is None:
+    tracker = _tracker_atual.get()
+    if tracker is None:
         logger.warning("⚠️ StateTracker não foi inicializado. Chamando initialize_state_tracking()...")
-        initialize_state_tracking()
-    
-    _global_tracker.track_state_after_step(step_name, state, description)
+        tracker = initialize_state_tracking()
+
+    tracker.track_state_after_step(step_name, state, description)
+
+
+def tracker_atual() -> Optional[FlowStateTracker]:
+    """
+    O rastreador da execução corrente, ou `None`.
+
+    Existe para tornar o `ContextVar` inspecionável: `get_tracking_summary()`
+    só devolve o `execution_id` depois que alguma etapa foi registrada, e o
+    isolamento entre execuções concorrentes precisa ser verificável antes
+    disso.
+    """
+    return _tracker_atual.get()
 
 
 def get_tracking_summary() -> Dict[str, Any]:
     """Obter resumo do rastreamento atual."""
-    if _global_tracker is None:
+    tracker = _tracker_atual.get()
+    if tracker is None:
         return {"status": "No tracking initialized"}
-    
-    return _global_tracker.get_current_summary() 
+
+    return tracker.get_current_summary() 
