@@ -205,3 +205,49 @@ class TestRenderizacao:
         dados = await _consultar()
 
         assert len(dados["alteracoes"]) == 1
+
+
+class TestNormaInexistente:
+    """
+    A base oficial respondeu e não há norma federal com aquele número e ano.
+
+    É fato apurado, não indisponibilidade — e quase sempre significa citação
+    inventada. A primeira medição real pegou `Lei 4.500/2022`; a Lei 4.500 é de
+    1964.
+    """
+
+    async def test_norma_ausente_e_marcada_como_inexistente(self, respx_mock):
+        # Payload vazio: a API respondeu 200 sem documento algum.
+        respx_mock.get(url__startswith=SENADO).mock(
+            return_value=httpx.Response(200, json={"DetalheDocumento": {"documentos": {}}})
+        )
+        respx_mock.get(url__startswith=PLANALTO).mock(return_value=httpx.Response(404))
+
+        dados = await _consultar("Lei 4.500/2022", "1")
+
+        assert dados["norma_encontrada"] is False
+
+    async def test_fonte_fora_nao_e_confundida_com_inexistente(self, respx_mock):
+        """
+        `None` é "não sabemos"; `False` é "não existe". Colapsá-los faria o
+        relatório acusar invenção sempre que o Senado estivesse instável.
+        """
+        respx_mock.get(url__startswith=SENADO).mock(return_value=httpx.Response(503))
+        respx_mock.get(url__startswith=PLANALTO).mock(return_value=httpx.Response(503))
+
+        dados = await _consultar("Lei 8.112/1990", "37")
+
+        assert dados["norma_encontrada"] is None
+
+    async def test_aviso_ao_modelo_e_mais_forte_que_indisponibilidade(self, respx_mock):
+        respx_mock.get(url__startswith=SENADO).mock(
+            return_value=httpx.Response(200, json={"DetalheDocumento": {"documentos": {}}})
+        )
+        respx_mock.get(url__startswith=PLANALTO).mock(return_value=httpx.Response(404))
+
+        renderizado = formatar_norma(await _consultar("Lei 4.500/2022", "1"))
+
+        assert "NORMA NÃO LOCALIZADA" in renderizado
+        assert "NÃO cite esta norma" in renderizado
+        # Não pode sugerir que é só instabilidade da fonte.
+        assert "não foi possível apurar" not in renderizado

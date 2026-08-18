@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..tools.exceptions import SourceEmptyError, SourceError
+from ..tools.exceptions import SourceEmptyError, SourceError, SourceUnavailableError
 from .sources.planalto import PlanaltoClient
 from .sources.senado_legis import (
     CitacaoNorma,
@@ -90,6 +90,17 @@ async def consultar_legislacao(
         "sigla": citacao.sigla,
         "numero": citacao.numero,
         "ano": citacao.ano,
+        # Três estados distintos, e colapsá-los mentiria sobre o resultado:
+        #
+        #   norma_encontrada=None   não deu para consultar (fonte fora)
+        #   norma_encontrada=False  a fonte respondeu e a norma NÃO EXISTE
+        #                           — forte indício de citação inventada
+        #   norma_encontrada=True   a norma existe
+        #
+        # `situacao=None` com `norma_encontrada=True` é o caso comum de norma
+        # citada sem artigo: não há dispositivo cuja vigência apurar, o que não
+        # é falha nenhuma.
+        "norma_encontrada": None,
         "situacao": None,
         "revogado": None,
         "texto_obtido": False,
@@ -97,6 +108,7 @@ async def consultar_legislacao(
 
     try:
         norma = await senado.detalhar(citacao)
+        dados["norma_encontrada"] = True
         dados["norma"] = norma.nome
         dados["ementa"] = norma.ementa
         dados["urn"] = norma.urn
@@ -113,6 +125,17 @@ async def consultar_legislacao(
             dados["alteracoes"] = sorted(
                 {f"{a.efeito} — {a.norma_posterior}" for a in status.alteracoes}
             )
+    except SourceEmptyError as e:
+        # A fonte respondeu e não há norma com esse número/ano. Para uma base
+        # oficial de legislação federal, isso é indício forte de que a citação
+        # foi inventada — foi assim que "Lei 4.500/2022" apareceu na primeira
+        # medição, sendo que a Lei 4.500 é de 1964.
+        dados["norma_encontrada"] = False
+        dados["erro_vigencia"] = e.detail or str(e)
+    except SourceUnavailableError as e:
+        # Fonte fora do ar: não sabemos nada sobre a norma. Diferente de saber
+        # que ela não existe.
+        dados["erro_vigencia"] = e.detail or str(e)
     except SourceError as e:
         dados["erro_vigencia"] = e.detail or str(e)
 
@@ -139,6 +162,22 @@ def formatar_norma(dados: dict[str, Any]) -> str:
     vez de ficha vazia: vazio é lido pelo modelo como licença para completar de
     memória.
     """
+    # A base oficial respondeu e não existe norma com este número e ano.
+    # É fato apurado, não indisponibilidade — e o aviso precisa ser mais forte,
+    # porque quase sempre significa citação inventada.
+    if dados.get("norma_encontrada") is False:
+        return (
+            f"🚫 {dados['norma']} — NORMA NÃO LOCALIZADA na base oficial de "
+            "legislação federal do Senado.\n\n"
+            "Não há norma federal com esse número e ano. A citação é provavelmente "
+            "incorreta ou inexistente.\n\n"
+            "INSTRUÇÕES:\n"
+            "1. NÃO cite esta norma.\n"
+            "2. NÃO reproduza redação atribuída a ela.\n"
+            "3. Se o ponto precisa de fundamento legal, use norma que conste do "
+            "material verificado."
+        )
+
     if not dados.get("situacao") and not dados.get("texto"):
         motivos = " · ".join(
             m for m in (dados.get("erro_vigencia"), dados.get("erro_texto")) if m

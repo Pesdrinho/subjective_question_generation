@@ -1,0 +1,77 @@
+{
+  "execution_start": "2026-08-18T15:14:32.930683",
+  "component": "run_flow",
+  "execution_id": "20260818_151432_930495",
+  "entries": [
+    {
+      "timestamp": "2026-08-18T15:14:32.931855",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260818_151432_930495",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-18T15:14:32.932084",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Administrativo",
+          "tipo_questao": "parecer",
+          "tipo_peca": null
+        },
+        "timestamp": "2026-08-18T15:14:32.932081"
+      },
+      "execution_id": "20260818_151432_930495",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-18T15:14:32.932298",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Administrativo",
+        "tipo_questao": "parecer",
+        "tipo_peca": null
+      },
+      "execution_id": "20260818_151432_930495",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-18T15:14:32.932503",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260818_151432_930495",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-18T15:15:12.483219",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 39.55101299285889,
+        "id_questao": "questao_parecer_794dda33a9ff_1787076912",
+        "disciplina": "Direito Administrativo",
+        "referencias_rag_count": 8
+      },
+      "execution_id": "20260818_151432_930495",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2026-08-18T15:15:12.485205",
+  "total_steps": 5
+}

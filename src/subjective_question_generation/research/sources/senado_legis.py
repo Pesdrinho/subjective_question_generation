@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from datetime import datetime
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -155,11 +156,30 @@ _RE_CONSTITUICAO = re.compile(
 
 
 def _ano_completo(bruto: str) -> int:
-    """'90' → 1990, '21' → 2021. O corte em 40 separa século XX de XXI."""
+    """
+    '90' → 1990, '21' → 2021, '32' → 1932.
+
+    O corte em 40 separa século XX de XXI, mas sozinho ele erra as normas
+    anteriores a 1940: `Decreto 20.910/32` — a prescrição quinquenal contra a
+    Fazenda Pública, de 1932 — virava 2032.
+
+    Isso não era detalhe. A norma "de 2032" não existe na base do Senado, e a
+    consulta a classificava como **inexistente**, o que instrui o modelo a não
+    citá-la. Um falso positivo desses suprime fundamento legítimo, e falso
+    positivo é o que ensina a equipe a desligar a verificação.
+
+    A correção não arbitra século: usa o único fato disponível — norma não
+    vem do futuro. Se o corte produzir um ano posterior ao corrente, a citação
+    só pode ser do século XX.
+    """
     ano = int(bruto)
     if ano >= 100:
         return ano
-    return 2000 + ano if ano < 40 else 1900 + ano
+
+    candidato = 2000 + ano if ano < 40 else 1900 + ano
+    if candidato > datetime.now().year:
+        return 1900 + ano
+    return candidato
 
 
 def _artigo_associado(texto: str, inicio: int, fim: int) -> str | None:

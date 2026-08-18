@@ -164,17 +164,37 @@ def _normas_citadas(questao: dict[str, Any]) -> int | None:
 
 def _normas_com_vigencia_apurada(questao: dict[str, Any]) -> int | None:
     """
-    Quantas normas o Senado conseguiu responder.
+    Normas cujo dispositivo teve a vigência efetivamente apurada.
 
-    Separado de `_normas_citadas` porque "citou 5 normas" e "apurou a vigência
-    de 5 normas" são coisas diferentes: a diferença entre as duas mede a
-    indisponibilidade da fonte, não a qualidade da questão.
+    Exige artigo citado: sem dispositivo não há vigência a apurar, e isso não
+    é falha.
     """
-    auditoria = questao.get("evidencias_auditoria") or {}
-    legislacao = (auditoria.get("fontes_juridicas") or {}).get("legislacao")
-    if not isinstance(legislacao, list):
+    legislacao = _legislacao(questao)
+    if legislacao is None:
         return None
     return sum(1 for d in legislacao if d.get("situacao"))
+
+
+def _legislacao(questao: dict[str, Any]) -> list[dict[str, Any]] | None:
+    auditoria = questao.get("evidencias_auditoria") or {}
+    legislacao = (auditoria.get("fontes_juridicas") or {}).get("legislacao")
+    return legislacao if isinstance(legislacao, list) else None
+
+
+def _normas_inexistentes(questao: dict[str, Any]) -> int | None:
+    """
+    **A métrica de invenção de legislação.**
+
+    A base oficial do Senado respondeu e não há norma federal com aquele número
+    e ano. Diferente de "fonte fora do ar" (`norma_encontrada is None`), que não
+    diz nada sobre a existência.
+
+    Na primeira medição isto pegou `Lei 4.500/2022` — a Lei 4.500 é de 1964.
+    """
+    legislacao = _legislacao(questao)
+    if legislacao is None:
+        return None
+    return sum(1 for d in legislacao if d.get("norma_encontrada") is False)
 
 
 def medir(config: dict[str, Any], resultado: dict[str, Any], duracao: float) -> dict[str, Any]:
@@ -203,6 +223,7 @@ def medir(config: dict[str, Any], resultado: dict[str, Any], duracao: float) -> 
         "citacoes_sem_lastro": _citacoes_sem_lastro(questao),
         "normas_citadas": _normas_citadas(questao),
         "normas_com_vigencia_apurada": _normas_com_vigencia_apurada(questao),
+        "normas_inexistentes": _normas_inexistentes(questao),
         "dispositivos_revogados_citados": _dispositivos_revogados(questao),
         "issues_bloqueantes_escopo": _issues_bloqueantes_escopo(questao),
     }
@@ -242,6 +263,11 @@ def agregar(execucoes: list[dict[str, Any]]) -> dict[str, Any]:
         "normas_citadas_media": _media([e["normas_citadas"] for e in execucoes]),
         "normas_com_vigencia_apurada_media": _media(
             [e["normas_com_vigencia_apurada"] for e in execucoes]
+        ),
+        "normas_inexistentes_total": (
+            sum(e["normas_inexistentes"] for e in execucoes if e["normas_inexistentes"] is not None)
+            if any(e["normas_inexistentes"] is not None for e in execucoes)
+            else None
         ),
         "dispositivos_revogados_media": _media(
             [e["dispositivos_revogados_citados"] for e in execucoes]

@@ -1,0 +1,77 @@
+{
+  "execution_start": "2026-08-18T15:22:21.537235",
+  "component": "run_flow",
+  "execution_id": "20260818_152221_536997",
+  "entries": [
+    {
+      "timestamp": "2026-08-18T15:22:21.538579",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260818_152221_536997",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-18T15:22:21.538898",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Tributário",
+          "tipo_questao": "parecer",
+          "tipo_peca": null
+        },
+        "timestamp": "2026-08-18T15:22:21.538895"
+      },
+      "execution_id": "20260818_152221_536997",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-18T15:22:21.539140",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Tributário",
+        "tipo_questao": "parecer",
+        "tipo_peca": null
+      },
+      "execution_id": "20260818_152221_536997",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-18T15:22:21.539357",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260818_152221_536997",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-18T15:22:52.811902",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 31.27295994758606,
+        "id_questao": "questao_parecer_09aaa751e9ff_1787077372",
+        "disciplina": "Direito Tributário",
+        "referencias_rag_count": 9
+      },
+      "execution_id": "20260818_152221_536997",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2026-08-18T15:22:52.812444",
+  "total_steps": 5
+}

@@ -35,6 +35,7 @@ def _montar_auditoria(state) -> dict | None:
                 {
                     "norma": d.get("norma"),
                     "artigo": d.get("artigo"),
+                    "norma_encontrada": d.get("norma_encontrada"),
                     "situacao": d.get("situacao"),
                     "revogado": d.get("revogado"),
                     "urn": d.get("urn"),

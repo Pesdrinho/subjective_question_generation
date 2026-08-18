@@ -1,0 +1,77 @@
+{
+  "execution_start": "2026-08-18T15:24:31.598593",
+  "component": "run_flow",
+  "execution_id": "20260818_152431_598404",
+  "entries": [
+    {
+      "timestamp": "2026-08-18T15:24:31.599397",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260818_152431_598404",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-18T15:24:31.599617",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Processual Civil",
+          "tipo_questao": "peca",
+          "tipo_peca": "agravo_instrumento"
+        },
+        "timestamp": "2026-08-18T15:24:31.599615"
+      },
+      "execution_id": "20260818_152431_598404",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-18T15:24:31.599804",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Processual Civil",
+        "tipo_questao": "peca",
+        "tipo_peca": "agravo_instrumento"
+      },
+      "execution_id": "20260818_152431_598404",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-18T15:24:31.599975",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260818_152431_598404",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-18T15:25:04.418302",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 32.81865191459656,
+        "id_questao": "questao_peca_a646a600d53b_1787077504",
+        "disciplina": "Direito Processual Civil",
+        "referencias_rag_count": 8
+      },
+      "execution_id": "20260818_152431_598404",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2026-08-18T15:25:04.418698",
+  "total_steps": 5
+}

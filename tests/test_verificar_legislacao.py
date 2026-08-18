@@ -80,6 +80,31 @@ class TestExtracaoDeNormas:
         assert extrair_citacoes_de_norma("LC 95/98")[0].ano == 1998
         assert extrair_citacoes_de_norma("Lei 14.133/21")[0].ano == 2021
 
+    @pytest.mark.parametrize(
+        ("citacao", "ano"),
+        [
+            ("Decreto 20.910/32", 1932),   # prescrição contra a Fazenda Pública
+            ("Decreto-Lei 4.657/42", 1942),  # LINDB
+            ("Lei 5.172/66", 1966),          # CTN
+        ],
+    )
+    def test_norma_anterior_a_1940_nao_vira_do_seculo_XXI(self, citacao, ano):
+        """
+        O corte em 40 sozinho mandava `Decreto 20.910/32` para 2032. A norma
+        "de 2032" não existe na base do Senado, e a consulta a classificava
+        como INEXISTENTE — instruindo o modelo a não citar um decreto real e
+        clássico. Falso positivo desses é o que ensina a desligar a verificação.
+        """
+        assert extrair_citacoes_de_norma(citacao)[0].ano == ano
+
+    def test_nenhuma_citacao_resolve_para_o_futuro(self):
+        from datetime import datetime
+
+        atual = datetime.now().year
+        for dois_digitos in range(0, 100):
+            c = extrair_citacoes_de_norma(f"Lei 1.234/{dois_digitos:02d}")[0]
+            assert c.ano <= atual, f"/{dois_digitos:02d} resolveu para {c.ano}"
+
     def test_artigo_antes_da_norma(self):
         c = extrair_citacoes_de_norma("art. 37 da Lei 8.112/1990")[0]
         assert (c.numero, c.artigo) == (8112, "37")

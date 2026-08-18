@@ -1,0 +1,77 @@
+{
+  "execution_start": "2026-08-18T15:10:12.069991",
+  "component": "run_flow",
+  "execution_id": "20260818_151012_069790",
+  "entries": [
+    {
+      "timestamp": "2026-08-18T15:10:12.071135",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "logger_init",
+      "message": "JSONFlowLogger inicializado para run_flow",
+      "data": null,
+      "execution_id": "20260818_151012_069790",
+      "step_id": "logger_init_1"
+    },
+    {
+      "timestamp": "2026-08-18T15:10:12.071403",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_start",
+      "message": "🚀 Iniciando execução via run_flow",
+      "data": {
+        "input_type": "dict",
+        "input_data": {
+          "disciplina": "Direito Constitucional",
+          "tipo_questao": "peca",
+          "tipo_peca": "recurso_extraordinario"
+        },
+        "timestamp": "2026-08-18T15:10:12.071401"
+      },
+      "execution_id": "20260818_151012_069790",
+      "step_id": "flow_start_2"
+    },
+    {
+      "timestamp": "2026-08-18T15:10:12.071625",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "input_conversion",
+      "message": "Dict extraído para parâmetros",
+      "data": {
+        "disciplina": "Direito Constitucional",
+        "tipo_questao": "peca",
+        "tipo_peca": "recurso_extraordinario"
+      },
+      "execution_id": "20260818_151012_069790",
+      "step_id": "input_conversion_3"
+    },
+    {
+      "timestamp": "2026-08-18T15:10:12.071828",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "questao_flow_start",
+      "message": "Executando via LangGraph questao_flow",
+      "data": null,
+      "execution_id": "20260818_151012_069790",
+      "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-18T15:10:52.188437",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 40.116997957229614,
+        "id_questao": "questao_peca_68142d90d5af_1787076652",
+        "disciplina": "Direito Constitucional",
+        "referencias_rag_count": 9
+      },
+      "execution_id": "20260818_151012_069790",
+      "step_id": "flow_complete_5"
+    }
+  ],
+  "last_updated": "2026-08-18T15:10:52.188785",
+  "total_steps": 5
+}

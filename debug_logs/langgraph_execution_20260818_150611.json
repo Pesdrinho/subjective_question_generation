@@ -54,8 +54,24 @@
       "data": null,
       "execution_id": "20260818_150611_244807",
       "step_id": "questao_flow_start_4"
+    },
+    {
+      "timestamp": "2026-08-18T15:06:37.747430",
+      "level": "INFO",
+      "component": "run_flow",
+      "function": "flow_complete",
+      "message": "✅ Execução completa via run_flow",
+      "data": {
+        "status": "success",
+        "tempo_execucao": 26.50105619430542,
+        "id_questao": "questao_parecer_794dda33a9ff_1787076397",
+        "disciplina": "Direito Administrativo",
+        "referencias_rag_count": 8
+      },
+      "execution_id": "20260818_150611_244807",
+      "step_id": "flow_complete_5"
     }
   ],
-  "last_updated": "2026-08-18T15:06:11.246997",
-  "total_steps": 4
+  "last_updated": "2026-08-18T15:06:37.747872",
+  "total_steps": 5
 }
