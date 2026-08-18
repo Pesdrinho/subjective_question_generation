@@ -220,7 +220,21 @@ CLAUDE.md
 .claude/rules/formatting-legal-docs.md
 
 # Docs
-docs/
+#
+# O corpus jurídico bruto fica de fora — são ~3,5 MB de .md que servem de
+# fonte para a vetorização, não de código.
+#
+# `docs/*` em vez de `docs/`: com o diretório inteiro excluído o git nem
+# desce nele, e a negação abaixo não teria efeito.
+docs/*
+
+# ...mas a documentação de transferência É versionada. Ela contém a
+# especificação da migração (docs 01-07), o PROGRESSO.md — que é o artefato de
+# auditoria do projeto, preenchido a cada entrega — e os JSONs de baseline, que
+# são a evidência das medições. Um harness cujo resultado não é versionado não
+# sustenta comparação antes/depois.
+!docs/tranferencia-subjetivas/
+
 flow_states/
 outputs/
 examples/
