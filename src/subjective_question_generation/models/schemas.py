@@ -122,6 +122,31 @@ class FlowState(BaseModel):
     # que todos os nós que o consumirem vejam EXATAMENTE o mesmo material.
     contexto_legislacao: str = ""
 
+    # ---------------------------------------------------- fontes oficiais
+    # Consulta de jurisprudência formulada para esta geração.
+    consulta_jurisprudencia: Optional[str] = None
+
+    # O documento-âncora JÁ RENDERIZADO para o prompt.
+    #
+    # É a variável mais importante desta migração. Guardar a âncora no estado
+    # sem injetá-la no prompt foi o defeito que anulou o valor da pesquisa
+    # oficial no serviço oral por semanas: bundle perfeito, âncora escolhida,
+    # auditoria completa — e o gerador escolhendo o tema por conta própria.
+    #
+    # Guardada renderizada, e não recalculada por etapa, porque texto de apoio,
+    # perguntas e padrão de resposta precisam ver EXATAMENTE o mesmo material.
+    # É o que evita que a pergunta seja sobre um acórdão e a resposta sobre
+    # outro.
+    material_ancora: str = ""
+
+    # Snapshot auditável criado ANTES da geração. O bundle completo NÃO viaja
+    # aqui: ele é persistido uma vez no cache, e o estado carrega só a
+    # identificação verificável. Ver flow/etapas/preparar_contexto.py.
+    generation_context_id: Optional[str] = None
+    generation_context_hash: Optional[str] = None
+    context_ready: bool = False
+    resumo_evidencia: Optional[Dict[str, Any]] = None
+
     # Degradação explícita: fonte -> motivo da falha.
     #
     # Existe para que "a fonte falhou" nunca se confunda com "a fonte não tinha

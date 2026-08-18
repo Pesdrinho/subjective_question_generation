@@ -167,6 +167,17 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
                 "fontes_com_falha",
             ]
         },
+        "preparar_contexto_geracao": {
+            "entrada": ["disciplina", "tipo_questao"],
+            "saida": [
+                "material_ancora",
+                "generation_context_id",
+                "generation_context_hash",
+                "context_ready",
+                "resumo_evidencia",
+                "fontes_com_falha",
+            ]
+        },
         "gerar_texto_apoio": {
             "entrada": ["disciplina", "prompts", "contexto_pesquisa"],
             "saida": ["texto_apoio", "tipo_texto_apoio"]

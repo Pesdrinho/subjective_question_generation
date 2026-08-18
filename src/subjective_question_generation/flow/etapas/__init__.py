@@ -11,6 +11,7 @@ from .gerar_perguntas import gerar_perguntas
 from .gerar_quesitos import gerar_quesitos
 from .gerar_resposta import gerar_resposta
 from .gerar_texto_apoio import gerar_texto_apoio
+from .preparar_contexto import preparar_contexto_geracao
 from .realizar_pesquisa import realizar_pesquisa
 from .selecionar_prompts import selecionar_prompts
 from .verificar_legislacao import verificar_legislacao_citada
@@ -22,6 +23,7 @@ __all__ = [
     "gerar_quesitos",
     "gerar_resposta",
     "gerar_texto_apoio",
+    "preparar_contexto_geracao",
     "realizar_pesquisa",
     "selecionar_prompts",
     "verificar_legislacao_citada",

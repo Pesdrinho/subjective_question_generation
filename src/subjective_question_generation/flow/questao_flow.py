@@ -43,6 +43,7 @@ from .etapas import (
     gerar_quesitos,
     gerar_resposta,
     gerar_texto_apoio,
+    preparar_contexto_geracao,
     realizar_pesquisa,
     selecionar_prompts,
     verificar_legislacao_citada,
@@ -369,6 +370,33 @@ def run_formatar_questao(state: FlowState):
     # Retornar estado atualizado preservando todos os campos
     return create_state_update(state, updates, step_name)
 
+async def run_preparar_contexto_geracao(state: FlowState):
+    step_name = "preparar_contexto_geracao"
+
+    if isinstance(state, dict):
+        state = FlowState(**state)
+
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+
+    await preparar_contexto_geracao(state=state)
+
+    updates = {
+        "material_ancora": state.material_ancora,
+        "generation_context_id": state.generation_context_id,
+        "generation_context_hash": state.generation_context_hash,
+        "context_ready": state.context_ready,
+        "resumo_evidencia": state.resumo_evidencia,
+        "consulta_jurisprudencia": state.consulta_jurisprudencia,
+        "fontes_com_falha": state.fontes_com_falha,
+    }
+
+    log_state_transition(step_name, state, requirements["saida"])
+    track_state(step_name, state, "Pesquisa em fontes oficiais e congelamento do contexto")
+
+    return create_state_update(state, updates, step_name)
+
+
 async def run_verificar_legislacao_citada(state: FlowState):
     step_name = "verificar_legislacao_citada"
 
@@ -409,6 +437,10 @@ def get_questao_graph():
     # Varredura determinística do texto gerado. Sem LLM e, nesta fase, sem
     # rede: por isso não precisa de política de repetição.
     workflow.add_node("verificar_legislacao_citada", run_verificar_legislacao_citada)
+    # Pesquisa em fonte oficial e congelamento. Roda ANTES da geração porque a
+    # questão deve derivar do material recuperado; depois, ele serviria no
+    # máximo para conferir o que o modelo já tinha inventado.
+    workflow.add_node("preparar_contexto_geracao", run_preparar_contexto_geracao)
 
     # Nós que chamam LLM: repetição vale a pena porque a falha é quase sempre
     # do provedor, e perder um deles descarta a geração inteira já paga.
@@ -422,7 +454,8 @@ def get_questao_graph():
     workflow.set_entry_point("carregar_inputs")
     workflow.add_edge("carregar_inputs", "selecionar_prompts")
     workflow.add_edge("selecionar_prompts", "realizar_pesquisa")
-    workflow.add_edge("realizar_pesquisa", "gerar_texto_apoio")
+    workflow.add_edge("realizar_pesquisa", "preparar_contexto_geracao")
+    workflow.add_edge("preparar_contexto_geracao", "gerar_texto_apoio")
     workflow.add_edge("gerar_texto_apoio", "gerar_perguntas")
     workflow.add_edge("gerar_perguntas", "gerar_resposta")
     # Entre a resposta e os quesitos: é preciso que o texto já exista para
