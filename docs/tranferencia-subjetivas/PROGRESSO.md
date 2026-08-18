@@ -958,9 +958,66 @@ congelado, o gate diz **não apurado** em vez de verde. A terceira mostra a
 
 | ID | Entrega | Status | Data | Commit | Testes | Evidência |
 |---|---|---|---|---|---|---|
-| F9.1 | Medição final e tabela antes/depois | pendente | — | — | — | — |
-| F9.2 | Decisão sobre `EVIDENCE_POLICY` (`corpus_anchored` → `strict`) | pendente | — | — | — | — |
-| F9.3 | Comparação entre modelos (2 eixos: qualidade **e** taxa de sucesso) | pendente | — | — | — | — |
+| F9.1 | Medição final e tabela antes/depois | **parcial** | 2026-08-18 | — | 7/10 (3 falhas por crédito) | [`baseline/final.json`](baseline/final.json) — ver aviso no painel |
+| F9.2 | Decisão sobre `EVIDENCE_POLICY` | **concluído — não migrar** | 2026-08-18 | — | n/a | 7 outputs do lote, ver nota F9.2 |
+| F9.3 | Comparação entre modelos (2 eixos) | **bloqueado** | — | — | — | saldo do OpenRouter esgotado |
+
+**Nota F9.2 — a política fica em `corpus_anchored`, e a razão surpreende.**
+
+Extraído dos sete outputs do lote final, que registram autoridade e verificação
+da âncora:
+
+| Disciplina · modalidade | Âncora | Autoridade | Verificação | Palavras |
+|---|---|---|---|---:|
+| Constitucional · `padrao` | ✅ | `official_primary` | `content_verified` | 2.584 |
+| Civil · `padrao` | ✅ | `official_primary` | `content_verified` | 753 |
+| Tributário · `parecer` | ✅ | `official_primary` | `content_verified` | 493 |
+| Administrativo · `parecer` | ❌ | — | — | — |
+| Proc. Civil · `peca/peticao_inicial` | ❌ | — | — | — |
+| Civil · `peca/contestacao` | ❌ | — | — | — |
+| Administrativo · `peca/apelacao` | ❌ | — | — | — |
+
+Duas leituras, e a segunda inverte a pergunta:
+
+1. **Disponibilidade de âncora: 3 de 7 (43%)**, abaixo dos 60% da rodada
+   anterior e muito abaixo da barra de ~80%. As quatro ausências dão todas o
+   mesmo motivo — *"nenhum item com texto para servir de âncora"*.
+
+2. **Das âncoras produzidas, 3 de 3 já satisfazem `strict`.** Todas são
+   `official_primary` + `content_verified`. Ou seja: neste lote, migrar para
+   `strict` **não teria rejeitado nada** — seria um no-op.
+
+O gargalo não é a qualidade da âncora, é a **existência** dela. Ligar `strict`
+hoje não melhora nenhuma métrica medida e acrescenta um modo de falha: a
+validação do `EvidenceBundle` levanta quando a âncora não é fonte primária
+verificada (`evidence.py:196`), e a geração cai para `SEM_ANCORA_OFICIAL`.
+
+Que esse modo de falha é real está registrado: a verificação da F4 mediu uma
+âncora `secondary` / `identity_verified` de **114 palavras**, vinda da
+jurisprudencias.ai. `strict` teria transformado aquela execução em execução sem
+âncora nenhuma.
+
+> **Decisão: `EVIDENCE_POLICY` permanece `corpus_anchored`.** Não porque a
+> barra de 80% não foi atingida — embora não tenha sido —, mas porque a medição
+> mostra que `strict` não tem o que rejeitar. Apertar um critério que hoje não
+> morde, num lote em que o problema medido é a **ausência** de material, troca
+> benefício zero por risco real.
+>
+> **O trabalho que os dados apontam** não é endurecer a política: é atacar as
+> 4 execuções em 7 sem nenhum item com texto. É cobertura de fonte, e vale mais
+> que qualquer ajuste de política.
+
+**O ajuste pendente da métrica de adesão não pôde ser avaliado.** O limiar de
+33% de sobreposição é calibrado para `padrao` e mede a coisa errada em peça —
+mas **nenhuma das três peças bem-sucedidas do lote final produziu âncora**, e
+sem âncora a métrica devolve `None`. A correção continua pendente, agora também
+sem dado novo para orientá-la.
+
+**Nota F9.3 — bloqueada por saldo.** A comparação entre modelos (4 questões ×
+3 candidatos, ~US$ 1,50 pelo doc 06 §7) precisa de crédito no OpenRouter, que
+se esgotou no meio da F9.1. Os dois eixos a registrar por modelo continuam
+valendo: qualidade **e** taxa de execução bem-sucedida — um modelo excelente
+que falha um terço das vezes não serve para uma etapa sem substituto.
 
 ---
 
@@ -969,21 +1026,61 @@ congelado, o gate diz **não apurado** em vez de verde. A terceira mostra a
 Medido pelo harness (`scripts/harness_baseline.py`), sempre nas mesmas
 configurações. Cada coluna é uma execução datada do mesmo comando.
 
-| Métrica | Baseline | pós-F2b | pós-F4 | pós-F6 | Final |
+| Métrica | Baseline | pós-F2b | pós-F4 | pós-F6 | Final ⚠️ |
 |---|---|---|---|---|---|
-| Data da medição | 2026-08-17 | 2026-08-18 | 2026-08-18 | 2026-08-18 | |
-| Execuções bem-sucedidas | **10/10** | **10/10** | **10/10** | **10/10** | |
-| **Jurisprudência recuperada usada na questão** | *não medido* | *não medido* | **0/7** | **3/6** | |
-| **Vazamento de spoiler no enunciado** | *não medido* | *não medido* | *não medido* | **0 em 6** | |
-| Citações sem lastro | *não medido* | *não medido* | *não medido* | *não medido* | |
-| Normas citadas por questão | *não medido* | 2,0 | 1,9 | 1,4 | |
-| Normas com vigência apurada | *não medido* | 1,6 | 1,5 | 1,2 | |
-| **Normas inexistentes (invenção)** | *não medido* | **1 em 10** | 0 em 10 | **0 em 10** | |
-| Dispositivos revogados citados | *não medido* | **0** | **0** | **0** | |
-| Issues bloqueantes de escopo | *não medido* | *não medido* | *não medido* | *não medido* | |
-| Referências RAG por geração | 8,8 | 8,8 | 8,8 | 8,8 | |
-| Tokens por geração (entrada / saída) | 19.320 / 1.889 | 19.353 / 1.896 | 19.392 / 1.856 | 23.502 / 1.785 | |
-| Latência p50 · p95 | 25,5 s · 31,1 s | 31,3 s · 37,5 s | 35,2 s · 47,1 s | 43,5 s · 90,5 s | |
+| Data da medição | 2026-08-17 | 2026-08-18 | 2026-08-18 | 2026-08-18 | 2026-08-18 |
+| Execuções bem-sucedidas | **10/10** | **10/10** | **10/10** | **10/10** | **7/10** ⚠️ |
+| **Jurisprudência recuperada usada na questão** | *não medido* | *não medido* | **0/7** | **3/6** | **3/3** |
+| **Vazamento de spoiler no enunciado** | *não medido* | *não medido* | *não medido* | **0 em 6** | *não medido* ¹ |
+| Citações sem lastro | *não medido* | *não medido* | *não medido* | *não medido* | **1,4** |
+| Normas citadas por questão | *não medido* | 2,0 | 1,9 | 1,4 | 1,1 |
+| Normas com vigência apurada | *não medido* | 1,6 | 1,5 | 1,2 | 0,7 |
+| **Normas inexistentes (invenção)** | *não medido* | **1 em 10** | 0 em 10 | **0 em 10** | **0 em 7** |
+| Dispositivos revogados citados | *não medido* | **0** | **0** | **0** | **0** |
+| Issues bloqueantes de escopo | *não medido* | *não medido* | *não medido* | *não medido* | **0** |
+| Referências RAG por geração | 8,8 | 8,8 | 8,8 | 8,8 | 8,9 |
+| Tokens por geração (entrada / saída) | 19.320 / 1.889 | 19.353 / 1.896 | 19.392 / 1.856 | 23.502 / 1.785 | 22.155 / 1.722 |
+| Latência p50 · p95 | 25,5 s · 31,1 s | 31,3 s · 37,5 s | 35,2 s · 47,1 s | 43,5 s · 90,5 s | 36,0 s · 43,9 s |
+
+¹ O harness **não** mede vazamento de spoiler — não há métrica para isso em
+`harness_baseline.py`. O `0 em 6` da coluna pós-F6 veio de inspeção manual das
+seis execuções com âncora, não do lote automatizado. Repetir o número aqui sem
+repetir a inspeção seria inventar medição.
+
+> ### ⚠️ A coluna Final está incompleta, e o motivo não é o sistema
+>
+> Três das dez execuções falharam com **HTTP 402 do OpenRouter** — saldo
+> insuficiente —, e são as três últimas da matriz: `peca/agravo_instrumento`,
+> `peca/recurso_especial` e `peca/recurso_extraordinario`. O crédito acabou no
+> meio do lote.
+>
+> As médias da coluna são calculadas sobre **7 execuções**, não 10, e as três
+> configurações ausentes são todas peça — a modalidade que mais cita
+> dispositivo. As linhas de citação e de norma desta coluna estão, portanto,
+> enviesadas para baixo. **A F9.1 fica `parcial` até o lote de dez rodar
+> inteiro.**
+>
+> #### O que a mensagem de erro revelou
+>
+> ```
+> 402 — You requested up to 65536 tokens, but can only afford 62361
+> ```
+>
+> `utils/llms.py` não define `max_tokens` em nenhum dos dois modelos, então
+> vale o teto de saída do Gemini 3 Flash: **65.536 tokens**. O OpenRouter
+> reserva crédito para esse pior caso a cada chamada.
+>
+> A saída real é de **1.722 tokens por geração inteira**, somando as cinco
+> chamadas — ~38× menos que o teto reservado numa única delas. Na prática, a
+> geração passa a falhar por reserva de crédito muito antes de o crédito ser
+> de fato necessário, e o saldo restante fica inutilizável.
+>
+> Um `max_tokens` explícito na casa de 8.192 daria ~8× de folga sobre a maior
+> saída já medida (939 tokens em `gerar_resposta`, F0.4) e tornaria o piso de
+> crédito previsível. **Não foi aplicado**: mudar a configuração do modelo no
+> meio da fase de medição faria a coluna Final deixar de ser comparável com as
+> quatro anteriores, que é a única coisa que o painel existe para permitir.
+> Fica como decisão para depois de fechar o lote.
 
 > ### ✅ `0/7` → `3/6` — a integração aconteceu
 >
@@ -1067,6 +1164,38 @@ seria medido e deu zero. A linha de base honesta precisa dessa distinção.
 > **Se ela continuar vazia depois de ligar as fontes, o resto das métricas não
 > significa nada** (doc 04 §5).
 
+### Antes e depois, neste repositório
+
+Linha de base de 17/08 contra a medição final de 18/08, no mesmo comando e na
+mesma matriz. Só as linhas em que as duas colunas existem.
+
+| Medida | Antes (F0) | Depois (Final) | |
+|---|---|---|---|
+| **Jurisprudência recuperada usada na questão** | *nenhuma fonte oficial existia* | **3/3 das execuções com âncora** | ⬆ |
+| **Normas inexistentes citadas (invenção)** | *não verificável* | **0** | ⬆ |
+| **Citações sem lastro** | *não verificável* | **1,4 por questão** | ⚑ agora medível |
+| **Issues bloqueantes de escopo** | *não verificável* | **0** | ⬆ |
+| **Dispositivos revogados citados** | *não verificável* | **0** | ⬆ |
+| Referências RAG por geração | 8,8 | 8,9 | = |
+| Tokens de entrada por geração | 19.320 | 22.155 | ⬇ +15% |
+| Latência p50 | 25,5 s | 36,0 s | ⬇ +41% |
+
+As cinco primeiras linhas não têm número "antes" porque **não havia como
+apurá-las**: a busca vetorial estava fora do ar (F0.5/F0.8), nenhuma fonte
+oficial era consultada e nenhum validador era chamado. O ganho não é uma
+melhora de percentual — é a passagem de *não verificável* para *verificado*.
+
+O custo está nas duas últimas linhas: +15% de entrada e +41% de latência p50,
+pagos em consulta HTTP a fonte oficial e no material de âncora que passou a
+viajar nos quatro prompts. É o preço da fundamentação, e ele é conhecido.
+
+> **A linha `1,4` merece leitura cuidadosa.** Ela não é uma piora: antes valia
+> *não medido*. É a primeira contagem de quantas citações do padrão de resposta
+> não se encontram em nenhuma fonte recuperada, e nasce alta em peça (2 a 4)
+> e baixa em `padrao`/`parecer` (0 a 1) — porque a peça cita dispositivo
+> processual por desenho, enquanto a âncora dela informa cabimento e rito. É o
+> mesmo descasamento que o ajuste pendente da métrica de adesão descreve.
+
 Referência do serviço oral, medida em 10/08/2026, para calibrar expectativa:
 
 | Medida | Antes | Depois |
@@ -1087,14 +1216,19 @@ a peça mais rara não passe meses sem ser exercitada.
 
 | # | Modalidade | Subtipo | Última execução | Status | Defeito observado |
 |---|---|---|---|---|---|
-| 1 | `padrao` | — | 2026-08-17 | ✅ 2/2 (Constitucional, Civil) | — |
-| 2 | `parecer` | — | 2026-08-17 | ✅ 2/2 (Administrativo, Tributário) | — |
-| 3 | `peca` | `peticao_inicial` | 2026-08-17 | ✅ Processual Civil | — |
-| 4 | `peca` | `contestacao` | 2026-08-17 | ✅ Civil | — |
-| 5 | `peca` | `apelacao` | 2026-08-17 | ✅ Administrativo | **passou** — a nota "already known to fail" de `test_peca_types.py` não se confirmou |
-| 6 | `peca` | `agravo_instrumento` | 2026-08-17 | ✅ Processual Civil | — |
-| 7 | `peca` | `recurso_especial` | 2026-08-17 | ✅ Tributário | — |
-| 8 | `peca` | `recurso_extraordinario` | 2026-08-17 | ✅ Constitucional | — |
+| 1 | `padrao` | — | 2026-08-18 | ✅ 2/2 (Constitucional, Civil) | — |
+| 2 | `parecer` | — | 2026-08-18 | ✅ 2/2 (Administrativo, Tributário) | — |
+| 3 | `peca` | `peticao_inicial` | 2026-08-18 | ✅ Processual Civil | sem âncora nesta rodada |
+| 4 | `peca` | `contestacao` | 2026-08-18 | ✅ Civil | sem âncora nesta rodada |
+| 5 | `peca` | `apelacao` | 2026-08-18 | ✅ Administrativo | sem âncora nesta rodada |
+| 6 | `peca` | `agravo_instrumento` | 2026-08-18 | ⚠️ **não exercitada no lote final** | 402 do OpenRouter; verificada à parte na F8, com âncora do STJ |
+| 7 | `peca` | `recurso_especial` | 2026-08-18 | ⚠️ **não exercitada no lote final** | 402 do OpenRouter |
+| 8 | `peca` | `recurso_extraordinario` | 2026-08-18 | ⚠️ **não exercitada no lote final** | 402 do OpenRouter |
+
+> **Três subtipos de peça ficaram sem cobertura no lote final**, e é exatamente
+> contra isso que esta matriz existe: a peça mais rara é a que passa meses sem
+> ser exercitada. As três precisam rodar assim que houver crédito, antes de a
+> F9.1 sair de `parcial`.
 
 As 8 configurações passaram na linha de base. `apelacao`, que
 `scripts/test_peca_types.py` pulava com a nota "already known to fail",
@@ -1111,6 +1245,8 @@ atualizada.
 | 2026-08-17 | Escopo: só o pipeline de geração; agente avaliador (doc 05) fica para depois | Ele depende de `citation_validator` e dos clientes Senado/jurisprudencias.ai, que só existem ao fim da F5 | Pedro |
 | 2026-08-17 | Usar **jurisprudencias.ai e STJ Dados Abertos**, as duas | Uma cobre a falha da outra. STJ é `official_primary` e vence a disputa por âncora; jurisprudencias.ai cobre STF e busca por texto livre, que o STJ não oferece. Ambas são fonte de verdade para a geração inteira | Pedro |
 | 2026-08-17 | Portar só `citation_validator` e `document_scope_validator`; `publication_gate` fica para decisão futura | Os 20 gates arrastam ~1.100 linhas modeladas para questão oral. `VERBOS_DE_COMANDO` não tem "interponha"/"conteste"/"opine", então toda peça e todo parecer seriam reprovados sem reescrita | Pedro |
+| 2026-08-18 | Gates nascem e **permanecem** em observação; `MODO_OBSERVACAO` é constante de módulo, não variável de ambiente | Zero dispositivos revogados em quatro lotes e zero issues bloqueantes de escopo em 7 execuções — nenhum sinal que justifique bloquear. E ligar o bloqueio deve ser commit revisável, não valor que alguém muda em produção | Claude, sobre os dados |
+| 2026-08-18 | **`EVIDENCE_POLICY` fica em `corpus_anchored`** | As 3 âncoras produzidas no lote final já satisfazem `strict` — migrar seria no-op. O gargalo medido é ausência de âncora (4 em 7), não qualidade dela. Ver nota F9.2 | Claude, sobre os dados |
 
 ---
 
