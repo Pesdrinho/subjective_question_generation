@@ -17,6 +17,7 @@ próximo passo natural quando o volume por acórdão precisar ser maior.
 from __future__ import annotations
 
 import re
+import unicodedata
 from datetime import date, datetime
 from typing import Any
 
@@ -40,6 +41,22 @@ DATASETS_ESPELHOS = {
 }
 
 DATASET_INTEGRAS = "integras-de-decisoes-terminativas-e-acordaos-do-diario-da-justica"
+
+
+def _sem_acento(texto: str) -> str:
+    """
+    Minúscula sem acento, dos DOIS lados da comparação.
+
+    A busca fazia apenas `lower()`. O acervo do STJ é redigido em caixa alta
+    com acento ("PRESCRIÇÃO", "CONTRATO BANCÁRIO"), e uma consulta escrita sem
+    acento — que é como o modelo frequentemente a formula — não casava nada.
+    Medido em 18/08/2026: "prescricao tributaria credito" achou 0 de 6 meses,
+    e "contrato bancario juros", 1 de 6.
+
+    O cliente da jurisprudencias.ai já normalizava assim; este não.
+    """
+    decomposto = unicodedata.normalize("NFKD", texto or "")
+    return "".join(c for c in decomposto if not unicodedata.combining(c)).lower()
 
 
 def _para_data(valor: Any) -> date | None:
@@ -197,7 +214,7 @@ class STJOpenDataClient(FonteOficial):
             arquivo = jsons[0]["name"]
 
         espelhos = await self.baixar_espelhos(dataset, arquivo)
-        palavras = [t for t in re.split(r"\W+", termos.lower()) if len(t) > 3]
+        palavras = [t for t in re.split(r"\W+", _sem_acento(termos)) if len(t) > 3]
         if not palavras:
             raise ValueError(f"consulta sem termos aproveitáveis: {termos!r}")
 
@@ -209,7 +226,7 @@ class STJOpenDataClient(FonteOficial):
 
         pontuados: list[tuple[int, dict]] = []
         for espelho in espelhos:
-            corpo = _texto_do_acordao(espelho).lower()
+            corpo = _sem_acento(_texto_do_acordao(espelho))
             pontos = sum(1 for p in palavras if p in corpo)
             if pontos >= minimo:
                 pontuados.append((pontos, espelho))
