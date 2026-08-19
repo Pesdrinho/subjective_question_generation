@@ -52,8 +52,6 @@ extend-exclude = [
     "debug_logs",
     "flow_states",
     "docs",
-    # Suíte da arquitetura CrewAI anterior, não coletada. Ver tests/legacy/README.md.
-    "tests/legacy",
 ]
 
 [tool.ruff.lint]

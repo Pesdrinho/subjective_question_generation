@@ -2,7 +2,7 @@
 Ponto de entrada principal modernizado do sistema de geração de questões jurídicas.
 
 Este módulo fornece a interface principal para executar o sistema
-usando FlowManager unificado.
+usando o grafo LangGraph de `flow/questao_flow.py`.
 """
 
 import logging

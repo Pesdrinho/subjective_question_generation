@@ -30,9 +30,7 @@ from src.subjective_question_generation.models.schemas import (
     # FormatterCrewOutput REMOVIDO - substituído por formatação determinística
 )
 from src.subjective_question_generation.models.schemas import QuestaoJuridica
-from src.subjective_question_generation.utils.crew_helpers import CrewConfigLoader
 from src.subjective_question_generation.utils.state_validators import FlowStateValidator
-from src.subjective_question_generation.flow.flow_manager import FlowManager
 
 # ===================================================================================================== #
 #                                        FIXTURES DE CONFIGURAÇÃO                                      #
@@ -341,15 +339,8 @@ def questao_juridica_peca(quesitos_fixos_sample, referencia_legal_sample):
 # ===================================================================================================== #
 
 # crew_condition_checker removido - não usado mais
-
-@pytest.fixture
-def flow_manager_mock(temp_output_dir):
-    """FlowManager com configurações de teste."""
-    return FlowManager(
-        output_dir=temp_output_dir,
-        log_level="DEBUG",
-        save_intermediate=True
-    )
+# flow_manager_mock removido junto com o FlowManager, que o StateGraph
+# substituiu. Nenhum teste ativo o usava.
 
 # ===================================================================================================== #
 #                                        FIXTURES DE MOCKS                                            #

@@ -437,43 +437,10 @@ def iniciar_api(host: str = "0.0.0.0", port: int = 8000):
 # ===================================================================================================== #
 
 if __name__ == "__main__":
-    # Exemplo de uso
-    # import asyncio
-    # from pprint import pprint
-
-    # print("🔗 EXEMPLO DE USO DA INTERFACE")
-    # print("="*50)
-
-    # # Criar payload exemplo (mesmo usado em run.py)
-    # payload_exemplo = {
-    #     "disciplina": "Direito Constitucional",
-    #     "tipo_questao": TipoQuestao.PARECER,
-    # }
-
-    # async def exemplo():
-    #     print(f"📋 Testando interface...")
-    #     print(f"   Disciplina: {payload_exemplo['disciplina']}")
-    #     print(f"   Tipo: {payload_exemplo['tipo_questao'].value}")
-
-    #     try:
-    #         # Usar EXATAMENTE a mesma função que run.py
-    #         flow_manager = FlowManager()
-    #         resultado = flow_manager.executar_fluxo(payload_exemplo)
-
-    #         print(f"\n✅ RESULTADO:")
-    #         print(f"   Status: {resultado.status}")
-    #         print(f"   Mensagem: {resultado.mensagem}")
-
-    #         if resultado.questao:
-    #             print(f"   Questão ID: {resultado.questao.id_questao}")
-
-    #         print(f"\n🎯 CORRESPONDÊNCIA GARANTIDA: run.py ↔️ api")
-
-    #     except Exception as e:
-    #         print(f"❌ Erro: {e}")
-
-    # # Executar exemplo
-    # asyncio.run(exemplo())
+    # O exemplo comentado que vivia aqui chamava `FlowManager.executar_fluxo` e
+    # lia `resultado.mensagem` — uma classe que o StateGraph substituiu e um
+    # campo que o `FlowResult` não tem. Exemplo que não roda mais engana mais do
+    # que ajuda; o caminho vivo é `flow_executor.run_flow`.
 
     print("\n🚀 Iniciando API...")
     iniciar_api()

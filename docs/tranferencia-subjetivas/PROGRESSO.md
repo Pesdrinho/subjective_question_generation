@@ -79,6 +79,15 @@ apagados**: descartar é decisão do dono do repositório. Enquanto estavam em
 `tests/`, as seis falhas de importação interrompiam a coleta inteira, o que
 impedia `pytest` de ser gate de CI.
 
+> **Atualização de 19/08/2026 — `tests/legacy/` foi apagado.** Decisão do
+> usuário, tomada na limpeza pós-F9. Saíram com ele os três módulos que só a
+> suíte legada mantinha vivos (`flow/flow_manager.py`,
+> `utils/crew_helpers.py`, `question_config/simple_prompt_selector.py`), mais
+> os dois imports mortos do `conftest.py`, a fixture `flow_manager_mock` e as
+> exclusões correspondentes em `pytest.ini` e `pyproject.toml`. Verificado
+> antes: nenhum teste ativo usava as fixtures, e nenhum módulo de produção
+> importava os três. Recuperável pelo histórico do git.
+
 Acrescentados dois markers que a migração vai usar: `network` (precisa de rede)
 e `llm` (consome cota), para que o CI possa excluí-los por padrão.
 `--disable-warnings` foi removido de propósito — era ele que escondia os avisos
