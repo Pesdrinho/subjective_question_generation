@@ -19,6 +19,7 @@ from dotenv import load_dotenv
 # O import de langchain_google_genai existia aqui sem uso e foi removido junto
 # com a dependência, que é pesada (arrasta google-genai e grpc).
 from langchain_openai import ChatOpenAI
+from loguru import logger
 
 # Carregar variáveis de ambiente
 load_dotenv()
@@ -50,14 +51,15 @@ class _LLMPreguicoso:
     `gemini_flash.invoke(...)` sem saber que há indireção.
     """
 
-    def __init__(self, **kwargs: Any) -> None:
+    def __init__(self, *, override_env: str | None = None, **kwargs: Any) -> None:
         object.__setattr__(self, "_kwargs", kwargs)
+        object.__setattr__(self, "_override_env", override_env)
         object.__setattr__(self, "_real", None)
 
     def _obter(self) -> ChatOpenAI:
         real = object.__getattribute__(self, "_real")
         if real is None:
-            kwargs = object.__getattribute__(self, "_kwargs")
+            kwargs = dict(object.__getattribute__(self, "_kwargs"))
             chave = os.getenv("OPENROUTER_API_KEY")
             if not chave:
                 raise RuntimeError(
@@ -65,6 +67,22 @@ class _LLMPreguicoso:
                     "chamado. Todo acesso a modelo deste serviço passa pelo "
                     "OpenRouter, inclusive embeddings."
                 )
+
+            # Troca de modelo por variável de ambiente.
+            #
+            # O doc 06 §7 diz que "a troca é uma linha de configuração"; sem
+            # isto, era uma linha de **código**, e comparar candidatos exigia
+            # editar o módulo entre execuções — que é como se compara errado,
+            # porque a edição não fica no rastro da medição.
+            #
+            # Lido aqui, e não no import, para que valha a mesma preguiça: quem
+            # define a variável antes da primeira chamada é atendido.
+            override_env = object.__getattribute__(self, "_override_env")
+            override = os.getenv(override_env, "").strip() if override_env else ""
+            if override:
+                logger.info(f"🔀 {override_env}={override} (padrão: {kwargs.get('model')})")
+                kwargs["model"] = override
+
             real = ChatOpenAI(api_key=chave, base_url=OPENROUTER_BASE_URL, **kwargs)
             object.__setattr__(self, "_real", real)
         return real
@@ -82,8 +100,28 @@ class _LLMPreguicoso:
 
 
 # Gemini Flash via OpenRouter (modelo principal para geração)
+# Teto de saída por chamada.
+#
+# Sem isto vale o teto do modelo — 65.536 no Gemini 3 Flash —, e o OpenRouter
+# **reserva crédito para o pior caso a cada chamada**. Em 18/08/2026 isso
+# interrompeu um lote de medição no meio:
+#
+#     402 — You requested up to 65536 tokens, but can only afford 62361
+#
+# Havia saldo de sobra para o que a geração de fato consome; o que faltava era
+# saldo para a reserva. Três execuções se perderam por isso.
+#
+# 16.384 é escolhido sobre medição, não por gosto: a maior geração INTEIRA já
+# observada somou 14.762 tokens de saída (claude-sonnet-5, recurso
+# extraordinário, 20/08/2026) distribuídos em cinco chamadas — nenhuma chamada
+# isolada chega perto do teto, e ele reduz a reserva em 4×. Ajustável por
+# ambiente para quem trocar por um modelo mais verboso.
+MAX_TOKENS_GERACAO = int(os.getenv("LLM_MAX_TOKENS_GERACAO", "16384"))
+
 gemini_flash = _LLMPreguicoso(
+    override_env="LLM_MODEL_GERACAO",
     model="google/gemini-3-flash-preview",
+    max_tokens=MAX_TOKENS_GERACAO,
     temperature=0.5,
     request_timeout=120,
     verbose=True,

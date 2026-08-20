@@ -138,8 +138,22 @@ _CONTROLLED_SCOPE_TERMS: list[tuple[str, list[Pattern[str]]]] = [
             # controlled scope; otherwise the validator flags the answer for
             # merely repeating the verb used by the prompt.
             _compile(r"\bteoria\s+da\s+ponderacao\b"),
-            _compile(r"\bproporcionalidade\b"),
-            _compile(r"\brazoabilidade\b"),
+            # Bare "proporcionalidade"/"razoabilidade" were dropped for the same
+            # reason the bare verb was, and it took a real measurement to see it:
+            # the first blocking issue this gate ever produced (20/08/2026,
+            # Direito Civil) fired on "sopesadas para garantir a
+            # proporcionalidade da verba indenizatória" — the standard formula
+            # for quantum of dano moral under art. 944 CC, not an invocation of
+            # constitutional balancing. The anchor was about the very same
+            # subject and simply never spells the word.
+            #
+            # Only the doctrinal pairing opens the scope now: `principio da
+            # proporcionalidade` and the canonical three-prong vocabulary, which
+            # ordinary damages language does not reach for.
+            _compile(r"\bprincipio\s+da\s+(?:proporcionalidade|razoabilidade)\b"),
+            _compile(r"\b(?:juizo|teste)\s+de\s+proporcionalidade\b"),
+            _compile(r"\bproporcionalidade\s+em\s+sentido\s+estrito\b"),
+            _compile(r"\bnecessidade\s+e\s+adequacao\b"),
         ],
     ),
     (

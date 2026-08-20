@@ -999,9 +999,10 @@ congelado, o gate diz **não apurado** em vez de verde. A terceira mostra a
 
 | ID | Entrega | Status | Data | Commit | Testes | Evidência |
 |---|---|---|---|---|---|---|
-| F9.1 | Medição final e tabela antes/depois | **parcial** | 2026-08-18 | — | 7/10 (3 falhas por crédito) | [`baseline/final.json`](baseline/final.json) — ver aviso no painel |
+| F9.1 | Medição final e tabela antes/depois | **concluído** | 2026-08-20 | — | **10/10** | [`baseline/final.json`](baseline/final.json) |
 | F9.2 | Decisão sobre `EVIDENCE_POLICY` | **concluído — não migrar** | 2026-08-18 | — | n/a | 7 outputs do lote, ver nota F9.2 |
-| F9.3 | Comparação entre modelos (2 eixos) | **bloqueado** | — | — | — | saldo do OpenRouter esgotado |
+| F9.3 | Comparação entre modelos (2 eixos) | **concluído** | 2026-08-20 | — | 12/12 execuções | [`baseline/modelos/`](baseline/modelos/), ver nota F9.3 |
+| F9.4 | Ajuste da régua de adesão + `max_tokens` | **concluído** | 2026-08-20 | — | suíte → **347 passed** | ver nota F9.1 |
 
 **Nota F9.2 — a política fica em `corpus_anchored`, e a razão surpreende.**
 
@@ -1054,11 +1055,72 @@ mas **nenhuma das três peças bem-sucedidas do lote final produziu âncora**, e
 sem âncora a métrica devolve `None`. A correção continua pendente, agora também
 sem dado novo para orientá-la.
 
-**Nota F9.3 — bloqueada por saldo.** A comparação entre modelos (4 questões ×
-3 candidatos, ~US$ 1,50 pelo doc 06 §7) precisa de crédito no OpenRouter, que
-se esgotou no meio da F9.1. Os dois eixos a registrar por modelo continuam
-valendo: qualidade **e** taxa de execução bem-sucedida — um modelo excelente
-que falha um terço das vezes não serve para uma etapa sem substituto.
+### Nota F9.3 — comparação entre modelos
+
+Doze gerações, quatro configurações idênticas em três candidatos, um processo
+por modelo (`scripts/comparar_modelos.py`). Custo real: **US$ 1,00**, contra
+US$ 1,50 projetados no doc 06 §7.
+
+| | gemini-3-flash | gpt-5.1 | claude-sonnet-5 |
+|---|---:|---:|---:|
+| **Taxa de sucesso** | **4/4** | **4/4** | **4/4** |
+| Latência média | **42,0 s** | 62,3 s | 117,5 s |
+| Custo das 4 gerações | **US$ 0,071** | US$ 0,280 | US$ 0,647 |
+| Citações sem lastro (média) | 1,8 | **0,2** | 1,8 |
+| **Citações sem lastro (taxa)** | 23% | **6%** | 24% |
+| Citações emitidas (total) | 31 | **18** | 29 |
+| Issues bloqueantes de escopo | 0,2 | **0** | **0** |
+| Normas inexistentes | **0** | **0** | **0** |
+| Adesão à âncora (média) | 0,30 | 0,30 | 0,30 |
+| Padrão de resposta (chars) | 3.590 | 12.380 | 6.986 |
+
+#### O aviso do doc 06 §7 não se reproduziu
+
+A medição de 10/08 no serviço oral registrou o modelo forte **falhando em dois
+terços das execuções**, e era esse o risco que justificava medir os dois eixos.
+Aqui os três candidatos fizeram **4/4**. O eixo de confiabilidade, que era o
+decisivo lá, não separou ninguém aqui — provavelmente porque a `RetryPolicy` da
+F0.3 e a degradação da F0.4 entraram no meio.
+
+Medir os dois eixos continuou valendo a pena: foi assim que se soube que ele
+deixou de discriminar.
+
+#### O que separou os candidatos foi lastro, não tamanho
+
+`gpt-5.1` cita **menos** (18 contra 31) e erra muito menos (6% contra 23%).
+Seletividade, não verbosidade — e note que ele faz isso escrevendo o padrão de
+resposta **mais longo** dos três, 3,4× o do Gemini. Escrever mais e citar menos,
+com o que cita lastreado, é exatamente o comportamento desejado.
+
+`claude-sonnet-5` custa 9× o Gemini e 2,3× o gpt-5.1, leva 2,8× mais tempo, e
+na taxa de citação sem lastro **empata com o Gemini** (24% contra 23%). Nestas
+quatro execuções ele não se paga.
+
+A adesão à âncora foi **0,30 nos três** — a injeção da F6 funciona igual
+independente do modelo, o que é um bom sinal sobre o prompt e um mau sinal
+sobre a métrica: se ela não distingue três modelos tão diferentes, mede mais o
+prompt que o modelo.
+
+> ### Recomendação: cenário misto, como o doc 06 §7 previu
+>
+> O doc antecipou que o modelo forte ajuda onde há **raciocínio jurídico
+> encadeado** e quase nada onde a tarefa é formatação. Os dados sustentam isso,
+> e a etapa onde a diferença aparece é `gerar_resposta` — é lá que as citações
+> nascem, e é a taxa de citação sem lastro que separa os candidatos.
+>
+> Trocar o pipeline inteiro para `gpt-5.1` custaria ~4× (US$ 0,071 → US$ 0,280
+> por 4 gerações). Trocar **só `gerar_resposta`** captura a maior parte do ganho
+> por uma fração do custo.
+>
+> **Não implementado**: a troca por etapa exige um `LLM_MODEL_*` por nó, e a
+> amostra é de quatro execuções por candidato. Antes de mexer no pipeline de
+> produção, vale repetir a comparação restrita a `gerar_resposta`, com n maior.
+> Fica registrado como a próxima decisão de modelo, com o dado que a sustenta.
+
+**A troca é uma linha de configuração, agora de fato.** `LLM_MODEL_GERACAO`
+sobrescreve o modelo sem editar código — antes era uma linha de **código**, e
+comparar candidatos exigia editar o módulo entre execuções, o que deixa a
+edição fora do rastro da medição.
 
 ---
 
@@ -1067,61 +1129,109 @@ que falha um terço das vezes não serve para uma etapa sem substituto.
 Medido pelo harness (`scripts/harness_baseline.py`), sempre nas mesmas
 configurações. Cada coluna é uma execução datada do mesmo comando.
 
-| Métrica | Baseline | pós-F2b | pós-F4 | pós-F6 | Final ⚠️ |
+| Métrica | Baseline | pós-F2b | pós-F4 | pós-F6 | **Final** |
 |---|---|---|---|---|---|
-| Data da medição | 2026-08-17 | 2026-08-18 | 2026-08-18 | 2026-08-18 | 2026-08-18 |
-| Execuções bem-sucedidas | **10/10** | **10/10** | **10/10** | **10/10** | **7/10** ⚠️ |
-| **Jurisprudência recuperada usada na questão** | *não medido* | *não medido* | **0/7** | **3/6** | **3/3** |
-| **Vazamento de spoiler no enunciado** | *não medido* | *não medido* | *não medido* | **0 em 6** | *não medido* ¹ |
-| Citações sem lastro | *não medido* | *não medido* | *não medido* | *não medido* | **1,4** |
-| Normas citadas por questão | *não medido* | 2,0 | 1,9 | 1,4 | 1,1 |
-| Normas com vigência apurada | *não medido* | 1,6 | 1,5 | 1,2 | 0,7 |
-| **Normas inexistentes (invenção)** | *não medido* | **1 em 10** | 0 em 10 | **0 em 10** | **0 em 7** |
+| Data da medição | 2026-08-17 | 2026-08-18 | 2026-08-18 | 2026-08-18 | **2026-08-20** |
+| Execuções bem-sucedidas | **10/10** | **10/10** | **10/10** | **10/10** | **10/10** |
+| **Jurisprudência recuperada usada na questão** | *não medido* | *não medido* | **0/7** | **3/6** | **2/7** ¹ |
+| ↳ *adesão à âncora (mediana)* | — | — | — | — | **28%** |
+| **Vazamento de spoiler no enunciado** | *não medido* | *não medido* | *não medido* | **0 em 6** | *não medido* ² |
+| Citações sem lastro | *não medido* | *não medido* | *não medido* | *não medido* | **1,5** |
+| Normas citadas por questão | *não medido* | 2,0 | 1,9 | 1,4 | 1,3 |
+| Normas com vigência apurada | *não medido* | 1,6 | 1,5 | 1,2 | 1,0 |
+| **Normas inexistentes (invenção)** | *não medido* | **1 em 10** | 0 em 10 | **0 em 10** | **0 em 10** |
 | Dispositivos revogados citados | *não medido* | **0** | **0** | **0** | **0** |
-| Issues bloqueantes de escopo | *não medido* | *não medido* | *não medido* | *não medido* | **0** |
-| Referências RAG por geração | 8,8 | 8,8 | 8,8 | 8,8 | 8,9 |
-| Tokens por geração (entrada / saída) | 19.320 / 1.889 | 19.353 / 1.896 | 19.392 / 1.856 | 23.502 / 1.785 | 22.155 / 1.722 |
-| Latência p50 · p95 | 25,5 s · 31,1 s | 31,3 s · 37,5 s | 35,2 s · 47,1 s | 43,5 s · 90,5 s | 36,0 s · 43,9 s |
+| Issues bloqueantes de escopo | *não medido* | *não medido* | *não medido* | *não medido* | **0,1** ³ |
+| Âncora recuperada (disponibilidade) | — | — | 7/10 | 6/10 | **7/10** |
+| Referências RAG por geração | 8,8 | 8,8 | 8,8 | 8,8 | 8,8 |
+| Tokens por geração (entrada / saída) | 19.320 / 1.889 | 19.353 / 1.896 | 19.392 / 1.856 | 23.502 / 1.785 | 22.410 / 1.756 |
+| Latência p50 · p95 | 25,5 s · 31,1 s | 31,3 s · 37,5 s | 35,2 s · 47,1 s | 43,5 s · 90,5 s | 31,1 s · 120,4 s |
 
-¹ O harness **não** mede vazamento de spoiler — não há métrica para isso em
-`harness_baseline.py`. O `0 em 6` da coluna pós-F6 veio de inspeção manual das
-seis execuções com âncora, não do lote automatizado. Repetir o número aqui sem
-repetir a inspeção seria inventar medição.
+¹ **`2/7` não é regressão — é o limiar mordendo o meio da distribuição.** Os
+sete valores de adesão medidos foram **24, 24, 28, 28, 32, 40 e 72%**. Cinco
+deles estão a menos de dez pontos do corte de 33%, e dois ficaram a **um ponto**
+dele. Ler a queda de `3/6` para `2/7` como piora é ler ruído.
 
-> ### ⚠️ A coluna Final está incompleta, e o motivo não é o sistema
->
-> Três das dez execuções falharam com **HTTP 402 do OpenRouter** — saldo
-> insuficiente —, e são as três últimas da matriz: `peca/agravo_instrumento`,
-> `peca/recurso_especial` e `peca/recurso_extraordinario`. O crédito acabou no
-> meio do lote.
->
-> As médias da coluna são calculadas sobre **7 execuções**, não 10, e as três
-> configurações ausentes são todas peça — a modalidade que mais cita
-> dispositivo. As linhas de citação e de norma desta coluna estão, portanto,
-> enviesadas para baixo. **A F9.1 fica `parcial` até o lote de dez rodar
-> inteiro.**
->
-> #### O que a mensagem de erro revelou
->
-> ```
-> 402 — You requested up to 65536 tokens, but can only afford 62361
-> ```
->
-> `utils/llms.py` não define `max_tokens` em nenhum dos dois modelos, então
-> vale o teto de saída do Gemini 3 Flash: **65.536 tokens**. O OpenRouter
-> reserva crédito para esse pior caso a cada chamada.
->
-> A saída real é de **1.722 tokens por geração inteira**, somando as cinco
-> chamadas — ~38× menos que o teto reservado numa única delas. Na prática, a
-> geração passa a falhar por reserva de crédito muito antes de o crédito ser
-> de fato necessário, e o saldo restante fica inutilizável.
->
-> Um `max_tokens` explícito na casa de 8.192 daria ~8× de folga sobre a maior
-> saída já medida (939 tokens em `gerar_resposta`, F0.4) e tornaria o piso de
-> crédito previsível. **Não foi aplicado**: mudar a configuração do modelo no
-> meio da fase de medição faria a coluna Final deixar de ser comparável com as
-> quatro anteriores, que é a única coisa que o painel existe para permitir.
-> Fica como decisão para depois de fechar o lote.
+Foi essa distribuição que motivou o ajuste da régua descrito abaixo. A hipótese
+anterior — de que o limiar era mal calibrado **para peça** — **não se
+confirmou**: neste lote as duas melhores adesões (40% e 72%) são justamente as
+duas peças, e as piores são `padrao` e `parecer`. O problema não é a modalidade,
+é transformar uma grandeza contínua em booleano perto da fronteira.
+
+² O harness não mede vazamento de spoiler; o `0 em 6` da coluna pós-F6 veio de
+inspeção manual. Repetir o número sem repetir a inspeção seria inventar medição.
+
+³ **A primeira issue bloqueante de escopo desde que o gate foi ligado — e é
+falso positivo.** Ver a análise na nota F9.1.
+
+### Nota F9.1 — o lote fechou, e três coisas apareceram
+
+**10 de 10.** O lote anterior parou em 7/10 por saldo do OpenRouter
+(preservado em [`baseline/final-parcial-402.json`](baseline/final-parcial-402.json)).
+Com crédito, as três peças que faltavam rodaram e nenhuma falhou.
+
+#### A primeira issue bloqueante de escopo é falso positivo
+
+`Direito Civil · padrao`, `pergunta_2`, rótulo *teoria da ponderação*,
+evidência `proporcionalidade`. A pergunta dizia:
+
+> *"…de que forma a gravidade da culpa do agente e a extensão do dano (art. 944
+> do Código Civil) devem ser sopesadas para garantir a **proporcionalidade** da
+> verba indenizatória?"*
+
+Isso é a fórmula corrente de arbitramento de dano moral, não invocação da
+teoria constitucional da ponderação. A âncora tratava do mesmíssimo assunto
+(dano extrapatrimonial por morte de animal de estimação) e apenas não escreve a
+palavra.
+
+É a mesma espécie do caso "procuradoria" que o doc 04 §2 relata — termo
+corrente confundido com regime jurídico. **Corrigido**: `proporcionalidade` e
+`razoabilidade` sozinhas deixaram de abrir o escopo controlado, exatamente como
+o módulo já havia decidido para o verbo "ponderar"; só a invocação doutrinária
+explícita (`princípio da proporcionalidade`, `proporcionalidade em sentido
+estrito`, `necessidade e adequação`) dispara. Quatro testes de regressão usam a
+pergunta real, e dois deles garantem que a régua foi **estreitada, não
+desligada**.
+
+> O número `0,1` fica registrado como medido. Repetido o lote com a correção,
+> ele daria `0` — mas isso é previsão, não medição, e o painel só registra o
+> segundo.
+
+#### A âncora está fazendo trabalho que a métrica de adesão não vê
+
+Cruzando presença de âncora com citações sem lastro nas dez execuções:
+
+| | execuções | citações sem lastro (média) |
+|---|---:|---:|
+| **com** âncora | 7 | **0,9** |
+| **sem** âncora | 3 | **3,0** |
+
+As duas piores execuções do lote (4 e 5 citações sem lastro) são justamente as
+duas que não recuperaram âncora. É evidência mais forte do valor da âncora do
+que a sobreposição de vocabulário — e sugere que *"citações sem lastro"* talvez
+seja a melhor linha-resumo do projeto, não a adesão.
+
+#### O ajuste da régua, enfim feito
+
+O harness passou a reportar `aderencia_ancora` (contínua) por execução, mais
+mediana e a lista de valores no resumo. O limiar de 33% **foi mantido** para
+não quebrar a comparabilidade das cinco colunas anteriores: a fração diz quantos
+passaram, a distribuição diz o quanto se passou perto. Sem ela, um lote inteiro
+a 32% e outro a 5% aparecem idênticos — ambos "0/7".
+
+#### `max_tokens`, aplicado agora que o lote fechou
+
+Nenhum dos dois modelos definia `max_tokens`, então valia o teto do Gemini 3
+Flash — **65.536** — e o OpenRouter reserva crédito para esse pior caso a cada
+chamada. Foi o que interrompeu o lote de 18/08: havia saldo de sobra para o que
+a geração consome, e faltava saldo para a *reserva*.
+
+Aplicado `MAX_TOKENS_GERACAO = 16.384`, ajustável por `LLM_MAX_TOKENS_GERACAO`.
+O número vem de medição, não de gosto: a maior geração inteira já observada
+somou **14.762** tokens de saída (claude-sonnet-5, recurso extraordinário)
+distribuídos em cinco chamadas, e nenhuma chamada isolada chega perto do teto.
+Reduz a reserva em 4×. Verificado em geração real depois da mudança: 1.609
+tokens de saída, sem truncamento, quatro gates verdes.
 
 > ### ✅ `0/7` → `3/6` — a integração aconteceu
 >
@@ -1212,30 +1322,37 @@ mesma matriz. Só as linhas em que as duas colunas existem.
 
 | Medida | Antes (F0) | Depois (Final) | |
 |---|---|---|---|
-| **Jurisprudência recuperada usada na questão** | *nenhuma fonte oficial existia* | **3/3 das execuções com âncora** | ⬆ |
+| **Jurisprudência recuperada usada na questão** | *nenhuma fonte oficial existia* | **2/7** (mediana de adesão 28%) | ⬆ |
 | **Normas inexistentes citadas (invenção)** | *não verificável* | **0** | ⬆ |
-| **Citações sem lastro** | *não verificável* | **1,4 por questão** | ⚑ agora medível |
+| **Citações sem lastro** | *não verificável* | **1,5 por questão** | ⚑ agora medível |
 | **Issues bloqueantes de escopo** | *não verificável* | **0** | ⬆ |
 | **Dispositivos revogados citados** | *não verificável* | **0** | ⬆ |
 | Referências RAG por geração | 8,8 | 8,9 | = |
-| Tokens de entrada por geração | 19.320 | 22.155 | ⬇ +15% |
-| Latência p50 | 25,5 s | 36,0 s | ⬇ +41% |
+| Tokens de entrada por geração | 19.320 | 22.410 | ⬇ +16% |
+| Latência p50 | 25,5 s | 31,1 s | ⬇ +22% |
 
 As cinco primeiras linhas não têm número "antes" porque **não havia como
 apurá-las**: a busca vetorial estava fora do ar (F0.5/F0.8), nenhuma fonte
 oficial era consultada e nenhum validador era chamado. O ganho não é uma
 melhora de percentual — é a passagem de *não verificável* para *verificado*.
 
-O custo está nas duas últimas linhas: +15% de entrada e +41% de latência p50,
+O custo está nas duas últimas linhas: +16% de entrada e +22% de latência p50,
 pagos em consulta HTTP a fonte oficial e no material de âncora que passou a
 viajar nos quatro prompts. É o preço da fundamentação, e ele é conhecido.
 
-> **A linha `1,4` merece leitura cuidadosa.** Ela não é uma piora: antes valia
+> **A linha `1,5` merece leitura cuidadosa.** Ela não é uma piora: antes valia
 > *não medido*. É a primeira contagem de quantas citações do padrão de resposta
-> não se encontram em nenhuma fonte recuperada, e nasce alta em peça (2 a 4)
-> e baixa em `padrao`/`parecer` (0 a 1) — porque a peça cita dispositivo
-> processual por desenho, enquanto a âncora dela informa cabimento e rito. É o
-> mesmo descasamento que o ajuste pendente da métrica de adesão descreve.
+> não se encontram em nenhuma fonte recuperada.
+>
+> O que ela correlaciona **não** é modalidade, é **presença de âncora**: 0,9 nas
+> sete execuções com âncora contra 3,0 nas três sem. As duas piores do lote (4 e
+> 5 citações sem lastro) são as duas sem âncora. É a evidência mais direta de
+> que a pesquisa oficial está reduzindo invenção — mais direta, inclusive, que a
+> métrica de adesão de vocabulário.
+>
+> A comparação entre modelos (F9.3) mostrou que ela também é a linha que melhor
+> separa candidatos: 6% de taxa no `gpt-5.1` contra 23% no modelo atual, com os
+> dois eixos de confiabilidade empatados.
 
 Referência do serviço oral, medida em 10/08/2026, para calibrar expectativa:
 

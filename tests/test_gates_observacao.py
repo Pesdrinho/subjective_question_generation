@@ -599,3 +599,58 @@ class TestContratoComOHarness:
 
         assert harness._citacoes_sem_lastro(questao) is None
         assert harness._issues_bloqueantes_escopo(questao) is None
+
+
+class TestAderenciaDaAncora:
+    """
+    A grandeza contínua por trás da linha que decide o projeto.
+
+    O booleano de 33% foi mantido para preservar a comparabilidade das seis
+    medições, mas ele descarta a informação de que se precisa para saber se o
+    corte está no lugar: no lote de 20/08/2026 cinco dos sete valores caíram a
+    menos de dez pontos da fronteira.
+    """
+
+    def _questao(self, ancora: str, apoio: str) -> dict:
+        return {
+            "evidencias_auditoria": {"ancora_renderizada": ancora},
+            "texto_apoio": apoio,
+        }
+
+    def test_sem_ancora_e_none_e_nao_zero(self):
+        """
+        `None` é "não houve âncora"; zero seria "houve e foi ignorada". Colapsar
+        os dois é o defeito que esta métrica existe para não cometer.
+        """
+        harness = _harness()
+
+        assert harness._aderencia_da_ancora({"evidencias_auditoria": {}}) is None
+        assert harness._jurisprudencia_usada({"evidencias_auditoria": {}}) is None
+
+    def test_devolve_a_fracao_e_nao_so_o_veredicto(self):
+        harness = _harness()
+        questao = self._questao(
+            "prescricao quinquenal fazenda publica tributaria execucao",
+            "A prescricao quinquenal contra a fazenda publica foi discutida.",
+        )
+
+        aderencia = harness._aderencia_da_ancora(questao)
+
+        assert isinstance(aderencia, float)
+        assert 0.0 <= aderencia <= 1.0
+
+    def test_o_booleano_concorda_com_a_fracao_no_limiar(self):
+        harness = _harness()
+        questao = self._questao(
+            "prescricao quinquenal fazenda publica tributaria execucao",
+            "A prescricao quinquenal contra a fazenda publica foi discutida.",
+        )
+
+        esperado = harness._aderencia_da_ancora(questao) >= 0.33
+        assert harness._jurisprudencia_usada(questao) is esperado
+
+    def test_mediana_ignora_execucoes_sem_ancora(self):
+        """Execução sem âncora não conta como adesão zero — ela não conta."""
+        harness = _harness()
+
+        assert harness._mediana([0.24, None, 0.40, None]) == 0.32

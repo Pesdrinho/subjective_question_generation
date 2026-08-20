@@ -225,3 +225,76 @@ def test_tribunal_do_julgado_compõe_o_lastro_de_escopo():
     )
 
     assert resultado.is_valid
+
+
+class TestPonderacaoNaoDisparaEmLinguagemCorrente:
+    """
+    Regressão de um falso positivo medido, não hipotético.
+
+    Em 20/08/2026 o lote final produziu a **primeira** issue bloqueante de
+    escopo desde que o gate foi ligado. Era falso positivo: a pergunta pedia
+    "de que forma a gravidade da culpa e a extensão do dano (art. 944 do
+    Código Civil) devem ser sopesadas para garantir a **proporcionalidade** da
+    verba indenizatória" — a fórmula corrente de arbitramento de dano moral,
+    não a teoria constitucional da ponderação. A âncora tratava exatamente do
+    mesmo assunto e apenas não escrevia a palavra.
+
+    É a mesma espécie do caso "procuradoria", que gerou duas reprovações
+    bloqueantes numa questão sem defeito algum. Falso positivo custa mais caro
+    que falso negativo: é ele que ensina a equipe a desligar o gate.
+    """
+
+    PERGUNTA_REAL = (
+        "Na hipótese de arbitramento pelo critério equitativo, de que forma a "
+        "gravidade da culpa do agente e a extensão do dano (art. 944 do Código "
+        "Civil) devem ser sopesadas para garantir a proporcionalidade da verba "
+        "indenizatória?"
+    )
+
+    def _validar(self, pergunta: str):
+        return validar_escopo_documental(
+            texto_apoio="Mariana perdeu seu animal de estimação por negligência de terceiro.",
+            perguntas=[pergunta],
+            padrao_resposta="O arbitramento observa a extensão do dano.",
+            quesitos_especificos=[],
+            # O art. 944 e o Código Civil entram no lastro de propósito: na
+            # execução real eles estavam na âncora, e sem isso o rótulo
+            # "dispositivo normativo externo" dispararia e o teste passaria a
+            # medir outra coisa.
+            referencias_rag=_refs(
+                "A perda de animal de estimação pode gerar dano extrapatrimonial. "
+                "O arbitramento equitativo observa a extensão do dano causado, "
+                "nos termos do art. 944 do Código Civil."
+            ),
+            tipo_questao="padrao",
+        )
+
+    def test_proporcionalidade_de_verba_indenizatoria_nao_bloqueia(self):
+        resultado = self._validar(self.PERGUNTA_REAL)
+
+        rotulos = {i.label for i in resultado.issues}
+        assert "teoria da ponderação" not in rotulos
+        assert not resultado.has_blocking_issues
+
+    def test_razoabilidade_sozinha_tambem_nao_bloqueia(self):
+        resultado = self._validar(
+            "O valor deve observar a razoabilidade diante da extensão do dano."
+        )
+
+        assert "teoria da ponderação" not in {i.label for i in resultado.issues}
+
+    def test_invocacao_doutrinaria_explicita_continua_disparando(self):
+        """
+        A régua não foi desligada, só estreitada: a invocação doutrinária
+        continua sendo extrapolação quando a fonte não a sustenta.
+        """
+        resultado = self._validar(
+            "Aplique o princípio da proporcionalidade em sentido estrito ao caso."
+        )
+
+        assert "teoria da ponderação" in {i.label for i in resultado.issues}
+
+    def test_teoria_da_ponderacao_nominal_continua_disparando(self):
+        resultado = self._validar("Analise o caso pela teoria da ponderação.")
+
+        assert "teoria da ponderação" in {i.label for i in resultado.issues}

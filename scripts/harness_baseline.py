@@ -118,6 +118,30 @@ def _jurisprudencia_usada(questao: dict[str, Any]) -> bool | None:
     de partida contra o qual a injeção será medida, e é o mesmo zero que, no
     serviço oral, revelou que a pesquisa era paga e ignorada.
     """
+    aderencia = _aderencia_da_ancora(questao)
+    if aderencia is None:
+        return None
+
+    # Um terço dos termos distintivos é sinal de derivação, não de coincidência
+    # de vocabulário jurídico geral.
+    #
+    # ⚠️ O limiar é mantido para que a linha continue comparável com as cinco
+    # medições anteriores. Ele é grosseiro: em 20/08/2026 os valores medidos
+    # foram 24, 24, 28, 28, 32, 40 e 72% — cinco dos sete a menos de dez pontos
+    # do corte, de modo que o booleano vira cara-ou-coroa perto da fronteira.
+    # Por isso `_aderencia_da_ancora` passou a ser reportada junto: a fração
+    # diz quantos passaram, a distribuição diz o quanto se passou perto.
+    return aderencia >= 0.33
+
+
+def _aderencia_da_ancora(questao: dict[str, Any]) -> float | None:
+    """
+    Quanto do vocabulário distintivo da âncora reaparece no texto gerado.
+
+    É a grandeza contínua por trás de `_jurisprudencia_usada`. Existe separada
+    porque um booleano de limiar descarta justamente a informação de que se
+    precisa para saber se o limiar está no lugar certo.
+    """
     evidencias = questao.get("evidencias_auditoria") or {}
     texto_ancora = evidencias.get("ancora_renderizada") or ""
 
@@ -129,11 +153,7 @@ def _jurisprudencia_usada(questao: dict[str, Any]) -> bool | None:
         return None
 
     texto_apoio = _termos_distintivos(questao.get("texto_apoio") or "", limite=200)
-    sobreposicao = len(termos & texto_apoio) / len(termos)
-
-    # Um terço dos termos distintivos é sinal de derivação, não de coincidência
-    # de vocabulário jurídico geral.
-    return sobreposicao >= 0.33
+    return len(termos & texto_apoio) / len(termos)
 
 
 def _citacoes_sem_lastro(questao: dict[str, Any]) -> int | None:
@@ -224,6 +244,7 @@ def medir(config: dict[str, Any], resultado: dict[str, Any], duracao: float) -> 
         "chamadas_llm": uso.get("chamadas"),
         # Qualidade de lastro. None = ainda não medível nesta fase.
         "jurisprudencia_recuperada_usada": _jurisprudencia_usada(questao),
+        "aderencia_ancora": _aderencia_da_ancora(questao),
         "citacoes_sem_lastro": _citacoes_sem_lastro(questao),
         "normas_citadas": _normas_citadas(questao),
         "normas_com_vigencia_apurada": _normas_com_vigencia_apurada(questao),
@@ -239,6 +260,11 @@ def medir(config: dict[str, Any], resultado: dict[str, Any], duracao: float) -> 
 def _media(valores: list[Any]) -> float | None:
     numeros = [v for v in valores if isinstance(v, (int, float))]
     return round(statistics.mean(numeros), 1) if numeros else None
+
+
+def _mediana(valores: list[Any]) -> float | None:
+    numeros = [v for v in valores if isinstance(v, (int, float))]
+    return round(statistics.median(numeros), 3) if numeros else None
 
 
 def _fracao(valores: list[Any]) -> str | None:
@@ -262,6 +288,16 @@ def agregar(execucoes: list[dict[str, Any]]) -> dict[str, Any]:
         "execucoes_bem_sucedidas": f"{len(sucessos)}/{len(execucoes)}",
         "jurisprudencia_recuperada_usada": _fracao(
             [e["jurisprudencia_recuperada_usada"] for e in execucoes]
+        ),
+        # A distribuição por trás da fração acima. Sem ela, um lote inteiro
+        # a 32% e outro a 5% aparecem idênticos: ambos "0/7".
+        "aderencia_ancora_mediana": _mediana(
+            [e.get("aderencia_ancora") for e in execucoes]
+        ),
+        "aderencia_ancora_valores": sorted(
+            round(e["aderencia_ancora"], 2)
+            for e in execucoes
+            if isinstance(e.get("aderencia_ancora"), float)
         ),
         "citacoes_sem_lastro_media": _media([e["citacoes_sem_lastro"] for e in execucoes]),
         "normas_citadas_media": _media([e["normas_citadas"] for e in execucoes]),
