@@ -78,10 +78,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Prompts são blocos de texto, não código.
 "src/subjective_question_generation/question_config/**/prompts.py" = ["E", "W"]
-# Fixtures da era CrewAI ainda referenciadas por arquivos legados.
+# Conftest herdado, com fixtures e imports amplos de antes da migração.
 "tests/conftest.py" = ["F", "I", "B", "E", "RUF"]
-# Verificações estruturais da migração: comparam arquivos, não comportamento.
-"tests/test_migration_*.py" = ["F", "I", "B", "E", "RUF"]
 # Scripts ajustam sys.path antes de importar o pacote: o import depois do
 # preâmbulo é o padrão correto, não um descuido.
 "scripts/*.py" = ["E402"]
@@ -90,12 +88,6 @@ ignore = [
 # encarece sincronizar correções futuras entre os dois repositórios — o ganho
 # não paga o custo. Regras de correção (F, B, ASYNC) continuam valendo.
 "src/subjective_question_generation/research/sources/*.py" = ["RUF007"]
-# Sondas de disponibilidade de dependência: o import É o teste.
-"tests/diagnostic.py" = ["F401"]
-"tests/test_imports.py" = ["F401", "E402"]
-# Runners, não suítes.
-"tests/run_all_tests.py" = ["B007", "RUF013"]
-"tests/test_runner.py" = ["B007", "RUF013"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["subjective_question_generation"]
