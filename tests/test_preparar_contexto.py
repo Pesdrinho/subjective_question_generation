@@ -238,3 +238,116 @@ class TestPlumbingDoGrafo:
 
         assert "evidence_bundle" not in campos
         assert "jurisprudencia_recuperada" not in campos
+
+
+class TestImutabilidadeDoMaterialCongelado:
+    """
+    O invariante que o checklist de aceite (doc 07 §9) queria dizer.
+
+    O item está escrito como *"nenhuma ferramenta é chamada depois do
+    congelamento"*, e essa letra é violada de propósito:
+    `verificar_legislacao_citada` abre Senado e Planalto depois do freeze. Mas
+    ela varre **o texto já produzido** e nada do que traz volta para prompt
+    algum.
+
+    O que de fato se quer garantir é mais estreito e mais útil: **nenhum nó
+    posterior ao congelamento altera o material de geração**. É esse o defeito
+    que arruína uma questão — a pergunta sair de um acórdão e a resposta de
+    outro.
+    """
+
+    # O que foi congelado e não pode mudar depois.
+    MATERIAL_CONGELADO = frozenset(
+        {
+            "material_ancora",
+            "contexto_pesquisa",
+            "resumo_evidencia",
+            "generation_context_id",
+            "generation_context_hash",
+        }
+    )
+
+    def _nos_posteriores_ao_congelamento(self) -> list[str]:
+        from subjective_question_generation.flow.questao_flow import get_questao_graph
+
+        arestas = [(e.source, e.target) for e in get_questao_graph().get_graph().edges]
+        seguintes: list[str] = []
+        fronteira = ["preparar_contexto_geracao"]
+        while fronteira:
+            atual = fronteira.pop()
+            for origem, destino in arestas:
+                if origem == atual and destino not in seguintes and destino != "__end__":
+                    seguintes.append(destino)
+                    fronteira.append(destino)
+        return seguintes
+
+    def _chaves_do_updates(self, nome_no: str) -> set[str]:
+        """As chaves que o wrapper devolve ao LangGraph, lidas do fonte."""
+        import ast
+        import inspect
+
+        from subjective_question_generation.flow import questao_flow
+
+        # Os wrappers são de nível de módulo, então o fonte já vem sem recuo.
+        fonte = inspect.getsource(getattr(questao_flow, f"run_{nome_no}"))
+        arvore = ast.parse(fonte)
+
+        chaves: set[str] = set()
+        for no in ast.walk(arvore):
+            alvo = None
+            if isinstance(no, ast.Assign) and no.targets:
+                alvo = no.targets[0]
+            elif isinstance(no, ast.AnnAssign):
+                alvo = no.target
+            if not (isinstance(alvo, ast.Name) and alvo.id == "updates"):
+                continue
+            if isinstance(no.value, ast.Dict):
+                chaves.update(
+                    k.value for k in no.value.keys if isinstance(k, ast.Constant)
+                )
+        return chaves
+
+    def test_ha_nos_depois_do_congelamento(self):
+        """Guarda da própria varredura: sem isto o teste passaria vazio."""
+        assert len(self._nos_posteriores_ao_congelamento()) >= 5
+
+    def test_nenhum_no_posterior_reescreve_o_material_congelado(self):
+        """
+        Varre o grafo real, não uma lista fixa: um nó novo inserido depois do
+        congelamento entra nesta verificação sozinho.
+        """
+        infratores: dict[str, set[str]] = {}
+        for nome in self._nos_posteriores_ao_congelamento():
+            colisao = self._chaves_do_updates(nome) & self.MATERIAL_CONGELADO
+            if colisao:
+                infratores[nome] = colisao
+
+        assert not infratores, (
+            f"nós posteriores ao congelamento reescrevem material congelado: {infratores}"
+        )
+
+    def test_avaliar_gates_nao_toca_no_material(self):
+        """
+        Verificação comportamental do nó que **lê** o material congelado para
+        validar: ler não pode virar escrever.
+        """
+        import importlib
+
+        no = importlib.import_module(
+            "subjective_question_generation.flow.etapas.avaliar_gates"
+        )
+        state = FlowState(
+            disciplina="Direito Civil",
+            tipo_questao=TipoQuestao.PADRAO,
+            texto_apoio="Caso hipotético.",
+            perguntas=["Analise o caso."],
+            padrao_resposta="Aplica-se o art. 927 do Código Civil.",
+            material_ancora="ÂNCORA CONGELADA — não pode mudar.",
+            contexto_pesquisa="contexto congelado",
+            generation_context_hash="abc123",
+        )
+        antes = {campo: getattr(state, campo) for campo in self.MATERIAL_CONGELADO}
+
+        no.avaliar_gates(state, log_results=False)
+
+        assert {campo: getattr(state, campo) for campo in self.MATERIAL_CONGELADO} == antes

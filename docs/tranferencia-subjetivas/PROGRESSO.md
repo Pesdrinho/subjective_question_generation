@@ -653,7 +653,7 @@ no cálculo.
 | F4.2 | `evidence_builder` + lastro por modalidade (400/600/800) | concluído | 2026-08-18 | — | `test_preparar_contexto.py` → **30 passed** | `bundle_tem_lastro_suficiente(*, minimo)` |
 | F4.3 | Nó `preparar_contexto_geracao` + congelamento | concluído | 2026-08-18 | — | idem | bundle fora do estado |
 | F4.4 | Consulta por `tipo_questao`/`tipo_peca` | concluído | 2026-08-18 | — | idem, 6 subtipos | `TERMOS_POR_PECA` |
-| F4.5 | `context_ready` vira gate | **pendente** | — | — | — | calculado e registrado; ainda não bloqueia (deliberado) |
+| F4.5 | `context_ready` vira gate | **decidido — não vira** | 2026-08-19 | — | n/a | 27 execuções da janela madura, ver nota F4.5 |
 | F4.6 | **Medição intermediária** | concluído | 2026-08-18 | — | 10/10 | [`baseline/pos-f4.json`](baseline/pos-f4.json) — deu o `0/7` |
 
 **Nota F4.** Portados `orchestrator.py`, `evidence_builder.py`, `datajud.py` e
@@ -703,6 +703,38 @@ verificável. Um teste afirma que `FlowState` **não tem** campo de bundle.
 bloqueia. Primeiro se mede a taxa real sobre execuções reais; ligar o gate no
 primeiro dia, sem série histórica, reprova em massa por erro de apuração — e
 ensina a equipe a desligá-lo.
+
+### Nota F4.5 — a série histórica chegou, e ele **não** vira gate
+
+O item pedia para decidir sobre dado, não implementar às cegas. O dado veio de
+104 execuções gravadas em `outputs/`, das quais só as de 18/08 têm o pipeline
+completo. Isolando a **janela madura** (16h–17h, depois de a F6 fechar):
+
+| | execuções | |
+|---|---:|---|
+| `context_ready = True` | **11** | 41% |
+| sem bundle nenhum | 12 | 44% |
+| bundle presente, `sufficient_evidence` reprova | 4 | 15% |
+| **total** | **27** | |
+
+**Ligar o gate reprovaria 59% das gerações** — e a causa dominante não é
+qualidade da questão, é ausência de material: 12 das 16 reprovações são
+"nenhum item com texto para servir de âncora". O critério que de fato mede
+suficiência do lastro reprova 4 em 27.
+
+> **Decisão: `context_ready` permanece em observação, indefinidamente.**
+>
+> É a mesma conclusão da F9.2, pelo mesmo motivo de fundo: o gargalo medido é
+> **cobertura de fonte**, e nenhum gate resolve indisponibilidade. Um gate que
+> reprova 3 de 5 gerações por a fonte não ter respondido é exatamente o gate
+> que a equipe desliga na primeira semana — e aí ele deixa de pegar o caso
+> real. A lição 2 do checklist ("gate novo nasce em modo observação") tem um
+> corolário que este dado torna explícito: **gate que nasce em observação só
+> sai dela quando a série mostra que ele reprovaria o defeito, e não a
+> circunstância.**
+>
+> Revisitar quando a disponibilidade de âncora passar de ~80%. Hoje está em
+> 41%–56% conforme a janela.
 
 > ### ⚠️ A F4 sozinha ainda não entrega valor
 >
@@ -1284,20 +1316,107 @@ próxima pessoa não "corrija" de volta.
 
 Antes de liberar em produção. Marcar apenas com evidência anexada.
 
-- [ ] Suíte unitária cobre **tag forjada** (tag constitucional + conteúdo penal → rejeitar)
-- [ ] Suíte cobre **tema errado** (matéria correta + tema diferente → rejeitar)
+Conferido em 19/08/2026 contra a suíte e as medições. **Marcado só o que um
+teste nomeado prova**; o resto fica aberto, com o que existe e o que falta.
+
+- [x] Suíte unitária cobre **tag forjada** (tag constitucional + conteúdo penal → rejeitar)
+      — `test_judgment_coherence.py::TestTagNaoEProva::test_tag_constitucional_com_conteudo_penal_e_rejeitada`
+- [x] Suíte cobre **tema errado** (matéria correta + tema diferente → rejeitar)
+      — `TestTemaEDisciplina::test_materia_certa_mas_tema_diferente_e_rejeitada`
 - [ ] Suíte cobre **trecho que cita paradigma sem ser o leading case** (→ aceitar com `citation_caveat`)
-- [ ] Suíte cobre **tag errada com título/conteúdo corretos** (→ aceitar e corrigir a classificação)
-- [ ] Suíte cobre **cobertura limítrofe com disciplina concorrente forte** (→ rejeitar)
+      — **não coberto.** Não há `citation_caveat` no código portado; é o único
+      dos cinco casos mínimos do doc 07 §5 que ficou de fora
+- [x] Suíte cobre **tag errada com título/conteúdo corretos** (→ aceitar e corrigir a classificação)
+      — `TestTagNaoEProva::test_tag_errada_com_conteudo_certo_e_aceita`
+- [x] Suíte cobre **cobertura limítrofe com disciplina concorrente forte** (→ rejeitar)
+      — `TestTemaEDisciplina::test_disciplina_concorrente_forte_rejeita`
 - [ ] Contexto pode ser preparado e consultado **sem gerar questão**
+      — a capacidade existe (`preparar_contexto_geracao` é chamado isolado em
+      `test_preparar_contexto.py`), mas **não há ponto de entrada** que a
+      exponha: nem CLI, nem endpoint. Só de dentro de um teste
 - [ ] Duas gerações com o mesmo `context_id` usam o mesmo **hash**
-- [ ] **Nenhuma ferramenta é chamada depois do congelamento**
+      — `test_evidence_contracts.py::test_sha256_da_ancora_e_estavel` prova que o
+      hash sobrevive a 10 round-trips do estado, que é o risco desta arquitetura.
+      **Não** existe teste de duas gerações distintas partilhando `context_id`,
+      porque não há como reusar um contexto: cada execução monta o seu
+- [x] **Nenhuma ferramenta é chamada depois do congelamento** — *reescrito como
+      "nenhuma ferramenta altera o material de geração depois do congelamento"*
+      — `TestImutabilidadeDoMaterialCongelado`. Ver a discussão abaixo: a letra
+      do item é violada por desenho, o invariante que importa passou a ter teste
 - [ ] Toda citação tem fonte identificada
-- [ ] Nenhuma decisão secundária é descrita como inteiro teor (`summary`/`excerpt` no máximo `identity_verified`)
-- [ ] Pergunta e resposta permanecem dentro do material aceito
+      — agora **medido**, e o número é 1,4 citação sem lastro por questão
+      (coluna Final). As verificadas registram `fonte_verificadora`; as demais
+      vão para `citacoes.nao_verificadas` com `fonte: null`
+- [x] Nenhuma decisão secundária é descrita como inteiro teor (`summary`/`excerpt` no máximo `identity_verified`)
+      — `test_evidence_contracts.py::test_verificacao_exige_texto` trava no
+      modelo: `identity_verified` e `content_verified` levantam sem `full_text`.
+      Confirmado contra a API real na F3.2 (trechos de 45 e 75 palavras)
+- [x] Pergunta e resposta permanecem dentro do material aceito
+      — `document_scope_validator` ligado ao fluxo na F8; **0 issues
+      bloqueantes** em 7 execuções medidas, contra 2 por questão no oral
 - [ ] **Parecer e peça citam somente dispositivos verificados**
-- [ ] Log mostra IDs aceitos/rejeitados e os motivos
+      — **não satisfeito e agora quantificado**: as peças do lote final citam de
+      2 a 4 dispositivos sem lastro, contra 0 a 1 em `padrao`/`parecer`. É o
+      caso de uso que mais precisa do gate e o que mais falha nele
+- [x] Log mostra IDs aceitos/rejeitados e os motivos
+      — árvore do `research_logger` verificada em execução real (F7.1), com os
+      quatro estados distintos, mais `rejected_items` no bundle e o veredicto de
+      cada gate em `evidencias_auditoria.gates`
 - [ ] Teste humano confirma a matéria **pelo conteúdo**, sem olhar as tags
+      — **depende de pessoa, não de suíte.** O automatizado equivalente existe
+      (`test_avaliacao_nao_le_as_tags`, que afirma veredicto idêntico para o
+      mesmo texto com tags opostas), mas não substitui a conferência humana
+
+**Placar: 7 de 14 com evidência.** Dos 7 abertos, três são trabalho de código
+(`citation_caveat`, ponto de entrada para preparar contexto, lastro de
+dispositivo em peça), dois são medições que passaram a existir e ainda não
+atingiram a meta, um depende de pessoa e um é impossível como escrito (reuso de
+`context_id`).
+
+### O item 8 merece decisão explícita, não um "x" complacente
+
+*"Nenhuma ferramenta é chamada depois do congelamento"* nasceu para impedir que
+a geração troque o material no meio do caminho — o defeito em que a pergunta
+sai de um acórdão e a resposta de outro.
+
+`verificar_legislacao_citada` chama rede depois do freeze, mas faz o oposto
+disso: varre **o texto já produzido** e apura a vigência do que o modelo citou.
+Nada do que ela traz volta a prompt algum; o resultado vai para
+`legislacao_consultada` e para a auditoria.
+
+Havia duas saídas:
+
+- **Reescrever o item** para *"nenhuma ferramenta altera o material de geração
+  depois do congelamento"*, que é o invariante que se quer de fato.
+- **Mover a verificação de legislação para fora do grafo**, como etapa de
+  pós-processamento. Mais fiel à letra, mas tiraria do JSON final o dado que
+  produz a métrica de norma inexistente — a linha que pegou `Lei 4.500/2022`.
+
+**Adotada a primeira, com teste** (`TestImutabilidadeDoMaterialCongelado`, em
+`test_preparar_contexto.py`). Ele **varre o grafo real** a partir de
+`preparar_contexto_geracao`, e para cada nó posterior lê por AST as chaves do
+dict `updates` do wrapper, exigindo que nenhuma delas seja material congelado
+(`material_ancora`, `contexto_pesquisa`, `resumo_evidencia`,
+`generation_context_id`, `generation_context_hash`).
+
+Varrer o grafo em vez de listar nós é o que faz o teste **crescer sozinho**: um
+nó inserido depois do congelamento entra na verificação sem ninguém lembrar de
+atualizar o teste — que é exatamente como esta suíte deixou de cobrir coisas no
+passado. Estado apurado hoje:
+
+| Nó posterior ao congelamento | escreve |
+|---|---|
+| `gerar_texto_apoio` | `texto_apoio`, `tipo_texto_apoio` |
+| `gerar_perguntas` | `perguntas` |
+| `gerar_resposta` | `padrao_resposta` |
+| `verificar_legislacao_citada` | `legislacao_consultada`, `contexto_legislacao`, `fontes_com_falha` |
+| `gerar_quesitos` | `quesitos_variaveis` |
+| `avaliar_gates` | `auditoria_validacao` |
+| `formatar_questao` | `questao_final` |
+
+Nenhum toca no material congelado. Há ainda um teste comportamental sobre
+`avaliar_gates` — o nó que **lê** o material para validar —, porque ler não
+pode virar escrever.
 
 ### Lições do serviço oral que este checklist existe para não repetir
 
