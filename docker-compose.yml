@@ -27,6 +27,16 @@ services:
       SUPABASE_URL: ${SUPABASE_URL:?SUPABASE_URL is required}
       SUPABASE_KEY: ${SUPABASE_KEY:?SUPABASE_KEY is required}
       SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET:-}
+      # Troca de modelo sem editar código. Vazio = padrão do código.
+      LLM_MODEL_GERACAO: ${LLM_MODEL_GERACAO:-}
+      # Correção de respostas (POST /corrigir-questao). Todas opcionais.
+      LLM_MODEL_CORRECAO: ${LLM_MODEL_CORRECAO:-}
+      CORRECAO_CONCORRENCIA: ${CORRECAO_CONCORRENCIA:-4}
+      CORRECAO_VERIFICAR_VIGENCIA: ${CORRECAO_VERIFICAR_VIGENCIA:-true}
+      # Questões indexadas por id e correções gravadas: precisam ficar DENTRO do
+      # volume `outputs`, ou somem a cada redeploy.
+      QUESTOES_DIR: ${QUESTOES_DIR:-/app/outputs/questoes}
+      CORRECOES_DIR: ${CORRECOES_DIR:-/app/outputs/correcoes}
     healthcheck:
       test:
         - CMD
