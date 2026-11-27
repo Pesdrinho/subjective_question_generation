@@ -76,6 +76,39 @@ print(f"Status: {resultado.status}")
 print(f"Arquivo salvo: {resultado.arquivo_salvo}")
 ```
 
+## Correção de respostas
+
+`POST /corrigir-questao` (multipart) compara a resposta do aluno com o espelho da
+questão gerada e devolve conceito, justificativa e apontamentos por quesito.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `id_questao` | sim | `id_questao` devolvido por `/gerar-questao` |
+| `arquivo` | um dos dois | `.txt` (preferencial), `.pdf` ou `.docx` |
+| `texto_resposta` | um dos dois | a resposta como texto puro |
+| `questao_json` | não | JSON da questão, para questões que o servidor não indexou |
+| `verificar_vigencia` | não (padrão `true`) | apura no Senado a vigência das normas citadas pelo aluno |
+
+```bash
+curl -X POST https://<host>/corrigir-questao \
+  -F id_questao=questao_padrao_2a84e88ea4de_1787259162 \
+  -F arquivo=@resposta.txt
+```
+
+Cada apontamento traz `linhas`, `trecho_resposta` (conferido contra o texto:
+`trecho_verificado`), `trecho_espelho`, `descricao` e `como_corrigir`. A nota é
+calculada por código a partir dos conceitos, com os pesos de
+`question_config/pesos_correcao.yaml`; a régua ainda não foi calibrada contra um
+corretor humano (`metadados.modo = "observacao"`).
+
+Rotas de apoio: `/corrigir-questao-async` + `/correcoes/status/{task_id}`,
+`/correcoes/{id_correcao}`, `/questoes` e `/questoes/{id_questao}`. O desenho
+completo está em `docs/tranferencia-subjetivas/05-agente-avaliador.md`.
+
+Variáveis opcionais: `LLM_MODEL_CORRECAO` (padrão `google/gemini-3-flash-preview`),
+`CORRECAO_CONCORRENCIA` (4), `CORRECAO_VERIFICAR_VIGENCIA` (`true`),
+`QUESTOES_DIR` (`outputs/questoes`) e `CORRECOES_DIR` (`outputs/correcoes`).
+
 ## Exemplos
 
 O diretório `examples/` contém scripts de exemplo para usar o sistema:

@@ -1,0 +1,206 @@
+{
+  "id_questao": "questao_peca_e120cf35d4b0_1787258114",
+  "disciplina": "Direito Processual Civil",
+  "tipo_questao": "peca",
+  "tipo_peca": "peticao_inicial",
+  "texto_apoio": "O Município de Delta realizou, em 15/01/2022, um concurso público para o preenchimento de dez vagas imediatas para o cargo de Analista de Gestão Pública, além da formação de cadastro de reserva. O edital previa validade de dois anos, prorrogável por igual período. A homologação do certame ocorreu em 10/03/2022. Ricardo, aprovado na décima primeira posição, permaneceu no cadastro de reserva enquanto os dez primeiros colocados foram devidamente nomeados e empossados ao longo do primeiro ano de validade. Em 20/05/2023, a administração municipal publicou o edital de um novo processo seletivo simplificado para a contratação temporária de doze profissionais para exercerem as mesmas atribuições do cargo de Analista de Gestão Pública, sob a justificativa de necessidade excepcional de serviço para a implementação de um novo programa de modernização administrativa.\n\nDiante da contratação dos temporários, Ricardo protocolou requerimento administrativo em 15/06/2023, solicitando sua nomeação em virtude do surgimento de vagas e da alegada preterição. O pedido foi indeferido pela Secretaria de Administração em 10/08/2023, sob o argumento de que a contratação temporária possuía natureza jurídica distinta e não gerava vacância no quadro efetivo. Inconformado, Ricardo não buscou o Judiciário de imediato. Em 10/03/2024, o Município de Delta publicou decreto prorrogando a validade do concurso por mais dois anos, estendendo o prazo final para 10/03/2026. Contudo, em 05/01/2025, a municipalidade celebrou um contrato de prestação de serviços com uma empresa terceirizada para o fornecimento de mão de obra técnica que passaria a desempenhar as funções de suporte à gestão, atividades estas idênticas às descritas no edital do concurso de 2022.\n\nO Município de Delta, por meio de sua Procuradoria, tomou conhecimento de que diversos candidatos em situação análoga à de Ricardo pretendem ingressar com ações judiciais. Paralelamente, a administração identificou que um dos candidatos aprovados dentro das vagas originais, que já está em exercício, teria apresentado diploma de graduação falso no momento da posse, fato descoberto em auditoria interna concluída em 20/02/2025. Diante desse cenário, a Procuradoria Municipal avalia as medidas judiciais necessárias para a anulação do ato de posse do servidor faltoso e para a defesa dos interesses do ente público frente às possíveis demandas dos candidatos do cadastro de reserva, considerando a necessidade de demonstrar a ausência de interesse de agir e a inexistência de preterição arbitrária, bem como a urgência em evitar decisões que obriguem a nomeação imediata sem a devida dotação orçamentária.",
+  "tipo_texto_apoio": "caso_juridico",
+  "perguntas": [
+    "Na qualidade de Procurador do Município de Delta, elabore a petição inicial da medida judicial cabível para a defesa do interesse público e da legalidade administrativa no caso de descoberta da fraude no certame. A peça deve ser endereçada ao juízo competente e conter a qualificação das partes, a exposição dos fatos e dos fundamentos jurídicos, abordando especificamente os requisitos para a anulação do ato administrativo e a possibilidade de concessão de tutela provisória para o afastamento imediato do servidor. Devem ser observados todos os requisitos previstos no Art. 319 do Código de Processo Civil, bem como a fundamentação acerca da urgência e da probabilidade do direito."
+  ],
+  "padrao_resposta": "EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA ___ VARA DA FAZENDA PÚBLICA DA COMARCA DE DELTA\n\nMUNICÍPIO DE DELTA, pessoa jurídica de direito público interno, inscrito no CNPJ sob o nº ..., com sede na ..., por intermédio de seu Procurador infra-assinado, com endereço profissional em ..., onde recebe intimações, vem, perante Vossa Excelência, com fundamento nos artigos 319 e seguintes do Código de Processo Civil, ajuizar a presente\n\nAÇÃO ANULATÓRIA DE ATO ADMINISTRATIVO COM PEDIDO DE TUTELA PROVISÓRIA DE URGÊNCIA\n\nem face de [NOME DO SERVIDOR], nacionalidade ..., estado civil ..., ocupante do cargo de Analista de Gestão Pública, residente e domiciliado na ..., pelos fatos e fundamentos a seguir expostos:\n\nI – DOS FATOS\nO Município de Delta realizou concurso público em 15/01/2022 para o cargo de Analista de Gestão Pública. O réu, aprovado dentro das vagas, tomou posse e encontra-se em exercício. Todavia, auditoria interna concluída em 20/02/2025 identificou que o réu apresentou diploma de graduação falso no ato da posse, requisito essencial para a investidura. Diante da gravidade da fraude, a Administração Pública busca a anulação do ato e o afastamento imediato do servidor.\n\nII – DOS FUNDAMENTOS JURÍDICOS\nA pretensão fundamenta-se no poder-dever de autotutela da Administração Pública, consolidado nas Súmulas 346 e 473 do STF, que autorizam a anulação de atos eivados de vícios que os tornem ilegais, pois deles não se originam direitos. A falsidade documental macula a validade da investidura por ausência de requisito de validade do ato administrativo (objeto e motivo), violando frontalmente os princípios da legalidade, moralidade e impessoalidade (art. 37, caput, CF).\n\nNo âmbito processual, a petição inicial atende aos requisitos do art. 319 do CPC, apresentando causa de pedir vinculada à nulidade absoluta do ato. Ressalte-se que a jurisprudência, a exemplo da Rcl 98551 (STF, Rel. Cármen Lúcia, 2026), reforça a necessidade de observância estrita às normas de regência dos certames. A manutenção de servidor que fraudou o concurso gera dano ao erário e preterição de candidatos que agiram com boa-fé, ferindo a segurança jurídica.\n\nIII – DA TUTELA PROVISÓRIA DE URGÊNCIA\nRequer-se a concessão de tutela de urgência antecipada, nos termos do art. 300 do CPC. A probabilidade do direito está demonstrada pelo relatório de auditoria que atesta a falsidade do diploma. O perigo de dano é evidente, pois a permanência do réu no cargo implica pagamento de remuneração a quem não preenche os requisitos legais, além de comprometer a integridade dos serviços públicos. Conforme entendimento firmado no Tema 1198 do STJ, o juiz deve zelar pela autenticidade e validade das relações jurídicas, sendo o afastamento medida necessária para estancar a ilegalidade.\n\nIV – DOS PEDIDOS\nAnte o exposto, requer: a) a concessão da tutela provisória de urgência para determinar o afastamento imediato do réu do cargo; b) a citação do réu para, querendo, contestar a ação; c) a procedência total do pedido para declarar a nulidade do ato de posse e a vacância do cargo; d) a condenação do réu em custas e honorários advocatícios.\n\nPretende provar o alegado por todos os meios em direito admitidos, especialmente a prova documental anexa.\n\nValor da causa: R$ ... (correspondente a 12 vezes a remuneração do cargo).\n\nPede Deferimento.\nLocal e Data.\nProcurador do Município – OAB/...",
+  "topicos_avaliacao": [
+    "Endereçamento e Competência",
+    "Legitimidade Ativa e Passiva",
+    "Poder-Dever de Autotutela",
+    "Vícios do Ato Administrativo",
+    "Violação aos Princípios Constitucionais",
+    "Probabilidade do Direito",
+    "Perigo de Dano",
+    "Pedidos e Requerimentos",
+    "Argumentação Jurídica",
+    "Raciocínio Lógico",
+    "Comunicação Escrita",
+    "Precisão Técnica",
+    "Capacidade de Síntese"
+  ],
+  "quesitos_fixos": [
+    {
+      "nome": "Enderecamento",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta endereçamento ou está completamente inadequado",
+      "conceito_1": "Apresenta endereçamento adequado e correto",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Qualificacao",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta qualificação adequada das partes",
+      "conceito_1": "Apresenta qualificação adequada das partes",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Identificacao Peca",
+      "nao_aplica": null,
+      "conceito_0": "Não identifica a peça ou identifica incorretamente",
+      "conceito_1": "Identifica corretamente a peça processual",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Fatos",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta os fatos ou apresenta de forma incoerente",
+      "conceito_1": "Apresenta narrativa clara e adequada dos fatos",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Interesse Legitimidade Custas",
+      "nao_aplica": null,
+      "conceito_0": "Não aborda ou aborda inadequadamente estes institutos",
+      "conceito_1": "Aborda corretamente interesse, legitimidade e desnecessidade recolhimento de custas iniciais",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Especificidades",
+      "nao_aplica": "Não se aplica",
+      "conceito_0": "Não apresenta especificidades quando necessárias",
+      "conceito_1": "Apresenta as especificidades necessárias de acordo com o caso",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Do Direito",
+      "nao_aplica": "Não se aplica",
+      "conceito_0": "Não apresenta fundamentação jurídica ou está inadequada",
+      "conceito_1": "Apresenta fundamentação jurídica adequada, incluindo antecipação de tutela e audiência de conciliação quando cabível",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Pedidos",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta pedidos ou estão completamente inadequados",
+      "conceito_1": "Apresenta pedidos adequados e corretos",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Valor Causa",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta valor da causa ou está inadequado",
+      "conceito_1": "Apresenta valor da causa adequado",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Protesto Provas",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta protesto por provas ou está inadequado",
+      "conceito_1": "Apresenta protesto por provas adequado",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Fechamento",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta fechamento adequado",
+      "conceito_1": "Apresenta fechamento adequado",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    }
+  ],
+  "quesitos_especificos": [
+    {
+      "nome": "Endereçamento e Competência",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Legitimidade Ativa e Passiva",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Poder-Dever de Autotutela",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Vícios do Ato Administrativo",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Violação aos Princípios Constitucionais",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Probabilidade do Direito",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Perigo de Dano",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Pedidos e Requerimentos",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    }
+  ],
+  "referencias_rag": null,
+  "evidencias_auditoria": null,
+  "tempo_geracao_segundos": 32.21917700767517,
+  "timestamp_criacao": 1787258114
+}

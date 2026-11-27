@@ -8,17 +8,28 @@ processo que run.py para garantir correspondência total.
 VERSÃO  FASE 3: Interface API com run.py
 """
 
+import json
 import logging
 import os
 import time
 from datetime import datetime
 from typing import Any, Dict, Optional
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Response, status
-from pydantic import BaseModel, Field
+from fastapi import (
+    BackgroundTasks,
+    FastAPI,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Response,
+    UploadFile,
+    status,
+)
+from pydantic import BaseModel, Field, ValidationError
 
 from .flow_executor import run_flow_async
-from .models.schemas import TipoPeca, TipoQuestao
+from .models.schemas import QuestaoJuridica, TipoPeca, TipoQuestao
 from .utils.constants import MATERIAS, MATERIAS_OPCOES
 
 # Configurar logging específico para API
@@ -292,6 +303,241 @@ async def executar_tarefa_background(task_id: str, payload: PayloadEntrada):
 
 
 # ===================================================================================================== #
+#                                     CORREÇÃO DE RESPOSTAS                                            #
+# ===================================================================================================== #
+
+# Correções assíncronas em andamento. Mesmo modelo de `tarefas_em_andamento`:
+# em memória, por processo. O resultado final também vai para o volume
+# (`outputs/correcoes/`), e é de lá que `GET /correcoes/{id}` lê depois.
+correcoes_em_andamento: Dict[str, Dict[str, Any]] = {}
+
+
+async def _preparar_correcao(
+    id_questao: str,
+    arquivo: Optional[UploadFile],
+    texto_resposta: Optional[str],
+    questao_json: Optional[str],
+):
+    """
+    Resolve a questão e extrai a resposta. Erros de entrada viram HTTP 4xx aqui,
+    antes de qualquer chamada paga ao modelo.
+    """
+    from .grading.extracao import ErroExtracao, extrair_resposta, max_bytes_arquivo
+    from .grading.repositorio import obter_questao
+
+    questao: Optional[QuestaoJuridica] = None
+    origem = "repositorio"
+
+    if questao_json and questao_json.strip():
+        try:
+            bruto = json.loads(questao_json)
+            # Aceita tanto a questão pura quanto o JSON inteiro de /gerar-questao
+            # ou de outputs/ — quem testa cola o que tem na mão.
+            if isinstance(bruto, dict):
+                bruto = bruto.get("questao_juridica") or bruto.get("questao") or bruto
+            questao = QuestaoJuridica.model_validate(bruto)
+            origem = "payload"
+        except (json.JSONDecodeError, ValidationError) as e:
+            raise HTTPException(
+                status_code=422, detail=f"questao_json inválido: {str(e)[:500]}"
+            ) from e
+        if id_questao and questao.id_questao != id_questao:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"id_questao ({id_questao}) não corresponde ao id dentro de "
+                    f"questao_json ({questao.id_questao})"
+                ),
+            )
+    else:
+        try:
+            questao = obter_questao(id_questao)
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e)) from e
+        if questao is None:
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    f"Questão {id_questao} não encontrada. Questões geradas antes desta "
+                    "versão podem não estar indexadas: envie o JSON da questão em "
+                    "questao_json."
+                ),
+            )
+
+    conteudo: Optional[bytes] = None
+    nome_arquivo: Optional[str] = None
+    content_type: Optional[str] = None
+    if arquivo is not None and (arquivo.filename or "").strip():
+        # Lê só até o limite + 1 byte: o suficiente para a extração recusar com
+        # 413, sem trazer para a memória um upload arbitrariamente grande.
+        conteudo = await arquivo.read(max_bytes_arquivo() + 1)
+        nome_arquivo = arquivo.filename
+        content_type = arquivo.content_type
+
+    try:
+        resposta = extrair_resposta(
+            conteudo,
+            nome_arquivo,
+            content_type,
+            texto=texto_resposta if texto_resposta and texto_resposta.strip() else None,
+        )
+    except ErroExtracao as e:
+        raise HTTPException(status_code=getattr(e, "status_code", 400), detail=str(e)) from e
+
+    return questao, resposta, origem
+
+
+_DESCRICAO_ARQUIVO = (
+    "Resposta do aluno: .txt (preferencial), .pdf ou .docx. Alternativa: texto_resposta."
+)
+_DESCRICAO_QUESTAO_JSON = (
+    "Opcional. JSON da questão (o objeto `questao` devolvido por /gerar-questao, ou o "
+    "arquivo de outputs/). Use quando a questão não estiver indexada no servidor."
+)
+
+
+@app.post("/corrigir-questao", tags=["correção"])
+async def corrigir_questao(
+    id_questao: str = Form(..., description="ID da questão respondida (id_questao)"),
+    arquivo: Optional[UploadFile] = File(None, description=_DESCRICAO_ARQUIVO),
+    texto_resposta: Optional[str] = Form(None, description="Resposta como texto puro"),
+    questao_json: Optional[str] = Form(None, description=_DESCRICAO_QUESTAO_JSON),
+    verificar_vigencia: bool = Form(
+        True, description="Apura no Senado a vigência das normas citadas pelo aluno"
+    ),
+):
+    """
+    Corrige a resposta do aluno contra o espelho da questão.
+
+    Busca a questão pelo `id_questao`, avalia a resposta quesito a quesito
+    (fixos e específicos) e devolve, para cada um, o conceito, a justificativa
+    e os apontamentos — com a linha e o trecho da resposta, o trecho do espelho
+    que o confronta e o que deveria ter sido escrito. A nota é calculada por
+    código a partir dos conceitos.
+
+    Leva de 30 s a 2 min, conforme a quantidade de quesitos. Para não segurar a
+    conexão, use `/corrigir-questao-async`.
+    """
+    from .grading.grader import corrigir_resposta
+
+    questao, resposta, origem = await _preparar_correcao(
+        id_questao, arquivo, texto_resposta, questao_json
+    )
+    api_logger.info(
+        f"📝 Correção solicitada · questão {questao.id_questao} · "
+        f"{resposta.formato.value} · {resposta.total_palavras} palavras"
+    )
+    resultado = await corrigir_resposta(
+        questao, resposta, origem_questao=origem, verificar_vigencia=verificar_vigencia
+    )
+    return resultado.model_dump(mode="json")
+
+
+@app.post("/corrigir-questao-async", tags=["correção"])
+async def corrigir_questao_async(
+    background_tasks: BackgroundTasks,
+    id_questao: str = Form(..., description="ID da questão respondida (id_questao)"),
+    arquivo: Optional[UploadFile] = File(None, description=_DESCRICAO_ARQUIVO),
+    texto_resposta: Optional[str] = Form(None, description="Resposta como texto puro"),
+    questao_json: Optional[str] = Form(None, description=_DESCRICAO_QUESTAO_JSON),
+    verificar_vigencia: bool = Form(True),
+):
+    """
+    Igual a `/corrigir-questao`, mas devolve na hora um `task_id`.
+
+    Acompanhe em `GET /correcoes/status/{task_id}`. A validação da entrada
+    (questão existente, arquivo legível) acontece ANTES de aceitar a tarefa, para
+    o erro voltar na mesma requisição.
+    """
+    from .grading.grader import corrigir_resposta
+
+    questao, resposta, origem = await _preparar_correcao(
+        id_questao, arquivo, texto_resposta, questao_json
+    )
+    task_id = f"corr_task_{int(time.time() * 1000)}"
+    correcoes_em_andamento[task_id] = {
+        "status": "executando",
+        "id_questao": questao.id_questao,
+        "timestamp_inicio": datetime.now().isoformat(),
+    }
+
+    async def _executar() -> None:
+        try:
+            resultado = await corrigir_resposta(
+                questao, resposta, origem_questao=origem, verificar_vigencia=verificar_vigencia
+            )
+            correcoes_em_andamento[task_id].update(
+                {
+                    "status": "concluida" if resultado.status != "error" else "erro",
+                    "timestamp_conclusao": datetime.now().isoformat(),
+                    "id_correcao": resultado.id_correcao,
+                    "resultado": resultado.model_dump(mode="json"),
+                }
+            )
+        except Exception as e:
+            api_logger.error(f"❌ Correção {task_id} falhou: {e}")
+            correcoes_em_andamento[task_id].update(
+                {"status": "erro", "erro": str(e), "timestamp_erro": datetime.now().isoformat()}
+            )
+
+    background_tasks.add_task(_executar)
+    return {
+        "task_id": task_id,
+        "status": "aceita",
+        "mensagem": "Correção iniciada. Acompanhe em /correcoes/status/{task_id}.",
+    }
+
+
+@app.get("/correcoes/status/{task_id}", tags=["correção"])
+async def status_correcao(task_id: str):
+    """Status de uma correção assíncrona."""
+    if task_id not in correcoes_em_andamento:
+        raise HTTPException(status_code=404, detail="Tarefa de correção não encontrada")
+    return correcoes_em_andamento[task_id]
+
+
+@app.get("/correcoes/{id_correcao}", tags=["correção"])
+async def obter_correcao_salva(id_correcao: str):
+    """Correção já concluída, lida do volume persistente."""
+    from .grading.grader import obter_correcao
+
+    try:
+        dados = obter_correcao(id_correcao)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    if dados is None:
+        raise HTTPException(status_code=404, detail="Correção não encontrada")
+    return dados
+
+
+@app.get("/questoes", tags=["correção"])
+async def listar_questoes_geradas(
+    limite: int = Query(20, ge=1, le=200),
+    disciplina: Optional[str] = Query(None),
+    tipo_questao: Optional[str] = Query(None),
+):
+    """Questões geradas disponíveis para correção (mais recentes primeiro)."""
+    from .grading.repositorio import listar_questoes
+
+    itens = listar_questoes(limite=limite, disciplina=disciplina, tipo_questao=tipo_questao)
+    return {"total": len(itens), "questoes": itens}
+
+
+@app.get("/questoes/{id_questao}", tags=["correção"])
+async def obter_questao_gerada(id_questao: str):
+    """Questão completa (enunciado, espelho e quesitos) pelo id."""
+    from .grading.repositorio import obter_questao
+
+    try:
+        questao = obter_questao(id_questao)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    if questao is None:
+        raise HTTPException(status_code=404, detail="Questão não encontrada")
+    return questao.model_dump(mode="json")
+
+
+# ===================================================================================================== #
 #                                    ENDPOINTS INFORMATIVOS                                            #
 # ===================================================================================================== #
 
@@ -311,6 +557,12 @@ async def root():
             "disciplinas": "/disciplinas",
             "health": "/health",
             "readiness": "/ready",
+            "corrigir_questao": "/corrigir-questao",
+            "corrigir_questao_async": "/corrigir-questao-async",
+            "status_correcao": "/correcoes/status/{task_id}",
+            "obter_correcao": "/correcoes/{id_correcao}",
+            "listar_questoes": "/questoes",
+            "obter_questao": "/questoes/{id_questao}",
         },
         "documentacao": "/docs",
     }

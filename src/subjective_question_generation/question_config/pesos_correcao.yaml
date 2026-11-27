@@ -1,0 +1,82 @@
+# ===================================================================================================== #
+#                          PESOS DA CORREÇÃO — A NOTA É UMA MÉDIA PONDERADA                             #
+# ===================================================================================================== #
+#
+# Lido por grading/rubrica.py. A nota é calculada por código (grading/aggregation.py), nunca pelo LLM:
+#
+#     nota = Σ (conceito / conceito_máximo × peso) / Σ peso × nota_máxima
+#
+# O conceito é normalizado ANTES de multiplicar pelo peso. Consequência: um quesito binário (0–1)
+# de peso p pesa exatamente p — o mesmo que um quesito 0–4 de peso p. A escala é só a granularidade
+# do julgamento; quem diz quanto o item vale na nota é o peso. Quesito "não se aplica", "não
+# avaliável" ou que falhou sai do numerador E do denominador.
+#
+# ----------------------------------------------------------------------------------------------------- #
+# Por que o conteúdo pesa muito mais que a forma
+# ----------------------------------------------------------------------------------------------------- #
+#   - PGE/ES 2025 (CEBRASPE): apresentação/estrutura vale 0,25 de 5,00 na questão, 1,75 de 35 no
+#     parecer e 2,50 de 50 na peça — 5% em todas.
+#   - FCC: 80% conteúdo jurídico / 20% técnica e forma.
+#
+# Alvo adotado: os quesitos FIXOS somam ≈ 10–20% da nota no caso típico. Não 5%, porque os nossos
+# fixos não são só apresentação: na peça eles incluem cabimento/tempestividade/preparo,
+# prequestionamento, repercussão geral, pedidos e "do direito" — itens que a CEBRASPE pontua dentro
+# do conteúdo. Por isso a faixa fica entre a régua CEBRASPE e a FCC.
+#
+# Os quesitos ESPECÍFICOS levam 3,0 em todas as modalidades. Só a razão entre pesos importa; manter
+# o mesmo número para o conteúdo deixa a comparação entre modalidades legível.
+#
+# ----------------------------------------------------------------------------------------------------- #
+# Participação resultante dos fixos (todos avaliados, nenhum "não se aplica")
+#   participação = Σ peso_fixo / (Σ peso_fixo + Σ peso_específico)
+# ----------------------------------------------------------------------------------------------------- #
+#   padrão   2 fixos 0–4 + 2 específicos. "Respeito Margens" NÃO entra: margem não se mede em texto
+#            digitado (rubrica.py marca avaliavel_em_texto=False). Só "Paragrafação" conta:
+#              1,0 / (1,0 + 2 × 3,0) = 14,3%
+#            (numa prova manuscrita, com a margem: 2,0 / 8,0 = 25%)
+#   parecer  6 fixos binários + 8 específicos (NUMERO_QUESITOS_VARIAVEIS = 8 em parecer/prompts.py):
+#              (5 × 0,5 + 1,0) / (3,5 + 8 × 3,0) = 3,5 / 27,5 = 12,7%
+#            (se a geração passar a 4 específicos: 3,5 / 15,5 = 22,6%)
+#   peça     8 específicos, fixo 0,25, "do direito" 1,0:
+#              contestação          8 fixos   (7 × 0,25 + 1,0) /  (2,75 + 24) = 10,3%
+#              petição inicial     11 fixos  (10 × 0,25 + 1,0) /  (3,50 + 24) = 12,7%
+#              agravo de instrum.  14 fixos  (13 × 0,25 + 1,0) /  (4,25 + 24) = 15,0%
+#              apelação            15 fixos  (14 × 0,25 + 1,0) /  (4,50 + 24) = 15,8%
+#              REsp / RE           17 fixos  (16 × 0,25 + 1,0) /  (5,00 + 24) = 17,2%
+#
+# O parecer leva 0,5 por fixo (e não 0,25 como a peça) porque tem só 6: com 0,25 a forma cairia a
+# 8,6%, abaixo da faixa.
+#
+# ----------------------------------------------------------------------------------------------------- #
+# overrides_fixos
+# ----------------------------------------------------------------------------------------------------- #
+# Peso próprio para um quesito FIXO, pelo nome normalizado (casefold, sem acento, não-alfanumérico
+# vira "_": "Do Direito" → do_direito). Vale SÓ para fixos: os específicos nascem com nome livre, e
+# um específico chamado "Fundamentação Jurídica" não pode herdar o peso do fixo homônimo.
+#
+# "do direito" (peça) e "fundamentação jurídica" (parecer) valem mais que os demais fixos porque são
+# o único fixo que pergunta se há desenvolvimento jurídico. Não valem tanto quanto um específico
+# porque o conteúdo já é julgado, em detalhe, pelos específicos — peso alto aqui contaria duas vezes.
+#
+# Peso precisa ser número > 0. Valor ausente ou inválido cai para 1,0 com warning; se este arquivo
+# sumir, todos os pesos viram 1,0 (também com warning) — a correção continua, só sem ponderação.
+# ===================================================================================================== #
+
+versao: "1"
+
+modalidades:
+  padrao:
+    fixo: 1.0
+    especifico: 3.0
+
+  parecer:
+    fixo: 0.5
+    especifico: 3.0
+    overrides_fixos:
+      fundamentacao_juridica: 1.0
+
+  peca:
+    fixo: 0.25
+    especifico: 3.0
+    overrides_fixos:
+      do_direito: 1.0

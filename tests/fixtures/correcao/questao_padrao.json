@@ -1,0 +1,66 @@
+{
+  "id_questao": "questao_padrao_2a84e88ea4de_1787259162",
+  "disciplina": "Direito Constitucional",
+  "tipo_questao": "padrao",
+  "tipo_peca": null,
+  "texto_apoio": "Marcos Andrade Vilhena, desembargador do Tribunal de Justiça do Estado de Serra Verde, é denunciado pela prática de estelionato em desfavor de particulares, delito que teria sido cometido em uma transação imobiliária estritamente privada, sem qualquer vínculo com o exercício de suas funções jurisdicionais. Os fatos narrados na denúncia remontam a um período anterior ao ingresso de Marcos na magistratura, mas a ação penal somente foi oferecida quando ele já ocupava o cargo vitalício de desembargador.\n\nA defesa de Marcos sustenta que, por não haver qualquer relação entre a conduta imputada e o exercício do cargo, o processo deveria tramitar perante o juízo de primeiro grau, competente para julgar cidadãos comuns pelo mesmo tipo de delito. Argumenta-se que a manutenção do julgamento em instância superior, reservada a autoridades com prerrogativa de foro, somente se justificaria quando o crime guardasse conexão funcional com as atribuições exercidas pelo agente público, tal como vem sendo debatido em relação a outras categorias de agentes detentores de prerrogativa de foro, cuja jurisprudência recente tem restringido a competência especial a delitos praticados no exercício e em razão do cargo.\n\nJá o Ministério Público defende que a manutenção do processo perante o tribunal competente para julgar desembargadores decorre de razões institucionais ligadas à própria estrutura do Poder Judiciário, distintas daquelas que fundamentam o foro de agentes políticos eletivos, e que a ausência de vínculo funcional entre o crime e o cargo não seria, por si só, suficiente para deslocar a competência para a primeira instância.\n\nDiante da controvérsia, o tribunal precisa decidir se remete os autos ao juízo de primeiro grau ou se mantém a competência originária para o julgamento de Marcos Andrade Vilhena.",
+  "tipo_texto_apoio": "caso_juridico",
+  "perguntas": [
+    "Considerando que a prerrogativa de foro estabelecida para ocupantes de cargos vitalícios do Poder Judiciário decorre de fundamento constitucional distinto daquele que ampara o foro de agentes políticos eletivos, analise se a ausência de vínculo funcional entre a conduta imputada a Marcos Andrade Vilhena e o exercício de suas atribuições jurisdicionais é, por si só, suficiente para deslocar a competência para o juízo de primeiro grau. Fundamente sua resposta a partir da natureza e da finalidade constitucional do foro por prerrogativa de função conferido a magistrados vitalícios.",
+    "Explique de que forma a distinção entre crimes funcionais e crimes comuns não relacionados ao cargo impacta a definição da competência para processamento e julgamento de agentes públicos vitalícios, abordando os fundamentos institucionais que podem justificar tratamento diferenciado em relação à limitação da prerrogativa de foro aplicada a parlamentares e outros agentes políticos eletivos."
+  ],
+  "padrao_resposta": "--- RESPOSTA À PERGUNTA 1 ---\n\nA prerrogativa de foro conferida aos ocupantes de cargos vitalícios do Poder Judiciário, dos tribunais de contas e do Ministério Público que oficia perante tribunais está prevista no art. 105, inciso I, alínea \"a\", da Constituição Federal, que atribui ao Superior Tribunal de Justiça competência originária para processar e julgar tais autoridades nos crimes comuns e de responsabilidade. Diferentemente do que ocorre com agentes políticos eletivos, cujo foro se vincula ao exercício de mandato representativo e à relação de imediatidade com o eleitorado, a prerrogativa destinada a magistrados vitalícios funda-se em razão institucional diversa: a necessidade de resguardar a independência funcional e a imparcialidade da jurisdição, evitando que o julgamento de um desembargador por juiz de primeiro grau, a ele hierarquicamente vinculado no plano recursal, comprometa a estrutura orgânica do Judiciário.\n\nSegundo a jurisprudência do Superior Tribunal de Justiça, especificamente o Inquérito 1937, julgado pela Corte Especial sob relatoria do Ministro Antonio Carlos Ferreira, a ausência de vínculo funcional entre a conduta imputada e o exercício do cargo não é, por si só, suficiente para deslocar a competência para o primeiro grau quando se trata de ocupante de cargo vitalício do art. 105, I, da CF/88. O precedente reafirma que a jurisprudência consolidada da Corte Especial - firmada na QO na APn n. 878/DF e no AgRg na Rcl 42.804/DF - mantém a competência do STJ mesmo em relação a delitos não funcionais, ao fundamento de que a prerrogativa nesses casos não visa proteger o exercício do mandato, mas sim a própria estrutura jurisdicional e a imparcialidade dos julgamentos.\n\nO julgado ressalta ainda que os precedentes do Supremo Tribunal Federal invocados pela defesa, como a Questão de Ordem na Ação Penal 937/RJ e o HC 232.627/DF, dizem respeito, em regra, a portadores de mandato eletivo, e que, quando tratam de cargos vitalícios, limitam-se a afirmar a manutenção da competência para crimes funcionais, sem definir a questão dos delitos comuns desvinculados da função. Por não haver, até o momento, definição vinculante do STF sobre a extensão da restrição do foro a ocupantes de cargos vitalícios em crimes não funcionais - tema pendente de julgamento no Tema 1147 da repercussão geral (RE 1.331.044/DF) -, a tese fixada no Inquérito 1937 é de que o foro por prerrogativa de função previsto no art. 105, I, \"a\", da CF/88 aplica-se, por ora, também aos crimes comuns sem vínculo com o cargo.\n\nAssim, no caso de Marcos Andrade Vilhena, a ausência de relação funcional entre o estelionato imputado e o exercício da judicatura não é suficiente, isoladamente, para deslocar a competência ao primeiro grau, devendo o tribunal competente manter o julgamento em sua instância originária.\n\n--- RESPOSTA À PERGUNTA 2 ---\n\nA distinção entre crimes funcionais e crimes comuns desvinculados do cargo ganhou relevância a partir da jurisprudência do Supremo Tribunal Federal restritiva do foro por prerrogativa de função, notadamente na Questão de Ordem na Ação Penal 937/RJ, que limitou o foro de parlamentares federais aos delitos cometidos durante o exercício do mandato e relacionados às funções parlamentares. Essa lógica, fundada na ideia de que o foro privilegiado de agentes eletivos se destina a proteger o exercício do mandato representativo, e não a pessoa do agente, não se transpõe automaticamente aos ocupantes de cargos vitalícios do Poder Judiciário e do Ministério Público.\n\nConforme o Inquérito 1937, julgado pela Corte Especial do STJ, a razão de ser da prerrogativa de foro para desembargadores, membros de tribunais de contas e demais autoridades do art. 105, I, da CF/88 é distinta: trata-se de resguardar a independência e a imparcialidade da jurisdição, e não apenas o exercício de uma função político-representativa temporária. Por isso, mesmo diante de crimes comuns sem relação com o cargo, a Corte Especial manteve entendimento de que a competência originária do STJ permanece, tal como fixado na QO na APn 878/DF e no AgRg na Rcl 42.804/DF, tratando-se de orientação jurisprudencial consolidada e reafirmada no precedente em exame.\n\nO julgado destaca que os precedentes do STF mencionados - HC 217.842 AgR, RHC 263.479, HC 232.627/DF e Rcl 84.738 - não firmaram, até o momento, entendimento vinculante que estenda a restrição do foro, aplicável a agentes eletivos, aos ocupantes de cargos vitalícios em crimes não funcionais, e que a matéria está pendente de definição geral no Tema 1147 de repercussão geral (RE 1.331.044/DF). Nesse contexto, o STJ reforça argumento de tradição constitucional brasileira, presente desde a Constituição de 1934 (art. 76, I, \"b\") e mantida nas Constituições de 1937 (art. 101, I, \"b\"), 1946 (art. 101, I, \"c\") e 1967 (art. 114, I, \"b\"), no sentido de que o julgamento de membros de tribunais de segundo grau e de cortes de contas por instância superior constitui mecanismo histórico de proteção à independência judicial, distinto da lógica eleitoral-representativa.\n\nDessa forma, a tese de julgamento fixada é clara: o foro por prerrogativa de função do art. 105, I, \"a\", da CF/88 aplica-se, por ora, aos ocupantes de cargos vitalícios também em relação a crimes comuns sem vínculo com o cargo, até que o STF defina diversamente no Tema 1147, sendo a jurisprudência da Corte Especial do STJ considerada compatível com os precedentes atuais da Corte Suprema, já que estes trataram principalmente de mandatários eletivos.\n\n(35 linhas cada resposta)",
+  "topicos_avaliacao": [
+    "Fundamentação Jurisprudencial do STJ",
+    "Distinção entre Foro Eletivo e Vitalício",
+    "Argumentação Jurídica",
+    "Raciocínio Lógico",
+    "Comunicação Escrita",
+    "Precisão Técnica",
+    "Capacidade de Síntese"
+  ],
+  "quesitos_fixos": [
+    {
+      "nome": "Respeito Margens",
+      "nao_aplica": null,
+      "conceito_0": "Não respeita as margens mínimas exigidas em nenhuma parte da resposta",
+      "conceito_1": "Respeita parcialmente as margens, mas com múltiplas quebras perceptíveis",
+      "conceito_2": "Mantém margens adequadas na maior parte do texto, com poucos desvios",
+      "conceito_3": "Respeita as margens em quase toda a resposta, com ajustes mínimos necessários",
+      "conceito_4": "Respeita integralmente as margens e o espaçamento regulamentar"
+    },
+    {
+      "nome": "Paragrafacao",
+      "nao_aplica": null,
+      "conceito_0": "Não organiza o texto em parágrafos ou apresenta blocos ilegíveis",
+      "conceito_1": "Parágrafos muito longos ou curtos, sem coerência estrutural",
+      "conceito_2": "Estrutura com parágrafos identificáveis, mas com transições frágeis",
+      "conceito_3": "Parágrafos bem distribuídos, com boa coesão e clareza",
+      "conceito_4": "Parágrafos perfeitamente estruturados, coesos e alinhados às ideias centrais"
+    }
+  ],
+  "quesitos_especificos": [
+    {
+      "nome": "Fundamentação Jurisprudencial do STJ",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Distinção entre Foro Eletivo e Vitalício",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    }
+  ],
+  "referencias_rag": null,
+  "evidencias_auditoria": null,
+  "tempo_geracao_segundos": 72.56551194190979,
+  "timestamp_criacao": 1787259162
+}

@@ -660,7 +660,18 @@ async def arun_flow(
         # ✅ NOVO: Salvar output em JSON para debug
         logger.info("💾 Salvando output em JSON para debug...")
         arquivo_salvo = _salvar_output_json(questao_final, tempo_execucao)
-        
+
+        # Indexa a questão pelo id para a rota de correção (`POST /corrigir-questao`)
+        # achar o espelho. O arquivo de debug acima tem nome por timestamp, não
+        # por id. Falha aqui não pode custar uma geração já paga: a correção
+        # ainda acha a questão pela varredura do diretório legado.
+        try:
+            from ..grading.repositorio import salvar_questao
+
+            salvar_questao(questao_final)
+        except Exception as e:
+            logger.warning(f"⚠️ Questão não indexada para correção: {e}")
+
         # Obter resumo do rastreamento de estado
         from ..flow_logging.state_tracker import get_tracking_summary
         tracking_summary = get_tracking_summary()

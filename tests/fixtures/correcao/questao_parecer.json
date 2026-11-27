@@ -1,0 +1,161 @@
+{
+  "id_questao": "questao_parecer_09aaa751e9ff_1787259290",
+  "disciplina": "Direito Tributário",
+  "tipo_questao": "parecer",
+  "tipo_peca": null,
+  "texto_apoio": "A empresa Metalúrgica Vale Verde Ltda., consumidora de energia elétrica em alta tensão para fins industriais, recebeu da concessionária de energia as faturas dos últimos trinta e seis meses e constatou que a base de cálculo do ICMS incidente sobre o consumo de energia elétrica engloba, além do valor da energia efetivamente consumida, os montantes referentes à Tarifa de Uso do Sistema de Distribuição e à Tarifa de Uso do Sistema de Transmissão, cobrados pela concessionária para custear a infraestrutura de transporte da energia desde a geração até a unidade consumidora final. A diretoria da empresa, ao revisar os custos operacionais para o próximo exercício fiscal, questionou o departamento jurídico sobre a legitimidade dessa composição da base de cálculo, argumentando que tais tarifas remunerariam serviço de transmissão e distribuição, e não a operação de circulação de mercadoria consistente na energia elétrica propriamente considerada, o que poderia caracterizar ampliação indevida da base tributável. A empresa relata que já ingressou administrativamente junto à Secretaria de Fazenda estadual pleiteando a revisão do critério de apuração, sem obter resposta conclusiva, e que pretende avaliar a viabilidade de medidas judiciais ou administrativas para reaver os valores recolhidos a maior nos últimos cinco anos, bem como para modificar a sistemática de cobrança nas faturas futuras. Some-se a isso o fato de que a empresa integra o rol de grandes consumidores livres, tendo migrado para o mercado livre de energia, circunstância que altera a forma de faturamento e desperta dúvida adicional sobre se a metodologia de inclusão das referidas tarifas na base de cálculo do imposto estadual permanece a mesma aplicável aos consumidores do mercado cativo. A diretoria solicitou parecer jurídico fundamentado que analise a controvérsia à luz da legislação tributária aplicável, da doutrina especializada e da jurisprudência pertinente, de modo a orientar a tomada de decisão sobre eventual medida a ser adotada, incluindo a análise sobre a viabilidade de discussão da matéria em âmbito recursal extraordinário.",
+  "tipo_texto_apoio": "caso_juridico",
+  "perguntas": [
+    "Elabore parecer jurídico fundamentado analisando se a inclusão da Tarifa de Uso do Sistema de Distribuição (TUSD) e da Tarifa de Uso do Sistema de Transmissão (TUST) na base de cálculo do ICMS incidente sobre o consumo de energia elétrica pela Metalúrgica Vale Verde Ltda. — consumidora livre de alta tensão para fins industriais — encontra amparo na legislação tributária de regência (notadamente na delimitação constitucional e legal do fato gerador do ICMS-energia e no conceito de operação de circulação de mercadoria), abordando: (i) a natureza jurídica das tarifas de transmissão e distribuição e sua relação (ou dissociação) com a operação mercantil tributável; (ii) eventuais especificidades decorrentes da migração da empresa para o mercado livre de energia frente à sistemática aplicável aos consumidores do mercado cativo; (iii) a fundamentação doutrinária e jurisprudencial pertinente à controvérsia, inclusive quanto à existência de entendimento consolidado em sede de repercussão geral ou de precedente qualificado que possa obstar ou autorizar a rediscussão da matéria em sede recursal extraordinária; (iv) a viabilidade jurídica e os riscos de eventual pleito administrativo ou judicial de repetição dos valores recolhidos a maior nos últimos cinco anos, com indicação do prazo prescricional aplicável; e (v) conclusão técnica objetiva sobre a legalidade da metodologia de apuração adotada e a orientação a ser dada à diretoria quanto às medidas cabíveis, tanto para o passado quanto para a sistemática de faturamento futura."
+  ],
+  "padrao_resposta": "PARECER JURÍDICO Nº 041/2025 — CONSULTIVO\nINTERESSADO: Metalúrgica Vale Verde Ltda.\nASSUNTO: Inclusão da TUST e da TUSD na base de cálculo do ICMS incidente sobre energia elétrica — consumidor livre de alta tensão — viabilidade de repetição de indébito e de rediscussão da matéria em sede extraordinária.\n\nEMENTA: Direito Tributário. ICMS sobre energia elétrica. Tarifa de Uso do Sistema de Transmissão (TUST) e Tarifa de Uso do Sistema de Distribuição (TUSD). Integração ao custo da operação de circulação da mercadoria. Irrelevância da segmentação entre geração, transmissão e distribuição para fins de composição da base de cálculo. Aplicabilidade da mesma sistemática a consumidores do mercado livre e do mercado cativo. Matéria decidida pelo Supremo Tribunal Federal como de natureza infraconstitucional (ausência de repercussão geral), vedada a rediscussão em recurso extraordinário. Viabilidade de repetição administrativa e/ou judicial de indébito limitada ao prazo prescricional de cinco anos.\n\nRELATÓRIO: A consulente, indústria metalúrgica consumidora de energia elétrica em alta tensão e integrante do rol de grandes consumidores livres, questiona a legitimidade da inclusão da TUST e da TUSD na base de cálculo do ICMS incidente sobre suas faturas de energia, sustentando que tais tarifas remunerariam serviço de transporte de energia, e não a operação mercantil tributável, além de indagar sobre eventual repercussão da migração ao mercado livre na metodologia de apuração e sobre a viabilidade de reaver valores dos últimos cinco anos.\n\nFUNDAMENTAÇÃO: A energia elétrica é equiparada, para fins tributários, a mercadoria, sujeitando-se ao ICMS por força do art. 155, II e §2º e §3º, da Constituição Federal, e da Lei Complementar nº 87/96, que disciplina o fato gerador e a base de cálculo do imposto estadual. A jurisprudência dominante compreende o fornecimento de energia elétrica como operação unitária e indissociável, que se completa somente com a efetiva entrega ao consumidor final, de modo que os custos de geração, transmissão e distribuição — dentre eles a TUST e a TUSD — integram o preço da operação mercantil e, por consequência, a base de cálculo do imposto, ainda que discriminados separadamente na fatura por exigência regulatória do setor elétrico. Não há, sob essa ótica, dissociação jurídica entre o serviço de transporte e a operação de circulação da mercadoria, porquanto o transporte é etapa necessária e inseparável do fornecimento até o ponto de consumo.\n\nQuanto à migração da consulente ao mercado livre, a circunstância de a energia ser adquirida diretamente do gerador ou comercializador, com uso da rede da concessionária local mediante pagamento de TUST/TUSD, não altera a metodologia de apuração do ICMS, visto que o fato gerador se opera com a entrada efetiva da energia no estabelecimento consumidor, sendo irrelevante, para fins tributários, a segmentação contratual entre a aquisição da energia e a utilização da infraestrutura de transporte. Assim, a sistemática aplicável aos consumidores cativos estende-se, no que pertine à composição da base de cálculo, aos consumidores livres.\n\nNo que concerne à via recursal extraordinária, cumpre esclarecer que o Supremo Tribunal Federal, ao apreciar o Tema nº 956 da repercussão geral, concluiu pela ausência de repercussão geral da controvérsia relativa à inclusão da TUST e da TUSD na base de cálculo do ICMS, por se tratar de discussão de natureza eminentemente infraconstitucional, relacionada à interpretação da legislação de regência e não a texto constitucional autônomo. Tal orientação foi expressamente aplicada pela Corte Especial do Superior Tribunal de Justiça no julgamento do Agravo Interno no Recurso Extraordinário nos Embargos de Declaração no Agravo Interno nos Embargos de Divergência em Agravo em Recurso Especial nº 714.922, de relatoria do Ministro Luis Felipe Salomão (julgamento em 26/05/2026), oportunidade em que se negou seguimento ao recurso extraordinário com fundamento no art. 1.030, I, \"a\", do CPC, por incidência do Tema 956/STF, reputando-se, ademais, suficientemente fundamentado o acórdão recorrido à luz do Tema nº 339 do STF, que dispensa exame exaustivo de todas as alegações das partes, exigindo apenas motivação compreensível da solução adotada. A conclusão prática é a de que a matéria permanece definida no âmbito infraconstitucional, não comportando reforma pela via do recurso extraordinário, remanescendo a discussão adstrita às instâncias ordinárias e ao Superior Tribunal de Justiça.\n\nQuanto à viabilidade de repetição dos valores recolhidos a maior, a pretensão restitutória sujeita-se ao prazo prescricional quinquenal previsto no art. 168 do Código Tributário Nacional, contado do pagamento indevido, nos termos da sistemática consolidada para tributos sujeitos a lançamento por homologação após a vigência da Lei Complementar nº 118/2005, sendo cabível tanto a via administrativa (pedido de restituição ou compensação perante a Secretaria de Fazenda estadual) quanto a via judicial (ação de repetição de indébito), preservando-se, em qualquer caso, apenas o quinquênio anterior ao ajuizamento ou ao protocolo do requerimento.\n\nCONCLUSÃO: Diante do exposto, conclui-se que a inclusão da TUST e da TUSD na base de cálculo do ICMS incidente sobre o fornecimento de energia elétrica à consulente encontra amparo na legislação tributária e na jurisprudência consolidada, por constituírem custo inerente à operação unitária de circulação da mercadoria, aplicando-se a mesma metodologia aos consumidores do mercado livre. A matéria foi reconhecida pelo Supremo Tribunal Federal como destituída de repercussão geral (Tema 956/STF), circunstância confirmada pela Corte Especial do STJ no precedente acima referido, de modo que eventual insurgência da empresa não comporta discussão em recurso extraordinário, devendo eventual medida restar restrita às vias ordinárias e ao STJ. Recomenda-se à diretoria que, caso pretenda questionar a metodologia, avalie a relação custo-benefício de medida judicial ordinária, ciente da baixa probabilidade de êxito à luz do panorama jurisprudencial exposto, e que observe o prazo prescricional de cinco anos para eventual repetição de indébito relativo ao período pretérito, sem prejuízo de manutenção da sistemática atual de faturamento para o futuro.\n\nÉ o parecer, submetido à apreciação superior.\n\nLocal, [data].\n[Identificação do Procurador/Assessor Jurídico]",
+  "topicos_avaliacao": [
+    "Enquadramento Constitucional e Legal",
+    "Inclusão da TUST/TUSD na Base de Cálculo",
+    "Operação Unitária de Fornecimento",
+    "Tratamento do Consumidor Livre",
+    "Natureza Infraconstitucional da Matéria",
+    "Vedação de Rediscussão em RE",
+    "Prazo Prescricional Quinquenal",
+    "Estrutura Formal do Parecer",
+    "Argumentação Jurídica",
+    "Raciocínio Lógico",
+    "Comunicação Escrita",
+    "Precisão Técnica",
+    "Capacidade de Síntese"
+  ],
+  "quesitos_fixos": [
+    {
+      "nome": "Cabecalho",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta cabeçalho ou apresenta dados incompatíveis",
+      "conceito_1": "Apresenta cabeçalho completo com identificação do parecer",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Ementa",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta ementa ou apresenta síntese inadequada",
+      "conceito_1": "Apresenta ementa clara e alinhada ao conteúdo do parecer",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Relatorio",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta relatório ou descreve os fatos de forma incoerente",
+      "conceito_1": "Apresenta relatório objetivo com os fatos relevantes",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Fundamentacao Juridica",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta fundamentação jurídica ou o faz de forma inadequada",
+      "conceito_1": "Desenvolve fundamentação jurídica consistente",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Conclusao",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta conclusão ou ela é desconectada da análise",
+      "conceito_1": "Apresenta conclusão compatível com a fundamentação",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Fechamento",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta fechamento adequado (local, data e assinatura)",
+      "conceito_1": "Finaliza o parecer com fechamento adequado",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    }
+  ],
+  "quesitos_especificos": [
+    {
+      "nome": "Enquadramento Constitucional e Legal",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Inclusão da TUST/TUSD na Base de Cálculo",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Operação Unitária de Fornecimento",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Tratamento do Consumidor Livre",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Natureza Infraconstitucional da Matéria",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Vedação de Rediscussão em RE",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Prazo Prescricional Quinquenal",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Estrutura Formal do Parecer",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    }
+  ],
+  "referencias_rag": null,
+  "evidencias_auditoria": null,
+  "tempo_geracao_segundos": 128.4750657081604,
+  "timestamp_criacao": 1787259290
+}

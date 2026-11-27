@@ -1,0 +1,233 @@
+{
+  "id_questao": "questao_peca_a646a600d53b_1787259656",
+  "disciplina": "Direito Processual Civil",
+  "tipo_questao": "peca",
+  "tipo_peca": "agravo_instrumento",
+  "texto_apoio": "Em 10 de janeiro de 2024, a empresa de tecnologia estrangeira Global Connect Inc. ajuizou uma ação ordinária perante a Justiça Federal da Seção Judiciária de determinado estado brasileiro em face da União e, cumulativamente, contra o magistrado federal João da Silva, pessoa física. A demanda fundamenta-se em atos praticados pelo referido juiz no exercício de sua função jurisdicional em processo anterior, os quais a autora classifica como abusivos e ilegais, pleiteando a responsabilização civil direta e pessoal do agente público por danos materiais e morais, além da declaração de nulidade das decisões por ele proferidas.\n\nParalelamente ao trâmite nacional, a empresa obteve junto à Justiça dos Estados Unidos da América a abertura de um procedimento visando à inibição do comportamento do magistrado e à responsabilização patrimonial direta. Nesse contexto, foi expedida uma Carta Rogatória pela justiça estrangeira, solicitando ao Estado brasileiro a citação pessoal do magistrado João da Silva para responder aos termos da ação em curso no exterior. A União, ao ser intimada sobre o pedido de cooperação internacional, manifestou-se contrariamente ao cumprimento do ato, alegando que a medida atenta contra preceitos fundamentais da organização estatal.\n\nNo curso do processo judicial que tramita no Brasil, o juízo de primeiro grau proferiu decisão interlocutória em 15 de maio de 2024. O magistrado condutor do feito deferiu o pedido de tutela antecipada formulado pela Global Connect Inc. para determinar que a União se abstenha de criar obstáculos ao cumprimento da diligência citatória solicitada pela justiça estrangeira, sob pena de multa diária. Além disso, a decisão rejeitou a preliminar de ilegitimidade passiva do magistrado João da Silva, mantendo-o no polo passivo da lide sob o fundamento de que a gravidade dos atos imputados permitiria o acionamento direto do agente, independentemente da responsabilidade objetiva do Estado.\n\nA União e o magistrado João da Silva foram intimados dessa decisão em 22 de maio de 2024. A decisão interlocutória causa gravame imediato aos réus, uma vez que impõe obrigação de fazer à administração pública e mantém um membro do Poder Judiciário como réu em nome próprio por atos de ofício, expondo-o a jurisdição estrangeira e a risco patrimonial pessoal. O cenário processual exige a análise sobre a viabilidade de impugnação imediata desse pronunciamento judicial, considerando a urgência na proteção da autonomia do Judiciário e a natureza das determinações exaradas em sede de tutela provisória.",
+  "tipo_texto_apoio": "caso_juridico",
+  "perguntas": [
+    "Na qualidade de Procurador da União, interponha o recurso cabível contra a decisão interlocutória proferida pelo juízo de primeiro grau, abordando os aspectos processuais e de mérito pertinentes, com o devido requerimento de efeito suspensivo e a demonstração da necessidade de reforma da decisão."
+  ],
+  "padrao_resposta": "EXCELENTÍSSIMO SENHOR DOUTOR DESEMBARGADOR PRESIDENTE DO EGRÉGIO TRIBUNAL REGIONAL FEDERAL DA __ REGIÃO\n\nProcesso de Origem nº: ...\nAgravante: União\nAgravados: Global Connect Inc. e João da Silva\n\nA UNIÃO, por intermédio de seu Procurador Federal signatário, vem, perante Vossa Excelência, com fulcro nos artigos 1.015 e seguintes do Código de Processo Civil (CPC), interpor AGRAVO DE INSTRUMENTO, com pedido de efeito suspensivo, contra a decisão interlocutória proferida pelo Juízo da ... Vara Federal da Seção Judiciária de ..., que deferiu tutela antecipada e manteve o magistrado João da Silva no polo passivo da lide. A Agravante declara, sob as penas da lei, a autenticidade das cópias que instruem o presente recurso, em conformidade com o art. 1.017, inciso I e § 5º, do CPC, dispensada de preparo por força do art. 1.007, § 1º, do mesmo diploma.\n\nRAZÕES DO AGRAVO DE INSTRUMENTO\n\nEgrégio Tribunal, Colenda Turma,\n\nA decisão agravada deferiu tutela antecipada determinando que a União se abstenha de obstar o cumprimento de carta rogatória estrangeira para citação de magistrado brasileiro, além de rejeitar a preliminar de ilegitimidade passiva do juiz João da Silva por atos praticados no exercício da função. Tal provimento merece reforma imediata.\n\nQuanto à admissibilidade, o recurso é cabível, pois a decisão versa sobre tutela provisória (art. 1.015, I, CPC) e sobre a exclusão de litisconsorte, matéria que, embora não expressa no rol, atrai a taxatividade mitigada em razão da urgência e inutilidade do julgamento diferido. A tempestividade é plena, considerando a intimação em 22/05/2024 e o prazo em dias úteis para a Fazenda Pública.\n\nNo mérito, a decisão viola frontalmente a soberania nacional e a ordem pública. Conforme decidido pela Corte Especial do STJ na Carta Rogatória 22.380 (Rel. Min. Herman Benjamin, julgada em 04/03/2026), é impossível que juízo estrangeiro sindique atos praticados por magistrados brasileiros no exercício da jurisdição, sob pena de ofensa ao art. 1º, I, e art. 4º, I e III, da Constituição Federal. O cumprimento de diligência que visa responsabilizar pessoalmente o juiz por sua atividade judicante afronta o art. 17 da LINDB e os arts. 26, § 3º, e 963, VI, do CPC, configurando manifesta ofensa à ordem pública e à independência do Poder Judiciário.\n\nAdemais, a manutenção do magistrado no polo passivo contraria o Tema 940 do STF, que estabelece a ilegitimidade passiva ad causam do agente público em ações de reparação de danos por atos de ofício, devendo a demanda ser direcionada exclusivamente contra o Estado. O periculum in mora é evidente, ante a multa diária imposta e o risco de submeter um agente estatal à jurisdição estrangeira indevida.\n\nAnte o exposto, requer-se a concessão de efeito suspensivo (art. 1.019, I, CPC) para sustar a eficácia da decisão agravada. Ao final, pugna-se pelo provimento do recurso para reformar a decisão, indeferindo a tutela antecipada e excluindo o magistrado do polo passivo.\n\nPede Deferimento.\nLocal e Data.\nProcurador da União.",
+  "topicos_avaliacao": [
+    "Endereçamento e Competência",
+    "Fundamentação do Cabimento",
+    "Tempestividade e Preparo",
+    "Ofensa à Soberania Nacional",
+    "Violação à Ordem Pública",
+    "Ilegitimidade Passiva (Tema 940)",
+    "Requisitos do Efeito Suspensivo",
+    "Pedidos e Requerimentos Finais",
+    "Argumentação Jurídica",
+    "Raciocínio Lógico",
+    "Comunicação Escrita",
+    "Precisão Técnica",
+    "Capacidade de Síntese"
+  ],
+  "quesitos_fixos": [
+    {
+      "nome": "Peticao Interposicao",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta petição de interposição",
+      "conceito_1": "Apresenta petição de interposição adequada",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Enderecamento Cabecalho Interposicao",
+      "nao_aplica": null,
+      "conceito_0": "Não endereça corretamente ou omite cabeçalho na interposição",
+      "conceito_1": "Endereça corretamente e apresenta cabeçalho completo na interposição",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Qualificacao",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta qualificação adequada das partes",
+      "conceito_1": "Apresenta qualificação completa das partes",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Identificacao Peca",
+      "nao_aplica": null,
+      "conceito_0": "Não identifica a peça como agravo de instrumento",
+      "conceito_1": "Identifica claramente a peça como agravo de instrumento",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Pecas Obrigatorias Dados Partes",
+      "nao_aplica": null,
+      "conceito_0": "Não relata peças obrigatórias e dados das partes",
+      "conceito_1": "Relaciona corretamente peças obrigatórias e dados das partes",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Intimacao Contrarrazoes",
+      "nao_aplica": null,
+      "conceito_0": "Não solicita intimação do agravado para contrarrazões",
+      "conceito_1": "Solicita intimação do agravado para contrarrazões",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Fechamento Interposicao",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta fechamento adequado da interposição",
+      "conceito_1": "Apresenta fechamento correto da interposição",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Razoes Recursais",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta razões recursais específicas",
+      "conceito_1": "Apresenta razões recursais adequadas",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Enderecamento Cabecalho Razoes",
+      "nao_aplica": null,
+      "conceito_0": "Não endereça corretamente ou omite cabeçalho nas razões recursais",
+      "conceito_1": "Endereça corretamente e apresenta cabeçalho completo nas razões recursais",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Fatos",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta relato adequado dos fatos",
+      "conceito_1": "Apresenta relato claro e coerente dos fatos",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Cabimento Tempestividade Preparo",
+      "nao_aplica": null,
+      "conceito_0": "Não demonstra ou demonstra incorretamente os requisitos de admissibilidade",
+      "conceito_1": "Demonstra cabimento, tempestividade e preparo adequados",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Do Direito",
+      "nao_aplica": "Não se aplica",
+      "conceito_0": "Não desenvolve a fundamentação jurídica ou o faz de forma inadequada",
+      "conceito_1": "Desenvolve fundamentação jurídica pertinente",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Pedidos",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta pedidos ou apresenta de forma inadequada",
+      "conceito_1": "Apresenta pedidos claros e coerentes",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    },
+    {
+      "nome": "Fechamento Razoes",
+      "nao_aplica": null,
+      "conceito_0": "Não apresenta fechamento adequado das razões recursais",
+      "conceito_1": "Apresenta fechamento correto das razões recursais",
+      "conceito_2": "",
+      "conceito_3": "",
+      "conceito_4": ""
+    }
+  ],
+  "quesitos_especificos": [
+    {
+      "nome": "Endereçamento e Competência",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Fundamentação do Cabimento",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Tempestividade e Preparo",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Ofensa à Soberania Nacional",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Violação à Ordem Pública",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Ilegitimidade Passiva (Tema 940)",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Requisitos do Efeito Suspensivo",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    },
+    {
+      "nome": "Pedidos e Requerimentos Finais",
+      "nao_aplica": null,
+      "conceito_0": "O candidato não abordou ou abordou de forma completamente equivocada o aspecto avaliado, demonstrando desconhecimento total do tema.",
+      "conceito_1": "O candidato abordou o aspecto de forma superficial ou com erros significativos, demonstrando conhecimento insuficiente.",
+      "conceito_2": "O candidato abordou o aspecto de forma parcialmente correta, com algumas imprecisões ou omissões relevantes.",
+      "conceito_3": "O candidato abordou o aspecto de forma correta e adequada, com pequenas imprecisões que não comprometem a resposta.",
+      "conceito_4": "O candidato abordou o aspecto de forma completa, precisa e bem fundamentada, demonstrando excelente domínio do tema."
+    }
+  ],
+  "referencias_rag": null,
+  "evidencias_auditoria": null,
+  "tempo_geracao_segundos": 28.000480890274048,
+  "timestamp_criacao": 1787259656
+}
