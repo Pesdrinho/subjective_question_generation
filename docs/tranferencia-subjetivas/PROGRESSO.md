@@ -1122,6 +1122,43 @@ sobrescreve o modelo sem editar código — antes era uma linha de **código**, 
 comparar candidatos exigia editar o módulo entre execuções, o que deixa a
 edição fora do rastro da medição.
 
+### F10 — Agente avaliador (correção da resposta do aluno)
+
+| ID | Entrega | Status | Data | Commit | Testes | Evidência |
+|---|---|---|---|---|---|---|
+| F10.1 | `POST /corrigir-questao` (+ async, `/questoes`, `/correcoes`) | concluído | 2026-11-27 | `9e57391` | suíte → **712 passed** (285 novos em `test_correcao_*`) | 3 correções reais locais + produção, ver nota F10 |
+
+**Nota F10 — o que entrou, e onde divergiu do doc 05.**
+
+O doc 05 é o desenho; o que mudou na implementação está na seção 5 (desvios 12–16).
+Resumo do comportamento medido em três correções reais (Gemini 3 Flash, 27/11/2026):
+
+| Resposta | Modalidade | Nota | Quesitos | Trechos citados / não localizados | Tempo | Tokens |
+|---|---|---:|---:|---|---:|---:|
+| Boa, cobre o espelho | padrão | 10,0 | 3 + 1 n/a | 5 / 0 | 12,8 s | 20,3 mil |
+| Com 5 erros plantados | padrão | 0,71 | 3 + 1 n/a | 8 / 0 | 17,8 s | 20,6 mil |
+| Apelação sem petição de interposição | peça | 3,01 | 22 + 1 n/a | 15 / 0 | 36,8 s | 68,1 mil |
+
+Os cinco erros plantados (STF no lugar do STJ, AP 937 aplicada a magistrado,
+aposentadoria inventada, Lei 10.628/2002 declarada inconstitucional, negar a
+distinção eletivo × vitalício) foram **todos** apontados, cada um com linha e
+trecho conferidos. Na apelação, a ausência da interposição derrubou os quesitos
+fixos certos (F01, F02, F06, F07) e o prazo prescricional de suspensão aplicado
+a demissão, com lei federal em caso municipal, foi apontado como erro jurídico.
+
+**A primeira rodada achou um defeito de régua, corrigido antes do deploy.** O
+quesito de paragrafação descontava a falta dos rótulos "Fundamentação Legal /
+Síntese" — que são formato de apresentação do espelho, não exigência ao
+candidato — e descontava erro jurídico, que já é cobrado nos quesitos de
+conteúdo. Corrigido no prompt (regra 11 do método e regra 5 do checklist) e no
+código (questão `padrao` não recebe checklist estrutural).
+
+**Limite conhecido.** Uma resposta boa tirou 10,0: é o que se espera dela, mas
+é também o sintoma de complacência que o doc 05 §6 manda vigiar. A régua
+**não está calibrada** contra corretor humano (`metadados.modo = "observacao"`);
+cada correção é gravada em `outputs/correcoes/` com o texto corrigido
+justamente para permitir a calibração de 20 respostas do §6.4.
+
 ---
 
 ## 2. Painel de métricas
@@ -1405,6 +1442,9 @@ atualizada.
 | 2026-08-17 | Portar só `citation_validator` e `document_scope_validator`; `publication_gate` fica para decisão futura | Os 20 gates arrastam ~1.100 linhas modeladas para questão oral. `VERBOS_DE_COMANDO` não tem "interponha"/"conteste"/"opine", então toda peça e todo parecer seriam reprovados sem reescrita | Pedro |
 | 2026-08-18 | Gates nascem e **permanecem** em observação; `MODO_OBSERVACAO` é constante de módulo, não variável de ambiente | Zero dispositivos revogados em quatro lotes e zero issues bloqueantes de escopo em 7 execuções — nenhum sinal que justifique bloquear. E ligar o bloqueio deve ser commit revisável, não valor que alguém muda em produção | Claude, sobre os dados |
 | 2026-08-18 | **`EVIDENCE_POLICY` fica em `corpus_anchored`** | As 3 âncoras produzidas no lote final já satisfazem `strict` — migrar seria no-op. O gargalo medido é ausência de âncora (4 em 7), não qualidade dela. Ver nota F9.2 | Claude, sobre os dados |
+| 2026-11-27 | F10 entra no escopo: rota de correção em produção | Pedido explícito; nenhum usuário na ferramenta no momento, então o deploy direto em `main` foi autorizado | Pedro |
+| 2026-11-27 | Espelho buscado pelo id num repositório em arquivo no volume `outputs/`, com `questao_json` como fallback | Questões nunca foram persistidas em banco, e o PostgREST do Supabase self-hosted responde 503 | Pedro |
+| 2026-11-27 | Nota + apontamentos devolvidos ao aluno, régua em modo observação | Nota calculada por código; calibração contra humano pendente | Pedro |
 
 ---
 
@@ -1426,6 +1466,11 @@ próxima pessoa não "corrija" de volta.
 | 9 | 04 §2 | `gate_revoked_law_use(ctx, politica)` recebe a política | `gate_norma_revogada(legislacao_consultada)`, com `MODO_OBSERVACAO` como constante de módulo | Política por parâmetro convida a virar variável de ambiente. Ligar o bloqueio é decisão tomada sobre a série histórica do painel e deve ser **commit revisável**, não valor que alguém muda em produção sem revisão. Há teste que falha se a constante virar `False` |
 | 10 | 04 §2 | Dois gates nesta fase (revogada e lastro) | Quatro: acrescentados `unsupported_legal_citation` e `document_scope_extrapolation` | Não é ampliação de escopo: são os dois validadores da F5, que estavam portados e nunca chamados. Sem ligá-los, duas linhas do painel continuariam *não medido* — e a F8 entregaria gate sem entregar medição |
 | 11 | 02 §3 / 07 §1 | O lastro de jurisprudência vem do bundle | União de duas vias: bundle relido do disco **e** `material_ancora` | O bundle não viaja no estado (desvio 2) e sua persistência pode falhar — falhou na primeira verificação real. A âncora renderizada está sempre no estado e é, por definição, o texto que os prompts receberam. Sem ela, a citação do acórdão que ancorou a questão é contada como invenção |
+| 12 | 05 §3 | `StateGraph` próprio com 8 nós | Função assíncrona com fan-out (`grading/grader.py`) | É um fan-out de chamadas independentes seguido de agregação, sem ramificação nem estado entre etapas. O que o grafo daria (retry por nó) está em `_chamar_llm_json`, com o mesmo `erro_transitorio` da geração |
+| 13 | 05 §3 | "Um quesito por chamada" para todos | Um por chamada só nos **específicos**; os fixos vão num checklist único | Os fixos de parecer e peça são binários de presença (até 17 na peça). O nivelamento acontece no juízo graduado 0–4; 17 chamadas para 17 presenças multiplicariam custo e exposição a erro transitório sem ganho |
+| 14 | 05 §2 | Entrada recebe a questão inteira no corpo | Entrada recebe `id_questao` + arquivo; a questão vem do repositório, com `questao_json` como fallback | Pedido do usuário: a rota puxa o espelho pelo id. Questões anteriores à F10 são achadas pela varredura de `outputs/questao_output_*.json` e migradas sob demanda |
+| 15 | 05 §3 | `verificar_citacoes_aluno` com Senado **e** jurisprudencias.ai | Só Senado (vigência), com teto de 15 s | A cota de busca da jurisprudencias.ai é de 5/dia no plano atual e já é disputada pela geração. A vigência do Senado é sem autenticação. Vira sinalização, nunca desconto |
+| 16 | 05 §3 | `analisar_forma` mede `respeito_margens` pelo editor | `respeito_margens` vira `nao_avaliavel` e sai da nota | Não há editor com métrica de linha na entrada; num arquivo digitado a margem não existe |
 
 ---
 
