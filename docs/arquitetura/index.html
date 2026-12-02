@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura do gerador</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<nav class="topo" aria-label="Páginas da arquitetura">
+  <a href="index.html" aria-current="page">Índice</a>
+  <a href="01-macro-geracao.html">Macro da geração</a>
+  <a href="02-micro-agentes-ia.html">Agentes de IA</a>
+  <a href="03-sistema-completo.html">Sistema completo</a>
+</nav>
+
+<h1>Arquitetura do gerador de questões subjetivas</h1>
+<p class="snapshot">Mapeado a partir do código no commit <code>0e50875</code> (27/11/2026), em 02/12/2026. Se o código mudou desde então, o código vale mais que estes diagramas.</p>
+
+<p>Esta é a base de conhecimento do fluxo: três diagramas em profundidades diferentes, desenhados a partir do código, não da documentação antiga. Os agentes de codificação devem consultá-los antes de mexer no fluxo e não devem alterá-los por conta própria. A regra completa está em <code>.claude/rules/diagramas-arquitetura.md</code>.</p>
+
+<div class="cartoes">
+  <div class="cartao">
+    <a class="titulo" href="01-macro-geracao.html">1 · Macro da geração</a>
+    <dl>
+      <dt>Responde</dt><dd>Em que ordem os onze nós rodam, o que cada um grava, o que chama fora do processo e o que acontece quando falha.</dd>
+      <dt>Consulte quando mexer em</dt><dd><code>flow/questao_flow.py</code>, <code>flow/etapas/*</code>, <code>flow_executor.py</code>, <code>models/schemas.py</code> (FlowState) e na persistência em <code>outputs/</code>.</dd>
+    </dl>
+  </div>
+  <div class="cartao ai">
+    <a class="titulo" href="02-micro-agentes-ia.html">2 · Agentes de IA</a>
+    <dl>
+      <dt>Responde</dt><dd>Quais são as cinco chamadas de modelo, o que entra em cada prompt, como a âncora muda por etapa, como a saída é tratada e como a repetição funciona.</dd>
+      <dt>Consulte quando mexer em</dt><dd><code>question_config/</code> (prompts), <code>question_config/blocos_evidencia.py</code>, <code>utils/llms.py</code>, <code>flow/resiliencia.py</code> e no pós-processamento das etapas <code>gerar_*</code>.</dd>
+    </dl>
+  </div>
+  <div class="cartao">
+    <a class="titulo" href="03-sistema-completo.html">3 · Sistema completo</a>
+    <dl>
+      <dt>Responde</dt><dd>Rotas da API, container, volumes, serviços externos, pipeline de entrega e o fluxo de correção.</dd>
+      <dt>Consulte quando mexer em</dt><dd><code>api.py</code>, <code>grading/</code>, <code>research/sources/</code>, <code>tools/</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code> e <code>.github/workflows/</code>.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2>Convenções dos desenhos</h2>
+<ul class="legenda">
+  <li><span class="amostra ai"></span>chama LLM</li>
+  <li><span class="amostra"></span>sem LLM</li>
+  <li><span class="amostra code"></span>disco, volume ou material congelado</li>
+  <li><span class="amostra warn"></span>achado ou estado frágil</li>
+  <li><span class="amostra linha"></span>congelamento ou chamada fora do caminho principal</li>
+</ul>
+<p>Toda referência <code>arquivo:linha</code> é relativa a <code>src/subjective_question_generation/</code>, exceto quando começa com <code>docs/</code>, <code>scripts/</code> ou com a raiz.</p>
+
+<h2>Achados do mapeamento</h2>
+<p>O mapeamento encontrou estas divergências. Nenhuma foi corrigida: são decisões que cabem ao time.</p>
+
+<div class="achado" id="achado-1">
+  <strong>1 · A legislação verificada nunca chega ao prompt da resposta.</strong>
+  <p><code>gerar_resposta</code> monta o bloco da etapa <code>padrao_resposta</code>, que incluiria a seção “LEGISLAÇÃO VERIFICADA” se <code>contexto_legislacao</code> estivesse preenchido (<code>question_config/blocos_evidencia.py:190</code>). Quem preenche esse campo é <code>verificar_legislacao_citada</code> (<code>flow/etapas/verificar_legislacao.py:142</code>), que roda depois (<code>flow/questao_flow.py:488</code>). Na hora da resposta, o campo está sempre vazio, e o comentário em <code>gerar_resposta.py:133</code> descreve algo que não acontece. O doc 03 §4.2 previa um laço de correção que não foi implementado.</p>
+</div>
+
+<div class="achado" id="achado-2">
+  <strong>2 · <code>gerar_resposta</code> pode voltar à rede depois do congelamento.</strong>
+  <p>Quando <code>contexto_pesquisa</code> parece fraco (menos de 500 caracteres, marca de falha da busca vetorial ou menos de 3 termos jurídicos, <code>flow/etapas/realizar_busca_web.py:45</code>), <code>enriquecer_contexto_para_resposta</code> faz até 3 buscas no Serper, e o resultado entra no prompt do espelho (<code>gerar_resposta.py:103</code>). As fontes dessas buscas são descartadas e não aparecem em <code>fontes_pesquisa</code> nem na auditoria. Isso contradiz a regra de <code>preparar_contexto.py</code> (“Toda I/O termina aqui”). O teste <code>TestImutabilidadeDoMaterialCongelado</code> não pega o caso porque o texto não é gravado no estado. Tende a acontecer justamente quando a busca vetorial falha.</p>
+</div>
+
+<div class="achado" id="achado-3">
+  <strong>3 · <code>gerar_quesitos</code> ignora o prompt de quesitos da modalidade.</strong>
+  <p>As oito modalidades definem <code>PROMPT_QUESITOS_VARIAVEIS</code> em <code>question_config/</code>, e ele é carregado em <code>state.prompts</code>, mas a etapa usa um prompt fixo próprio (<code>flow/etapas/gerar_quesitos.py:36</code>). O template só é lido pela correção, para extrair o foco de avaliação (<code>grading/conhecimento.py:396</code>). A etapa também corta o espelho em 3.000 caracteres (<code>gerar_quesitos.py:99</code>): em peça, com 8 quesitos, o fim do espelho não é lido. JSON inválido vira nomes genéricos, sem erro.</p>
+</div>
+
+<div class="achado" id="achado-4">
+  <strong>4 · A API não tem autenticação.</strong>
+  <p>Nenhuma rota de <code>api.py</code> exige credencial, e os labels do Traefik em <code>docker-compose.yml</code> não declaram middleware. <code>POST /gerar-questao</code> gasta crédito de LLM e a cota diária da jurisprudencias.ai, e <code>GET /teste-correspondencia</code> dispara uma geração real. Pode haver proteção configurada no Traefik fora deste repositório, mas isso não foi verificado.</p>
+</div>
+
+<div class="achado" id="achado-5">
+  <strong>5 · O status das tarefas assíncronas só existe na memória do processo.</strong>
+  <p><code>tarefas_em_andamento</code> e <code>correcoes_em_andamento</code> (<code>api.py:57</code>, <code>api.py:312</code>) somem a cada redeploy. Depois disso, <code>GET /status/{task_id}</code> devolve 404, mesmo que a questão já esteja gravada em disco. Com mais de um worker, os processos também não compartilhariam esse estado.</p>
+</div>
+
+<div class="achado" id="achado-6">
+  <strong>6 · A validação de entrada por nó só registra.</strong>
+  <p><code>validate_required_fields</code> (<code>utils/state_helpers.py:70</code>) devolve <code>False</code> e escreve no log, mas nenhum wrapper usa esse retorno. Quem interrompe a geração é a exceção dentro de cada etapa.</p>
+</div>
+
+<div class="achado" id="achado-7">
+  <strong>7 · Documentação e configuração desatualizadas.</strong>
+  <p>O <code>CLAUDE.md</code> descrevia 8 nós, <code>OPENAI_API_KEY</code> para embeddings e porta 8080 no compose. O código tem 11 nós, embeddings pelo OpenRouter e porta 8888. Isso foi corrigido no <code>CLAUDE.md</code>, que está no <code>.gitignore</code>. O Python é 3.13 no <code>.python-version</code> local e 3.11 na imagem e no CI. <code>gemini_flash_thinking</code> e <code>chamar_llm</code> (<code>utils/llms.py:131</code>, <code>:142</code>) não têm chamador. <code>SUPABASE_STORAGE_BUCKET</code> está no compose sem uso no código.</p>
+</div>
+
+<h2>Manutenção</h2>
+<ul class="lista">
+  <li>Os diagramas mudam quando o usuário pede, ou quando uma mudança aprovada no código os deixa errados. No segundo caso, o agente explica em uma ou duas frases o que muda no desenho e espera aprovação.</li>
+  <li>Ao atualizar uma página, atualize também a data e o commit no topo.</li>
+  <li>Não crie <code>.md</code> dentro de <code>docs/</code>: <code>scripts/vectorize_legal_docs.py</code> vetoriza <code>docs/**/*.md</code>, e um documento técnico iria parar na base jurídica.</li>
+  <li>As páginas usam <code>estilo.css</code> e SVG escrito à mão, sem script nem dependência externa. Abrem direto do disco.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geração: visão macro</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<nav class="topo" aria-label="Páginas da arquitetura">
+  <a href="index.html">Índice</a>
+  <a href="01-macro-geracao.html" aria-current="page">Macro da geração</a>
+  <a href="02-micro-agentes-ia.html">Agentes de IA</a>
+  <a href="03-sistema-completo.html">Sistema completo</a>
+</nav>
+
+<h1>Fluxo de geração: visão macro</h1>
+<p class="snapshot">Mapeado a partir do código no commit <code>0e50875</code> (27/11/2026), em 02/12/2026. A ordem dos nós vem de <code>flow/questao_flow.py:449</code> (<code>get_questao_graph</code>).</p>
+
+<p>Todos os pontos de entrada chegam ao mesmo grafo LangGraph de onze nós, que roda em linha reta, sem aresta condicional nem laço. Para cada nó, o diagrama mostra o que ele grava no estado, o que ele chama fora do processo e o que acontece quando ele falha.</p>
+
+<figure>
+<div class="rolagem">
+<svg class="diagrama" style="min-width:900px" viewBox="0 0 1160 1112" role="img" aria-label="Sequência dos onze nós do grafo de geração, de carregar_inputs a formatar_questao. Uma linha de congelamento separa a pesquisa da geração depois de preparar_contexto_geracao. O bundle passa por disco até avaliar_gates. O contexto de legislação é produzido por verificar_legislacao_citada, depois de gerar_resposta, que deveria lê-lo.">
+  <defs>
+    <marker id="m1-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+    <marker id="m1-w" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk w"/></marker>
+  </defs>
+
+  <!-- entradas -->
+  <rect class="box det" x="200" y="16" width="150" height="40" rx="8"/>
+  <text class="t b" x="275" y="33" text-anchor="middle">API FastAPI</text>
+  <text class="t s" x="275" y="49" text-anchor="middle">/gerar-questao(-async)</text>
+  <rect class="box det" x="370" y="16" width="150" height="40" rx="8"/>
+  <text class="t b" x="445" y="33" text-anchor="middle">run.py · main.py</text>
+  <text class="t s" x="445" y="49" text-anchor="middle">CLI local</text>
+  <rect class="box det" x="540" y="16" width="190" height="40" rx="8"/>
+  <text class="t b" x="635" y="33" text-anchor="middle">scripts de medição</text>
+  <text class="t s" x="635" y="49" text-anchor="middle">harness · comparar_modelos</text>
+  <line class="ln" x1="275" y1="56" x2="275" y2="84" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="445" y1="56" x2="445" y2="84" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="635" y1="56" x2="612" y2="84" marker-end="url(#m1-s)"/>
+
+  <rect class="box" x="200" y="86" width="430" height="50" rx="8"/>
+  <text class="t b" x="214" y="106">flow_executor.arun_flow → questao_flow.arun_flow</text>
+  <text class="t s" x="214" y="124">zera tokens · compila o grafo · app.ainvoke(estado inicial)</text>
+  <line class="ln" x1="360" y1="136" x2="360" y2="176" marker-end="url(#m1-s)"/>
+
+  <text class="t cap" x="548" y="166">FORA DO PROCESSO</text>
+  <text class="t cap" x="850" y="166">SE FALHAR</text>
+
+  <!-- canal por disco: bundle congelado -->
+  <path class="ln muted async" d="M200,438 H36 V906 H198" marker-end="url(#m1-s)"/>
+  <text class="t s" x="44" y="430">grava 1×</text>
+  <text class="t s" x="44" y="898">relê do disco</text>
+  <rect class="box code" x="10" y="600" width="150" height="76" rx="8"/>
+  <text class="t r b" x="20" y="620">research-cache</text>
+  <text class="t s fg" x="20" y="637">contextos/&lt;hash&gt;.json</text>
+  <text class="t s" x="20" y="653">bundle de 50–250 KB</text>
+  <text class="t s" x="20" y="668">não viaja no estado</text>
+
+  <!-- achado 1: legislação chega depois de gerar_resposta -->
+  <path class="ln warn" d="M200,750 H176 V672 H198" marker-end="url(#m1-w)"/>
+  <text class="t s w" x="170" y="700" text-anchor="end">contexto_legislacao</text>
+  <text class="t s w" x="170" y="714" text-anchor="end">chega tarde (achado 1)</text>
+
+  <!-- congelamento -->
+  <line class="ln freeze" x1="14" y1="477" x2="1146" y2="477"/>
+  <text class="t vb" x="1146" y="471" text-anchor="end">CONGELAMENTO · abaixo daqui nenhum nó reescreve material_ancora</text>
+
+  <!-- espinha: setas entre nós -->
+  <line class="ln" x1="360" y1="230" x2="360" y2="254" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="308" x2="360" y2="332" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="386" x2="360" y2="410" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="464" x2="360" y2="488" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="542" x2="360" y2="566" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="620" x2="360" y2="644" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="698" x2="360" y2="722" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="776" x2="360" y2="800" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="854" x2="360" y2="878" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="932" x2="360" y2="956" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="1010" x2="360" y2="1038" marker-end="url(#m1-s)"/>
+
+  <!-- 1 carregar_inputs -->
+  <rect class="box det" x="200" y="178" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="200">carregar_inputs</text>
+  <text class="t s" x="506" y="200" text-anchor="end">sem LLM</text>
+  <text class="t s" x="214" y="218">grava: execution_id, tempo_inicio</text>
+  <text class="t r" x="548" y="200">—</text>
+  <text class="t r" x="850" y="200">engole o erro e só registra no log</text>
+
+  <!-- 2 selecionar_prompts -->
+  <rect class="box det" x="200" y="256" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="278">selecionar_prompts</text>
+  <text class="t s" x="506" y="278" text-anchor="end">sem LLM</text>
+  <text class="t s" x="214" y="296">grava: prompts, numero_*, quesitos_fixos_config</text>
+  <text class="t r" x="548" y="278">question_config/&lt;tipo&gt;/prompts.py</text>
+  <text class="t s" x="548" y="296">+ quesitos_fixos.yaml (arquivos locais)</text>
+  <text class="t r w" x="850" y="278">derruba a geração</text>
+
+  <!-- 3 realizar_pesquisa -->
+  <rect class="box det" x="200" y="334" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="356">realizar_pesquisa</text>
+  <text class="t s" x="506" y="356" text-anchor="end">rede · sem LLM</text>
+  <text class="t s" x="214" y="374">grava: contexto_pesquisa, referencias_rag</text>
+  <text class="t r" x="548" y="356">OpenRouter /embeddings → Supabase RPC</text>
+  <text class="t s" x="548" y="374">2 consultas vetoriais + 2 no Serper</text>
+  <text class="t r" x="850" y="356">degrada: contexto vira a instrução</text>
+  <text class="t s" x="850" y="374">“não cite” + registro em fontes_com_falha</text>
+
+  <!-- 4 preparar_contexto_geracao -->
+  <rect class="box ai" x="200" y="412" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="434">preparar_contexto_geracao</text>
+  <text class="t s ac" x="506" y="434" text-anchor="end">async · 1 LLM</text>
+  <text class="t s" x="214" y="452">grava: material_ancora, resumo_evidencia</text>
+  <text class="t r" x="548" y="434">OpenRouter (formula a consulta)</text>
+  <text class="t s" x="548" y="452">STJ · jurisprudencias.ai · Senado · DataJud</text>
+  <text class="t r" x="850" y="434">degrada: âncora = SEM_ANCORA_OFICIAL</text>
+  <text class="t s" x="850" y="452">context_ready é medido, não bloqueia</text>
+
+  <!-- 5 gerar_texto_apoio -->
+  <rect class="box ai" x="200" y="490" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="512">gerar_texto_apoio</text>
+  <text class="t s ac" x="506" y="512" text-anchor="end">LLM · retry 3×</text>
+  <text class="t s" x="214" y="530">grava: texto_apoio</text>
+  <text class="t r" x="548" y="512">OpenRouter: 1 chamada</text>
+  <text class="t s" x="548" y="530">até 3 se vier com menos de 500 caracteres</text>
+  <text class="t r" x="850" y="512">repete (POLITICA_GERACAO),</text>
+  <text class="t s w" x="850" y="530">depois derruba a geração</text>
+
+  <!-- 6 gerar_perguntas -->
+  <rect class="box ai" x="200" y="568" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="590">gerar_perguntas</text>
+  <text class="t s ac" x="506" y="590" text-anchor="end">LLM · retry 3×</text>
+  <text class="t s" x="214" y="608">grava: perguntas</text>
+  <text class="t r" x="548" y="590">OpenRouter: 1 chamada</text>
+  <text class="t r" x="850" y="590">repete (POLITICA_GERACAO),</text>
+  <text class="t s w" x="850" y="608">depois derruba a geração</text>
+
+  <!-- 7 gerar_resposta -->
+  <rect class="box ai" x="200" y="646" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="668">gerar_resposta</text>
+  <text class="t s ac" x="506" y="668" text-anchor="end">LLM · retry 3×</text>
+  <text class="t s" x="214" y="686">grava: padrao_resposta</text>
+  <text class="t r" x="548" y="668">OpenRouter: 1 ou 2 chamadas</text>
+  <text class="t s w" x="548" y="686">Serper até 3× se o contexto for fraco (achado 2)</text>
+  <text class="t r" x="850" y="668">repete (POLITICA_GERACAO),</text>
+  <text class="t s w" x="850" y="686">depois derruba a geração</text>
+
+  <!-- 8 verificar_legislacao_citada -->
+  <rect class="box det" x="200" y="724" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="746">verificar_legislacao_citada</text>
+  <text class="t s" x="506" y="746" text-anchor="end">async · rede</text>
+  <text class="t s" x="214" y="764">grava: legislacao_consultada, contexto_legislacao</text>
+  <text class="t r" x="548" y="746">Senado (vigência) + Planalto (texto)</text>
+  <text class="t s" x="548" y="764">até 12 normas citadas no texto gerado</text>
+  <text class="t r" x="850" y="746">degrada: registra e segue</text>
+
+  <!-- 9 gerar_quesitos -->
+  <rect class="box ai" x="200" y="802" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="824">gerar_quesitos</text>
+  <text class="t s ac" x="506" y="824" text-anchor="end">LLM · retry 3×</text>
+  <text class="t s" x="214" y="842">grava: quesitos_variaveis</text>
+  <text class="t r" x="548" y="824">OpenRouter: 1 chamada</text>
+  <text class="t s" x="548" y="842">gera só os nomes; conceitos 0–4 são fixos</text>
+  <text class="t r" x="850" y="824">repete; JSON inválido vira</text>
+  <text class="t s" x="850" y="842">nomes genéricos, sem erro</text>
+
+  <!-- 10 avaliar_gates -->
+  <rect class="box det" x="200" y="880" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="902">avaliar_gates</text>
+  <text class="t s" x="506" y="902" text-anchor="end">sem LLM · disco</text>
+  <text class="t s" x="214" y="920">grava: auditoria_validacao</text>
+  <text class="t r" x="548" y="902">relê o bundle do disco</text>
+  <text class="t s" x="548" y="920">4 gates em modo observação</text>
+  <text class="t r" x="850" y="902">degrada: o erro vai para a auditoria</text>
+
+  <!-- 11 formatar_questao -->
+  <rect class="box det" x="200" y="958" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="980">formatar_questao</text>
+  <text class="t s" x="506" y="980" text-anchor="end">sem LLM</text>
+  <text class="t s" x="214" y="998">grava: questao_final</text>
+  <text class="t r" x="548" y="980">—</text>
+  <text class="t s" x="548" y="998">formatador determinístico</text>
+  <text class="t r w" x="850" y="980">derruba se faltar texto, perguntas</text>
+  <text class="t s w" x="850" y="998">ou padrão de resposta</text>
+
+  <!-- saída -->
+  <rect class="box" x="200" y="1040" width="640" height="56" rx="8"/>
+  <text class="t b" x="214" y="1062">depois do grafo · questao_flow.arun_flow</text>
+  <text class="t s" x="214" y="1080">grava outputs/questao_output_&lt;ts&gt;.json · indexa outputs/questoes/&lt;id&gt;.json · devolve FlowResult com uso_tokens</text>
+  <text class="t r w" x="850" y="1062">nó que levanta → FlowResult status=error</text>
+  <text class="t s" x="850" y="1080">falha ao indexar só gera aviso</text>
+</svg>
+</div>
+<figcaption>Os onze nós rodam em sequência. Toda a pesquisa fica acima da linha de congelamento, e abaixo dela a geração lê o snapshot, com duas exceções: <code>verificar_legislacao_citada</code> vai à rede só para auditar, e <code>gerar_resposta</code> pode ir ao Serper (achado 2). Quando um nó levanta exceção, a geração inteira termina com <code>status=error</code>, e o que já foi pago se perde.</figcaption>
+</figure>
+<ul class="legenda">
+  <li><span class="amostra ai"></span>nó que chama LLM</li>
+  <li><span class="amostra"></span>nó sem LLM</li>
+  <li><span class="amostra linha"></span>congelamento do contexto</li>
+  <li><span class="amostra code"></span>canal por disco, fora do estado</li>
+  <li><span class="amostra linha warn"></span>achado: dado que chega tarde</li>
+</ul>
+
+<h2>Como o estado passa de um nó para o outro</h2>
+<p>Cada nó é um wrapper <code>run_*</code> em <code>questao_flow.py</code>. Ele converte o dict recebido em <code>FlowState</code>, chama a função da etapa, que altera o objeto no lugar, e devolve <code>create_state_update</code> (<code>utils/state_helpers.py:101</code>): o <code>model_dump()</code> inteiro, com as chaves alteradas por cima. Antes do nó seguinte, o LangGraph revalida o estado e descarta em silêncio qualquer chave que não seja campo declarado de <code>FlowState</code> (<code>models/schemas.py</code>). Por isso, todo campo novo precisa ser declarado no schema primeiro.</p>
+<p><code>validate_required_fields</code> (<code>state_helpers.py:70</code>) só registra campo ausente. Nenhum nó para por falta de entrada (achado 6). Quem interrompe a geração é a exceção levantada dentro da etapa.</p>
+
+<h2>O que fica fora do estado</h2>
+<ul class="lista">
+  <li><strong>Bundle de evidência:</strong> <code>preparar_contexto_geracao</code> grava o bundle uma vez em <code>RESEARCH_CACHE_DIR/contextos/&lt;hash&gt;.json</code>, e só <code>avaliar_gates</code> o relê. No estado ficam só a âncora renderizada e um resumo (<code>preparar_contexto.py:157</code>, <code>avaliar_gates.py:76</code>).</li>
+  <li><strong>Contagem de tokens:</strong> fica num <code>ContextVar</code> com acumulador mutável (<code>utils/uso_tokens.py</code>) e entra no <code>FlowResult</code> no fim.</li>
+  <li><strong>Rastro em <code>flow_states/</code>:</strong> é gravado por <code>track_state</code>, um singleton de módulo. Duas gerações simultâneas misturam o rastro uma da outra (registrado no próprio <code>uso_tokens.py</code>).</li>
+</ul>
+
+<h2>Nó a nó</h2>
+<div class="tabela">
+<table>
+<thead><tr><th>Nó · onde</th><th>Lê do estado</th><th>Grava no estado</th><th>Fora do processo</th><th>Se falhar</th></tr></thead>
+<tbody>
+<tr><td class="n">carregar_inputs<br><code>etapas/carregar_inputs.py:15</code></td><td>disciplina, tipo_questao, tipo_peca</td><td>execution_id, tempo_inicio</td><td>—</td><td>engole a exceção e só registra no log</td></tr>
+<tr><td class="n">selecionar_prompts<br><code>etapas/selecionar_prompts.py:18</code></td><td>tipo_questao, tipo_peca</td><td>prompts (templates), numero_perguntas, numero_quesitos_variaveis, quesitos_fixos_config</td><td><code>question_config/prompt_selector.py</code>, <code>&lt;tipo&gt;/prompts.py</code>, <code>quesitos_fixos.yaml</code></td><td>derruba</td></tr>
+<tr><td class="n">realizar_pesquisa<br><code>etapas/realizar_pesquisa.py:37</code></td><td>disciplina, tipo_questao, tipo_peca</td><td>contexto_pesquisa, fontes_pesquisa, referencias_rag, fontes_com_falha</td><td>embeddings no OpenRouter → RPC <code>match_legal_documents</code> no Supabase (2 consultas, 5 trechos cada, filtro por disciplina); Serper (2 consultas, sempre)</td><td>degrada: o contexto vira instrução para não citar</td></tr>
+<tr class="ia"><td class="n">preparar_contexto_geracao<br><code>etapas/preparar_contexto.py:207</code></td><td>disciplina, tipo, referencias_rag</td><td>consulta_jurisprudencia, material_ancora, generation_context_id/hash, context_ready, resumo_evidencia</td><td>1 chamada de LLM (consulta), STJ Dados Abertos, jurisprudencias.ai (com token), Senado, DataJud (com chave); grava o bundle em disco</td><td>degrada: âncora = <code>SEM_ANCORA_OFICIAL</code>; <code>context_ready</code> não bloqueia</td></tr>
+<tr class="ia"><td class="n">gerar_texto_apoio<br><code>etapas/gerar_texto_apoio.py:132</code></td><td>prompts, disciplina, contexto_pesquisa, material_ancora</td><td>texto_apoio, tipo_texto_apoio</td><td>OpenRouter</td><td>repete; depois derruba</td></tr>
+<tr class="ia"><td class="n">gerar_perguntas<br><code>etapas/gerar_perguntas.py:18</code></td><td>texto_apoio, numero_perguntas, contexto_pesquisa, material_ancora</td><td>perguntas</td><td>OpenRouter</td><td>repete; depois derruba</td></tr>
+<tr class="ia"><td class="n">gerar_resposta<br><code>etapas/gerar_resposta.py:59</code></td><td>texto_apoio, perguntas, contexto_pesquisa, material_ancora, contexto_legislacao (vazio, achado 1)</td><td>padrao_resposta</td><td>Serper até 3× se o contexto for fraco (achado 2); OpenRouter 1–2×</td><td>repete; depois derruba</td></tr>
+<tr><td class="n">verificar_legislacao_citada<br><code>etapas/verificar_legislacao.py:85</code></td><td>texto_apoio, perguntas, padrao_resposta</td><td>legislacao_consultada, contexto_legislacao, fontes_com_falha</td><td>Senado (vigência) + Planalto (texto), até 12 normas</td><td>degrada</td></tr>
+<tr class="ia"><td class="n">gerar_quesitos<br><code>etapas/gerar_quesitos.py:64</code></td><td>padrao_resposta (só os 3.000 primeiros caracteres), numero_quesitos_variaveis</td><td>quesitos_variaveis</td><td>OpenRouter</td><td>repete; JSON inválido vira nomes genéricos</td></tr>
+<tr><td class="n">avaliar_gates<br><code>etapas/avaliar_gates.py:218</code></td><td>tudo o que foi gerado, legislacao_consultada, resumo_evidencia</td><td>auditoria_validacao</td><td>relê <code>contextos/&lt;hash&gt;.json</code></td><td>degrada; <code>MODO_OBSERVACAO = True</code> (<code>validation/gates.py:46</code>): nenhum gate bloqueia</td></tr>
+<tr><td class="n">formatar_questao<br><code>etapas/formatar_questao.py:88</code></td><td>todos os campos acima</td><td>questao_final</td><td><code>utils/formatador_deterministico.py:16</code></td><td>derruba se faltar disciplina, texto_apoio, perguntas ou padrao_resposta</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Achados que aparecem nesta página</h2>
+<p>Os achados <a href="index.html#achado-1">1</a>, <a href="index.html#achado-2">2</a> e <a href="index.html#achado-6">6</a> estão descritos no índice. Nenhum foi corrigido: ficam registrados para decisão.</p>
+</main>
+</body>
+</html>

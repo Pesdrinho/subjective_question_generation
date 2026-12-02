@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geração: agentes de IA</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<nav class="topo" aria-label="Páginas da arquitetura">
+  <a href="index.html">Índice</a>
+  <a href="01-macro-geracao.html">Macro da geração</a>
+  <a href="02-micro-agentes-ia.html" aria-current="page">Agentes de IA</a>
+  <a href="03-sistema-completo.html">Sistema completo</a>
+</nav>
+
+<h1>Fluxo de geração: os agentes de IA</h1>
+<p class="snapshot">Mapeado a partir do código no commit <code>0e50875</code> (27/11/2026), em 02/12/2026. Todas as chamadas de modelo passam por <code>invocar_com_medicao</code> (<code>utils/uso_tokens.py:127</code>).</p>
+
+<p>Cinco pontos da geração chamam o modelo. O fluxo não é agêntico: nenhum agente escolhe ferramenta nem decide o próximo passo. Cada um é um prompt montado pelo código, com entrada e saída fixas. As etapas sem LLM aparecem em cinza só onde entregam material a um agente.</p>
+
+<figure>
+<div class="rolagem">
+<svg class="diagrama" style="min-width:900px" viewBox="0 0 1120 950" role="img" aria-label="Os cinco agentes de IA da geração, em ordem: formular a consulta, texto de apoio, perguntas, padrão de resposta e nomes dos quesitos. À esquerda, o material de prompt congelado que chega a cada um, com redação diferente por etapa. À direita, o tratamento da saída de cada um. A legislação verificada entra depois do último agente que a leria.">
+  <defs>
+    <marker id="m2-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+    <marker id="m2-w" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk w"/></marker>
+  </defs>
+
+  <!-- modelo compartilhado -->
+  <rect class="box code" x="340" y="16" width="764" height="56" rx="8"/>
+  <text class="t b" x="356" y="38">Um modelo para os cinco agentes: gemini_flash → google/gemini-3-flash-preview, via OpenRouter</text>
+  <text class="t s" x="356" y="58">temperatura 0,5 · max_tokens 16 384 · timeout 120 s · troca por LLM_MODEL_GERACAO · tokens contados em invocar_com_medicao</text>
+
+  <!-- entrada -->
+  <rect class="box det" x="16" y="16" width="234" height="56" rx="8"/>
+  <text class="t b" x="28" y="38">entrada da requisição</text>
+  <text class="t s" x="28" y="58">disciplina · tipo_questao · tipo_peca</text>
+  <path class="ln" d="M133,72 V145 H338" marker-end="url(#m2-s)"/>
+  <text class="t s" x="144" y="137">disciplina e modalidade</text>
+
+  <!-- 1 formular consulta -->
+  <rect class="box ai" x="340" y="100" width="360" height="90" rx="8"/>
+  <text class="t b" x="356" y="124">1 · formular_consulta_jurisprudencia</text>
+  <text class="t s ac" x="356" y="142">dentro do nó preparar_contexto_geracao · sem retry</text>
+  <text class="t s fg" x="356" y="160">prompt: instrução inline em preparar_contexto.py:80</text>
+  <text class="t s fg" x="356" y="177">pede UMA consulta de 3 a 7 palavras</text>
+  <line class="ln" x1="700" y1="145" x2="758" y2="145" marker-end="url(#m2-s)"/>
+  <text class="t s" x="729" y="139" text-anchor="middle">bruto</text>
+  <rect class="box det" x="760" y="100" width="344" height="90" rx="8"/>
+  <text class="t b" x="776" y="124">formato da consulta</text>
+  <text class="t s fg" x="776" y="142">usa a 1ª linha, sem aspas nem ponto final</text>
+  <text class="t s fg" x="776" y="159">aceita se tiver de 3 a 14 palavras</text>
+  <text class="t s fg" x="776" y="176">senão, ou se a chamada falhar: usa a disciplina</text>
+
+  <!-- orquestrador (sem LLM) -->
+  <line class="ln" x1="520" y1="190" x2="520" y2="224" marker-end="url(#m2-s)"/>
+  <text class="t s" x="530" y="211">consulta (+ termos do subtipo de peça)</text>
+  <rect class="box det" x="340" y="226" width="360" height="64" rx="8"/>
+  <text class="t b" x="356" y="247">ResearchOrchestrator.montar_bundle (sem LLM)</text>
+  <text class="t s fg" x="356" y="265">corpus vetorial · STJ · jurisprudencias.ai · Senado</text>
+  <text class="t s fg" x="356" y="281">escolher_ancora → renderizar_ancora = material_ancora</text>
+  <text class="t s" x="776" y="252">lastro mínimo e context_ready:</text>
+  <text class="t s" x="776" y="268">medidos, mas não bloqueiam a geração</text>
+
+  <!-- cabeça do barramento: material de prompt congelado -->
+  <line class="ln" x1="340" y1="258" x2="252" y2="258" marker-end="url(#m2-s)"/>
+  <text class="t s" x="296" y="250" text-anchor="middle">âncora</text>
+  <rect class="box code" x="16" y="226" width="234" height="64" rx="8"/>
+  <text class="t b" x="28" y="246">material de prompt congelado</text>
+  <text class="t s fg" x="28" y="264">contexto_pesquisa (RAG + Serper)</text>
+  <text class="t s fg" x="28" y="280">bloco_evidencia(etapa) ← âncora</text>
+
+  <line class="ln bus" x1="60" y1="290" x2="60" y2="773"/>
+
+  <!-- taps do barramento -->
+  <line class="ln" x1="60" y1="380" x2="338" y2="380" marker-end="url(#m2-s)"/>
+  <text class="t s fg" x="72" y="358">contexto_pesquisa + âncora como TEMA</text>
+  <text class="t s" x="72" y="372">anti-spoiler: sem tribunal, tese, número</text>
+
+  <line class="ln" x1="60" y1="515" x2="338" y2="515" marker-end="url(#m2-s)"/>
+  <text class="t s fg" x="72" y="493">contexto_pesquisa + a mesma âncora</text>
+  <text class="t s" x="72" y="507">com o mesmo anti-spoiler</text>
+
+  <line class="ln" x1="60" y1="655" x2="338" y2="655" marker-end="url(#m2-s)"/>
+  <text class="t s fg" x="72" y="633">contexto_pesquisa + âncora p/ fundamentar</text>
+  <text class="t s" x="72" y="647">+ regras de citação, sem anti-spoiler</text>
+
+  <!-- achado 1: legislação entra abaixo do último consumidor -->
+  <path class="ln warn" d="M340,773 H66" marker-end="url(#m2-w)"/>
+  <text class="t s w" x="72" y="751">contexto_legislacao entra aqui,</text>
+  <text class="t s w" x="72" y="765">depois do último consumidor (achado 1)</text>
+
+  <circle class="dot" cx="60" cy="380" r="3.5"/>
+  <circle class="dot" cx="60" cy="515" r="3.5"/>
+  <circle class="dot" cx="60" cy="655" r="3.5"/>
+  <circle class="dot oco" cx="60" cy="773" r="4"/>
+
+  <text class="t s" x="16" y="878">sem tap: gerar_quesitos não recebe</text>
+  <text class="t s" x="16" y="892">contexto de pesquisa nem âncora</text>
+
+  <!-- 2 texto de apoio -->
+  <line class="ln" x1="520" y1="290" x2="520" y2="328" marker-end="url(#m2-s)"/>
+  <text class="t s" x="530" y="314">ordem do grafo (a âncora segue pela esquerda)</text>
+  <rect class="box ai" x="340" y="330" width="360" height="100" rx="8"/>
+  <text class="t b" x="356" y="354">2 · gerar_texto_apoio</text>
+  <text class="t s ac" x="356" y="372">POLITICA_GERACAO 3× + repetição interna</text>
+  <text class="t s fg" x="356" y="390">prompt: template gerar_texto_apoio da modalidade</text>
+  <text class="t s fg" x="356" y="407">lê: disciplina, contexto_pesquisa, bloco_evidencia</text>
+  <text class="t s fg" x="356" y="423">produz o caso hipotético, sem a tese</text>
+  <line class="ln" x1="700" y1="368" x2="758" y2="368" marker-end="url(#m2-s)"/>
+  <text class="t s" x="729" y="362" text-anchor="middle">bruto</text>
+  <line class="ln" x1="760" y1="410" x2="702" y2="410" marker-end="url(#m2-s)"/>
+  <text class="t s" x="731" y="424" text-anchor="middle">repete</text>
+  <rect class="box det" x="760" y="330" width="344" height="100" rx="8"/>
+  <text class="t b" x="776" y="354">_sanitizar_texto_apoio</text>
+  <text class="t s fg" x="776" y="372">tira bullets, numeração, markdown e nome de juiz</text>
+  <text class="t s fg" x="776" y="389">palavra de spoiler: só alerta no log, não remove</text>
+  <text class="t s fg" x="776" y="406">menos de 500 caracteres: chama de novo</text>
+  <text class="t s fg" x="776" y="422">(até 3 chamadas antes do retry do nó)</text>
+
+  <!-- 3 perguntas -->
+  <line class="ln" x1="520" y1="430" x2="520" y2="468" marker-end="url(#m2-s)"/>
+  <text class="t s" x="530" y="454">texto_apoio</text>
+  <rect class="box ai" x="340" y="470" width="360" height="90" rx="8"/>
+  <text class="t b" x="356" y="494">3 · gerar_perguntas</text>
+  <text class="t s ac" x="356" y="512">POLITICA_GERACAO 3×</text>
+  <text class="t s fg" x="356" y="530">prompt: template gerar_perguntas da modalidade</text>
+  <text class="t s fg" x="356" y="547">lê: texto_apoio, contexto, bloco, N perguntas (1 ou 2)</text>
+  <line class="ln" x1="700" y1="515" x2="758" y2="515" marker-end="url(#m2-s)"/>
+  <text class="t s" x="729" y="509" text-anchor="middle">bruto</text>
+  <rect class="box det" x="760" y="470" width="344" height="90" rx="8"/>
+  <text class="t b" x="776" y="494">_processar_perguntas</text>
+  <text class="t s fg" x="776" y="512">uma linha = uma pergunta</text>
+  <text class="t s fg" x="776" y="529">tira numeração e marcadores</text>
+  <text class="t s fg" x="776" y="546">descarta linhas com menos de 10 caracteres</text>
+
+  <!-- 4 resposta -->
+  <line class="ln" x1="520" y1="560" x2="520" y2="598" marker-end="url(#m2-s)"/>
+  <text class="t s" x="530" y="584">texto_apoio + perguntas</text>
+  <rect class="box ai" x="340" y="600" width="360" height="110" rx="8"/>
+  <text class="t b" x="356" y="624">4 · gerar_resposta (espelho de correção)</text>
+  <text class="t s ac" x="356" y="642">POLITICA_GERACAO 3× · 1 ou 2 chamadas</text>
+  <text class="t s fg" x="356" y="660">prompt: template gerar_padrao_resposta</text>
+  <text class="t s fg" x="356" y="677">lê: texto_apoio, perguntas, contexto, bloco</text>
+  <text class="t s w" x="356" y="694">pode buscar no Serper aqui, após o congelamento</text>
+  <line class="ln" x1="700" y1="638" x2="758" y2="638" marker-end="url(#m2-s)"/>
+  <text class="t s" x="729" y="632" text-anchor="middle">bruto</text>
+  <line class="ln" x1="760" y1="690" x2="702" y2="690" marker-end="url(#m2-s)"/>
+  <text class="t s" x="731" y="704" text-anchor="middle">reforço</text>
+  <rect class="box det" x="760" y="600" width="344" height="110" rx="8"/>
+  <text class="t b" x="776" y="624">_verificar_resposta_generica</text>
+  <text class="t s fg" x="776" y="642">2 ou mais marcas de evasiva → reforço</text>
+  <text class="t s fg" x="776" y="659">o reforço aponta para a âncora, não para longe</text>
+  <text class="t s fg" x="776" y="676">aceito só se deixar de ser evasivo;</text>
+  <text class="t s fg" x="776" y="693">senão fica a 1ª resposta</text>
+
+  <!-- verificação de legislação (sem LLM) -->
+  <line class="ln" x1="520" y1="710" x2="520" y2="744" marker-end="url(#m2-s)"/>
+  <text class="t s" x="530" y="731">texto gerado: apoio + perguntas + resposta</text>
+  <rect class="box det" x="340" y="746" width="360" height="54" rx="8"/>
+  <text class="t b" x="356" y="768">verificar_legislacao_citada (sem LLM)</text>
+  <text class="t s fg" x="356" y="786">Senado + Planalto · até 12 normas do texto gerado</text>
+  <text class="t s" x="776" y="768">nada daqui volta a um prompt:</text>
+  <text class="t s" x="776" y="784">vai para avaliar_gates e para a auditoria</text>
+
+  <!-- 5 quesitos -->
+  <line class="ln" x1="520" y1="800" x2="520" y2="838" marker-end="url(#m2-s)"/>
+  <text class="t s" x="530" y="824">padrao_resposta[:3000], vindo da etapa 4</text>
+  <rect class="box ai" x="340" y="840" width="360" height="90" rx="8"/>
+  <text class="t b" x="356" y="864">5 · gerar_quesitos (só os nomes)</text>
+  <text class="t s ac" x="356" y="882">POLITICA_GERACAO 3×</text>
+  <text class="t s w" x="356" y="900">prompt inline (gerar_quesitos.py:36), não o template</text>
+  <text class="t s fg" x="356" y="917">lê: padrao_resposta[:3000] e N quesitos (2 ou 8)</text>
+  <line class="ln" x1="700" y1="885" x2="758" y2="885" marker-end="url(#m2-s)"/>
+  <text class="t s" x="729" y="879" text-anchor="middle">bruto</text>
+  <rect class="box det" x="760" y="840" width="344" height="90" rx="8"/>
+  <text class="t b" x="776" y="864">_extrair_nomes_quesitos</text>
+  <text class="t s fg" x="776" y="882">lê JSON {nomes_quesitos}; corta ou completa até N</text>
+  <text class="t s fg" x="776" y="899">JSON inválido → lista fixa de nomes genéricos</text>
+  <text class="t s fg" x="776" y="916">cada nome recebe CONCEITOS_PADRAO (0 a 4)</text>
+</svg>
+</div>
+<figcaption>Os cinco agentes usam o mesmo modelo e a mesma configuração. A âncora chega às etapas 2 a 4 pela linha da esquerda, com redação diferente por etapa: escondida no que o candidato lê e explícita no espelho. A etapa 5 não recebe contexto nenhum. A legislação verificada entra na linha só depois do último agente que a leria (achado 1).</figcaption>
+</figure>
+<ul class="legenda">
+  <li><span class="amostra ai"></span>agente de IA (chamada ao modelo)</li>
+  <li><span class="amostra"></span>código sem LLM</li>
+  <li><span class="amostra code"></span>material de prompt congelado</li>
+  <li><span class="amostra linha warn"></span>achado</li>
+</ul>
+
+<h2>Agente a agente</h2>
+<div class="cartoes">
+  <div class="cartao ai">
+    <h3>1 · formular_consulta_jurisprudencia</h3>
+    <dl>
+      <dt>Onde</dt><dd><code>flow/etapas/preparar_contexto.py:80</code>, chamado por <code>preparar_contexto_geracao</code>.</dd>
+      <dt>Entra no prompt</dt><dd>Uma instrução fixa no código com a modalidade, o subtipo da peça e a disciplina.</dd>
+      <dt>Sai</dt><dd><code>consulta_jurisprudencia</code>. Depois, <code>montar_consulta_de_pesquisa</code> (<code>:139</code>) junta disciplina, consulta e <code>TERMOS_POR_PECA</code>.</dd>
+      <dt>Tratamento</dt><dd>Pega a primeira linha, tira aspas e ponto final e aceita se tiver de 3 a 14 palavras.</dd>
+      <dt>Repetição e falha</dt><dd>Não há retry, porque o nó não tem <code>retry_policy</code>. Se a chamada falhar, usa a disciplina e a geração segue.</dd>
+      <dt>Por que existe</dt><dd>O modelo formula a consulta, mas quem decide buscar é o fluxo.</dd>
+    </dl>
+  </div>
+  <div class="cartao ai">
+    <h3>2 · gerar_texto_apoio</h3>
+    <dl>
+      <dt>Onde</dt><dd><code>flow/etapas/gerar_texto_apoio.py:132</code></dd>
+      <dt>Entra no prompt</dt><dd>Template <code>gerar_texto_apoio</code> de <code>question_config/&lt;modalidade&gt;/prompts.py</code>, com <code>disciplina</code>, <code>contexto_pesquisa</code> e <code>bloco_evidencia("texto_apoio")</code>.</dd>
+      <dt>Sai</dt><dd><code>texto_apoio</code> (<code>tipo_texto_apoio = "caso_juridico"</code>).</dd>
+      <dt>Tratamento</dt><dd><code>_sanitizar_texto_apoio</code>: tira listas, markdown e nome de juiz. Palavra de spoiler só gera alerta no log.</dd>
+      <dt>Repetição</dt><dd>São duas camadas. Por dentro, até 3 chamadas se a resposta vier com menos de 500 caracteres ou levantar exceção (<code>:75</code>). Por fora, <code>POLITICA_GERACAO</code> repete o nó até 3×, só em erro transitório. No pior caso, são 9 chamadas. Truncamento persistente não é repetido pelo nó, porque o <code>ValueError</code> é tratado como definitivo.</dd>
+      <dt>Falha</dt><dd>Derruba a geração.</dd>
+    </dl>
+  </div>
+  <div class="cartao ai">
+    <h3>3 · gerar_perguntas</h3>
+    <dl>
+      <dt>Onde</dt><dd><code>flow/etapas/gerar_perguntas.py:18</code></dd>
+      <dt>Entra no prompt</dt><dd>Template <code>gerar_perguntas</code>, com <code>texto_apoio</code>, <code>numero_perguntas</code> (2 em padrão, 1 em parecer e peças), <code>contexto_pesquisa</code> e <code>bloco_evidencia("perguntas")</code>.</dd>
+      <dt>Sai</dt><dd><code>perguntas</code> (lista).</dd>
+      <dt>Tratamento</dt><dd><code>_processar_perguntas</code>: uma linha por pergunta, linhas curtas descartadas. Não confere se veio o número pedido.</dd>
+      <dt>Repetição e falha</dt><dd><code>POLITICA_GERACAO</code>; depois derruba.</dd>
+    </dl>
+  </div>
+  <div class="cartao ai">
+    <h3>4 · gerar_resposta</h3>
+    <dl>
+      <dt>Onde</dt><dd><code>flow/etapas/gerar_resposta.py:59</code></dd>
+      <dt>Entra no prompt</dt><dd>Template <code>gerar_padrao_resposta</code>, com <code>texto_apoio</code>, perguntas numeradas, <code>numero_perguntas</code>, <code>numero_quesitos_variaveis</code>, o contexto (<code>contexto_pesquisa</code>, mais o Serper se ele for fraco, achado 2) e <code>bloco_evidencia("padrao_resposta")</code>: âncora e regras de citação. O bloco de legislação que deveria vir junto chega vazio (achado 1).</dd>
+      <dt>Sai</dt><dd><code>padrao_resposta</code>, o espelho de correção.</dd>
+      <dt>Tratamento</dt><dd><code>_verificar_resposta_generica</code>: com 2 ou mais marcas de evasiva, faz um único reforço, que só é aceito se deixar de ser evasivo.</dd>
+      <dt>Repetição e falha</dt><dd><code>POLITICA_GERACAO</code>, com 1 a 2 chamadas por tentativa; depois derruba.</dd>
+    </dl>
+  </div>
+  <div class="cartao ai">
+    <h3>5 · gerar_quesitos</h3>
+    <dl>
+      <dt>Onde</dt><dd><code>flow/etapas/gerar_quesitos.py:64</code></dd>
+      <dt>Entra no prompt</dt><dd><code>PROMPT_GERAR_NOMES_QUESITOS</code>, fixo no módulo (<code>:36</code>), com <code>padrao_resposta[:3000]</code> e <code>numero_quesitos_variaveis</code> (2 em padrão, 8 em parecer e peças). O template da modalidade não é usado (achado 3).</dd>
+      <dt>Sai</dt><dd><code>quesitos_variaveis</code>: <code>{quesito_variavel: nome, criterios: CONCEITOS_PADRAO}</code>.</dd>
+      <dt>Tratamento</dt><dd><code>_extrair_nomes_quesitos</code>: corta ou completa a lista até N. JSON inválido vira uma lista fixa de nomes genéricos, sem erro.</dd>
+      <dt>Repetição e falha</dt><dd><code>POLITICA_GERACAO</code> para erro de provedor; depois derruba.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2>O que o bloco de evidência muda por etapa</h2>
+<p><code>bloco_evidencia</code> (<code>question_config/blocos_evidencia.py:133</code>) monta um único bloco de texto por etapa. O que o enunciado precisa esconder é justamente o que o espelho precisa mostrar.</p>
+<div class="tabela">
+<table>
+<thead><tr><th>Etapa</th><th>Âncora</th><th>Anti-spoiler</th><th>Regras de citação</th><th>Legislação verificada</th></tr></thead>
+<tbody>
+<tr><td class="n">texto_apoio</td><td>“o tema vem daqui”</td><td>sim, com ressalva para peça e parecer</td><td>não</td><td>não</td></tr>
+<tr><td class="n">perguntas</td><td>“o tema vem daqui”</td><td>sim, a mesma</td><td>não</td><td>não</td></tr>
+<tr><td class="n">padrao_resposta</td><td>“fundamente a partir daqui”</td><td>não</td><td>sim</td><td>só se <code>contexto_legislacao</code> estiver preenchido, o que nunca acontece (achado 1)</td></tr>
+<tr><td class="n">quesitos</td><td colspan="4">o bloco não é montado</td></tr>
+</tbody>
+</table>
+</div>
+<p>Sem âncora, <code>_sem_material</code> devolve uma instrução explícita para não citar acórdão, súmula nem número, nunca uma string vazia.</p>
+
+<h2>Repetição e classificação de erro</h2>
+<p><code>POLITICA_GERACAO</code> (<code>flow/resiliencia.py:111</code>) vale para os nós 2 a 5: até 3 tentativas, espera inicial de 2 s, dobrando até 30 s, com jitter. <code>erro_transitorio</code> (<code>:68</code>) decide se a repetição vale a pena:</p>
+<ul class="lista">
+  <li><strong>Repete:</strong> HTTP 429 e 5xx, e mensagens de limite de taxa, timeout, sobrecarga ou resposta vazia.</li>
+  <li><strong>Não repete:</strong> HTTP 4xx, bad request, modelo inexistente, autenticação e cota.</li>
+  <li><strong>Demais casos:</strong> segue <code>default_retry_on</code> do LangGraph, que trata <code>ValueError</code> e <code>RuntimeError</code> como definitivos.</li>
+</ul>
+<p>No caminho feliz são 5 chamadas por questão (consulta, texto, perguntas, resposta e quesitos), ou 6 com o reforço da resposta.</p>
+<p>A correção de respostas também chama o modelo, mas não faz parte da geração. Ela está no <a href="03-sistema-completo.html#correcao">diagrama do sistema</a>.</p>
+</main>
+</body>
+</html>
