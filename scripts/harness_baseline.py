@@ -6,7 +6,7 @@ Roda um lote de gerações sobre uma matriz fixa de configurações e grava um
 JSON comparável. É executado antes de ligar as fontes (linha de base) e de
 novo ao fim das fases 2b, 4 e 6, sempre com o mesmo comando.
 
-    python scripts/harness_baseline.py --out docs/tranferencia-subjetivas/baseline/f0.json
+    python scripts/harness_baseline.py --out outputs/baseline/f0.json
 
 Por que existe
 --------------

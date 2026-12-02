@@ -103,7 +103,7 @@ corretor humano (`metadados.modo = "observacao"`).
 
 Rotas de apoio: `/corrigir-questao-async` + `/correcoes/status/{task_id}`,
 `/correcoes/{id_correcao}`, `/questoes` e `/questoes/{id_questao}`. O desenho
-completo está em `docs/tranferencia-subjetivas/05-agente-avaliador.md`.
+completo está em `docs/arquitetura/03-sistema-completo.html`.
 
 Variáveis opcionais: `LLM_MODEL_CORRECAO` (padrão `google/gemini-3-flash-preview`),
 `CORRECAO_CONCORRENCIA` (4), `CORRECAO_VERIFICAR_VIGENCIA` (`true`),

@@ -3,7 +3,7 @@
 Comparação entre modelos candidatos (doc 06 §7) — F9.3.
 
     python scripts/comparar_modelos.py --modelo google/gemini-3-flash-preview \
-        --out docs/tranferencia-subjetivas/baseline/modelos/gemini-3-flash.json
+        --out outputs/baseline/modelos/gemini-3-flash.json
 
 Roda as **mesmas 4 configurações** em um modelo, gravando o resultado por
 execução. Um processo por modelo, de propósito: o `_LLMPreguicoso` guarda o
