@@ -67,7 +67,7 @@ Implemente por etapas em branch derivada de `develop`. Valide as referências de
 ### O que Pedro precisa fazer
 
 1. **Já feito:** o corpus é `docs/Compilado.pdf` (32 provas, ~122 questões). Falta só indicar restrições de uso em serviços externos (embedding remoto do texto das provas). Não commitar o PDF, texto extraído, `.jsonl` intermediário nem exemplos reais.
-2. Indicar o **Supabase para a tabela privada de homologação**, que pode ficar em um ambiente separado ou na mesma instância com isolamento de schema e papéis. Liberar o acesso de migração separado do acesso normal e configurar credenciais do provedor de embeddings no ambiente. O agente prepara pasta, OCR, extração, relatório, vetorização e carga. A chave da Exordial é opcional; chamadas pagas só após aprovação do teto e uso dos dados. Não copiar segredos para chat, repo ou logs.
+2. Indicar o **Supabase para a tabela privada de homologação**, que pode ficar em um ambiente separado ou na mesma instância com isolamento de schema e papéis. Liberar o acesso de migração separado do acesso normal e configurar credenciais do provedor de embeddings no ambiente. O agente prepara pasta, OCR, extração, relatório, vetorização e carga. A chave da Exordial (`EXORDIAL_API_KEY`) já está no `.env` local; falta o Swarm secret de produção e a aprovação do teto por geração (proposta: 3 chamadas, R$ 0,45) e do saldo pré-pago. Não copiar segredos para chat, repo ou logs.
 3. Designar quem fará a **revisão jurídica cega** e aprovar a ativação. Ajudar só nas exceções de extração ou classificação que o agente não resolver com o original. Não precisa corrigir documentos ou preencher metadados em massa.
 
 ## 2. Fluxo e contratos
@@ -98,7 +98,45 @@ flowchart LR
 
 Reutilizar orquestrador, verificadores e legislação existentes. Extrair da base instituto, controvérsia, termos curtos, dispositivos candidatos, data de corte, tribunal por competência e UF quando relevante. Consultar a legislação atual em fontes primárias; não tratar espelho histórico como prova. Priorizar uma âncora materialmente relevante e evidências complementares distintas; não misturar fatos de decisões diferentes.
 
-Adicionar **Exordial REST opcional** como adaptador separado de jurisprudencias.ai, preservando fontes atuais. Descobrir tribunal habilitado, separar busca de detalhe, limitar tempo e custo; começar com teto de 3 chamadas faturáveis por pacote incluindo detalhe/tentativas (até R$ 0,45 à tarifa pública, sem tokens/infra; confirmar custo da chave). Registrar timeout, 401/402/429/503, resultado vazio e fonte desativada. Refinar termos em vez de paginar. Reusar pacote verificado em variantes do mesmo recorte enquanto a verificação permanecer adequada. Rodar com fontes existentes sem Exordial. [API v2](https://jurisprudencia.exordial.ai/documentacao-api) · [Termos](https://jurisprudencia.exordial.ai/legal/terms) · [Busca híbrida no Supabase](https://supabase.com/docs/guides/ai/hybrid-search).
+### Exordial como fonte principal de jurisprudência
+
+**Decisão (Pedro, 02/12/2026):** a Exordial passa a ser a **fonte principal** de jurisprudência dos dois serviços. A jurisprudencias.ai vira reserva atrás de flag até ser aposentada. O julgado da Exordial nasce `secondary` (ementa de agregador); fontes oficiais com inteiro teor verificado continuam vencendo a disputa por âncora.
+
+**Fonte do contrato e do cliente:** a seção "Exordial como fonte principal de jurisprudência" do plano do oral (`docs/PLANO_TRANSICAO_QUESTOES_HISTORICAS.md`) tem a especificação verificada em 02/12/2026 (endpoints, campos, custos, erros, termos). O cliente `research/sources/exordial.py` nasce no oral, sem import de CrewAI, e é copiado para cá como os demais módulos de `research/sources/`, com o commit de origem no cabeçalho. Não reescreva o cliente aqui. Resumo do que importa ao subjetivo:
+
+- Busca só por relevância **na ementa**, até 20 itens, sem paginação; detalhe por ID com a ementa integral. **Sem inteiro teor e sem link oficial.** R$ 0,15 por busca ou detalhe com 200; catálogo `/tribunals` grátis.
+- 69 tribunais habilitados em 02/12/2026, incluindo STF, STJ, TST, TRF1/2/4/5/6, 23 TJs e 24 TRTs; **sem TRF3, TJMT e TCU**.
+- A busca recusa consulta curta com 422 ("três ou mais palavras, combinando tema e fato").
+- Termos de 28/05/2026: conteúdo informativo, que não pode ser apresentado como posição oficial do tribunal nem redistribuído em massa.
+
+**Divergência a resolver antes de copiar:** `research/sources/jurisprudencias_ai.py` e `stj_open_data.py` daqui já divergem dos do oral (em 02/12/2026 só `base.py` é idêntico). Antes de copiar o cliente da Exordial, igualar `base.py` e registrar as diferenças dos outros dois. Não "corrigir" um lado de passagem.
+
+**Integração específica deste repo:**
+
+- **Ponto de troca:** `ResearchOrchestrator._consultar_jurisprudencias` (`research/orchestrator.py`) varre `JURISPRUDENCIA_AI_TRIBUNAIS` (padrão `stf,stj`) e para no primeiro que responde. Com a Exordial: mesma varredura, fonte escolhida por `JURISPRUDENCIA_FONTE_PRINCIPAL=exordial|jurisprudencias_ai` e tribunais por `EXORDIAL_TRIBUNAIS` (padrão `stf,stj`), filtrados pelo catálogo (cache de 24 h). A reserva (`JURISPRUDENCIA_FONTE_RESERVA`) só entra quando a principal fica **indisponível** (rede, 401, 402, 429, 503); resultado vazio não aciona a reserva.
+- **Chamador:** `flow/etapas/preparar_contexto.py` (nó 4, `preparar_contexto_geracao`) abre o orquestrador. O nó continua nunca levantando: Exordial fora ou sem saldo vira `fontes_com_falha["exordial"]`, e a geração segue pelo que houver. Atualizar o rótulo `research_model` do bundle (`senado+planalto+jurisprudencias.ai+stj`) para refletir a fonte efetivamente usada.
+- **Um acórdão por questão**, como hoje: a listagem já traz a ementa, então detalhar só o candidato escolhido (1 detalhe). Orçamento por geração: `EXORDIAL_MAX_CHAMADAS_POR_GERACAO=3` (até 2 buscas e 1 detalhe), teto de R$ 0,45. O orçamento vale por geração, não por nó: um retry de nó (`flow/resiliencia.py`) não pode refazer as buscas já pagas. Reusar o cache e o snapshot do bundle.
+- **Consulta por modalidade:** `montar_consulta_de_pesquisa` e `formular_consulta_jurisprudencia` precisam devolver 3 a 6 palavras de conteúdo com tema e fato.
+  - Em `peca`, o vocabulário de `TERMOS_POR_PECA` (ex.: "apelação efeito suspensivo dialeticidade") serve à **legislação e ao cabimento**, não à busca de ementa: misturado à consulta de jurisprudência, puxa acórdão processual em vez do de mérito. Enviar à Exordial só o recorte material; o processual vai para Senado e Planalto.
+  - Em `parecer`, priorizar tribunal pela competência da matéria (estadual e municipal só quando o roteamento souber escolher o TJ; até lá, STF e STJ).
+- **Espelho e quesitos:** ementa não é inteiro teor. `bloco_evidencia` (`question_config/blocos_evidencia.py`) mostra o julgado como "ementa recuperada de agregador (Exordial)", com tribunal, órgão, relator, número e data de publicação, sem link. O espelho não cobra fundamento que a ementa não contenha. Quando o tribunal é o STJ, reaproveitar o enriquecimento por número de processo no STJ Dados Abertos para obter o inteiro teor oficial.
+- **Corretor:** `grading/` não consulta jurisprudência hoje e não muda. Se no futuro o corretor buscar julgado para conferir a fundamentação do aluno, isso é decisão separada e passa pelo mesmo orçamento.
+- **Configuração:** `EXORDIAL_API_KEY` já está no `.env` local. Faltam `.env.example`, a tabela de variáveis de `docs/arquitetura/03-sistema-completo.html` e o Swarm secret de produção.
+
+**Testes obrigatórios (sem rede, `respx`):** os do oral (catálogo, 0/1/20 itens, detalhe, 401/402/422/429/503, timeout, orçamento esgotado, reserva por indisponibilidade e não por vazio, nenhuma chave em log), mais os deste repo:
+- varredura de tribunais parando no primeiro com resultado;
+- `peca` enviando à Exordial só o recorte material;
+- retry do nó 4 sem nova cobrança;
+- `fontes_com_falha` preenchido sem levantar;
+- paridade com `JURISPRUDENCIA_FONTE_PRINCIPAL=jurisprudencias_ai`.
+
+Smoke real só autorizado: um `padrao` por disciplina piloto, com o custo lido de `X-Credits-Charged`.
+
+**Ordem:** cliente copiado e testado com a flag em `jurisprudencias_ai` → smoke em `padrao` comparando as duas fontes nos mesmos temas → virar o padrão para `exordial` com reserva → desligar a reserva quando ela for acionada em menos de 5% das gerações por duas semanas. `parecer` e cada subtipo de `peca` entram com seus próprios smokes.
+
+**Mudança de arquitetura (regra de `.claude/rules/diagramas-arquitetura.md`):** troca de serviço externo e nova variável em `03-sistema-completo.html` e mudança do que o nó 4 chama fora do processo em `01-macro-geracao.html`. A decisão de fonte foi aprovada em 02/12/2026; os detalhes (flags, orçamento, 1 detalhe por geração) são confirmados com o Pedro ao abrir o PR, e os diagramas mudam no mesmo commit.
+
+Reusar pacote verificado em variantes do mesmo recorte enquanto a verificação permanecer adequada. [Busca híbrida no Supabase](https://supabase.com/docs/guides/ai/hybrid-search).
 
 ### Tabela de homologação → tabela oficial
 
@@ -116,8 +154,8 @@ Adicionar **Exordial REST opcional** como adaptador separado de jurisprudencias.
 | 0. Linha de base | Registrar ref Git, schema, CI e contratos de API/CLI. Rodar geração antiga na modalidade do piloto. Se faltar acesso, salvar baseline de contrato com fixtures e marcar medição real como pendente. | Flag desligada conserva comportamento e schema. Falhas prévias são separadas. |
 | 1. Novo caminho por ID | Selecionar 1–3 referências revisadas, sem depender de embedding. Rodar base → recorte → fontes → snapshot → geração → saída auditável, primeiro com fixtures e depois em homologação. | Uma questão revisável e rastreável no caminho novo e um caso inválido retido. |
 | 2. Ingestão e busca | No oral: dry-run do `Compilado.pdf` para `.jsonl`, revisão das variações de layout acima, carga idempotente e embeddings. Comparar lexical e vetor após filtros e registrar noção de cobertura. | Contagem bate com o inventário (32 provas, 128 blocos, 122 distintos, 6 da PGE/RO por `TEMA`); duplicatas da PGM/RR viram uma referência com duas proveniências; idempotência e auto-busca na tabela de homologação; exclusão de holdout, nível C e modalidade diferente; erro não vira zero silencioso. |
-| 3. Avaliação | Rodar A legado, B manual e C automático em 20–30 pedidos pareados, mesma configuração/modelo e mesmos adaptadores. Comparar lexical/vetorial com mesmos candidatos; isolar Exordial mudando apenas o adaptador e congelando referências. | Parecer cego jurídico, relevância no top 3, cobertura de quesitos, originalidade, latência p95, custo por aprovado e motivos de fallback. |
-| 4. Homologação | Rodar CI e smoke real em homologação; preparar e verificar a promoção para a tabela oficial; ensaiar desligar seletor e Exordial e voltar à versão oficial anterior sem apagar dados. | Sem regressão de contrato e zero itens aprovados com citação inventada/superada como atual ou quesito obrigatório sem suporte no lote. Produção desligada até aprovação. |
+| 3. Avaliação | Rodar A legado, B manual e C automático em 20–30 pedidos pareados, mesma configuração/modelo e mesmos adaptadores. Comparar lexical/vetorial com mesmos candidatos; isolar a fonte de jurisprudência (Exordial × jurisprudencias.ai) mudando só `JURISPRUDENCIA_FONTE_PRINCIPAL` e congelando referências. | Parecer cego jurídico, relevância no top 3, cobertura de quesitos, originalidade, latência p95, custo por aprovado e motivos de fallback. |
+| 4. Homologação | Rodar CI e smoke real em homologação; preparar e verificar a promoção para a tabela oficial; ensaiar desligar o seletor, voltar `JURISPRUDENCIA_FONTE_PRINCIPAL` para `jurisprudencias_ai` e voltar à versão oficial anterior sem apagar dados. | Sem regressão de contrato e zero itens aprovados com citação inventada/superada como atual ou quesito obrigatório sem suporte no lote. Produção desligada até aprovação. |
 
 **Casos obrigatórios**: as três formas de cabeçalho, prova sem `QUESTÃO` (PGE/RO), prova sem planilha (PGM/RR), código da banca, numeração de linha no texto, disciplina composta sem mapeamento, duplicata entre pontos e reimportação, retomada após falha, incompatibilidade de modelo/dimensão, ID incompatível, filtro sem candidato, acesso negado a papel público, query com artigo/sigla, citação desconhecida, ID real sem trecho que sustente o quesito, fonte superada, conflito não resolvido, solução só com lei, fonte indisponível, repetição do mesmo snapshot e reversão. Testes locais sem rede por padrão; rede só no smoke autorizado. Teste o positivo e o negativo também no JSON/API.
 
