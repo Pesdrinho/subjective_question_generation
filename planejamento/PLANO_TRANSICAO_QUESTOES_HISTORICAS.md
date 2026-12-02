@@ -2,6 +2,14 @@
 
 **Escopo:** corpus de questões a partir do `Compilado.pdf`, seleção no LangGraph, fundamentação por modalidade, espelho com fontes e regressão do corretor. Arquitetura atual do grafo: [`docs/arquitetura/01-macro-geracao.html`](../docs/arquitetura/01-macro-geracao.html) e [`02-micro-agentes-ia.html`](../docs/arquitetura/02-micro-agentes-ia.html). A documentação da transferência anterior (`tranferencia-subjetivas/`) foi concluída e removida; não serve de referência.
 
+## Preparação (02/12/2026)
+
+- **Branch de implementação:** `feature/questoes-historicas-padrao`, criada a partir de `develop` em `fb00c87`. `main` não recebe nada até a homologação.
+- **Versões do plano:** a fonte compartilhada é `docs/PLANO_TRANSICAO_QUESTOES_HISTORICAS.md` no oral (`develop`, `bcbb156`), dona da ingestão, das migrations e do contrato `v1`. Este arquivo é a contraparte do subjetivo: as seções de ingestão do oral são lidas lá, não copiadas. A versão antiga daqui (`origin/docs/plano-geracao-questoes-historicas`, `deed1cd`) foi substituída por esta.
+- **Ponto de integração confirmado no código:** `flow/questao_flow.py` hoje tem `carregar_inputs → selecionar_prompts → realizar_pesquisa` (linhas 480–481). O nó `selecionar_questao_base` entra nessa aresta, com saídas declaradas em `utils/state_helpers.py::get_etapa_requirements`. Isso muda a arquitetura desenhada em `docs/arquitetura/01-macro-geracao.html` (de 11 para 12 nós) e só começa com a aprovação explícita do Pedro, conforme `.claude/rules/diagramas-arquitetura.md`.
+- **Contrato `v1` de leitura:** definido no oral em `models/historical_reference.py` (`ReferenceSearchRequest`, `HistoricalReference`, `ReferenceReadResult`, estados `ok|empty|unavailable|invalid`). O módulo não importa nada do flow e é feito para ser copiado como está. Em 02/12 ele ainda não estava commitado no oral; copie-o para `src/subjective_question_generation/models/historical_reference.py` só depois de entrar em `develop` do oral, registrando o commit de origem no cabeçalho. Não edite a cópia: mudança de contrato nasce no oral.
+- **Primeiro passo executável:** cliente read-only com fixture sintética que respeite o contrato (sem rede, sem Supabase), modo `legacy` como padrão e nenhum nó novo no grafo ainda. Isso pode começar antes do acesso de homologação.
+
 ## Fonte do corpus: `Compilado.pdf`
 
 O corpus histórico tem **uma fonte**: `docs/Compilado.pdf`, fora do git (`docs/*` é ignorado). Os antigos `docs/DIREITO *.md` (informativos do STF) foram apagados e não voltam.
