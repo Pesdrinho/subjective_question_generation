@@ -2,6 +2,29 @@
 
 **Escopo:** corpus de questões a partir do `Compilado.pdf`, seleção no LangGraph, fundamentação por modalidade, espelho com fontes e regressão do corretor. Arquitetura atual do grafo: [`docs/arquitetura/01-macro-geracao.html`](../docs/arquitetura/01-macro-geracao.html) e [`02-micro-agentes-ia.html`](../docs/arquitetura/02-micro-agentes-ia.html). A documentação da transferência anterior (`tranferencia-subjetivas/`) foi concluída e removida; não serve de referência.
 
+## Direção atual (02/12/2026, decisão do Pedro) — prevalece sobre o restante deste documento
+
+**Objetivo:** nas questões de **peça** (os 6 subtipos de `TipoPeca`), a resposta passa a ter duas partes: (1) a **peça escrita para o caso** da questão e (2) uma **explicação teórica** do que foi colocado na peça (por que aquele cabimento, rito, competência, tese e pedido), ambas fundamentadas em jurisprudência buscada na **Exordial** e em legislação das fontes oficiais já integradas. `padrao` e `parecer` ficam como estão.
+
+| Decisão | Valor |
+| --- | --- |
+| Escopo | Só `tipo_questao = peca`, nos 6 subtipos. Começar por um subtipo piloto e só depois habilitar os demais um a um |
+| Saída | `padrao_resposta` continua sendo a peça modelo — o corretor não muda. A explicação teórica vai num **campo novo** (`explicacao_teorica`), com as jurisprudências citadas e seus links |
+| Jurisprudência | Adaptador novo da Exordial (API v2), ao lado de jurisprudencias.ai, STJ Dados Abertos e DataJud, sem substituí-los. Teto inicial de 3 chamadas faturáveis por geração (R$ 0,15 cada: busca ou detalhe) |
+| Corpus do Compilado | Usado **só como calibragem de estilo** (enunciado, estrutura, nível de cobrança). As referências são lidas com `modality='oral'`, porque é como o oral ingeriu o lote; nunca entram como evidência jurídica nem no texto da peça. O seletor fica atrás de flag própria e é o último módulo a entrar |
+
+**Módulos, na ordem de entrega** (cada um isolado, com flag, desligado por padrão e com teste de paridade quando desligado):
+
+1. **`research/sources/exordial.py`** — cliente da API v2 (`GET /tribunals`, `GET /tribunals/{code}/jurisprudencias?q=`, `GET /tribunals/{code}/jurisprudencias/{id}`), `Authorization: Bearer` com `EXORDIAL_API_KEY`. Converte resultado em `EvidenceItem` (`secondary` + `retrieved`, ementa não é inteiro teor). Trata 401/402/429/503 como indisponibilidade com motivo, vazio como `SourceEmptyError`, registra os cabeçalhos de custo (`X-Billable-Units`, `X-Credits-Charged`) e de cota, conta chamadas faturáveis e recusa passar do teto. Testes só com transporte falso, sem rede. Flag `EXORDIAL_HABILITADA` (padrão `false`).
+2. **Integração no `ResearchOrchestrator`** — a Exordial entra como fonte de jurisprudência apenas para `peca`, com termos derivados de cabimento/rito (`TERMOS_POR_PECA`) e da tese. Detalhe só do candidato escolhido como âncora. Falha ou vazio seguem com as fontes atuais e ficam registrados.
+3. **`explicacao_teorica`** — campo novo em `FlowState`, `QuestaoJuridica` e na saída da API; etapa nova de geração depois de `gerar_resposta`, que recebe a peça gerada e o mesmo bundle congelado. Cada afirmação da explicação aponta para `evidence_id`; o código renderiza citação, tribunal, número e link a partir do bundle. Flag por subtipo.
+4. **Verificação de suporte** — a etapa de gates passa a conferir que cada julgado citado na peça e na explicação existe no bundle e que o trecho sustenta o ponto; sem suporte, retém como rascunho.
+5. **Calibragem pelo corpus** (`selecionar_questao_base`) — busca read-only no contrato `v1` do oral com `modality='oral'`, mesma disciplina, para calibrar o texto de apoio e as perguntas. Fallback para o fluxo atual em vazio, irrelevante ou falha.
+
+**Testes de aceite:** comparar o fluxo atual com o novo num caso de peça (mesmo subtipo e disciplina); cobertura de fontes por item do espelho; vínculo da explicação a cada ponto da peça; teto de custo respeitado; fallback sem Exordial; corretor inalterado (`/corrigir-questao` com questão antiga e nova).
+
+**Bloqueios conhecidos:** chave da Exordial está no `.env` local, mas o custo e o uso em produção dependem de aprovação; o corpus do oral está só em homologação local e na branch `feature/referencias-historicas-homolog` (não em `develop`).
+
 ## Preparação (02/12/2026)
 
 - **Branch de implementação:** `feature/questoes-historicas-padrao`, criada a partir de `develop` em `fb00c87`. `main` não recebe nada até a homologação.
