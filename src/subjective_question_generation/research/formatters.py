@@ -16,8 +16,6 @@ Duas regras de redação, das quais tudo depende:
    "o tema vem daqui" ele obedece.
 2. **Falha de fonte nunca vira string vazia.** Vazio é lido como licença para
    completar de memória. O retorno é sempre uma instrução de escopo.
-
-Ver docs/tranferencia-subjetivas/02-contrato-de-evidencia.md §5.
 """
 
 from __future__ import annotations

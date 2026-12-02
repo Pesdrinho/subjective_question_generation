@@ -10,7 +10,7 @@ Três decisões de desenho estão codificadas aqui, e não só no prompt:
 1. **Conceito por quesito, nota por aritmética.** O modelo atribui um conceito
    a cada quesito; a nota final é calculada por código (`aggregation.py`).
    Pedir a nota ao modelo cria uma segunda opinião que contradiz os conceitos
-   que ele mesmo acabou de dar (docs/tranferencia-subjetivas/05 §3).
+   que ele mesmo acabou de dar.
 
 2. **Apontamento sem trecho literal não é apontamento.** Todo apontamento
    referencia a linha da resposta, o trecho do aluno e o trecho do espelho. O

@@ -7,8 +7,6 @@ nem comparar modelos por custo, que é a decisão da Fase 9.
 O OpenRouter devolve `usage` em toda resposta; o LangChain o expõe em
 `AIMessage.usage_metadata`. É uma linha por chamada.
 
-Ver docs/tranferencia-subjetivas/06-projecao-de-custos.md §1 ("o item zero").
-
 ## Por que ContextVar e não global de módulo
 
 O `flow_logging.state_tracker` usa um singleton de módulo, e por isso duas

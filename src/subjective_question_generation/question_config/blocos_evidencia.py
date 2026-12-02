@@ -34,9 +34,6 @@ saíram limpas.
 
 Por isso injeção e anti-spoiler são **uma entrega só**: injetar sem proteger o
 enunciado troca um defeito por outro.
-
-Ver docs/tranferencia-subjetivas/02-contrato-de-evidencia.md §5 e
-03-integracao-langgraph.md §5.
 """
 
 from __future__ import annotations

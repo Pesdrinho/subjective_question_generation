@@ -23,8 +23,6 @@ que escreve num volume de logs, não num cofre.
 O doc 07 §1 já prescreve a saída: *"a geração recebe apenas `context_id`"*. O
 bundle é persistido **uma vez** no cache de pesquisa, chaveado pelo hash, e o
 estado carrega só o que os prompts precisam ler.
-
-Ver docs/tranferencia-subjetivas/03-integracao-langgraph.md §4 e 07 §1-2.
 """
 
 from __future__ import annotations

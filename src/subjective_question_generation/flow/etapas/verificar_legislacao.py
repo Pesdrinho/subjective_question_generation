@@ -27,8 +27,6 @@ Duas fontes se compõem: o **Senado** diz se o dispositivo ainda vale (ele
 publica o grafo de alterações e revogações, mas não serve texto de lei) e o
 **Planalto** diz qual é a redação vigente (ele consolida o texto, mas não diz o
 que foi revogado). A falha de uma não anula a outra.
-
-Ver docs/tranferencia-subjetivas/03-integracao-langgraph.md §4.2.
 """
 
 from __future__ import annotations

@@ -12,7 +12,7 @@ Por que existe
 --------------
 "Meça antes, meça depois, com as mesmas quatro linhas." O valor de toda a
 migração só fica visível se houver número de partida; sem ele o projeto vira
-questão de fé. Ver docs/tranferencia-subjetivas/04-validacao-e-auditoria.md §5.
+questão de fé.
 
 A métrica que decide
 --------------------
