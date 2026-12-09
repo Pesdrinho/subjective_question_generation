@@ -126,18 +126,12 @@ class FlowState(BaseModel):
     # Consulta de jurisprudência formulada para esta geração.
     consulta_jurisprudencia: Optional[str] = None
 
-    # O documento-âncora JÁ RENDERIZADO para o prompt.
+    # Todo o material pesquisado JÁ RENDERIZADO para o prompt: todas as fontes
+    # confiáveis do bundle, no mesmo nível, sem item principal.
     #
-    # É a variável mais importante desta migração. Guardar a âncora no estado
-    # sem injetá-la no prompt foi o defeito que anulou o valor da pesquisa
-    # oficial no serviço oral por semanas: bundle perfeito, âncora escolhida,
-    # auditoria completa — e o gerador escolhendo o tema por conta própria.
-    #
-    # Guardada renderizada, e não recalculada por etapa, porque texto de apoio,
+    # Guardado renderizado, e não recalculado por etapa, porque texto de apoio,
     # perguntas e padrão de resposta precisam ver EXATAMENTE o mesmo material.
-    # É o que evita que a pergunta seja sobre um acórdão e a resposta sobre
-    # outro.
-    material_ancora: str = ""
+    material_pesquisado: str = ""
 
     # Snapshot auditável criado ANTES da geração. O bundle completo NÃO viaja
     # aqui: ele é persistido uma vez no cache, e o estado carrega só a

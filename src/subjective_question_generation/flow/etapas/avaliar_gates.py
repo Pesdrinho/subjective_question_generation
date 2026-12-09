@@ -41,7 +41,7 @@ from loguru import logger
 from ...models.evidence import EvidenceItem
 from ...models.rag_references import ReferenciaRAG, ReferenciasRAGCollection
 from ...models.schemas import FlowState
-from ...research.formatters import SEM_ANCORA_OFICIAL
+from ...research.material import SEM_MATERIAL
 from ...utils.citation_validator import validar_citacoes
 from ...utils.document_scope_validator import validar_escopo_documental
 from ...validation.gates import (
@@ -101,56 +101,42 @@ def _itens_do_bundle(state: FlowState) -> tuple[list[EvidenceItem], bool]:
         return [], False
 
 
-def _titulo_da_ancora(state: FlowState) -> str | None:
-    return ((state.resumo_evidencia or {}).get("ancora") or {}).get("titulo") or None
-
-
 @dataclass(frozen=True)
-class AncoraRenderizada:
+class MaterialRenderizado:
     """
     O material que o gerador de fato leu, como via de lastro.
 
     Duck typing dos atributos que os dois validadores consultam por `getattr`.
-    **Não** é um `EvidenceItem`, e não deve fingir ser: aquele modelo tem
-    invariantes que descrevem um item recuperado de uma fonte (autoridade
-    `official_primary` exige URL oficial), e isto é o render de um bundle
-    inteiro para o prompt.
+    **Não** é um `EvidenceItem`, e não deve fingir ser: aquele modelo descreve
+    um item recuperado de uma fonte, e isto é o render do bundle inteiro.
 
-    Existe porque `material_ancora` é a definição mais estreita e mais honesta
-    de "material recuperado": é literalmente o texto que os quatro prompts
-    receberam. O bundle em disco pode conter item que nunca chegou ao prompt, e
-    o disco pode não estar disponível — foi o que aconteceu na primeira
+    Existe porque `material_pesquisado` é a definição mais honesta de "material
+    recuperado": é literalmente o texto que os prompts receberam, com todas as
+    fontes. O disco pode não estar disponível — foi o que aconteceu na primeira
     verificação da F8, com `RESEARCH_CACHE_DIR` apontando para o caminho do
-    container. Sem esta via, a citação tirada da própria âncora é marcada como
-    invenção, que é o falso positivo mais caro que este gate pode produzir.
+    container. Sem esta via, a citação tirada do próprio material seria marcada
+    como invenção.
     """
 
     full_text: str
-    title: str = ""
+    title: str = "material pesquisado"
     tribunal: str | None = None
     process_number: str | None = None
     evidence_id: str = ""
 
 
-def _ancora_como_lastro(state: FlowState) -> AncoraRenderizada | None:
-    material = (state.material_ancora or "").strip()
+def _material_como_lastro(state: FlowState) -> MaterialRenderizado | None:
+    material = (state.material_pesquisado or "").strip()
     if not material:
         return None
 
-    # `SEM_ANCORA_OFICIAL` é a INSTRUÇÃO que substitui a âncora quando nenhum
-    # material foi recuperado — "não cite acórdão fora do material". Tratá-la
-    # como lastro faria o gate lastrear citações no próprio aviso de que não há
-    # lastro, e "art. 5" casaria com o texto do aviso.
-    if material == SEM_ANCORA_OFICIAL.strip():
+    # `SEM_MATERIAL` é a INSTRUÇÃO usada quando nenhum material foi recuperado —
+    # "não cite acórdão". Tratá-la como lastro faria o gate lastrear citações no
+    # próprio aviso de que não há lastro.
+    if material == SEM_MATERIAL.strip():
         return None
 
-    ancora = (state.resumo_evidencia or {}).get("ancora") or {}
-    return AncoraRenderizada(
-        full_text=material,
-        title=str(ancora.get("titulo") or ""),
-        tribunal=ancora.get("tribunal"),
-        evidence_id=str(ancora.get("id") or ""),
-    )
+    return MaterialRenderizado(full_text=material)
 
 
 def _bloco_citacoes(
@@ -158,7 +144,7 @@ def _bloco_citacoes(
     colecao_flags,
     *,
     bundle_relido: bool,
-    ancora_como_lastro: bool,
+    material_como_lastro: bool,
 ) -> dict:
     """
     O bloco que o harness lê.
@@ -172,14 +158,13 @@ def _bloco_citacoes(
         "verificadas": resultado.verificadas,
         "sem_lastro": resultado.nao_verificadas,
         "taxa_verificacao": round(resultado.taxa_verificacao, 3),
-        "mistura_fontes": resultado.mistura_fontes,
         "fontes_jurisprudenciais_usadas": sorted(resultado.fontes_jurisprudenciais_usadas),
         # Quais vias de lastro estavam disponíveis. Sem isso, `sem_lastro` é um
         # número sem denominador: ele superestima a invenção exatamente quando
         # uma via falhou, e quem lê o painel não teria como saber.
         "vias_de_lastro": {
             "bundle_relido_do_disco": bundle_relido,
-            "ancora_renderizada": ancora_como_lastro,
+            "material_renderizado": material_como_lastro,
         },
         "nao_verificadas": [
             c.como_dict() for c in resultado.citacoes_nao_verificadas[:10]
@@ -233,17 +218,16 @@ def avaliar_gates(state: FlowState, log_results: bool = True) -> None:
         colecao_rag = _colecao_rag(state)
 
         # O lastro é a UNIÃO das vias (doc 04 §1, correção 3). Aqui são duas:
-        # o bundle relido do disco, quando disponível, e a âncora renderizada,
+        # o bundle relido do disco, quando disponível, e o material renderizado,
         # que é o texto que os prompts de fato receberam. A segunda é a que
         # sobrevive quando o cache não está gravável.
         do_disco, bundle_relido = _itens_do_bundle(state)
-        ancora = _ancora_como_lastro(state)
-        julgados = [*do_disco, *([ancora] if ancora else [])]
+        material = _material_como_lastro(state)
+        julgados = [*do_disco, *([material] if material else [])]
 
         resultado_citacoes, flags = validar_citacoes(
             state.padrao_resposta or "",
             colecao_rag,
-            documento_ancora_titulo=_titulo_da_ancora(state),
             legislacao_verificada=state.legislacao_consultada,
             jurisprudencia_verificada=julgados,
         )
@@ -273,7 +257,7 @@ def avaliar_gates(state: FlowState, log_results: bool = True) -> None:
                 resultado_citacoes,
                 flags,
                 bundle_relido=bundle_relido,
-                ancora_como_lastro=ancora is not None,
+                material_como_lastro=material is not None,
             ),
             "escopo_documental": _bloco_escopo(resultado_escopo),
         }

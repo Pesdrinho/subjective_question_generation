@@ -16,7 +16,7 @@
 </nav>
 
 <h1>Fluxo de geração: os agentes de IA</h1>
-<p class="snapshot">Mapeado a partir do código no commit <code>0e50875</code> (27/11/2026), em 02/12/2026. Todas as chamadas de modelo passam por <code>invocar_com_medicao</code> (<code>utils/uso_tokens.py:127</code>).</p>
+<p class="snapshot">Mapeado a partir do código no commit <code>92c4152</code>, em 09/12/2026. Todas as chamadas de modelo passam por <code>invocar_com_medicao</code> (<code>utils/uso_tokens.py:127</code>).</p>
 
 <p>Cinco pontos da geração chamam o modelo. O fluxo não é agêntico: nenhum agente escolhe ferramenta nem decide o próximo passo. Cada um é um prompt montado pelo código, com entrada e saída fixas. As etapas sem LLM aparecem em cinza só onde entregam material a um agente.</p>
 
@@ -56,35 +56,35 @@
 
   <!-- orquestrador (sem LLM) -->
   <line class="ln" x1="520" y1="190" x2="520" y2="224" marker-end="url(#m2-s)"/>
-  <text class="t s" x="530" y="211">consulta (+ termos do subtipo de peça)</text>
+  <text class="t s" x="530" y="211">consulta material (+ termos de peça só no corpus)</text>
   <rect class="box det" x="340" y="226" width="360" height="64" rx="8"/>
   <text class="t b" x="356" y="247">ResearchOrchestrator.montar_bundle (sem LLM)</text>
-  <text class="t s fg" x="356" y="265">corpus vetorial · STJ · jurisprudencias.ai · Senado</text>
-  <text class="t s fg" x="356" y="281">escolher_ancora → renderizar_ancora = material_ancora</text>
+  <text class="t s fg" x="356" y="265">corpus · STJ · jurisprudencias.ai · Exordial · Senado</text>
+  <text class="t s fg" x="356" y="281">todas as fontes, mesmo peso → material_pesquisado</text>
   <text class="t s" x="776" y="252">lastro mínimo e context_ready:</text>
   <text class="t s" x="776" y="268">medidos, mas não bloqueiam a geração</text>
 
   <!-- cabeça do barramento: material de prompt congelado -->
   <line class="ln" x1="340" y1="258" x2="252" y2="258" marker-end="url(#m2-s)"/>
-  <text class="t s" x="296" y="250" text-anchor="middle">âncora</text>
+  <text class="t s" x="296" y="250" text-anchor="middle">material</text>
   <rect class="box code" x="16" y="226" width="234" height="64" rx="8"/>
   <text class="t b" x="28" y="246">material de prompt congelado</text>
   <text class="t s fg" x="28" y="264">contexto_pesquisa (RAG + Serper)</text>
-  <text class="t s fg" x="28" y="280">bloco_evidencia(etapa) ← âncora</text>
+  <text class="t s fg" x="28" y="280">bloco_evidencia(etapa) ← material</text>
 
   <line class="ln bus" x1="60" y1="290" x2="60" y2="773"/>
 
   <!-- taps do barramento -->
   <line class="ln" x1="60" y1="380" x2="338" y2="380" marker-end="url(#m2-s)"/>
-  <text class="t s fg" x="72" y="358">contexto_pesquisa + âncora como TEMA</text>
+  <text class="t s fg" x="72" y="358">contexto_pesquisa + material como base</text>
   <text class="t s" x="72" y="372">anti-spoiler: sem tribunal, tese, número</text>
 
   <line class="ln" x1="60" y1="515" x2="338" y2="515" marker-end="url(#m2-s)"/>
-  <text class="t s fg" x="72" y="493">contexto_pesquisa + a mesma âncora</text>
+  <text class="t s fg" x="72" y="493">contexto_pesquisa + o mesmo material</text>
   <text class="t s" x="72" y="507">com o mesmo anti-spoiler</text>
 
   <line class="ln" x1="60" y1="655" x2="338" y2="655" marker-end="url(#m2-s)"/>
-  <text class="t s fg" x="72" y="633">contexto_pesquisa + âncora p/ fundamentar</text>
+  <text class="t s fg" x="72" y="633">contexto_pesquisa + material p/ fundamentar</text>
   <text class="t s" x="72" y="647">+ regras de citação, sem anti-spoiler</text>
 
   <!-- achado 1: legislação entra abaixo do último consumidor -->
@@ -98,11 +98,11 @@
   <circle class="dot oco" cx="60" cy="773" r="4"/>
 
   <text class="t s" x="16" y="878">sem tap: gerar_quesitos não recebe</text>
-  <text class="t s" x="16" y="892">contexto de pesquisa nem âncora</text>
+  <text class="t s" x="16" y="892">contexto de pesquisa nem material</text>
 
   <!-- 2 texto de apoio -->
   <line class="ln" x1="520" y1="290" x2="520" y2="328" marker-end="url(#m2-s)"/>
-  <text class="t s" x="530" y="314">ordem do grafo (a âncora segue pela esquerda)</text>
+  <text class="t s" x="530" y="314">ordem do grafo (o material segue pela esquerda)</text>
   <rect class="box ai" x="340" y="330" width="360" height="100" rx="8"/>
   <text class="t b" x="356" y="354">2 · gerar_texto_apoio</text>
   <text class="t s ac" x="356" y="372">POLITICA_GERACAO 3× + repetição interna</text>
@@ -152,7 +152,7 @@
   <rect class="box det" x="760" y="600" width="344" height="110" rx="8"/>
   <text class="t b" x="776" y="624">_verificar_resposta_generica</text>
   <text class="t s fg" x="776" y="642">2 ou mais marcas de evasiva → reforço</text>
-  <text class="t s fg" x="776" y="659">o reforço aponta para a âncora, não para longe</text>
+  <text class="t s fg" x="776" y="659">o reforço aponta para o material, não para longe</text>
   <text class="t s fg" x="776" y="676">aceito só se deixar de ser evasivo;</text>
   <text class="t s fg" x="776" y="693">senão fica a 1ª resposta</text>
 
@@ -182,7 +182,7 @@
   <text class="t s fg" x="776" y="916">cada nome recebe CONCEITOS_PADRAO (0 a 4)</text>
 </svg>
 </div>
-<figcaption>Os cinco agentes usam o mesmo modelo e a mesma configuração. A âncora chega às etapas 2 a 4 pela linha da esquerda, com redação diferente por etapa: escondida no que o candidato lê e explícita no espelho. A etapa 5 não recebe contexto nenhum. A legislação verificada entra na linha só depois do último agente que a leria (achado 1).</figcaption>
+<figcaption>Os cinco agentes usam o mesmo modelo e a mesma configuração. O material pesquisado (todas as fontes, mesmo peso) chega às etapas 2 a 4 pela linha da esquerda, com redação diferente por etapa: escondida no que o candidato lê e explícita no espelho. A etapa 5 não recebe contexto nenhum. A legislação verificada entra na linha só depois do último agente que a leria (achado 1).</figcaption>
 </figure>
 <ul class="legenda">
   <li><span class="amostra ai"></span>agente de IA (chamada ao modelo)</li>
@@ -229,7 +229,7 @@
     <h3>4 · gerar_resposta</h3>
     <dl>
       <dt>Onde</dt><dd><code>flow/etapas/gerar_resposta.py:59</code></dd>
-      <dt>Entra no prompt</dt><dd>Template <code>gerar_padrao_resposta</code>, com <code>texto_apoio</code>, perguntas numeradas, <code>numero_perguntas</code>, <code>numero_quesitos_variaveis</code>, o contexto (<code>contexto_pesquisa</code>, mais o Serper se ele for fraco, achado 2) e <code>bloco_evidencia("padrao_resposta")</code>: âncora e regras de citação. O bloco de legislação que deveria vir junto chega vazio (achado 1).</dd>
+      <dt>Entra no prompt</dt><dd>Template <code>gerar_padrao_resposta</code>, com <code>texto_apoio</code>, perguntas numeradas, <code>numero_perguntas</code>, <code>numero_quesitos_variaveis</code>, o contexto (<code>contexto_pesquisa</code>, mais o Serper se ele for fraco, achado 2) e <code>bloco_evidencia("padrao_resposta")</code>: material pesquisado e regras de citação. O bloco de legislação que deveria vir junto chega vazio (achado 1).</dd>
       <dt>Sai</dt><dd><code>padrao_resposta</code>, o espelho de correção.</dd>
       <dt>Tratamento</dt><dd><code>_verificar_resposta_generica</code>: com 2 ou mais marcas de evasiva, faz um único reforço, que só é aceito se deixar de ser evasivo.</dd>
       <dt>Repetição e falha</dt><dd><code>POLITICA_GERACAO</code>, com 1 a 2 chamadas por tentativa; depois derruba.</dd>
@@ -248,19 +248,19 @@
 </div>
 
 <h2>O que o bloco de evidência muda por etapa</h2>
-<p><code>bloco_evidencia</code> (<code>question_config/blocos_evidencia.py:133</code>) monta um único bloco de texto por etapa. O que o enunciado precisa esconder é justamente o que o espelho precisa mostrar.</p>
+<p><code>bloco_evidencia</code> (<code>question_config/blocos_evidencia.py:128</code>) monta um único bloco de texto por etapa. O que o enunciado precisa esconder é justamente o que o espelho precisa mostrar.</p>
 <div class="tabela">
 <table>
-<thead><tr><th>Etapa</th><th>Âncora</th><th>Anti-spoiler</th><th>Regras de citação</th><th>Legislação verificada</th></tr></thead>
+<thead><tr><th>Etapa</th><th>Material pesquisado</th><th>Anti-spoiler</th><th>Regras de citação</th><th>Legislação verificada</th></tr></thead>
 <tbody>
-<tr><td class="n">texto_apoio</td><td>“o tema vem daqui”</td><td>sim, com ressalva para peça e parecer</td><td>não</td><td>não</td></tr>
-<tr><td class="n">perguntas</td><td>“o tema vem daqui”</td><td>sim, a mesma</td><td>não</td><td>não</td></tr>
+<tr><td class="n">texto_apoio</td><td>“base de conhecimento da questão”</td><td>sim, com ressalva para peça e parecer</td><td>não</td><td>não</td></tr>
+<tr><td class="n">perguntas</td><td>“base de conhecimento da questão”</td><td>sim, a mesma</td><td>não</td><td>não</td></tr>
 <tr><td class="n">padrao_resposta</td><td>“fundamente a partir daqui”</td><td>não</td><td>sim</td><td>só se <code>contexto_legislacao</code> estiver preenchido, o que nunca acontece (achado 1)</td></tr>
 <tr><td class="n">quesitos</td><td colspan="4">o bloco não é montado</td></tr>
 </tbody>
 </table>
 </div>
-<p>Sem âncora, <code>_sem_material</code> devolve uma instrução explícita para não citar acórdão, súmula nem número, nunca uma string vazia.</p>
+<p>Sem material, <code>_sem_material</code> devolve uma instrução explícita para não citar acórdão, súmula nem número, nunca uma string vazia.</p>
 
 <h2>Repetição e classificação de erro</h2>
 <p><code>POLITICA_GERACAO</code> (<code>flow/resiliencia.py:111</code>) vale para os nós 2 a 5: até 3 tentativas, espera inicial de 2 s, dobrando até 30 s, com jitter. <code>erro_transitorio</code> (<code>:68</code>) decide se a repetição vale a pena:</p>

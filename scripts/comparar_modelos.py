@@ -26,7 +26,7 @@ para uma etapa que não admite substituto.
 
 Nada de nota subjetiva. Só o que já é medido deterministicamente pelo pipeline:
 citações sem lastro, issues bloqueantes de escopo, normas inexistentes e adesão
-à âncora. São as mesmas réguas do painel, aplicadas a um lote menor.
+ao material pesquisado. São as mesmas réguas do painel, aplicadas a um lote menor.
 """
 
 from __future__ import annotations
@@ -51,8 +51,8 @@ PRECO_POR_MILHAO: dict[str, tuple[float, float]] = {
 }
 
 # Quatro configurações, cobrindo as três modalidades. As duas peças são as que
-# recuperaram âncora de forma mais consistente nas medições anteriores — sem
-# âncora, metade das réguas de qualidade devolve "não apurado" e a comparação
+# recuperaram material de forma mais consistente nas medições anteriores — sem
+# material, metade das réguas de qualidade devolve "não apurado" e a comparação
 # perde justamente o que se quer comparar.
 CONFIGURACOES: list[dict[str, Any]] = [
     {"disciplina": "Direito Constitucional", "tipo_questao": "padrao", "tipo_peca": None},
@@ -125,7 +125,7 @@ def executar(modelo: str) -> dict[str, Any]:
                 "padrao_resposta_chars": len(questao.get("padrao_resposta") or ""),
                 "num_perguntas": len(questao.get("perguntas") or []),
                 # Qualidade, pelas mesmas réguas do painel.
-                "aderencia_ancora": hb._aderencia_da_ancora(questao),
+                "aderencia_material": hb._aderencia_do_material(questao),
                 "citacoes_sem_lastro": hb._citacoes_sem_lastro(questao),
                 "normas_inexistentes": hb._normas_inexistentes(questao),
                 "issues_bloqueantes_escopo": hb._issues_bloqueantes_escopo(questao),
@@ -157,7 +157,7 @@ def resumir(execucoes: list[dict[str, Any]]) -> dict[str, Any]:
         "latencia_media": media("duracao_segundos"),
         "custo_total_usd": round(sum(custos), 4) if custos else None,
         # EIXO 2 — a saída é melhor?
-        "aderencia_ancora_media": media("aderencia_ancora"),
+        "aderencia_material_media": media("aderencia_material"),
         "citacoes_sem_lastro_media": media("citacoes_sem_lastro"),
         "issues_bloqueantes_escopo_media": media("issues_bloqueantes_escopo"),
         "normas_inexistentes_total": sum(

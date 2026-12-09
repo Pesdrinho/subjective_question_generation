@@ -96,10 +96,9 @@ class ReferenciaRAG(BaseModel):
     #
     # É a precedência do doc 07 §4: *um nome amplo de relatório é contêiner,
     # não identidade do chunk*. Ele reúne doutrina, norma e jurisprudência ao
-    # mesmo tempo, então ancorar pelo arquivo deixaria passar precedente sem
+    # mesmo tempo, então identificar pelo arquivo misturaria precedentes sem
     # relação. Os validadores comparam por `titulo_caso`; sem ele, dois chunks
-    # do mesmo relatório pareceriam o mesmo documento-âncora e a checagem de
-    # mistura de julgados nunca dispararia.
+    # do mesmo relatório pareceriam o mesmo documento.
     titulo_caso: Optional[str] = Field(
         default=None,
         description="Identidade granular do chunk (o caso ou a norma)"

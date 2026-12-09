@@ -1,16 +1,10 @@
 """
 Montagem do `EvidenceBundle`.
 
-Substitui `_selecionar_documento_ancora`, que rodava **depois** da Question Crew
-e escolhia a âncora pelo top-1 de similaridade do que o agente tivesse buscado.
-Aqui a âncora é decidida antes da geração, sobre material já verificado, e o
-bundle é congelado — a crew passa a derivar dele em vez de buscar livremente.
-
-A escolha da âncora segue a política vigente (ADR-1):
-
-- `strict`: só fonte oficial primária com inteiro teor verificado.
-- `corpus_anchored`: aceita o melhor material disponível, preferindo sempre o
-  mais forte — oficial verificado, depois oficial, depois corpus próprio.
+O bundle reúne, antes da geração, todo o material confiável recuperado: trechos
+do corpus, julgados e normas oficiais. Nenhum item é eleito principal e não há
+ordem de autoridade — todos entram no material da geração com o mesmo peso. O
+bundle é congelado: a geração deriva dele em vez de buscar livremente.
 """
 
 from __future__ import annotations
@@ -18,13 +12,8 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from ..models.evidence import (
-    EvidenceBundle,
-    EvidenceItem,
-    EvidencePolicy,
-    politica_vigente,
-)
-from ..utils.document_classifier import identificador_ancora
+from ..models.evidence import EvidenceBundle, EvidenceItem
+from ..utils.document_classifier import identificador_fonte
 from .source_verifier import MINIMO_PALAVRAS_CONTEUDO, verificar_lote
 
 
@@ -44,9 +33,17 @@ def chunk_para_evidencia(
     original. Chamar isso de fonte primária seria exatamente a promoção que o
     plano proíbe.
     """
-    metadata = resultado.get("metadata") or {}
-    conteudo = resultado.get("content") or ""
-    identificador = identificador_ancora(metadata)
+    # O estado guarda `ReferenciaRAG.model_dump()` (conteudo_recuperado,
+    # metadados, score_similaridade); a busca vetorial crua usa content,
+    # metadata e similarity. Aceita os dois formatos — lendo só o segundo, os
+    # trechos chegavam vazios e colapsavam num item "documento_desconhecido".
+    metadata = dict(resultado.get("metadata") or resultado.get("metadados") or {})
+    if not any(metadata.get(c) for c in ("referencia", "titulo_caso", "document_name")):
+        if resultado.get("documento_nome"):
+            metadata.setdefault("document_name", resultado["documento_nome"])
+    conteudo = resultado.get("content") or resultado.get("conteudo_recuperado") or ""
+    similaridade = resultado.get("similarity", resultado.get("score_similaridade"))
+    identificador = identificador_fonte(metadata)
 
     return EvidenceItem(
         evidence_id=f"CORPUS:{identificador}",
@@ -58,62 +55,10 @@ def chunk_para_evidencia(
         discipline=discipline or metadata.get("disciplina") or metadata.get("area"),
         metadata={
             **metadata,
-            "similarity": resultado.get("similarity"),
+            "similarity": similaridade,
             "fonte": "corpus_vetorial",
         },
     )
-
-
-def _forca_da_ancora(item: EvidenceItem) -> tuple[int, float, int]:
-    """
-    Ordena candidatos por autoridade, aderência da recuperação e volume.
-
-    Entre itens do mesmo nível, a similaridade RAG precisa vir antes do volume:
-    escolher o maior chunk pode trocar o tema da questão. O volume só desempata
-    quando a origem não oferece score ou quando os scores são iguais.
-    """
-    if item.e_fonte_primaria_verificada:
-        nivel = 3
-    elif item.authority_level == "official_primary":
-        nivel = 2
-    elif item.authority_level == "official_metadata":
-        nivel = 0  # metadado nunca é bom âncora: não é fundamento
-    else:
-        nivel = 1
-    similarity = item.metadata.get("similarity")
-    similarity_score = float(similarity) if isinstance(similarity, (int, float)) else 0.0
-    return (nivel, similarity_score, item.palavras)
-
-
-def escolher_ancora(
-    itens: list[EvidenceItem],
-    politica: EvidencePolicy,
-) -> EvidenceItem:
-    """
-    Escolhe o item-âncora.
-
-    Raises:
-        EvidenceBuilderError: nenhum candidato satisfaz a política.
-    """
-    candidatos = [i for i in itens if i.full_text.strip()]
-    if not candidatos:
-        raise EvidenceBuilderError("nenhum item com texto para servir de âncora")
-
-    if politica == "strict":
-        oficiais = [i for i in candidatos if i.e_fonte_primaria_verificada]
-        if not oficiais:
-            raise EvidenceBuilderError(
-                "política 'strict' exige fonte oficial primária com conteúdo verificado, "
-                "e nenhum item recuperado satisfaz esse critério"
-            )
-        candidatos = oficiais
-
-    # Metadado processual não ancora: descreve o processo, não o julgado.
-    sem_metadado = [i for i in candidatos if i.source_type != "process_metadata"]
-    if sem_metadado:
-        candidatos = sem_metadado
-
-    return max(candidatos, key=_forca_da_ancora)
 
 
 def construir_bundle(
@@ -122,7 +67,6 @@ def construir_bundle(
     discipline: str,
     research_query: str = "",
     research_model: str = "",
-    politica: EvidencePolicy | None = None,
     bundle_id: str | None = None,
     verificar: bool = True,
 ) -> EvidenceBundle:
@@ -130,12 +74,10 @@ def construir_bundle(
     Monta e congela o bundle a partir dos itens recuperados.
 
     Raises:
-        EvidenceBuilderError: sem itens utilizáveis ou sem âncora válida.
+        EvidenceBuilderError: nenhum item com texto sobreviveu à verificação.
     """
     if not itens:
         raise EvidenceBuilderError("nenhuma evidência recuperada para montar o bundle")
-
-    politica = politica or politica_vigente()
 
     if verificar:
         aprovados, rejeitados = verificar_lote(itens)
@@ -153,19 +95,21 @@ def construir_bundle(
         atual = por_id.get(item.evidence_id)
         if atual is None or item.palavras > atual.palavras:
             por_id[item.evidence_id] = item
-    unicos = list(por_id.values())
 
-    ancora = escolher_ancora(unicos, politica)
+    # Metadado processual descreve o processo, não o julgado: não é material.
+    unicos = [
+        i for i in por_id.values() if i.full_text.strip() and i.source_type != "process_metadata"
+    ]
+    if not unicos:
+        raise EvidenceBuilderError("nenhum item recuperado tem texto utilizável")
 
     return EvidenceBundle(
         bundle_id=bundle_id or f"bundle-{uuid.uuid4().hex[:12]}",
         discipline=discipline,
         research_query=research_query,
-        anchor_evidence_id=ancora.evidence_id,
         items=unicos,
         rejected_items=rejeitados,
         research_model=research_model,
-        policy=politica,
     )
 
 

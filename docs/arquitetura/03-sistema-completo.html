@@ -16,7 +16,7 @@
 </nav>
 
 <h1>Sistema completo: infraestrutura, serviços e interfaces</h1>
-<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>0e50875</code> (27/11/2026), em 02/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>.</p>
+<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>.</p>
 
 <p>Um único container atende duas funções, geração e correção, atrás do Traefik. O estado durável fica em volumes Docker, e tudo o que é modelo, busca ou fonte jurídica é chamada HTTPS de saída.</p>
 
@@ -150,9 +150,9 @@
   <text class="t s" x="940" y="334">CKAN · inteiro teor oficial</text>
 
   <rect class="box" x="926" y="354" width="238" height="54" rx="8"/>
-  <text class="t b" x="940" y="374">jurisprudencias.ai</text>
-  <text class="t s" x="940" y="389">STF, depois STJ · 5 buscas/dia</text>
-  <text class="t s" x="940" y="402">pulada sem token</text>
+  <text class="t b" x="940" y="374">jurisprudencias.ai · Exordial</text>
+  <text class="t s" x="940" y="389">cada tribunal, sem parar no 1º</text>
+  <text class="t s" x="940" y="402">puladas sem token / flag</text>
 
   <rect class="box" x="926" y="418" width="238" height="44" rx="8"/>
   <text class="t b" x="940" y="436">Senado Legis</text>
@@ -348,7 +348,8 @@
 <tr><td class="n"><code>JURISPRUDENCIA_AI_API_KEY</code>, <code>JURISPRUDENCIA_AI_TRIBUNAIS</code></td><td>não</td><td>fonte de acórdãos; sem token, é pulada. Tribunais padrão: <code>stf,stj</code></td></tr>
 <tr><td class="n"><code>DATAJUD_API_KEY</code></td><td>não</td><td>DataJud; não está no compose, então nunca roda em produção</td></tr>
 <tr><td class="n"><code>USE_EVIDENCE_PIPELINE</code></td><td>não</td><td>interruptor de rollback: com <code>false</code>, preparar contexto, verificar legislação e gates viram passthrough</td></tr>
-<tr><td class="n"><code>EVIDENCE_POLICY</code></td><td>não</td><td><code>corpus_anchored</code> (padrão) ou <code>strict</code>, que exige fonte oficial primária como âncora</td></tr>
+<tr><td class="n"><code>EXORDIAL_API_KEY</code>, <code>EXORDIAL_HABILITADA</code>, <code>EXORDIAL_MAX_CHAMADAS</code>, <code>EXORDIAL_TRIBUNAIS</code></td><td>não</td><td>Exordial: desligada por padrão; uma busca por tribunal (padrão <code>stj,stf</code>), sem chamada de detalhe, teto de 3 chamadas por geração</td></tr>
+<tr><td class="n"><code>MAX_PALAVRAS_MATERIAL</code></td><td>não</td><td>teto do material no prompt (padrão 4000); acima dele só os textos longos são reduzidos, por partes do acórdão</td></tr>
 <tr><td class="n"><code>LLM_MODEL_GERACAO</code>, <code>LLM_MAX_TOKENS_GERACAO</code></td><td>não</td><td>troca o modelo e o teto de saída da geração</td></tr>
 <tr><td class="n"><code>LLM_MODEL_CORRECAO</code>, <code>CORRECAO_CONCORRENCIA</code>, <code>CORRECAO_VERIFICAR_VIGENCIA</code></td><td>não</td><td>modelo, paralelismo e vigência da correção</td></tr>
 <tr><td class="n"><code>RESEARCH_CACHE_DIR</code>, <code>QUESTOES_DIR</code>, <code>CORRECOES_DIR</code></td><td>não</td><td>caminhos; em produção, precisam apontar para dentro dos volumes</td></tr>

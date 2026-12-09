@@ -63,11 +63,9 @@ O texto deve conter, de forma integrada na narrativa: processo já existente com
 PRELIMINARES MAIS COMUNS:
 O caso pode envolver inexistência ou nulidade da citação, incompetência do juízo, indevida concessão de gratuidade, ausência de legitimidade, inépcia da inicial, litispendência, coisa julgada, defeito de representação ou impugnação ao valor da causa.
 
-⚠️ REGRA DE FILTRAGEM POR ÁREA (OBRIGATÓRIA):
-- Cada trecho do contexto recuperado contém uma tag [ÁREA] indicando a área do direito do documento.
-- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina desta questão: {disciplina}.
-- Se um trecho tiver [ÁREA] diferente de {disciplina}, IGNORE-O completamente — não o cite, não o use como base.
-- Se NENHUM trecho relevante for encontrado para a disciplina correta, utilize seu conhecimento jurídico próprio.
+⚠️ USO DO MATERIAL (OBRIGATÓRIO):
+- Use apenas fontes do material e do contexto recuperado que tratem de {disciplina}; ignore trecho de outra matéria.
+- Todas as fontes têm o mesmo peso: combine as que sustentam a controvérsia escolhida.
 
 ⚠️ REGRAS ANTI-SPOILER (OBRIGATÓRIAS):
 - O texto de apoio deve ser EXCLUSIVAMENTE NARRATIVO e DESCRITIVO do caso, em texto corrido.
@@ -151,17 +149,10 @@ REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA à pergu
 - Desenvolver fundamentação técnica de CADA elemento da peça
 - Analisar todos os aspectos jurídicos suscitados
 
-⚠️ REGRA DE FILTRAGEM POR ÁREA:
-- Os trechos do contexto recuperado contêm uma tag [ÁREA].
-- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina {disciplina}.
-- Se um trecho tiver [ÁREA] diferente, IGNORE-O completamente.
-
-HIERARQUIA DE FONTES (use nesta ordem):
-1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
-2. SEU CONHECIMENTO JURÍDICO (CPC, jurisprudência consolidada, doutrina processual)
-3. PRINCÍPIOS GERAIS DO PROCESSO CIVIL
-
-Se o contexto recuperado for insuficiente, utilize seu conhecimento jurídico para elaborar a peça completa. Você é um modelo treinado com vasto conhecimento processual - USE-O.
+USO DO MATERIAL (todas as fontes no mesmo nível):
+- O material pesquisado e o contexto recuperado são a base de conhecimento da questão. Use e combine as fontes que tratam do tema; nenhuma é principal.
+- Use apenas fontes que tratem de {disciplina}; ignore trecho de outra matéria.
+- Seu conhecimento jurídico serve para estruturar e explicar, não para trazer acórdão, súmula, tema ou informativo que não esteja no material.
 
 ═══════════════════════════════════════════════════════════════════════════════
 DIRETRIZES OBRIGATÓRIAS

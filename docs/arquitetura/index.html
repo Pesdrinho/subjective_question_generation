@@ -16,7 +16,7 @@
 </nav>
 
 <h1>Arquitetura do gerador de questões subjetivas</h1>
-<p class="snapshot">Mapeado a partir do código no commit <code>0e50875</code> (27/11/2026), em 02/12/2026. Se o código mudou desde então, o código vale mais que estes diagramas.</p>
+<p class="snapshot">Mapeado a partir do código no commit <code>92c4152</code>, em 09/12/2026. Se o código mudou desde então, o código vale mais que estes diagramas.</p>
 
 <p>Esta é a base de conhecimento do fluxo: três diagramas em profundidades diferentes, desenhados a partir do código, não da documentação antiga. Os agentes de codificação devem consultá-los antes de mexer no fluxo e não devem alterá-los por conta própria. A regra completa está em <code>.claude/rules/diagramas-arquitetura.md</code>.</p>
 
@@ -31,7 +31,7 @@
   <div class="cartao ai">
     <a class="titulo" href="02-micro-agentes-ia.html">2 · Agentes de IA</a>
     <dl>
-      <dt>Responde</dt><dd>Quais são as cinco chamadas de modelo, o que entra em cada prompt, como a âncora muda por etapa, como a saída é tratada e como a repetição funciona.</dd>
+      <dt>Responde</dt><dd>Quais são as cinco chamadas de modelo, o que entra em cada prompt, como o bloco do material pesquisado muda por etapa, como a saída é tratada e como a repetição funciona.</dd>
       <dt>Consulte quando mexer em</dt><dd><code>question_config/</code> (prompts), <code>question_config/blocos_evidencia.py</code>, <code>utils/llms.py</code>, <code>flow/resiliencia.py</code> e no pós-processamento das etapas <code>gerar_*</code>.</dd>
     </dl>
   </div>
