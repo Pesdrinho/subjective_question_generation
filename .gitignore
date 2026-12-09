@@ -248,3 +248,6 @@ scripts/**/__pycache__/
 # Artefatos de execução: o código recria o diretório (json_logger.py:41,
 # enhanced_flow_logger.py:149) e o Dockerfile o declara como VOLUME.
 debug_logs/
+
+# macOS
+.DS_Store
