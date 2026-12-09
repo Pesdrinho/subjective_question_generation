@@ -10,8 +10,6 @@ tentativa deriva exatamente do mesmo material.
 O LangGraph aceita política de repetição por nó, com classificação customizável
 de erro (`langgraph.types.RetryPolicy`). Não é preciso escrever módulo de retry
 à mão, como foi no serviço oral.
-
-Ver docs/tranferencia-subjetivas/03-integracao-langgraph.md §4.0.
 """
 
 from __future__ import annotations

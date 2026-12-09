@@ -128,9 +128,9 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
             "numero_perguntas": numero_perguntas,
             "numero_quesitos_variaveis": numero_quesitos_variaveis,
             "contexto_pesquisa": contexto_enriquecido if contexto_enriquecido else "Nenhum contexto adicional disponível.",
-            # Aqui a âncora vem SEM anti-spoiler e COM as regras de citação:
-            # este é o espelho de correção, onde a tese e a identificação do
-            # julgado devem aparecer. Junto vai a legislação verificada.
+            # Aqui o material vem SEM anti-spoiler e COM as regras de citação:
+            # este é o espelho de correção, onde a tese e a identificação dos
+            # julgados devem aparecer. Junto vai a legislação verificada.
             "bloco_evidencia": bloco_para_prompt("padrao_resposta", state),
         }
         prompt_resposta = formatar_prompt_com_validacao(
@@ -164,11 +164,11 @@ def gerar_resposta(state: FlowState, log_results: bool = True) -> None:
 
 ⚠️ INSTRUÇÃO ADICIONAL — a resposta anterior foi evasiva.
 
-Você TEM material suficiente no contexto acima. Use o documento-âncora e os
-dispositivos verificados para desenvolver CADA ponto da pergunta.
+Você TEM material suficiente no contexto acima. Use as fontes do material
+pesquisado e os dispositivos verificados para desenvolver CADA ponto da pergunta.
 
-Estruture a resposta em torno do que a fonte diz, não em torno do que falta:
-1. Parta da controvérsia identificada no documento-âncora.
+Estruture a resposta em torno do que as fontes dizem, não em torno do que falta:
+1. Parta da controvérsia tratada no material pesquisado.
 2. Fundamente com os dispositivos do bloco de legislação verificada.
 3. Desenvolva a análise técnica de TODOS os pontos perguntados.
 

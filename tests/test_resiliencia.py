@@ -3,7 +3,7 @@ Testes da política de repetição dos nós gerativos.
 
 O que importa aqui é a *discriminação*: uma política que repete tudo queima
 cota em erro definitivo, e uma que não repete nada devolve o problema que ela
-existe para resolver. Ver docs/tranferencia-subjetivas/03-integracao-langgraph.md §4.0.
+existe para resolver.
 """
 
 from __future__ import annotations

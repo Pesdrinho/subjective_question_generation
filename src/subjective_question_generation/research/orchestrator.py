@@ -1,22 +1,25 @@
 """
 Orquestração da pesquisa jurídica.
 
-Encadeia descoberta → recuperação → verificação → bundle, consultando as fontes
-em ordem de autoridade e parando quando já há lastro suficiente.
+Encadeia descoberta → recuperação → verificação → bundle. Todas as fontes
+disponíveis são consultadas e tudo o que vier com texto entra no bundle com o
+mesmo peso: não há ordem de autoridade nem item principal.
 
 Degradação é explícita: quando uma fonte oficial falha, o fato é registrado em
 `fontes_com_falha` e a pesquisa segue com as demais. O que **não** acontece é a
 falha virar silêncio — se ao final não houver material utilizável, o
 orquestrador levanta erro em vez de devolver um bundle vazio.
 
-Fontes, em ordem de autoridade decrescente:
+Fontes:
 
 - **corpus vetorial** — já recuperado, não custa rede;
-- **STJ Dados Abertos** — inteiro teor oficial (`official_primary`);
-- **jurisprudencias.ai** — busca por texto livre em 16 tribunais, o índice que
-  falta ao STJ, que só publica dumps mensais. Varre STF e depois STJ, parando
-  no primeiro acórdão: a questão é construída sobre uma decisão só, e a cota
-  gratuita são cinco buscas por dia;
+- **STJ Dados Abertos** — acórdãos do dump mensal, filtrados pela consulta
+  formulada (sem o nome da disciplina, que casa com qualquer acórdão longo);
+- **jurisprudencias.ai** — busca por texto livre em 16 tribunais. Consulta cada
+  tribunal configurado; só para se a fonte falhar (cota estourada ou fora);
+- **Exordial** — busca por texto livre na ementa, em cada tribunal de
+  `EXORDIAL_TRIBUNAIS`. Atrás de `EXORDIAL_HABILITADA`; a listagem já traz a
+  ementa completa, então não há chamada de detalhe;
 - **Senado Legis** — identidade e vigência das normas citadas;
 - **DataJud** — só identidade processual; pulado sem chave.
 
@@ -31,7 +34,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ..flow_logging.research_logger import BlocoPesquisa, ResearchLog
-from ..models.evidence import EvidenceBundle, EvidenceItem, EvidencePolicy, politica_vigente
+from ..models.evidence import EvidenceBundle, EvidenceItem
 from ..tools.exceptions import SourceEmptyError, SourceError
 from .evidence_builder import (
     EvidenceBuilderError,
@@ -40,6 +43,7 @@ from .evidence_builder import (
     construir_bundle,
 )
 from .sources.datajud import DataJudClient
+from .sources.exordial import ExordialClient
 from .sources.jurisprudencias_ai import JurisprudenciasAIClient
 from .sources.planalto import PlanaltoClient
 from .sources.senado_legis import SenadoLegisClient
@@ -97,7 +101,7 @@ class ResearchOrchestrator:
         senado: SenadoLegisClient | None = None,
         jurisprudencias: JurisprudenciasAIClient | None = None,
         planalto: PlanaltoClient | None = None,
-        politica: EvidencePolicy | None = None,
+        exordial: ExordialClient | None = None,
         log: ResearchLog | None = None,
     ) -> None:
         self.stj = stj or STJOpenDataClient()
@@ -105,11 +109,18 @@ class ResearchOrchestrator:
         self.senado = senado or SenadoLegisClient()
         self.jurisprudencias = jurisprudencias or JurisprudenciasAIClient()
         self.planalto = planalto or PlanaltoClient()
-        self.politica = politica or politica_vigente()
+        self.exordial = exordial or ExordialClient()
         self.log = log or ResearchLog()
 
     async def fechar(self) -> None:
-        for cliente in (self.stj, self.datajud, self.senado, self.jurisprudencias, self.planalto):
+        for cliente in (
+            self.stj,
+            self.datajud,
+            self.senado,
+            self.jurisprudencias,
+            self.planalto,
+            self.exordial,
+        ):
             await cliente.fechar()
 
     async def __aenter__(self) -> ResearchOrchestrator:
@@ -174,25 +185,35 @@ class ResearchOrchestrator:
                 relatorio.fontes_consultadas.append("corpus vetorial")
                 registro.concluir(len(itens), unidade="trechos", origem="cache")
 
+        # A consulta material (sem disciplina nem vocabulário de peça) vai às
+        # bases de jurisprudência. No filtro local do STJ, palavras genéricas
+        # como "direito" e "processo" casam com qualquer acórdão longo.
+        consulta_juris = consulta_jurisprudencia.strip() or consulta
         await self._consultar(
             relatorio,
             bloco,
             "STJ Dados Abertos",
-            consulta,
+            consulta_juris,
             self.stj.buscar_acordaos(
-                consulta, orgao=orgao_stj, limite=limite_por_fonte, discipline=discipline
+                consulta_juris, orgao=orgao_stj, limite=limite_por_fonte, discipline=discipline
             ),
             cliente=self.stj,
             unidade="acórdãos",
         )
 
-        consulta_juris = consulta_jurisprudencia.strip() or consulta
         if self.jurisprudencias.configurado:
             await self._consultar_jurisprudencias(
                 relatorio, bloco, consulta_juris, discipline=discipline
             )
         else:
             self._pular(relatorio, bloco, "jurisprudencias.ai", "sem token, pulado")
+
+        if self.exordial.configurado:
+            await self._consultar_exordial(
+                relatorio, bloco, consulta_juris, discipline=discipline, limite=limite_por_fonte
+            )
+        else:
+            self._pular(relatorio, bloco, "Exordial", "desligada ou sem chave, pulada")
 
         await self._consultar(
             relatorio,
@@ -231,23 +252,14 @@ class ResearchOrchestrator:
         discipline: str,
     ) -> None:
         """
-        Varre os tribunais e para no primeiro acórdão encontrado.
+        Consulta cada tribunal configurado e soma o que vier.
 
-        Duas decisões deliberadas aqui.
-
-        **Um acórdão por questão.** A questão é construída em cima dele; trazer
-        três convida o gerador a misturar fundamentos de casos distintos, que é
-        exatamente o que `mistura_fontes` sinaliza como defeito.
-
-        **Parar no primeiro tribunal que responde.** O `tribunal` nunca era
-        passado, então a fonte caía no padrão `stj` e duplicava o STJ Dados
-        Abertos — o STF, que é o que ela acrescenta, jamais era consultado.
-        Varrer em ordem e parar cedo cobre os dois tribunais sem gastar duas
-        requisições da cota diária de cinco quando a primeira já basta.
+        Não para no primeiro resultado: todas as fontes entram no material com
+        o mesmo peso. Só interrompe quando a fonte falha (cota estourada ou
+        fora) — insistir nos demais tribunais queimaria o que restou da cota.
         """
         for tribunal in self.jurisprudencias.tribunais:
             nome = f"jurisprudencias.ai[{tribunal}]"
-            antes = len(relatorio.itens)
             await self._consultar(
                 relatorio,
                 bloco,
@@ -259,11 +271,39 @@ class ResearchOrchestrator:
                 cliente=self.jurisprudencias,
                 unidade="acórdãos",
             )
-            if len(relatorio.itens) > antes:
-                return
             if nome in relatorio.fontes_com_falha:
-                # Cota estourada ou fonte fora: insistir nos demais tribunais
-                # só queima o que restou da cota.
+                return
+
+    async def _consultar_exordial(
+        self,
+        relatorio: RelatorioPesquisa,
+        bloco: BlocoPesquisa,
+        consulta: str,
+        *,
+        discipline: str,
+        limite: int,
+    ) -> None:
+        """
+        Uma busca por tribunal configurado; cada busca custa um crédito.
+
+        A listagem já traz a ementa completa, então não há chamada de detalhe.
+        O teto de chamadas por geração fica no próprio cliente: atingido, a
+        busca levanta `SourceUnavailableError` e a varredura para.
+        """
+        for tribunal in self.exordial.tribunais:
+            nome = f"Exordial[{tribunal}]"
+            await self._consultar(
+                relatorio,
+                bloco,
+                nome,
+                consulta,
+                self.exordial.buscar(
+                    consulta, tribunal=tribunal, limite=limite, discipline=discipline
+                ),
+                cliente=self.exordial,
+                unidade="ementas",
+            )
+            if nome in relatorio.fontes_com_falha:
                 return
 
     @staticmethod
@@ -350,7 +390,6 @@ class ResearchOrchestrator:
                 discipline=discipline,
                 research_query=consulta,
                 research_model=research_model,
-                politica=self.politica,
             )
 
             suficiente, motivo = bundle_tem_lastro_suficiente(bundle)
@@ -361,8 +400,7 @@ class ResearchOrchestrator:
             bloco.resumo = (
                 f"bundle {bundle.bundle_id} · {len(bundle.items)} itens · "
                 f"{bundle.palavras_totais} palavras · "
-                f"{'lastro ok' if suficiente else '⚠️ lastro fino'} · "
-                f"âncora: {bundle.anchor.title[:44]}"
+                f"{'lastro ok' if suficiente else '⚠️ lastro fino'}"
             )
 
         return bundle, relatorio

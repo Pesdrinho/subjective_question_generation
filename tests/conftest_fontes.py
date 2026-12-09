@@ -1,8 +1,7 @@
 """
 Payloads das fontes oficiais, na forma real que elas devolvem.
 
-Extraídos do contrato documentado em
-docs/tranferencia-subjetivas/01-fontes-juridicas.md, verificado contra as APIs
+Extraídos do contrato das fontes jurídicas, verificado contra as APIs
 em produção entre 30/07 e 09/08/2026.
 
 Duas armadilhas de formato estão representadas aqui de propósito:

@@ -27,9 +27,7 @@ openai>=1.0.0
 # jurisprudencias.ai) são httpx.AsyncClient.
 #
 # O teto <0.29 NÃO é escolha nossa: supabase/postgrest declaram
-# `httpx>=0.26,<0.29`. O `httpx>=0.27,<1.0` sugerido em
-# docs/tranferencia-subjetivas/03-integracao-langgraph.md §2 permitiria 0.29+ e
-# quebraria o supabase.
+# `httpx>=0.26,<0.29`. Um teto `<1.0` permitiria 0.29+ e quebraria o supabase.
 httpx>=0.28.1,<0.29.0
 requests>=2.25.0,<3.0.0
 

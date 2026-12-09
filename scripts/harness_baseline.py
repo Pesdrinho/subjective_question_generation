@@ -6,13 +6,13 @@ Roda um lote de gerações sobre uma matriz fixa de configurações e grava um
 JSON comparável. É executado antes de ligar as fontes (linha de base) e de
 novo ao fim das fases 2b, 4 e 6, sempre com o mesmo comando.
 
-    python scripts/harness_baseline.py --out docs/tranferencia-subjetivas/baseline/f0.json
+    python scripts/harness_baseline.py --out outputs/baseline/f0.json
 
 Por que existe
 --------------
 "Meça antes, meça depois, com as mesmas quatro linhas." O valor de toda a
 migração só fica visível se houver número de partida; sem ele o projeto vira
-questão de fé. Ver docs/tranferencia-subjetivas/04-validacao-e-auditoria.md §5.
+questão de fé.
 
 A métrica que decide
 --------------------
@@ -22,9 +22,9 @@ oficial era paga, auditada — e ignorada pelo gerador, que escolhia o tema por
 conta própria na base vetorial. **Se ela continuar vazia depois de ligar as
 fontes, o resto das métricas não significa nada.**
 
-Ela é calculada por adesão material: os termos distintivos da âncora aparecem
-no texto de apoio efetivamente gerado? Um teste que só verifica se a âncora
-está no prompt aprovaria exatamente o defeito que ela existe para pegar.
+Ela é calculada por adesão material: os termos distintivos do material
+pesquisado aparecem no texto de apoio efetivamente gerado? Um teste que só
+verifica se o material está no prompt aprovaria o defeito que ela existe para pegar.
 
 Estado das métricas
 -------------------
@@ -106,19 +106,13 @@ def _termos_distintivos(texto: str, limite: int = 25) -> set[str]:
 
 def _jurisprudencia_usada(questao: dict[str, Any]) -> bool | None:
     """
-    A âncora recuperada chegou ao texto de apoio gerado?
+    O material pesquisado chegou ao texto de apoio gerado?
 
-    Devolve `None` enquanto não houver âncora: responder "não" confundiria
-    "ainda não implementado" com "implementado e ignorado", que é exatamente a
-    distinção que esta métrica existe para preservar.
-
-    **Antes da fase de injeção, esta linha deve dar ~0.** A âncora é
-    recuperada, escolhida e congelada, mas nenhum prompt a lê — então qualquer
-    sobreposição é coincidência de vocabulário jurídico. Esse zero é o número
-    de partida contra o qual a injeção será medida, e é o mesmo zero que, no
-    serviço oral, revelou que a pesquisa era paga e ignorada.
+    Devolve `None` enquanto não houver material: responder "não" confundiria
+    "não houve pesquisa" com "pesquisa ignorada", que é exatamente a distinção
+    que esta métrica existe para preservar.
     """
-    aderencia = _aderencia_da_ancora(questao)
+    aderencia = _aderencia_do_material(questao)
     if aderencia is None:
         return None
 
@@ -129,26 +123,29 @@ def _jurisprudencia_usada(questao: dict[str, Any]) -> bool | None:
     # medições anteriores. Ele é grosseiro: em 20/08/2026 os valores medidos
     # foram 24, 24, 28, 28, 32, 40 e 72% — cinco dos sete a menos de dez pontos
     # do corte, de modo que o booleano vira cara-ou-coroa perto da fronteira.
-    # Por isso `_aderencia_da_ancora` passou a ser reportada junto: a fração
+    # Por isso `_aderencia_do_material` passou a ser reportada junto: a fração
     # diz quantos passaram, a distribuição diz o quanto se passou perto.
     return aderencia >= 0.33
 
 
-def _aderencia_da_ancora(questao: dict[str, Any]) -> float | None:
+def _aderencia_do_material(questao: dict[str, Any]) -> float | None:
     """
-    Quanto do vocabulário distintivo da âncora reaparece no texto gerado.
+    Quanto do vocabulário distintivo do material pesquisado reaparece no texto gerado.
 
     É a grandeza contínua por trás de `_jurisprudencia_usada`. Existe separada
     porque um booleano de limiar descarta justamente a informação de que se
     precisa para saber se o limiar está no lugar certo.
     """
     evidencias = questao.get("evidencias_auditoria") or {}
-    texto_ancora = evidencias.get("ancora_renderizada") or ""
+    # `ancora_renderizada` é a chave das questões geradas antes da remoção da âncora.
+    texto_material = (
+        evidencias.get("material_pesquisado") or evidencias.get("ancora_renderizada") or ""
+    )
 
-    if not texto_ancora.strip():
+    if not texto_material.strip():
         return None
 
-    termos = _termos_distintivos(texto_ancora)
+    termos = _termos_distintivos(texto_material)
     if not termos:
         return None
 
@@ -244,7 +241,7 @@ def medir(config: dict[str, Any], resultado: dict[str, Any], duracao: float) -> 
         "chamadas_llm": uso.get("chamadas"),
         # Qualidade de lastro. None = ainda não medível nesta fase.
         "jurisprudencia_recuperada_usada": _jurisprudencia_usada(questao),
-        "aderencia_ancora": _aderencia_da_ancora(questao),
+        "aderencia_material": _aderencia_do_material(questao),
         "citacoes_sem_lastro": _citacoes_sem_lastro(questao),
         "normas_citadas": _normas_citadas(questao),
         "normas_com_vigencia_apurada": _normas_com_vigencia_apurada(questao),
@@ -291,13 +288,13 @@ def agregar(execucoes: list[dict[str, Any]]) -> dict[str, Any]:
         ),
         # A distribuição por trás da fração acima. Sem ela, um lote inteiro
         # a 32% e outro a 5% aparecem idênticos: ambos "0/7".
-        "aderencia_ancora_mediana": _mediana(
-            [e.get("aderencia_ancora") for e in execucoes]
+        "aderencia_material_mediana": _mediana(
+            [e.get("aderencia_material") for e in execucoes]
         ),
-        "aderencia_ancora_valores": sorted(
-            round(e["aderencia_ancora"], 2)
+        "aderencia_material_valores": sorted(
+            round(e["aderencia_material"], 2)
             for e in execucoes
-            if isinstance(e.get("aderencia_ancora"), float)
+            if isinstance(e.get("aderencia_material"), float)
         ),
         "citacoes_sem_lastro_media": _media([e["citacoes_sem_lastro"] for e in execucoes]),
         "normas_citadas_media": _media([e["normas_citadas"] for e in execucoes]),

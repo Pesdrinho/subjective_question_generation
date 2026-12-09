@@ -55,19 +55,15 @@ def _montar_auditoria(state) -> dict | None:
     }
 
     if evidencia:
-        # O bundle congelado: identificação verificável da âncora, política,
+        # O bundle congelado: identificação verificável de todas as fontes,
         # lastro e readiness. Sem este bloco o trabalho de pesquisa fica preso
         # no estado e não há como medir se ele chegou à questão — que é
         # exatamente a métrica que decide o projeto.
         bloco["evidencia"] = evidencia
         bloco["consulta_jurisprudencia"] = getattr(state, "consulta_jurisprudencia", None)
-        # A âncora **renderizada**, pronta para o prompt.
-        #
-        # ⚠️ Nome deliberadamente honesto: até a fase de injeção, ela é
-        # renderizada e NÃO chega a prompt nenhum. Chamá-la de "enviada ao
-        # prompt" hoje seria mentira — e é exatamente essa confusão que fez o
-        # serviço oral acreditar por semanas que a pesquisa estava integrada.
-        bloco["ancora_renderizada"] = getattr(state, "material_ancora", "") or None
+        # O material exatamente como entrou nos prompts de texto de apoio,
+        # perguntas e padrão de resposta.
+        bloco["material_pesquisado"] = getattr(state, "material_pesquisado", "") or None
 
     if validacao:
         # Os gates, e os dois blocos que o harness lê. As chaves `citacoes` e

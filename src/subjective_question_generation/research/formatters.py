@@ -1,47 +1,21 @@
 """
-Como o material recuperado chega ao prompt.
+Formatação de material recuperado e de avisos de fonte para o prompt.
 
-**Este é o módulo mais importante da migração**, e o mais fácil de subestimar.
-Invariantes, política de âncora e escolha de âncora não produzem efeito nenhum
-se o material não entrar no pedido feito ao modelo — e foi exatamente isso que
-aconteceu no serviço oral por semanas: bundle perfeito, âncora escolhida,
-auditoria completa, e o gerador escolhendo o tema por conta própria na base
-vetorial. Em duas execuções auditadas, `fontes_jurisprudenciais_usadas` voltou
-vazio: a pesquisa era paga e ignorada.
+O material completo da geração — todas as fontes do bundle, no mesmo nível —
+é renderizado por `research.material.renderizar_material`. Aqui ficam os
+formatadores auxiliares (julgados, aviso de fonte vazia, atestado de aderência).
 
-Duas regras de redação, das quais tudo depende:
-
-1. **A âncora chega como o TEMA, não como contexto adicional.** A diferença é
-   de palavra e é decisiva: "material de apoio" o modelo trata como opcional;
-   "o tema vem daqui" ele obedece.
-2. **Falha de fonte nunca vira string vazia.** Vazio é lido como licença para
-   completar de memória. O retorno é sempre uma instrução de escopo.
-
-Ver docs/tranferencia-subjetivas/02-contrato-de-evidencia.md §5.
+Regra de redação: **falha de fonte nunca vira string vazia.** Vazio é lido como
+licença para completar de memória; o retorno é sempre uma instrução de escopo.
 """
 
 from __future__ import annotations
 
-from ..models.evidence import EvidenceBundle, EvidenceItem
+from ..models.evidence import EvidenceItem
+from .material import SEM_MATERIAL
 
-# Teto de palavras da âncora dentro do prompt.
-#
-# O texto íntegro continua no bundle, que é o que os validadores conferem; aqui
-# vale o recorte que o modelo precisa ler para identificar a controvérsia.
-#
-# Um acórdão do STJ com 2.102 palavras levou uma geração de 48 s para 291 s no
-# serviço oral, porque o laço do agente reenvia o prompt a cada volta. Aqui não
-# há laço agêntico, mas o mesmo bloco viaja em quatro prompts encadeados — o
-# custo é menor e continua real, em tempo e em token de entrada.
-MAX_PALAVRAS_ANCORA = 1000
-
-# Instrução, nunca string vazia.
-SEM_ANCORA_OFICIAL = (
-    "⚠️ NENHUM MATERIAL OFICIAL FOI RECUPERADO NESTA EXECUÇÃO.\n"
-    "Use a base vetorial para escolher o tema, como de praxe.\n"
-    "NÃO cite acórdão, súmula ou informativo fora do material recuperado.\n"
-    "NÃO invente número de processo, de artigo ou de lei."
-)
+# Instrução, nunca string vazia. Reexportada de `material` para quem já importava daqui.
+SEM_MATERIAL_OFICIAL = SEM_MATERIAL
 
 
 def aviso_fonte(ferramenta: str, alvo: str, motivo: str) -> str:
@@ -68,7 +42,7 @@ def formatar_julgados(itens: list[EvidenceItem], consulta: str) -> str:
     como texto, porque é isso que ele vai (ou não vai) reproduzir.
     """
     if not itens:
-        return SEM_ANCORA_OFICIAL
+        return SEM_MATERIAL
 
     linhas = [
         f"JURISPRUDÊNCIA RECUPERADA — consulta: '{consulta}'",
@@ -145,39 +119,3 @@ def formatar_atestado_de_aderencia(itens: list[EvidenceItem]) -> str:
         linhas.append("; ".join(partes))
 
     return "\n".join(linhas)
-
-
-def renderizar_ancora(bundle: EvidenceBundle | None) -> str:
-    """
-    O documento-âncora, pronto para entrar no prompt como **o tema**.
-
-    Guardar a âncora no estado não é integrá-la — é o erro mais caro do projeto
-    de origem e o mais fácil de repetir.
-    """
-    if bundle is None:
-        return SEM_ANCORA_OFICIAL
-
-    ancora = bundle.anchor
-    if not (ancora.full_text or "").strip():
-        return SEM_ANCORA_OFICIAL
-
-    palavras = ancora.full_text.split()
-    if len(palavras) > MAX_PALAVRAS_ANCORA:
-        recorte = " ".join(palavras[:MAX_PALAVRAS_ANCORA])
-        # Cópia efêmera que NÃO pode voltar ao bundle: `model_copy` não
-        # revalida, então sem zerar o hash ela carregaria o sha256 do texto
-        # íntegro. Um verificador adiante atestaria conteúdo que não
-        # corresponde ao hash. O item íntegro segue no bundle.
-        ancora = ancora.model_copy(
-            update={
-                "full_text": f"{recorte}\n[...] ({len(palavras)} palavras no total)",
-                "sha256": "",
-                "metadata": {**(ancora.metadata or {}), "truncated": True},
-            }
-        )
-
-    partes = [
-        formatar_atestado_de_aderencia([ancora]),
-        formatar_julgados([ancora], bundle.research_query),
-    ]
-    return "\n\n".join(p for p in partes if p)

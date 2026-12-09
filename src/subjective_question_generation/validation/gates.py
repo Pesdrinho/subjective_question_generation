@@ -22,8 +22,6 @@ insumos.
    caput: o art. 8º da Lei 8.112/1990 tem inciso revogado e caput em pleno
    vigor. Tratar os dois como um só faria o gate reprovar toda questão que cite
    o artigo.
-
-Ver docs/tranferencia-subjetivas/04-validacao-e-auditoria.md §2.
 """
 
 from __future__ import annotations

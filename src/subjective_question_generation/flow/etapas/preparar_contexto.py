@@ -23,12 +23,11 @@ que escreve num volume de logs, não num cofre.
 O doc 07 §1 já prescreve a saída: *"a geração recebe apenas `context_id`"*. O
 bundle é persistido **uma vez** no cache de pesquisa, chaveado pelo hash, e o
 estado carrega só o que os prompts precisam ler.
-
-Ver docs/tranferencia-subjetivas/03-integracao-langgraph.md §4 e 07 §1-2.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -43,12 +42,12 @@ from ...research.evidence_builder import (
     bundle_tem_lastro_suficiente,
     lastro_minimo,
 )
-from ...research.formatters import SEM_ANCORA_OFICIAL, renderizar_ancora
+from ...research.material import SEM_MATERIAL, renderizar_material
 from ...research.orchestrator import ResearchOrchestrator
 
 # Recorte de busca por tipo de peça.
 #
-# O oral tem uma modalidade só. Aqui o que ancora uma peça **não é o mérito**:
+# O oral tem uma modalidade só. Aqui o que sustenta uma peça **não é o mérito**:
 # é o cabimento e o rito. Uma apelação se decide por efeito suspensivo e
 # dialeticidade, não pela tese de fundo — e buscar pelo mérito traz acórdão que
 # não sustenta a peça pedida.
@@ -140,7 +139,7 @@ def montar_consulta_de_pesquisa(state: FlowState) -> str:
     """
     A consulta enviada às fontes, ajustada à modalidade.
 
-    Para `peca`, acrescenta o vocabulário processual do subtipo: o que ancora
+    Para `peca`, acrescenta o vocabulário processual do subtipo: o que sustenta
     uma peça é o cabimento e o rito, não o mérito.
     """
     base = f"{state.disciplina} {state.consulta_jurisprudencia or ''}".strip()
@@ -159,7 +158,7 @@ def _persistir_bundle(bundle: EvidenceBundle, context_hash: str) -> str | None:
     Grava o bundle uma vez, fora do estado.
 
     Falhar aqui não pode derrubar a geração: o snapshot é para auditoria, e a
-    âncora já foi renderizada.
+    material já foi renderizado.
     """
     try:
         destino = _diretorio_cache() / "contextos"
@@ -175,6 +174,12 @@ def _persistir_bundle(bundle: EvidenceBundle, context_hash: str) -> str | None:
         return None
 
 
+def _hash_do_bundle(bundle: EvidenceBundle) -> str:
+    """Hash estável do material inteiro (não de um item só)."""
+    assinatura = "|".join(sorted(f"{i.evidence_id}:{i.sha256}" for i in bundle.items))
+    return hashlib.sha256(assinatura.encode("utf-8")).hexdigest()
+
+
 def _avaliar_readiness(
     bundle: EvidenceBundle | None,
     *,
@@ -187,13 +192,12 @@ def _avaliar_readiness(
     Calculado desde já, **mas ainda não usado como gate** — ver a nota no fim
     deste módulo.
     """
-    ancora = bundle.anchor if bundle else None
     julgados = [i for i in (bundle.items if bundle else []) if i.e_julgado]
 
     checks = {
         "rag_filtered_by_discipline": tem_rag,
         "evidence_bundle_created": bundle is not None,
-        "anchor_has_content": bool(ancora and ancora.full_text.strip()),
+        "material_has_content": bool(bundle and bundle.itens_com_texto),
         "judgments_coherent_or_absent": all(
             (j.metadata or {}).get("subject_coherence", {}).get("coherent", True)
             for j in julgados
@@ -210,7 +214,7 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
 
     Nunca levanta: falha de pesquisa **não interrompe** a geração — ela segue
     pelo caminho da busca vetorial. O que não pode acontecer é a falha virar
-    silêncio, e por isso ela fica registrada em `fontes_com_falha` e a âncora
+    silêncio, e por isso ela fica registrada em `fontes_com_falha` e o material
     vira instrução explícita de escopo.
     """
     if log_results:
@@ -218,7 +222,7 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
 
     if not _pipeline_ligado():
         logger.info("⏭️ USE_EVIDENCE_PIPELINE=false — pesquisa em fontes oficiais desligada")
-        state.material_ancora = SEM_ANCORA_OFICIAL
+        state.material_pesquisado = SEM_MATERIAL
         return
 
     inicio = time.time()
@@ -237,7 +241,7 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
                 discipline=state.disciplina,
                 chunks_corpus=state.referencias_rag or [],
                 consulta_jurisprudencia=state.consulta_jurisprudencia or "",
-                research_model="senado+planalto+jurisprudencias.ai+stj",
+                research_model="corpus+stj+jurisprudencias.ai+exordial+senado",
             )
     except EvidenceBuilderError as e:
         # Nenhuma fonte produziu material utilizável. É fato apurado, com o
@@ -245,12 +249,12 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
         # como "nada relevante encontrado".
         logger.warning(f"⚠️ Nenhum material oficial recuperado: {e}")
         state.fontes_com_falha["pesquisa_oficial"] = str(e)
-        state.material_ancora = SEM_ANCORA_OFICIAL
+        state.material_pesquisado = SEM_MATERIAL
         return
     except Exception as e:
         logger.warning(f"⚠️ Pesquisa em fontes oficiais falhou: {e}")
         state.fontes_com_falha["pesquisa_oficial"] = f"{type(e).__name__}: {e}"
-        state.material_ancora = SEM_ANCORA_OFICIAL
+        state.material_pesquisado = SEM_MATERIAL
         return
 
     minimo = lastro_minimo(state.tipo_questao)
@@ -261,9 +265,9 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
     )
 
     # ---- congelamento -----------------------------------------------------
-    state.material_ancora = renderizar_ancora(bundle)
+    state.material_pesquisado = renderizar_material(bundle)
     state.generation_context_id = bundle.bundle_id
-    state.generation_context_hash = bundle.anchor.sha256 or bundle.bundle_id
+    state.generation_context_hash = _hash_do_bundle(bundle)
     state.context_ready = pronto
     state.fontes_com_falha.update(relatorio.fontes_com_falha)
 
@@ -271,7 +275,6 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
     # completo vive no arquivo persistido, não no estado.
     state.resumo_evidencia = {
         "bundle_id": bundle.bundle_id,
-        "politica": bundle.policy,
         "consulta": consulta,
         "itens": len(bundle.items),
         "palavras_totais": bundle.palavras_totais,
@@ -279,16 +282,19 @@ async def preparar_contexto_geracao(state: FlowState, log_results: bool = True) 
         "lastro_suficiente": lastro_ok,
         "lastro_minimo_da_modalidade": minimo,
         "lastro_motivo": motivo_lastro,
-        "tem_fonte_primaria_oficial": bundle.tem_fonte_primaria_oficial,
-        "ancora": {
-            "id": bundle.anchor.evidence_id,
-            "titulo": bundle.anchor.title,
-            "tribunal": bundle.anchor.tribunal,
-            "url": bundle.anchor.official_url,
-            "autoridade": bundle.anchor.authority_level,
-            "verificacao": bundle.anchor.verification_status,
-            "palavras": bundle.anchor.palavras,
-        },
+        # Todas as fontes do material, sem item principal.
+        "fontes": [
+            {
+                "id": item.evidence_id,
+                "titulo": item.title,
+                "tipo": item.source_type,
+                "tribunal": item.tribunal,
+                "url": item.official_url,
+                "verificacao": item.verification_status,
+                "palavras": item.palavras,
+            }
+            for item in bundle.items
+        ],
         "readiness": {"ready": pronto, "checks": checks, "motivos": motivos},
         "arquivo": _persistir_bundle(bundle, state.generation_context_hash),
         "duracao_segundos": round(time.time() - inicio, 2),

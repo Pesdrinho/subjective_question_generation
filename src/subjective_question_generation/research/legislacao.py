@@ -17,8 +17,7 @@ falharem, o retorno é aviso de fonte indisponível — devolver ficha vazia com
 
 Portado do `oral_question_generation`, onde isto vivia em
 `tools/legal_sources_tools.py`. Aquele arquivo é acoplado ao CrewAI; aqui o
-conteúdo vira utilitário chamado por um nó do grafo, conforme
-docs/tranferencia-subjetivas/03-integracao-langgraph.md §1.
+conteúdo vira utilitário chamado por um nó do grafo.
 
 Diferença deliberada em relação à origem: os clientes são **injetados** em vez
 de criados a cada chamada. Uma geração cita várias normas, e abrir um par de

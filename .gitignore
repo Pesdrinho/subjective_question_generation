@@ -221,19 +221,16 @@ CLAUDE.md
 
 # Docs
 #
-# O corpus jurídico bruto fica de fora — são ~3,5 MB de .md que servem de
-# fonte para a vetorização, não de código.
+# O corpus jurídico bruto fica de fora: é fonte para a vetorização, não código.
+# `docs/*` (e não `docs/`) para que negações abaixo continuem possíveis.
 #
-# `docs/*` em vez de `docs/`: com o diretório inteiro excluído o git nem
-# desce nele, e a negação abaixo não teria efeito.
+# Documentação técnica e de planejamento NÃO mora em docs/: o
+# scripts/vectorize_legal_docs.py lê docs/ e a levaria para a base jurídica.
+# Ela fica em planejamento/, versionada normalmente.
 docs/*
 
-# ...mas a documentação de transferência É versionada. Ela contém a
-# especificação da migração (docs 01-07), o PROGRESSO.md — que é o artefato de
-# auditoria do projeto, preenchido a cada entrega — e os JSONs de baseline, que
-# são a evidência das medições. Um harness cujo resultado não é versionado não
-# sustenta comparação antes/depois.
-!docs/tranferencia-subjetivas/
+# Diagramas de arquitetura (HTML, não vetorizados): versionados.
+!docs/arquitetura/
 
 flow_states/
 outputs/
@@ -251,3 +248,6 @@ scripts/**/__pycache__/
 # Artefatos de execução: o código recria o diretório (json_logger.py:41,
 # enhanced_flow_logger.py:149) e o Dockerfile o declara como VOLUME.
 debug_logs/
+
+# macOS
+.DS_Store

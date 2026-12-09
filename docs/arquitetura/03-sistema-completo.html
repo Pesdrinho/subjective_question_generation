@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema completo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<nav class="topo" aria-label="Páginas da arquitetura">
+  <a href="index.html">Índice</a>
+  <a href="01-macro-geracao.html">Macro da geração</a>
+  <a href="02-micro-agentes-ia.html">Agentes de IA</a>
+  <a href="03-sistema-completo.html" aria-current="page">Sistema completo</a>
+</nav>
+
+<h1>Sistema completo: infraestrutura, serviços e interfaces</h1>
+<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>.</p>
+
+<p>Um único container atende duas funções, geração e correção, atrás do Traefik. O estado durável fica em volumes Docker, e tudo o que é modelo, busca ou fonte jurídica é chamada HTTPS de saída.</p>
+
+<h2>Em execução</h2>
+<figure>
+<div class="rolagem">
+<svg class="diagrama" style="min-width:980px" viewBox="0 0 1180 740" role="img" aria-label="Topologia em execução. O cliente chega por HTTPS ao Traefik, que encaminha para o container na porta 8888. Dentro do container, as rotas FastAPI chamam o motor de geração ou o de correção, que usam três clientes de saída: LLM via OpenRouter, ferramentas Supabase e Serper, e fontes jurídicas oficiais. Abaixo, o estado em memória e quatro volumes Docker.">
+  <defs>
+    <marker id="m3-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+  </defs>
+
+  <!-- cliente e máquina local -->
+  <rect class="box" x="16" y="70" width="170" height="60" rx="8"/>
+  <text class="t b" x="28" y="94">cliente HTTP</text>
+  <text class="t s" x="28" y="112">front, Swagger, curl</text>
+  <line class="ln" x1="186" y1="100" x2="234" y2="100" marker-end="url(#m3-s)"/>
+  <text class="t s" x="210" y="92" text-anchor="middle">HTTPS</text>
+  <text class="t s w" x="212" y="118" text-anchor="middle">sem auth</text>
+
+  <rect class="box det" x="16" y="262" width="170" height="90" rx="8"/>
+  <text class="t b" x="28" y="284">máquina local</text>
+  <text class="t s fg" x="28" y="302">run.py · main.py</text>
+  <text class="t s fg" x="28" y="318">harness_baseline.py</text>
+  <text class="t s fg" x="28" y="334">comparar_modelos.py</text>
+  <path class="ln async" d="M186,296 H444" marker-end="url(#m3-s)"/>
+  <text class="t s" x="196" y="288">importa flow_executor.run_flow</text>
+  <text class="t s" x="196" y="312">roda fora do container</text>
+
+  <rect class="box det" x="16" y="392" width="170" height="96" rx="8"/>
+  <text class="t b" x="28" y="414">ingestão offline</text>
+  <text class="t s fg" x="28" y="432">vectorize_legal_docs.py</text>
+  <text class="t s fg" x="28" y="448">docs/*.md → Supabase</text>
+  <text class="t s w" x="28" y="464">grava em legal_documents,</text>
+  <text class="t s w" x="28" y="480">tabela que a busca não lê</text>
+
+  <!-- Traefik -->
+  <rect class="box" x="236" y="60" width="160" height="110" rx="8"/>
+  <text class="t b" x="250" y="82">Traefik</text>
+  <text class="t s fg" x="250" y="100">websecure + TLS</text>
+  <text class="t s fg" x="250" y="116">Let's Encrypt</text>
+  <text class="t s fg" x="250" y="132">rede JoaoMarceloNet</text>
+  <text class="t s fg" x="250" y="150">checa /ready a cada 10 s</text>
+  <line class="ln" x1="396" y1="115" x2="444" y2="115" marker-end="url(#m3-s)"/>
+  <text class="t s" x="420" y="107" text-anchor="middle">HTTP</text>
+  <text class="t s" x="420" y="131" text-anchor="middle">:8888</text>
+
+  <!-- container -->
+  <rect class="box zone" x="426" y="20" width="440" height="702" rx="12"/>
+  <text class="t cap" x="440" y="42">CONTAINER · UVICORN :8888 · 1 PROCESSO · USUÁRIO APP</text>
+
+  <rect class="box" x="446" y="56" width="400" height="166" rx="8"/>
+  <text class="t b" x="460" y="78">api.py · FastAPI</text>
+  <text class="t s ac" x="460" y="100">geração</text>
+  <text class="t s fg" x="522" y="100">POST /gerar-questao · POST /gerar-questao-async</text>
+  <text class="t s fg" x="522" y="115">GET /status/{task_id}</text>
+  <text class="t s ac" x="460" y="135">correção</text>
+  <text class="t s fg" x="522" y="135">POST /corrigir-questao · POST /corrigir-questao-async</text>
+  <text class="t s fg" x="522" y="150">GET /correcoes/status/{task_id} · GET /correcoes/{id}</text>
+  <text class="t s ac" x="460" y="170">consulta</text>
+  <text class="t s fg" x="522" y="170">GET /questoes · GET /questoes/{id} · GET /disciplinas</text>
+  <text class="t s ac" x="460" y="190">operação</text>
+  <text class="t s fg" x="522" y="190">GET /health · GET /ready · GET /</text>
+  <text class="t s w" x="522" y="205">GET /teste-correspondencia (dispara geração real)</text>
+
+  <line class="ln" x1="543" y1="222" x2="543" y2="256" marker-end="url(#m3-s)"/>
+  <text class="t s" x="551" y="243">arun_flow</text>
+  <line class="ln" x1="748" y1="222" x2="748" y2="256" marker-end="url(#m3-s)"/>
+  <text class="t s" x="756" y="243">corrigir_resposta</text>
+
+  <rect class="box ai" x="446" y="258" width="195" height="76" rx="8"/>
+  <text class="t b" x="458" y="279">geração</text>
+  <text class="t s fg" x="458" y="297">flow_executor → LangGraph</text>
+  <text class="t s fg" x="458" y="313">11 nós em sequência</text>
+  <text class="t s fg" x="458" y="328">5–6 chamadas de LLM</text>
+  <rect class="box ai" x="651" y="258" width="195" height="76" rx="8"/>
+  <text class="t b" x="663" y="279">correção</text>
+  <text class="t s fg" x="663" y="297">grading.corrigir_resposta</text>
+  <text class="t s fg" x="663" y="313">fan-out, sem grafo</text>
+  <text class="t s fg" x="663" y="328">1 + N + 1 chamadas de LLM</text>
+
+  <line class="ln" x1="543" y1="334" x2="543" y2="370" marker-end="url(#m3-s)"/>
+  <text class="t s" x="551" y="356">LLM, RAG, web, fontes</text>
+  <line class="ln" x1="748" y1="334" x2="748" y2="370" marker-end="url(#m3-s)"/>
+  <text class="t s" x="756" y="356">LLM, Senado</text>
+
+  <!-- clientes de saída -->
+  <rect class="box" x="446" y="372" width="400" height="128" rx="8"/>
+  <line class="ln muted" x1="446" y1="412" x2="846" y2="412"/>
+  <line class="ln muted" x1="446" y1="452" x2="846" y2="452"/>
+  <text class="t r b" x="460" y="390">utils/llms.py</text>
+  <text class="t s" x="460" y="405">_LLMPreguicoso: ChatOpenAI apontado para o OpenRouter</text>
+  <text class="t r b" x="460" y="430">tools/</text>
+  <text class="t s" x="460" y="445">SupabaseVectorTool (embeddings + RPC) · web_search_tool</text>
+  <text class="t r b" x="460" y="470">research/sources/</text>
+  <text class="t s" x="460" y="486">httpx · circuit breaker (3 falhas → 60 s fora) · cache em disco</text>
+
+  <!-- saídas HTTPS -->
+  <path class="ln" d="M846,392 H876 V84 H924" marker-end="url(#m3-s)"/>
+  <path class="ln" d="M846,432 H896 V152 H924" marker-end="url(#m3-s)"/>
+  <path class="ln" d="M896,214 H924" marker-end="url(#m3-s)"/>
+  <circle class="dot" cx="896" cy="214" r="3.5"/>
+  <path class="ln" d="M846,476 H906"/>
+  <line class="ln" x1="906" y1="322" x2="906" y2="548"/>
+  <path class="ln" d="M906,322 H924" marker-end="url(#m3-s)"/>
+  <path class="ln" d="M906,381 H924" marker-end="url(#m3-s)"/>
+  <path class="ln" d="M906,440 H924" marker-end="url(#m3-s)"/>
+  <path class="ln" d="M906,494 H924" marker-end="url(#m3-s)"/>
+  <path class="ln async" d="M906,548 H924" marker-end="url(#m3-s)"/>
+  <circle class="dot" cx="906" cy="381" r="3.5"/>
+  <circle class="dot" cx="906" cy="440" r="3.5"/>
+  <circle class="dot" cx="906" cy="476" r="3.5"/>
+  <circle class="dot" cx="906" cy="494" r="3.5"/>
+
+  <!-- serviços externos -->
+  <rect class="box" x="926" y="56" width="238" height="56" rx="8"/>
+  <text class="t b" x="940" y="77">OpenRouter</text>
+  <text class="t s fg" x="940" y="93">LLM google/gemini-3-flash-preview</text>
+  <text class="t s" x="940" y="106">embeddings text-embedding-3-small</text>
+
+  <rect class="box" x="926" y="124" width="238" height="56" rx="8"/>
+  <text class="t b" x="940" y="145">Supabase · pgvector</text>
+  <text class="t s fg" x="940" y="161">RPC match_legal_documents: documents</text>
+  <text class="t s" x="940" y="174">legal_documents existe, mas não é lida</text>
+
+  <rect class="box" x="926" y="192" width="238" height="44" rx="8"/>
+  <text class="t b" x="940" y="211">Serper</text>
+  <text class="t s" x="940" y="227">google.serper.dev · busca web</text>
+
+  <rect class="box" x="926" y="300" width="238" height="44" rx="8"/>
+  <text class="t b" x="940" y="318">STJ Dados Abertos</text>
+  <text class="t s" x="940" y="334">CKAN · inteiro teor oficial</text>
+
+  <rect class="box" x="926" y="354" width="238" height="54" rx="8"/>
+  <text class="t b" x="940" y="374">jurisprudencias.ai · Exordial</text>
+  <text class="t s" x="940" y="389">cada tribunal, sem parar no 1º</text>
+  <text class="t s" x="940" y="402">puladas sem token / flag</text>
+
+  <rect class="box" x="926" y="418" width="238" height="44" rx="8"/>
+  <text class="t b" x="940" y="436">Senado Legis</text>
+  <text class="t s" x="940" y="452">vigência · geração e correção</text>
+
+  <rect class="box" x="926" y="472" width="238" height="44" rx="8"/>
+  <text class="t b" x="940" y="490">Planalto</text>
+  <text class="t s" x="940" y="506">texto consolidado da norma</text>
+
+  <rect class="box soft" x="926" y="526" width="238" height="44" rx="8"/>
+  <text class="t b" x="940" y="544">DataJud · CNJ</text>
+  <text class="t s w" x="940" y="560">sem chave no compose: pulado</text>
+
+  <!-- estado em memória e volumes -->
+  <rect class="box warn" x="446" y="516" width="400" height="44" rx="8"/>
+  <text class="t r" x="460" y="534">tarefas_em_andamento · correcoes_em_andamento</text>
+  <text class="t s w" x="460" y="550">dicionários em memória: somem no redeploy (achado 5)</text>
+
+  <text class="t cap" x="446" y="588">VOLUMES DOCKER NOMEADOS · SOBREVIVEM AO REDEPLOY</text>
+  <rect class="box code" x="446" y="598" width="195" height="58" rx="8"/>
+  <text class="t r b" x="458" y="616">outputs → /app/outputs</text>
+  <text class="t s" x="458" y="632">questao_output_&lt;ts&gt;.json</text>
+  <text class="t s" x="458" y="646">questoes/&lt;id&gt; · correcoes/&lt;id&gt;</text>
+  <rect class="box code" x="651" y="598" width="195" height="58" rx="8"/>
+  <text class="t r b" x="663" y="616">research-cache</text>
+  <text class="t s" x="663" y="632">/app/.cache/research</text>
+  <text class="t s" x="663" y="646">respostas das fontes + contextos/</text>
+  <rect class="box code" x="446" y="664" width="195" height="44" rx="8"/>
+  <text class="t r b" x="458" y="682">flow-states</text>
+  <text class="t s" x="458" y="698">rastro de estado por nó</text>
+  <rect class="box code" x="651" y="664" width="195" height="44" rx="8"/>
+  <text class="t r b" x="663" y="682">debug-logs</text>
+  <text class="t s" x="663" y="698">logs JSON da execução</text>
+</svg>
+</div>
+<figcaption>Toda requisição passa pelo Traefik até as rotas FastAPI, e de lá vai para um dos dois motores. Nenhum motor fala direto com a rede: as chamadas saem por três clientes, um para LLM, um para as ferramentas de RAG e web e um para as fontes jurídicas oficiais. O que precisa sobreviver a um redeploy está nos volumes. O status das tarefas assíncronas não está (achado 5).</figcaption>
+</figure>
+<ul class="legenda">
+  <li><span class="amostra ai"></span>motor que chama LLM</li>
+  <li><span class="amostra code"></span>volume Docker</li>
+  <li><span class="amostra warn"></span>estado que se perde no redeploy</li>
+  <li><span class="amostra soft"></span>serviço configurado, mas pulado</li>
+  <li><span class="amostra linha"></span>chamada fora do caminho de produção</li>
+</ul>
+
+<h2>Entrega: do push ao ar</h2>
+<figure>
+<div class="rolagem">
+<svg class="diagrama" style="min-width:980px" viewBox="0 0 1180 132" role="img" aria-label="Pipeline de entrega em oito etapas: push em main, quality, estágio testing, estágio production, smoke test, promoção para latest, webhook do Portainer e conferência de produção.">
+  <defs>
+    <marker id="m3-c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+  </defs>
+  <text class="t cap" x="22" y="22">GITHUB ACTIONS · create_release.yml</text>
+  <line class="ln muted" x1="22" y1="30" x2="866" y2="30"/>
+  <text class="t cap" x="886" y="22">SERVIDOR · PORTAINER + TRAEFIK</text>
+  <line class="ln muted" x1="886" y1="30" x2="1154" y2="30"/>
+
+  <rect class="box" x="22" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="34" y="62">push em main</text>
+  <text class="t s fg" x="34" y="80">ou disparo manual</text>
+
+  <rect class="box" x="166" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="178" y="62">quality</text>
+  <text class="t s fg" x="178" y="80">ruff check</text>
+  <text class="t s fg" x="178" y="96">pytest offline</text>
+  <text class="t s" x="178" y="112">Python 3.11</text>
+
+  <rect class="box" x="310" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="322" y="62">testing</text>
+  <text class="t s fg" x="322" y="80">lint + suíte</text>
+  <text class="t s fg" x="322" y="96">dentro da imagem</text>
+
+  <rect class="box" x="454" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="466" y="62">production</text>
+  <text class="t s fg" x="466" y="80">tag sha-&lt;commit&gt;</text>
+  <text class="t s fg" x="466" y="96">no Docker Hub</text>
+
+  <rect class="box" x="598" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="610" y="62">smoke test</text>
+  <text class="t s fg" x="610" y="80">sobe o candidato</text>
+  <text class="t s fg" x="610" y="96">/ready = revisão</text>
+
+  <rect class="box" x="742" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="754" y="62">promove latest</text>
+  <text class="t s fg" x="754" y="80">mesmo digest</text>
+  <text class="t s fg" x="754" y="96">do candidato</text>
+
+  <rect class="box" x="886" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="898" y="62">Portainer</text>
+  <text class="t s fg" x="898" y="80">webhook: redeploy</text>
+  <text class="t s fg" x="898" y="96">pull_policy always</text>
+
+  <rect class="box" x="1030" y="40" width="124" height="80" rx="8"/>
+  <text class="t b" x="1042" y="62">produção</text>
+  <text class="t s fg" x="1042" y="80">/ready = revisão</text>
+  <text class="t s fg" x="1042" y="96">espera até 10 min</text>
+
+  <line class="ln" x1="146" y1="80" x2="164" y2="80" marker-end="url(#m3-c)"/>
+  <line class="ln" x1="290" y1="80" x2="308" y2="80" marker-end="url(#m3-c)"/>
+  <line class="ln" x1="434" y1="80" x2="452" y2="80" marker-end="url(#m3-c)"/>
+  <line class="ln" x1="578" y1="80" x2="596" y2="80" marker-end="url(#m3-c)"/>
+  <line class="ln" x1="722" y1="80" x2="740" y2="80" marker-end="url(#m3-c)"/>
+  <line class="ln" x1="866" y1="80" x2="884" y2="80" marker-end="url(#m3-c)"/>
+  <line class="ln" x1="1010" y1="80" x2="1028" y2="80" marker-end="url(#m3-c)"/>
+</svg>
+</div>
+<figcaption>Cada seta só é percorrida se a etapa anterior passou. Uma falha em qualquer ponto interrompe o deploy. A suíte roda duas vezes: no runner e dentro da imagem, contra as versões que a imagem de fato instalou. Rollback: definir <code>IMAGE_TAG=sha-&lt;commit&gt;</code> na stack do Portainer.</figcaption>
+</figure>
+
+<h2 id="correcao">Correção de respostas</h2>
+<figure>
+<div class="rolagem">
+<svg class="diagrama" style="min-width:980px" viewBox="0 0 1180 296" role="img" aria-label="Fluxo da correção: entrada, questão e rubrica, vigência das normas citadas, avaliação em paralelo dos quesitos fixos e específicos, conferência de trechos e nota calculada em código, devolutiva pelo modelo e gravação.">
+  <defs>
+    <marker id="m3-r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+  </defs>
+
+  <rect class="box det" x="16" y="110" width="140" height="80" rx="8"/>
+  <text class="t b" x="28" y="130">entrada</text>
+  <text class="t s fg" x="28" y="148">id_questao +</text>
+  <text class="t s fg" x="28" y="164">txt, md, pdf, docx</text>
+  <text class="t s fg" x="28" y="180">ou texto puro</text>
+
+  <rect class="box det" x="182" y="110" width="140" height="80" rx="8"/>
+  <text class="t b" x="194" y="130">questão e rubrica</text>
+  <text class="t s fg" x="194" y="148">obter_questao</text>
+  <text class="t s fg" x="194" y="164">montar_rubrica</text>
+  <text class="t s fg" x="194" y="180">sinais sem LLM</text>
+
+  <rect class="box det" x="348" y="110" width="140" height="80" rx="8"/>
+  <text class="t b" x="360" y="130">vigência</text>
+  <text class="t s fg" x="360" y="148">Senado: normas</text>
+  <text class="t s fg" x="360" y="164">citadas pelo aluno</text>
+  <text class="t s fg" x="360" y="180">(desligável)</text>
+
+  <rect class="box ai" x="514" y="40" width="140" height="70" rx="8"/>
+  <text class="t b" x="526" y="60">quesitos fixos</text>
+  <text class="t s fg" x="526" y="78">1 chamada:</text>
+  <text class="t s fg" x="526" y="94">checklist da peça</text>
+
+  <text class="t s" x="584" y="146" text-anchor="middle">em paralelo,</text>
+  <text class="t s" x="584" y="160" text-anchor="middle">semáforo = 4</text>
+
+  <rect class="box ai" x="514" y="190" width="140" height="70" rx="8"/>
+  <text class="t b" x="526" y="210">específicos</text>
+  <text class="t s fg" x="526" y="228">1 chamada por</text>
+  <text class="t s fg" x="526" y="244">quesito (N)</text>
+
+  <rect class="box det" x="680" y="110" width="140" height="80" rx="8"/>
+  <text class="t b" x="692" y="130">trechos e nota</text>
+  <text class="t s fg" x="692" y="148">confere os trechos</text>
+  <text class="t s fg" x="692" y="164">nota em código,</text>
+  <text class="t s fg" x="692" y="180">nunca pelo LLM</text>
+
+  <rect class="box ai" x="846" y="110" width="140" height="80" rx="8"/>
+  <text class="t b" x="858" y="130">devolutiva</text>
+  <text class="t s fg" x="858" y="148">1 chamada</text>
+  <text class="t s fg" x="858" y="164">falha → resumo</text>
+  <text class="t s fg" x="858" y="180">determinístico</text>
+
+  <rect class="box det" x="1012" y="110" width="140" height="80" rx="8"/>
+  <text class="t b" x="1024" y="130">grava e responde</text>
+  <text class="t s fg" x="1024" y="148">outputs/correcoes/</text>
+  <text class="t s fg" x="1024" y="164">&lt;id&gt;.json</text>
+  <text class="t s fg" x="1024" y="180">+ resposta HTTP</text>
+
+  <line class="ln" x1="156" y1="150" x2="180" y2="150" marker-end="url(#m3-r)"/>
+  <line class="ln" x1="322" y1="150" x2="346" y2="150" marker-end="url(#m3-r)"/>
+  <path class="ln" d="M488,150 H500 V75 H512" marker-end="url(#m3-r)"/>
+  <path class="ln" d="M500,150 V225 H512" marker-end="url(#m3-r)"/>
+  <circle class="dot" cx="500" cy="150" r="3.5"/>
+  <path class="ln" d="M654,75 H666 V150 H678" marker-end="url(#m3-r)"/>
+  <path class="ln" d="M654,225 H666 V150"/>
+  <circle class="dot" cx="666" cy="150" r="3.5"/>
+  <line class="ln" x1="820" y1="150" x2="844" y2="150" marker-end="url(#m3-r)"/>
+  <line class="ln" x1="986" y1="150" x2="1010" y2="150" marker-end="url(#m3-r)"/>
+
+  <text class="t s" x="16" y="286">modelo: LLM_MODEL_CORRECAO (padrão google/gemini-3-flash-preview) · repetição com o mesmo classificador da geração (erro_transitorio)</text>
+</svg>
+</div>
+<figcaption>A correção (<code>grading/grader.py:803</code>) não usa grafo: é um fan-out de chamadas independentes seguido de agregação. A nota sai de <code>calcular_nota</code> (<code>grading/aggregation.py:87</code>) e nunca do modelo. Um quesito que falha sai da nota e marca o resultado como <code>partial</code>. Só há <code>error</code> quando nenhum quesito pôde ser avaliado.</figcaption>
+</figure>
+
+<h2>Configuração por ambiente</h2>
+<p>Só os nomes. Os valores ficam no <code>.env</code> e na stack do Portainer. Sem as quatro variáveis obrigatórias, <code>/ready</code> devolve 503 e o Traefik tira o container de rotação.</p>
+<div class="tabela">
+<table>
+<thead><tr><th>Variável</th><th>Obrigatória</th><th>Para quê</th></tr></thead>
+<tbody>
+<tr><td class="n"><code>OPENROUTER_API_KEY</code></td><td>sim</td><td>todas as chamadas de LLM e os embeddings</td></tr>
+<tr><td class="n"><code>SERPER_API_KEY</code></td><td>sim</td><td>busca web</td></tr>
+<tr><td class="n"><code>SUPABASE_URL</code>, <code>SUPABASE_KEY</code></td><td>sim</td><td>busca vetorial</td></tr>
+<tr><td class="n"><code>JURISPRUDENCIA_AI_API_KEY</code>, <code>JURISPRUDENCIA_AI_TRIBUNAIS</code></td><td>não</td><td>fonte de acórdãos; sem token, é pulada. Tribunais padrão: <code>stf,stj</code></td></tr>
+<tr><td class="n"><code>DATAJUD_API_KEY</code></td><td>não</td><td>DataJud; não está no compose, então nunca roda em produção</td></tr>
+<tr><td class="n"><code>USE_EVIDENCE_PIPELINE</code></td><td>não</td><td>interruptor de rollback: com <code>false</code>, preparar contexto, verificar legislação e gates viram passthrough</td></tr>
+<tr><td class="n"><code>EXORDIAL_API_KEY</code>, <code>EXORDIAL_HABILITADA</code>, <code>EXORDIAL_MAX_CHAMADAS</code>, <code>EXORDIAL_TRIBUNAIS</code></td><td>não</td><td>Exordial: desligada por padrão; uma busca por tribunal (padrão <code>stj,stf</code>), sem chamada de detalhe, teto de 3 chamadas por geração</td></tr>
+<tr><td class="n"><code>MAX_PALAVRAS_MATERIAL</code></td><td>não</td><td>teto do material no prompt (padrão 4000); acima dele só os textos longos são reduzidos, por partes do acórdão</td></tr>
+<tr><td class="n"><code>LLM_MODEL_GERACAO</code>, <code>LLM_MAX_TOKENS_GERACAO</code></td><td>não</td><td>troca o modelo e o teto de saída da geração</td></tr>
+<tr><td class="n"><code>LLM_MODEL_CORRECAO</code>, <code>CORRECAO_CONCORRENCIA</code>, <code>CORRECAO_VERIFICAR_VIGENCIA</code></td><td>não</td><td>modelo, paralelismo e vigência da correção</td></tr>
+<tr><td class="n"><code>RESEARCH_CACHE_DIR</code>, <code>QUESTOES_DIR</code>, <code>CORRECOES_DIR</code></td><td>não</td><td>caminhos; em produção, precisam apontar para dentro dos volumes</td></tr>
+<tr><td class="n"><code>EMBEDDING_DIMENSIONS</code>, <code>SUPABASE_RPC_FUNCTION</code>, <code>METADATA_DISCIPLINE_KEY</code></td><td>não</td><td>contrato com a base vetorial; mudar quebra a busca</td></tr>
+<tr><td class="n"><code>SUPABASE_STORAGE_BUCKET</code></td><td>não</td><td>declarada no compose, sem uso no código</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Achados que aparecem nesta página</h2>
+<p>Os achados <a href="index.html#achado-4">4</a>, <a href="index.html#achado-5">5</a> e <a href="index.html#achado-7">7</a> estão descritos no índice.</p>
+</main>
+</body>
+</html>
