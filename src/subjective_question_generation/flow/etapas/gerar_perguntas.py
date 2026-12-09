@@ -62,7 +62,7 @@ def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
             "texto_apoio": texto_apoio,
             "numero_perguntas": numero_perguntas,
             "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível.",
-            # Mesma âncora do texto de apoio, com o mesmo anti-spoiler: o
+            # Mesmo material do texto de apoio, com o mesmo anti-spoiler: o
             # comando não pode entregar a tese ao candidato.
             "bloco_evidencia": bloco_para_prompt("perguntas", state),
         }

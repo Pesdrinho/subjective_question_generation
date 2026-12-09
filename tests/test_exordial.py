@@ -179,3 +179,139 @@ class TestConversao:
         item = jurisprudencia_para_evidencia({"id": "x1"}, tribunal="stf")
         assert item.verification_status == "discovered"
         assert item.tribunal == "STF"
+
+
+class _FonteVazia:
+    """Fonte sem resultado e sem rede, para isolar a Exordial no orquestrador."""
+
+    configurado = True
+    tribunais = ("stf", "stj")
+    chamadas_rede = 0
+
+    def __init__(self) -> None:
+        self.consultas: list[str] = []
+
+    async def buscar_acordaos(self, consulta, **_k):
+        self.consultas.append(consulta)
+        raise SourceEmptyError("fonte", consulta)
+
+    async def buscar_decisoes(self, consulta, **_k):
+        self.consultas.append(consulta)
+        raise SourceEmptyError("fonte", consulta)
+
+    async def buscar_normas(self, consulta, **_k):
+        raise SourceEmptyError("fonte", consulta)
+
+    async def fechar(self) -> None:
+        return None
+
+
+def _orquestrador(exordial, stj=None, jurisprudencias=None):
+    from subjective_question_generation.research.orchestrator import ResearchOrchestrator
+
+    datajud = _FonteVazia()
+    datajud.configurado = False
+    return ResearchOrchestrator(
+        stj=stj or _FonteVazia(),
+        datajud=datajud,
+        senado=_FonteVazia(),
+        jurisprudencias=jurisprudencias or _FonteVazia(),
+        planalto=_FonteVazia(),
+        exordial=exordial,
+    )
+
+
+def _acordao(evidence_id: str):
+    from subjective_question_generation.models.evidence import EvidenceItem
+
+    return EvidenceItem(
+        evidence_id=evidence_id,
+        source_type="judgment",
+        authority_level="secondary",
+        verification_status="retrieved",
+        full_text="Agravo de instrumento e taxatividade mitigada. " * 30,
+    )
+
+
+class TestOrquestradorComExordial:
+    async def test_ligada_entra_no_bundle_por_tribunal_sem_detalhe(self, tmp_path):
+        def handler(request):
+            assert "/jurisprudencias/" not in request.url.path  # nunca o detalhe
+            tribunal = request.url.path.split("/")[-2]
+            registro = {**REGISTRO, "id": f"id-{tribunal}", "tribunal_code": tribunal}
+            return _ok({"items": [registro]})
+
+        cliente, chamadas = _cliente(handler, tmp_path, tribunais=("stj", "stf"))
+        orq = _orquestrador(cliente)
+
+        bundle, rel = await orq.montar_bundle(
+            "Direito Processual Civil agravo de instrumento taxatividade",
+            discipline="Direito Processual Civil",
+            consulta_jurisprudencia="agravo de instrumento taxatividade mitigada",
+        )
+        await cliente.fechar()
+
+        assert len(chamadas) == 2  # uma busca por tribunal, nenhuma de detalhe
+        consulta = "agravo de instrumento taxatividade mitigada"
+        assert all(c.url.params["q"] == consulta for c in chamadas)
+        assert {"Exordial[stj]", "Exordial[stf]"} <= set(rel.fontes_consultadas)
+        assert len([i for i in bundle.items if i.evidence_id.startswith("EXORDIAL:")]) == 2
+
+    async def test_desligada_e_pulada_sem_requisicao(self, tmp_path):
+        def handler(_request):
+            raise AssertionError("não deveria chamar a API")
+
+        cliente, chamadas = _cliente(handler, tmp_path, habilitada=False)
+        stj = _FonteVazia()
+
+        async def um_acordao(consulta, **_k):
+            return [_acordao("STJ:1")]
+
+        stj.buscar_acordaos = um_acordao
+        orq = _orquestrador(cliente, stj=stj)
+
+        _bundle, rel = await orq.montar_bundle(
+            "x",
+            discipline="Direito Processual Civil",
+            consulta_jurisprudencia="agravo de instrumento",
+        )
+
+        assert chamadas == []
+        assert not any(f.startswith("Exordial[") for f in rel.fontes_consultadas)
+
+    async def test_stj_dados_abertos_recebe_so_a_consulta_material(self, tmp_path):
+        """Sem a disciplina: "direito" e "processo" casavam com qualquer acórdão longo."""
+        from subjective_question_generation.research.evidence_builder import (
+            EvidenceBuilderError,
+        )
+
+        cliente, _ = _cliente(lambda _r: _ok({"items": []}), tmp_path, habilitada=False)
+        stj = _FonteVazia()
+        orq = _orquestrador(cliente, stj=stj)
+
+        with pytest.raises(EvidenceBuilderError):
+            await orq.montar_bundle(
+                "Direito Processual Civil agravo de instrumento cabimento rol taxativo",
+                discipline="Direito Processual Civil",
+                consulta_jurisprudencia="taxatividade mitigada agravo",
+            )
+
+        assert stj.consultas[0] == "taxatividade mitigada agravo"
+
+    async def test_jurisprudencias_ai_nao_para_no_primeiro_tribunal(self, tmp_path):
+        cliente, _ = _cliente(lambda _r: _ok({"items": []}), tmp_path, habilitada=False)
+        jai = _FonteVazia()
+
+        async def sempre_um(consulta, *, tribunal, **_k):
+            jai.consultas.append(tribunal)
+            return [_acordao(f"JAI:{tribunal}")]
+
+        jai.buscar_decisoes = sempre_um
+        orq = _orquestrador(cliente, jurisprudencias=jai)
+
+        bundle, _ = await orq.montar_bundle(
+            "x", discipline="Direito Processual Civil", consulta_jurisprudencia="agravo"
+        )
+
+        assert jai.consultas == ["stf", "stj"]
+        assert {"JAI:stf", "JAI:stj"} <= {i.evidence_id for i in bundle.items}

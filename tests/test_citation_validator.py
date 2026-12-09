@@ -44,7 +44,7 @@ def test_extrai_ec_adct_resolucao_codigo_e_adi_plural():
     assert any("ADIs 5353" in t for t in textos)
 
 
-def test_lei_complementar_nao_configura_mistura_de_jurisprudencia():
+def test_julgado_e_lei_do_material_nao_geram_flag():
     refs = ReferenciasRAGCollection()
     refs.adicionar_resultados(
         "ancora linguagem neutra",
@@ -82,13 +82,8 @@ def test_lei_complementar_nao_configura_mistura_de_jurisprudencia():
         refs,
     )
     colecao = InaceitabilidadeColecao()
-    aplicar_flags_inaceitabilidade(
-        resultado,
-        colecao,
-        documento_ancora_titulo="ADPF 123 - Linguagem neutra",
-    )
+    aplicar_flags_inaceitabilidade(resultado, colecao)
 
     assert resultado.verificadas == 2
-    assert resultado.mistura_fontes is False
     assert resultado.fontes_jurisprudenciais_usadas == {"ADPF 123 - Linguagem neutra"}
     assert colecao.total == 0

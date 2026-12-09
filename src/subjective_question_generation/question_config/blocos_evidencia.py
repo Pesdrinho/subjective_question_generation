@@ -1,17 +1,14 @@
 """
 O bloco de evidência que entra nos prompts.
 
-**Esta é a entrega que decide o projeto.** Todo o resto — clientes de fonte,
-contrato de evidência, escolha de âncora por autoridade, congelamento,
-auditoria — não produz efeito nenhum se o material não entrar no pedido feito
-ao modelo. Foi exatamente o que aconteceu no serviço oral por semanas, e a
-medição pós-F4 deste repositório registrou o mesmo: **0/7** — sete gerações com
-âncora recuperada, nenhuma com os termos dela no texto de apoio.
+**Esta é a entrega que decide o projeto.** Clientes de fonte, contrato de
+evidência, congelamento e auditoria não produzem efeito nenhum se o material
+não entrar no pedido feito ao modelo.
 
 ## Três decisões de desenho
 
 **1. Uma variável só.** Os prompts recebem `bloco_evidencia`, não
-`material_ancora` + `contexto_legislacao` + prosa colada. Valores não são
+`material_pesquisado` + `contexto_legislacao` + prosa colada. Valores não são
 reescaneados por placeholder pelo `str.format`, então uma chave `{` na prosa
 não vira `KeyError` na formatação — e a prosa vive num lugar só, em vez de 8
 cópias que divergem na primeira correção.
@@ -20,9 +17,9 @@ cópias que divergem na primeira correção.
 esconder é precisamente o que o padrão de resposta deve mostrar. Um bloco único
 ou vazaria a tese no enunciado, ou proibiria a tese na resposta.
 
-**3. A âncora chega como O TEMA.** A diferença é de redação e é decisiva:
-"material de apoio" o modelo trata como opcional; "o tema vem daqui" ele
-obedece.
+**3. O material é a base de conhecimento da questão inteira.** Todas as fontes
+confiáveis entram no mesmo nível, sem item principal. A redação diz que o tema
+vem do material — "material de apoio" o modelo trata como opcional.
 
 ## O vazamento que a injeção cria
 
@@ -43,9 +40,10 @@ from typing import Any
 # ---------------------------------------------------------------- anti-spoiler
 
 _ANTISPOILER_COMUM = """\
-⚠️ O QUE NÃO PODE ATRAVESSAR DO DOCUMENTO-ÂNCORA PARA O ENUNCIADO ⚠️
+⚠️ O QUE NÃO PODE ATRAVESSAR DO MATERIAL PESQUISADO PARA O ENUNCIADO ⚠️
 
-Você conhece o julgado; o candidato NÃO. O enunciado é o CASO, não a decisão.
+Você conhece os julgados e as normas; o candidato NÃO. O enunciado é o CASO,
+não a decisão.
 
 Nunca leve para o texto de apoio nem para o comando:
 ❌ o nome do tribunal ("Supremo Tribunal Federal", "STF", "STJ", "Superior Tribunal de Justiça")
@@ -57,12 +55,12 @@ Nunca leve para o texto de apoio nem para o comando:
 ❌ expressões de referência: "conforme decidido", "segundo a jurisprudência",
    "de acordo com o entendimento consolidado"
 
-Do julgado você extrai a CONTROVÉRSIA e os FATOS. Reescreva os fatos como
+Do material você extrai a CONTROVÉRSIA e os FATOS. Reescreva os fatos como
 situação hipotética, com nomes fictícios. A tese fica guardada para o padrão
 de resposta.
 
 TESTE ANTES DE ENTREGAR: leia o seu texto imaginando que você não conhece o
-julgado. Se ainda assim der para deduzir a resposta, reescreva."""
+material. Se ainda assim der para deduzir a resposta, reescreva."""
 
 # O que cada modalidade PRECISA declarar, e que o bloco comum poderia sufocar.
 #
@@ -103,7 +101,7 @@ REGRAS DE CITAÇÃO — não negociáveis:
 
 def _sem_material(etapa: str) -> str:
     """
-    O que dizer quando não há âncora.
+    O que dizer quando não há material.
 
     Nunca string vazia: vazio é lido pelo modelo como licença para completar de
     memória, que é a origem da citação inventada.
@@ -132,7 +130,7 @@ def bloco_evidencia(
     tipo_questao: Any = None,
     tipo_peca: Any = None,
     *,
-    material_ancora: str = "",
+    material_pesquisado: str = "",
     contexto_legislacao: str = "",
 ) -> str:
     """
@@ -140,31 +138,32 @@ def bloco_evidencia(
 
     Args:
         etapa: "texto_apoio", "perguntas", "padrao_resposta" ou "quesitos".
-        material_ancora: o documento-âncora já renderizado.
+        material_pesquisado: todas as fontes do bundle, já renderizadas.
         contexto_legislacao: vigência e texto consolidado das normas citadas.
 
     O `tipo_peca` é aceito para simetria com o resto do serviço; hoje a
     distinção que importa é a modalidade.
     """
-    ancora = (material_ancora or "").strip()
+    material = (material_pesquisado or "").strip()
     legislacao = (contexto_legislacao or "").strip()
 
-    if not ancora and not legislacao:
+    if not material and not legislacao:
         return _sem_material(etapa)
 
     partes: list[str] = []
 
-    # ---- enunciado e comando: a âncora é o tema, e a tese fica escondida ----
+    # ---- enunciado e comando: o tema vem do material, e a tese fica escondida ----
     if etapa in ("texto_apoio", "perguntas"):
-        if ancora:
+        if material:
             partes += [
-                "=== DOCUMENTO-ÂNCORA: O TEMA VEM DAQUI ===",
-                ancora,
+                "=== MATERIAL PESQUISADO: BASE DE CONHECIMENTO DA QUESTÃO ===",
+                material,
                 "",
-                "O sistema já pesquisou as fontes oficiais e selecionou o documento "
-                "acima. Identifique nele a CONTROVÉRSIA JURÍDICA CENTRAL e construa "
-                "a questão sobre ela. A busca vetorial serve para APROFUNDAR essa "
-                "controvérsia, não para escolher outro assunto.",
+                "O sistema já pesquisou as fontes e reuniu o material acima — todas "
+                "as fontes têm o mesmo peso. Escolha nele UMA CONTROVÉRSIA JURÍDICA "
+                "e construa a questão sobre ela, usando as fontes que a sustentam. "
+                "A busca vetorial serve para APROFUNDAR essa controvérsia, não para "
+                "escolher outro assunto.",
                 "",
                 _ANTISPOILER_COMUM + _ANTISPOILER_POR_MODALIDADE.get(_modalidade(tipo_questao), ""),
             ]
@@ -173,15 +172,15 @@ def bloco_evidencia(
 
     # ---- padrão de resposta: aqui a tese é o que se quer ----
     else:
-        if ancora:
+        if material:
             partes += [
-                "=== DOCUMENTO-ÂNCORA: FUNDAMENTE A PARTIR DAQUI ===",
-                ancora,
+                "=== MATERIAL PESQUISADO: FUNDAMENTE A PARTIR DAQUI ===",
+                material,
                 "",
-                "Este é o material que sustenta a resposta. Desenvolva a "
-                "fundamentação a partir dele — agora a tese, o entendimento e a "
-                "identificação do julgado DEVEM aparecer, porque é o espelho de "
-                "correção e não o enunciado.",
+                "Este é o material que sustenta a resposta. Combine as fontes que "
+                "tratam da controvérsia da questão — agora a tese, o entendimento e "
+                "a identificação dos julgados e normas DEVEM aparecer, porque é o "
+                "espelho de correção e não o enunciado.",
                 "",
             ]
         if legislacao:
@@ -210,6 +209,6 @@ def bloco_para_prompt(
         etapa,
         getattr(state, "tipo_questao", None),
         getattr(state, "tipo_peca", None),
-        material_ancora=getattr(state, "material_ancora", "") or "",
+        material_pesquisado=getattr(state, "material_pesquisado", "") or "",
         contexto_legislacao=getattr(state, "contexto_legislacao", "") or "",
     )

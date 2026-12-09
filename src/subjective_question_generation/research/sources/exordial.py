@@ -19,9 +19,9 @@ cliente conta as chamadas faturáveis e recusa passar do teto configurado
 Cache em disco com TTL evita pagar duas vezes pela mesma consulta, e não há
 retry automático: cada tentativa que chega à API pode ser cobrada.
 
-**Nível de autoridade.** Os itens nascem `secondary` + `retrieved`: há texto
-(a ementa), mas ele vem de um agregador e não do portal do tribunal, e ementa
-não é inteiro teor. Fonte oficial continua vencendo a disputa por âncora.
+**Origem.** Os itens nascem `secondary` + `retrieved`: há texto (a ementa), mas
+ele vem de um agregador e não do portal do tribunal. É etiqueta descritiva: no
+material, todas as fontes têm o mesmo peso.
 
 **Flag.** `EXORDIAL_HABILITADA` (padrão `false`). Desligada, `configurado` é
 falso e nenhuma requisição sai — a fonte é pulada como o DataJud sem token.
@@ -342,7 +342,8 @@ class ExordialClient(FonteOficial):
         """
         Registro completo de uma jurisprudência (faturável).
 
-        Use só no candidato escolhido como âncora: cada detalhe custa como uma busca.
+        Normalmente desnecessário: a listagem já traz a ementa completa, e cada
+        detalhe custa como uma busca.
         """
         tribunal = tribunal.lower()
         chave = f"detalhe:{tribunal}:{jurisprudencia_id}"

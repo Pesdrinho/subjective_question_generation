@@ -404,7 +404,7 @@ async def run_preparar_contexto_geracao(state: FlowState):
     await preparar_contexto_geracao(state=state)
 
     updates = {
-        "material_ancora": state.material_ancora,
+        "material_pesquisado": state.material_pesquisado,
         "generation_context_id": state.generation_context_id,
         "generation_context_hash": state.generation_context_hash,
         "context_ready": state.context_ready,

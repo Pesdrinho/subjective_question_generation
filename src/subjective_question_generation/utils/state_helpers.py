@@ -170,7 +170,7 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
         "preparar_contexto_geracao": {
             "entrada": ["disciplina", "tipo_questao"],
             "saida": [
-                "material_ancora",
+                "material_pesquisado",
                 "generation_context_id",
                 "generation_context_hash",
                 "context_ready",

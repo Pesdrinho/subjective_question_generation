@@ -19,7 +19,6 @@ from pydantic import ValidationError
 from subjective_question_generation.models.evidence import (
     EvidenceBundle,
     EvidenceItem,
-    politica_vigente,
     sha256_de,
 )
 
@@ -53,12 +52,11 @@ def item_oficial(evidence_id: str = "REsp 9.999.999", **over) -> EvidenceItem:
     return EvidenceItem(**dados)
 
 
-def bundle(items=None, anchor=None, **over) -> EvidenceBundle:
+def bundle(items=None, **over) -> EvidenceBundle:
     items = items or [item_corpus()]
     dados = {
         "bundle_id": "bundle-1",
         "discipline": "Direito Administrativo",
-        "anchor_evidence_id": anchor or items[0].evidence_id,
         "items": items,
     }
     dados.update(over)
@@ -121,70 +119,50 @@ class TestEvidenceItem:
         assert item.full_text == ""
         assert item.sha256 == ""
 
-    def test_apenas_primaria_verificada_serve_de_ancora_estrita(self):
-        assert item_oficial().e_fonte_primaria_verificada is True
-        assert item_corpus().e_fonte_primaria_verificada is False
-
 
 @pytest.mark.unit
 class TestEvidenceBundle:
     def test_bundle_valido(self):
         b = bundle()
-        assert b.anchor.evidence_id == "REsp 1.071.741"
+        assert [i.evidence_id for i in b.items] == ["REsp 1.071.741"]
         assert b.palavras_totais == len(TEXTO.split())
 
-    def test_ancora_precisa_existir_entre_os_itens(self):
-        with pytest.raises(ValidationError, match="não existe entre os itens"):
-            bundle(anchor="inexistente")
+    def test_bundle_nao_elege_item_principal(self):
+        """Todas as fontes têm o mesmo peso: o bundle não tem âncora nem política."""
+        b = bundle(items=[item_corpus(), item_oficial()])
+        assert not hasattr(b, "anchor")
+        assert "anchor_evidence_id" not in EvidenceBundle.model_fields
+        assert "policy" not in EvidenceBundle.model_fields
+        assert [i.evidence_id for i in b.itens_com_texto] == ["REsp 1.071.741", "REsp 9.999.999"]
 
     def test_bundle_vazio_e_rejeitado(self):
         with pytest.raises(ValidationError):
-            EvidenceBundle(
-                bundle_id="b",
-                discipline="Direito Civil",
-                anchor_evidence_id="x",
-                items=[],
-            )
+            EvidenceBundle(bundle_id="b", discipline="Direito Civil", items=[])
 
     def test_evidence_id_duplicado_e_rejeitado(self):
         with pytest.raises(ValidationError, match="duplicado"):
             bundle(items=[item_corpus("mesmo"), item_corpus("mesmo")])
 
-    def test_ancora_sem_texto_e_rejeitada(self):
+    def test_item_sem_texto_fica_fora_do_material(self):
         vazio = EvidenceItem(
             evidence_id="vazio",
             source_type="secondary",
             authority_level="secondary",
             verification_status="discovered",
         )
-        with pytest.raises(ValidationError, match="full_text vazio"):
-            bundle(items=[vazio])
+        b = bundle(items=[item_corpus(), vazio])
+        assert [i.evidence_id for i in b.itens_com_texto] == ["REsp 1.071.741"]
 
-    def test_politica_strict_exige_ancora_oficial_verificada(self):
-        with pytest.raises(ValidationError, match="política 'strict'"):
-            bundle(items=[item_corpus()], policy="strict")
-
-    def test_politica_strict_aceita_ancora_oficial(self):
-        b = bundle(items=[item_oficial()], policy="strict")
-        assert b.anchor.e_fonte_primaria_verificada
-
-    def test_politica_corpus_anchored_aceita_chunk(self):
-        """ADR-1: sem este nível, o pipeline não produziria nada hoje."""
-        b = bundle(items=[item_corpus()], policy="corpus_anchored")
-        assert b.anchor.authority_level == "secondary"
-
-    def test_politica_padrao_vem_do_ambiente(self, monkeypatch):
-        monkeypatch.setenv("EVIDENCE_POLICY", "strict")
-        assert politica_vigente() == "strict"
-        monkeypatch.setenv("EVIDENCE_POLICY", "valor-invalido")
-        assert politica_vigente() == "corpus_anchored"
-
-    def test_deteccao_de_fonte_primaria_no_bundle(self):
-        assert bundle(items=[item_corpus()]).tem_fonte_primaria_oficial is False
-        misto = bundle(items=[item_corpus(), item_oficial()])
-        assert misto.tem_fonte_primaria_oficial is True
-        assert len(misto.itens_por_nivel("official_primary")) == 1
-
+    def test_bundle_antigo_com_ancora_ainda_carrega(self):
+        """Bundles persistidos antes da mudança trazem `anchor_evidence_id` e `policy`."""
+        antigo = {
+            "bundle_id": "b-antigo",
+            "discipline": "Direito Civil",
+            "anchor_evidence_id": "REsp 1.071.741",
+            "policy": "corpus_anchored",
+            "items": [item_corpus().model_dump()],
+        }
+        assert EvidenceBundle.model_validate(antigo).bundle_id == "b-antigo"
 
 
 @pytest.mark.unit
@@ -206,7 +184,7 @@ class TestRoundTripPeloEstadoDoLangGraph:
             modelo = classe(**modelo.model_dump())
         return modelo
 
-    def test_sha256_da_ancora_e_estavel(self):
+    def test_sha256_do_item_e_estavel(self):
         """
         Se o hash mudasse a cada nó, o verificador de fonte atestaria conteúdo
         que não corresponde ao texto.
@@ -215,26 +193,12 @@ class TestRoundTripPeloEstadoDoLangGraph:
         final = self._ciclo(original, EvidenceItem)
         assert final.sha256 == original.sha256 == sha256_de(TEXTO)
 
-    def test_politica_do_bundle_nao_se_refaz_a_cada_no(self, monkeypatch):
-        """
-        `policy` tem `default_factory=politica_vigente`, que lê o ambiente. Se
-        o default se refizesse no round-trip, uma virada de EVIDENCE_POLICY no
-        meio da execução faria o nó 7 rejeitar o bundle que o nó 4 aceitou.
-        """
-        b = bundle(items=[item_corpus()], policy="corpus_anchored")
-
-        monkeypatch.setenv("EVIDENCE_POLICY", "strict")
-        final = self._ciclo(b, EvidenceBundle)
-
-        assert final.policy == "corpus_anchored"
-
     def test_bundle_inteiro_sobrevive_a_dez_ciclos(self):
-        original = bundle(items=[item_corpus(), item_oficial()], anchor="REsp 9.999.999")
+        original = bundle(items=[item_corpus(), item_oficial()])
         final = self._ciclo(original, EvidenceBundle)
 
-        assert final.anchor.evidence_id == original.anchor.evidence_id
+        assert [i.evidence_id for i in final.items] == [i.evidence_id for i in original.items]
         assert final.palavras_totais == original.palavras_totais
-        assert final.tem_fonte_primaria_oficial is True
         assert [i.sha256 for i in final.items] == [i.sha256 for i in original.items]
 
     def test_datas_sobrevivem_a_serializacao(self):
@@ -242,3 +206,55 @@ class TestRoundTripPeloEstadoDoLangGraph:
         original = item_corpus()
         final = self._ciclo(original, EvidenceItem)
         assert final.retrieved_at == original.retrieved_at
+
+
+@pytest.mark.unit
+class TestChunkParaEvidencia:
+    """
+    O estado guarda `ReferenciaRAG.model_dump()`, e não o resultado cru da busca.
+    Lendo só `content`/`metadata`, os trechos chegavam vazios ao bundle e
+    colapsavam num único item "documento_desconhecido".
+    """
+
+    def test_le_o_formato_do_estado(self):
+        from subjective_question_generation.research.evidence_builder import chunk_para_evidencia
+
+        item = chunk_para_evidencia(
+            {
+                "documento_nome": "Relatorio.md",
+                "conteudo_recuperado": "A responsabilidade civil do Estado é objetiva.",
+                "score_similaridade": 0.82,
+                "metadados": {"referencia": "RE 841.526", "disciplina": "Direito Administrativo"},
+            }
+        )
+
+        assert item.evidence_id == "CORPUS:RE 841.526"
+        assert item.full_text.startswith("A responsabilidade civil")
+        assert item.verification_status == "retrieved"
+        assert item.metadata["similarity"] == 0.82
+
+    def test_le_o_formato_cru_da_busca(self):
+        from subjective_question_generation.research.evidence_builder import chunk_para_evidencia
+
+        item = chunk_para_evidencia(
+            {"content": "Texto.", "similarity": 0.7, "metadata": {"referencia": "REsp 1"}}
+        )
+
+        assert item.evidence_id == "CORPUS:REsp 1"
+        assert item.full_text == "Texto."
+
+    def test_trechos_distintos_nao_colapsam(self):
+        from subjective_question_generation.research.evidence_builder import (
+            chunk_para_evidencia,
+            construir_bundle,
+        )
+
+        refs = [
+            {"conteudo_recuperado": f"Trecho {n} " * 40, "metadados": {"referencia": f"REsp {n}"}}
+            for n in (1, 2, 3)
+        ]
+        bundle = construir_bundle(
+            [chunk_para_evidencia(r) for r in refs], discipline="Direito Civil", verificar=False
+        )
+
+        assert len(bundle.items) == 3

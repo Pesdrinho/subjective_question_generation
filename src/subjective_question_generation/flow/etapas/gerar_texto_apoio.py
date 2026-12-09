@@ -169,8 +169,8 @@ def gerar_texto_apoio(state: FlowState, log_results: bool = True) -> None:
         variaveis_texto_apoio = {
             "disciplina": disciplina,
             "contexto_pesquisa": state.contexto_pesquisa or "Nenhum contexto adicional disponível.",
-            # A âncora entra como O TEMA. É esta linha que fecha a lacuna entre
-            # pesquisar em fonte oficial e a questão derivar dela.
+            # O material pesquisado entra como base de conhecimento. É esta linha
+            # que fecha a lacuna entre pesquisar as fontes e a questão derivar delas.
             "bloco_evidencia": bloco_para_prompt("texto_apoio", state),
         }
         prompt_texto_apoio = formatar_prompt_com_validacao(

@@ -58,7 +58,7 @@ def _pipeline_ligado() -> bool:
     Interruptor de rollback (`USE_EVIDENCE_PIPELINE`).
 
     Com `false`, todo nó novo vira passthrough. Existe desde esta fase porque
-    sem ele a injeção da âncora nos prompts seria inentregável em produção:
+    sem ele a injeção do material nos prompts seria inentregável em produção:
     não haveria como desligar sem redeploy.
     """
     return os.getenv("USE_EVIDENCE_PIPELINE", "true").strip().lower() != "false"

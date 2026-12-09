@@ -1,10 +1,9 @@
 """
-Injeção da âncora como tema — a entrega que decide o projeto.
+Injeção do material pesquisado — a entrega que decide o projeto.
 
-Tudo o que veio antes (clientes de fonte, contrato de evidência, escolha por
-autoridade, congelamento, auditoria) só produz efeito se o material entrar no
-pedido feito ao modelo. A medição pós-F4 registrou **0/7**: sete gerações com
-âncora recuperada, nenhuma com os termos dela no texto de apoio.
+Clientes de fonte, contrato de evidência, congelamento e auditoria só produzem
+efeito se o material entrar no pedido feito ao modelo. Todas as fontes
+confiáveis entram no mesmo nível, sem item principal.
 
 Injeção e anti-spoiler são **uma entrega só**. No serviço oral, assim que o
 acórdão chegou ao gerador o enunciado passou a citar tribunal, tese e
@@ -32,11 +31,14 @@ from subjective_question_generation.utils.prompt_templates import (
 
 pytestmark = pytest.mark.unit
 
-ANCORA = (
-    "JURISPRUDÊNCIA RECUPERADA — consulta: 'improbidade dolo'\n"
-    "[1] REsp 1.234.567/SP\n"
-    "    tribunal: STJ | relator: Ministro Fulano\n"
-    "    A configuração do ato de improbidade exige dolo específico."
+MATERIAL = (
+    "MATERIAL PESQUISADO — 2 fonte(s) confiável(is), todas no mesmo nível.\n"
+    "[FONTE 1] JULGADO · id STJ:1\n"
+    "REsp 1.234.567/SP | STJ\n"
+    "A configuração do ato de improbidade exige dolo específico.\n\n"
+    "[FONTE 2] NORMA (texto vigente) · id PLANALTO:LEI:8429:1992:art-11\n"
+    "Lei 8.429/1992 — art. 11\n"
+    "Constitui ato de improbidade a ação dolosa que atenta contra os princípios."
 )
 LEGISLACAO = "LEGISLAÇÃO — Lei 8.429/1992\nVIGÊNCIA ✅ art. 11: VIGENTE"
 
@@ -57,7 +59,7 @@ VARIAVEIS = {
 
 def _estado(tipo_questao=TipoQuestao.PADRAO, tipo_peca=None, **over) -> FlowState:
     s = FlowState(disciplina="Direito Administrativo", tipo_questao=tipo_questao, tipo_peca=tipo_peca)
-    s.material_ancora = over.get("material_ancora", ANCORA)
+    s.material_pesquisado = over.get("material_pesquisado", MATERIAL)
     s.contexto_legislacao = over.get("contexto_legislacao", LEGISLACAO)
     return s
 
@@ -93,7 +95,7 @@ class TestTodosOsTemplatesRecebemABloco:
     def test_falta_da_variavel_falha_alto(self, tipo_questao, tipo_peca, etapa):
         """
         Se alguém remover a variável de um sítio de montagem, o erro tem que
-        aparecer na formatação — não virar um prompt sem âncora, em silêncio.
+        aparecer na formatação — não virar um prompt sem material, em silêncio.
         """
         template = prompt_selector.obter_prompts_completos(tipo_questao, tipo_peca)["templates"][etapa]
 
@@ -101,25 +103,39 @@ class TestTodosOsTemplatesRecebemABloco:
             formatar_prompt_com_validacao(template, VARIAVEIS[etapa], etapa)
 
 
-class TestAncoraChegaComoTema:
-    def test_enunciado_apresenta_a_ancora_como_o_tema(self):
-        """
-        "material de apoio" o modelo trata como opcional; "o tema vem daqui"
-        ele obedece. A diferença é de redação e é decisiva.
-        """
-        bloco = bloco_evidencia("texto_apoio", "padrao", material_ancora=ANCORA)
+class TestMaterialChegaComoBaseDeConhecimento:
+    def test_enunciado_apresenta_o_material_como_base_da_questao(self):
+        """O tema vem do material, que tem todas as fontes no mesmo nível."""
+        bloco = bloco_evidencia("texto_apoio", "padrao", material_pesquisado=MATERIAL)
 
-        assert "O TEMA VEM DAQUI" in bloco
-        assert "CONTROVÉRSIA JURÍDICA CENTRAL" in bloco
+        assert "BASE DE CONHECIMENTO DA QUESTÃO" in bloco
+        assert "mesmo peso" in bloco
+        assert "UMA CONTROVÉRSIA JURÍDICA" in bloco
         assert "não para escolher outro assunto" in bloco
 
-    def test_o_texto_da_ancora_esta_no_bloco(self):
-        bloco = bloco_evidencia("texto_apoio", "padrao", material_ancora=ANCORA)
+    def test_todas_as_fontes_estao_no_bloco(self):
+        bloco = bloco_evidencia("texto_apoio", "padrao", material_pesquisado=MATERIAL)
 
         assert "dolo específico" in bloco
+        assert "atenta contra os princípios" in bloco
 
-    def test_ancora_chega_ao_prompt_final(self):
-        """A prova de ponta a ponta: o texto do acórdão está no prompt montado."""
+    def test_nenhum_rotulo_de_ancora_ou_prioridade(self):
+        for etapa in ("texto_apoio", "perguntas", "padrao_resposta"):
+            bloco = bloco_evidencia(etapa, "padrao", material_pesquisado=MATERIAL).lower()
+            for proibido in ("âncora", "ancora", "hierarquia", "prioridade máxima"):
+                assert proibido not in bloco, (etapa, proibido)
+
+    def test_prompts_nao_trazem_hierarquia_de_fontes(self):
+        """A ordem "contexto, depois memória" e a tag [ÁREA] inexistente saíram."""
+        for tipo_questao, tipo_peca in CONFIGURACOES:
+            templates = prompt_selector.obter_prompts_completos(tipo_questao, tipo_peca)["templates"]
+            for etapa in VARIAVEIS:
+                texto = templates[etapa].template
+                assert "HIERARQUIA DE FONTES" not in texto, (tipo_questao, tipo_peca, etapa)
+                assert "[ÁREA]" not in texto, (tipo_questao, tipo_peca, etapa)
+
+    def test_material_chega_ao_prompt_final(self):
+        """A prova de ponta a ponta: o texto das fontes está no prompt montado."""
         estado = _estado()
         template = prompt_selector.obter_prompts_completos(TipoQuestao.PADRAO, None)["templates"][
             "gerar_texto_apoio"
@@ -132,7 +148,7 @@ class TestAncoraChegaComoTema:
         )
 
         assert "dolo específico" in prompt
-        assert "O TEMA VEM DAQUI" in prompt
+        assert "BASE DE CONHECIMENTO DA QUESTÃO" in prompt
 
 
 class TestAntiSpoiler:
@@ -145,11 +161,11 @@ class TestAntiSpoiler:
     @pytest.mark.parametrize("modalidade", ["padrao", "parecer", "peca"])
     def test_enunciado_e_comando_recebem_anti_spoiler(self, modalidade):
         for etapa in ("texto_apoio", "perguntas"):
-            bloco = bloco_evidencia(etapa, modalidade, material_ancora=ANCORA)
+            bloco = bloco_evidencia(etapa, modalidade, material_pesquisado=MATERIAL)
             assert "NÃO PODE ATRAVESSAR" in bloco, f"{etapa}/{modalidade}"
 
     def test_proibe_o_que_entrega_a_resposta(self):
-        bloco = bloco_evidencia("texto_apoio", "padrao", material_ancora=ANCORA)
+        bloco = bloco_evidencia("texto_apoio", "padrao", material_pesquisado=MATERIAL)
 
         for proibido in ("repercussão geral", "leading case", "tese firmada",
                          "número do processo", "relator", "conforme decidido"):
@@ -161,7 +177,7 @@ class TestAntiSpoiler:
         Um bloco único ou vazaria a tese no enunciado, ou a proibiria na
         resposta.
         """
-        bloco = bloco_evidencia("padrao_resposta", "padrao", material_ancora=ANCORA)
+        bloco = bloco_evidencia("padrao_resposta", "padrao", material_pesquisado=MATERIAL)
 
         assert "NÃO PODE ATRAVESSAR" not in bloco
         assert "DEVEM aparecer" in bloco
@@ -171,7 +187,7 @@ class TestAntiSpoiler:
         Uma apelação sem sentença e sem data de intimação é irrespondível. O
         anti-spoiler não pode proibir o que a peça exige.
         """
-        bloco = bloco_evidencia("texto_apoio", "peca", material_ancora=ANCORA)
+        bloco = bloco_evidencia("texto_apoio", "peca", material_pesquisado=MATERIAL)
 
         assert "O QUE A PEÇA EXIGE" in bloco
         assert "data de intimação" in bloco
@@ -179,13 +195,13 @@ class TestAntiSpoiler:
 
     def test_parecer_pode_declarar_a_consulta(self):
         """Um parecer sem a consulta não tem objeto."""
-        bloco = bloco_evidencia("texto_apoio", "parecer", material_ancora=ANCORA)
+        bloco = bloco_evidencia("texto_apoio", "parecer", material_pesquisado=MATERIAL)
 
         assert "O QUE O PARECER EXIGE" in bloco
         assert "quem consulta" in bloco
 
     def test_padrao_nao_recebe_excecao_de_modalidade(self):
-        bloco = bloco_evidencia("texto_apoio", "padrao", material_ancora=ANCORA)
+        bloco = bloco_evidencia("texto_apoio", "padrao", material_pesquisado=MATERIAL)
 
         assert "O QUE A PEÇA EXIGE" not in bloco
         assert "O QUE O PARECER EXIGE" not in bloco
@@ -194,7 +210,7 @@ class TestAntiSpoiler:
 class TestRegrasDeCitacao:
     def test_padrao_de_resposta_traz_as_regras(self):
         bloco = bloco_evidencia(
-            "padrao_resposta", "padrao", material_ancora=ANCORA, contexto_legislacao=LEGISLACAO
+            "padrao_resposta", "padrao", material_pesquisado=MATERIAL, contexto_legislacao=LEGISLACAO
         )
 
         assert "REGRAS DE CITAÇÃO" in bloco
@@ -203,7 +219,7 @@ class TestRegrasDeCitacao:
 
     def test_legislacao_verificada_entra_no_bloco_da_resposta(self):
         bloco = bloco_evidencia(
-            "padrao_resposta", "padrao", material_ancora=ANCORA, contexto_legislacao=LEGISLACAO
+            "padrao_resposta", "padrao", material_pesquisado=MATERIAL, contexto_legislacao=LEGISLACAO
         )
 
         assert "LEGISLAÇÃO VERIFICADA" in bloco
@@ -212,7 +228,7 @@ class TestRegrasDeCitacao:
     def test_enunciado_nao_recebe_legislacao(self):
         """O texto de apoio narra o caso; dispositivo ali é spoiler."""
         bloco = bloco_evidencia(
-            "texto_apoio", "padrao", material_ancora=ANCORA, contexto_legislacao=LEGISLACAO
+            "texto_apoio", "padrao", material_pesquisado=MATERIAL, contexto_legislacao=LEGISLACAO
         )
 
         assert "LEGISLAÇÃO VERIFICADA" not in bloco
@@ -236,8 +252,8 @@ class TestSemMaterial:
 
         assert "NÃO cite" in bloco
 
-    def test_estado_sem_ancora_ainda_produz_bloco(self):
-        estado = _estado(material_ancora="", contexto_legislacao="")
+    def test_estado_sem_material_ainda_produz_bloco(self):
+        estado = _estado(material_pesquisado="", contexto_legislacao="")
 
         assert bloco_para_prompt("texto_apoio", estado).strip()
 

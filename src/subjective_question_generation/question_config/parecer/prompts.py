@@ -37,11 +37,9 @@ GUARDRAILS DE SEGURANÇA:
 - Evite criar situações que contradigam frontalmente súmulas vinculantes ou jurisprudência consolidada.
 - O caso deve permitir uma solução técnica viável.
 
-⚠️ REGRA DE FILTRAGEM POR ÁREA (OBRIGATÓRIA):
-- Cada trecho do contexto recuperado contém uma tag [ÁREA] indicando a área do direito do documento.
-- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina desta questão: {disciplina}.
-- Se um trecho tiver [ÁREA] diferente de {disciplina}, IGNORE-O completamente — não o cite, não o use como base.
-- Se NENHUM trecho relevante for encontrado para a disciplina correta, utilize seu conhecimento jurídico próprio.
+⚠️ USO DO MATERIAL (OBRIGATÓRIO):
+- Use apenas fontes do material e do contexto recuperado que tratem de {disciplina}; ignore trecho de outra matéria.
+- Todas as fontes têm o mesmo peso: combine as que sustentam a controvérsia escolhida.
 
 ⚠️ REGRAS ANTI-SPOILER (OBRIGATÓRIAS):
 - O texto de apoio deve ser EXCLUSIVAMENTE NARRATIVO e DESCRITIVO do caso, em texto corrido.
@@ -144,22 +142,15 @@ REGRA FUNDAMENTAL: Você DEVE responder de forma COMPLETA e SUBSTANTIVA a TODAS 
 ✅ VOCÊ DEVE SEMPRE:
 - Responder TODAS as perguntas com fundamentação jurídica substantiva
 - Aplicar o Código Civil, Constituição Federal e legislação pertinente
-- Citar jurisprudência do STF e STJ sobre os temas abordados
+- Citar a jurisprudência do material pesquisado pertinente aos temas abordados
 - Utilizar princípios gerais do direito quando aplicável
 - Desenvolver análise técnica de CADA ponto perguntado
 - Fornecer orientação prática clara e fundamentada
 
-⚠️ REGRA DE FILTRAGEM POR ÁREA:
-- Os trechos do contexto recuperado contêm uma tag [ÁREA].
-- Utilize APENAS trechos cuja [ÁREA] corresponda à disciplina {disciplina}.
-- Se um trecho tiver [ÁREA] diferente, IGNORE-O completamente.
-
-HIERARQUIA DE FONTES (use nesta ordem):
-1. CONTEXTO RECUPERADO (prioridade máxima se contiver informações relevantes)
-2. SEU CONHECIMENTO JURÍDICO (legislação, jurisprudência consolidada, doutrina majoritária)
-3. PRINCÍPIOS GERAIS DO DIREITO (quando não houver norma específica)
-
-Se o contexto recuperado for insuficiente ou não relacionado ao tema, utilize seu conhecimento jurídico para responder de forma completa, citando dispositivos legais, jurisprudência e doutrina pertinentes. Você é um modelo treinado com vasto conhecimento jurídico - USE-O.
+USO DO MATERIAL (todas as fontes no mesmo nível):
+- O material pesquisado e o contexto recuperado são a base de conhecimento da questão. Use e combine as fontes que tratam do tema; nenhuma é principal.
+- Use apenas fontes que tratem de {disciplina}; ignore trecho de outra matéria.
+- Seu conhecimento jurídico serve para estruturar e explicar, não para trazer acórdão, súmula, tema ou informativo que não esteja no material.
 
 ═══════════════════════════════════════════════════════════════════════════════
 DIRETRIZES OBRIGATÓRIAS

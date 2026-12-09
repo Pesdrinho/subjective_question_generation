@@ -9,7 +9,7 @@ Três coisas que estes testes travam, e que são específicas das subjetivas:
 1. **o piso de lastro varia por modalidade** — o padrão de resposta de uma peça
    é muito mais longo que o de uma dissertativa, e o mesmo bundle que sustenta
    uma é fino demais para a outra;
-2. **a consulta de busca varia por subtipo de peça** — o que ancora uma peça é
+2. **a consulta de busca varia por subtipo de peça** — o que sustenta uma peça é
    o cabimento e o rito, não o mérito;
 3. **o bundle não viaja no estado** — ele é persistido uma vez, e o estado
    carrega só a identificação verificável.
@@ -54,9 +54,7 @@ def _bundle(palavras: int) -> EvidenceBundle:
         title="REsp 1.234.567/SP",
         full_text=" ".join(["palavra"] * palavras),
     )
-    return EvidenceBundle(
-        bundle_id="b1", discipline="Direito Civil", anchor_evidence_id="STJ:1", items=[item]
-    )
+    return EvidenceBundle(bundle_id="b1", discipline="Direito Civil", items=[item])
 
 
 class TestLastroPorModalidade:
@@ -123,7 +121,7 @@ class TestConsultaPorModalidade:
     @pytest.mark.parametrize("subtipo", list(TipoPeca))
     def test_toda_peca_acrescenta_vocabulario_processual(self, subtipo):
         """
-        O que ancora uma peça é o cabimento e o rito, não o mérito. Buscar pelo
+        O que sustenta uma peça é o cabimento e o rito, não o mérito. Buscar pelo
         mérito traz acórdão que não sustenta a peça pedida.
         """
         s = _estado(tipo_questao=TipoQuestao.PECA, tipo_peca=subtipo)
@@ -152,7 +150,7 @@ class TestConsultaPorModalidade:
 class TestInterruptorDeRollback:
     async def test_desligado_nao_pesquisa_e_avisa_o_modelo(self, monkeypatch):
         """
-        Com o pipeline desligado a âncora vira instrução de escopo, **não**
+        Com o pipeline desligado o material vira instrução de escopo, **não**
         string vazia: vazio é lido como licença para completar de memória.
         """
         monkeypatch.setenv("USE_EVIDENCE_PIPELINE", "false")
@@ -161,8 +159,8 @@ class TestInterruptorDeRollback:
         await preparar_contexto_geracao(s, log_results=False)
 
         assert s.resumo_evidencia is None
-        assert s.material_ancora
-        assert "NÃO cite" in s.material_ancora
+        assert s.material_pesquisado
+        assert "NÃO cite" in s.material_pesquisado
 
 
 class TestDegradacao:
@@ -190,8 +188,8 @@ class TestDegradacao:
 
         assert "pesquisa_oficial" in s.fontes_com_falha
         assert "todas as fontes fora do ar" in s.fontes_com_falha["pesquisa_oficial"]
-        assert s.material_ancora, "âncora não pode ficar vazia"
-        assert "NÃO invente" in s.material_ancora
+        assert s.material_pesquisado, "o material não pode ficar vazio"
+        assert "NÃO invente" in s.material_pesquisado
 
 
 class TestPlumbingDoGrafo:
@@ -203,7 +201,7 @@ class TestPlumbingDoGrafo:
     @pytest.mark.parametrize(
         "campo",
         [
-            "material_ancora",
+            "material_pesquisado",
             "generation_context_id",
             "generation_context_hash",
             "context_ready",
@@ -259,7 +257,7 @@ class TestImutabilidadeDoMaterialCongelado:
     # O que foi congelado e não pode mudar depois.
     MATERIAL_CONGELADO = frozenset(
         {
-            "material_ancora",
+            "material_pesquisado",
             "contexto_pesquisa",
             "resumo_evidencia",
             "generation_context_id",
@@ -342,7 +340,7 @@ class TestImutabilidadeDoMaterialCongelado:
             texto_apoio="Caso hipotético.",
             perguntas=["Analise o caso."],
             padrao_resposta="Aplica-se o art. 927 do Código Civil.",
-            material_ancora="ÂNCORA CONGELADA — não pode mudar.",
+            material_pesquisado="MATERIAL CONGELADO — não pode mudar.",
             contexto_pesquisa="contexto congelado",
             generation_context_hash="abc123",
         )
