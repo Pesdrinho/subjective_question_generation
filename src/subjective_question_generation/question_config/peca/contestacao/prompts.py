@@ -236,7 +236,7 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Isso torna a correção objetiva e verificável.
 
 **OBSERVAÇÃO GERAL:**
-pode ser que a parte peça, em sua inicial, a tutela provisória (fundada na urgência ou na evidência. O mais comum é a de urgência). nesse caso, após o mérito, a parte terá que impugnar esse pedido. basicamente, demonstrar que não existe, no caso narrado, fumus boni iuris e/ou periculum in  mora
+Pode ser que a parte peça, em sua inicial, a tutela provisória (fundada na urgência ou na evidência; a mais comum é a de urgência). Nesse caso, após o mérito, a parte terá de impugnar esse pedido, basicamente demonstrando que não existem, no caso narrado, fumus boni iuris e/ou periculum in mora.
 
   **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
 Exemplo:

@@ -217,17 +217,17 @@ PROMPT_QUESITOS_VARIAVEIS = PromptTemplate(
     input_variables=["numero_quesitos_variaveis"],
     template="""Você é um especialista em avaliação de questões jurídicas de concurso público.
 
-Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma AGRAVO_INSTRUMENTO.
+Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para um AGRAVO DE INSTRUMENTO.
 
 **INSTRUÇÕES ESPECÍFICAS:**
 
 1. Analise cuidadosamente o padrão de resposta fornecido
-2. Identifique os aspectos jurídicos e técnicos específicos da agravo_instrumento
+2. Identifique os aspectos jurídicos e técnicos específicos do agravo de instrumento
 3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências jurídicas específicas demonstradas
 4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
 5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
 
-**FOCO DE AVALIAÇÃO PARA AGRAVO_INSTRUMENTO:**
+**FOCO DE AVALIAÇÃO PARA AGRAVO DE INSTRUMENTO:**
 - Análise de cabimento e urgência do agravo
 - Fundamentação da decisão agravada
 - Demonstração do prejuízo imediato
@@ -241,7 +241,7 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Isso torna a correção objetiva e verificável.
 
 **OBSERVAÇÃO GERAL:**
-De uma maneira geral, o agravo de instrumento é mais aberto. Pois ele será cabível em face de diversas decisões.
+De uma maneira geral, o agravo de instrumento é mais aberto, pois é cabível em face de diversas decisões.
 
 O agravo serve para reformar decisão interlocutória. Essa reforma pode ensejar urgência ou não. Se for urgente, aí surge a necessidade de pedido de efeito suspensivo ou tutela antecipada recursal. E os requisitos para esse pedido são o fumus boni iuris e o periculum in mora.
 
@@ -266,7 +266,7 @@ Exemplo:
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
 - Use exatamente {numero_quesitos_variaveis} quesitos
-- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de agravo_instrumento
+- Gere exatamente {numero_quesitos_variaveis} quesitos jurídicos específicos para adequada avaliação de agravo de instrumento
 - INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 

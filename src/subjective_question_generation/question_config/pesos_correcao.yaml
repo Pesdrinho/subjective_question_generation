@@ -30,7 +30,7 @@
 # Participação resultante dos fixos (todos avaliados, nenhum "não se aplica")
 #   participação = Σ peso_fixo / (Σ peso_fixo + Σ peso_específico)
 # ----------------------------------------------------------------------------------------------------- #
-#   padrão   2 fixos 0–4 + 2 específicos. "Respeito Margens" NÃO entra: margem não se mede em texto
+#   padrão   2 fixos 0–4 + 2 específicos. "Respeito às Margens" NÃO entra: margem não se mede em texto
 #            digitado (rubrica.py marca avaliavel_em_texto=False). Só "Paragrafação" conta:
 #              1,0 / (1,0 + 2 × 3,0) = 14,3%
 #            (numa prova manuscrita, com a margem: 2,0 / 8,0 = 25%)

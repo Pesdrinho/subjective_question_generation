@@ -210,17 +210,17 @@ PROMPT_QUESITOS_VARIAVEIS = PromptTemplate(
     input_variables=["numero_quesitos_variaveis"],
     template="""Você é um especialista em avaliação de questões jurídicas de concurso público.
 
-Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma APELACAO.
+Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis de avaliação baseados no padrão de resposta fornecido para uma APELAÇÃO.
 
 **INSTRUÇÕES ESPECÍFICAS:**
 
 1. Analise cuidadosamente o padrão de resposta fornecido
-2. Identifique os aspectos jurídicos e técnicos específicos da apelacao
+2. Identifique os aspectos jurídicos e técnicos específicos da apelação
 3. Crie {numero_quesitos_variaveis} quesitos que avaliem competências jurídicas específicas demonstradas
 4. Cada quesito deve ter conceitos de 0 a 4 (5 conceitos total)
 5. Os conceitos devem ser progressivos e específicos para o conteúdo analisado
 
-**FOCO DE AVALIAÇÃO PARA APELACAO:**
+**FOCO DE AVALIAÇÃO PARA APELAÇÃO:**
 - Análise de cabimento e tempestividade do recurso
 - Fundamentação das razões recursais
 - Técnica de impugnação da sentença
@@ -236,7 +236,7 @@ Sua tarefa é gerar EXATAMENTE {numero_quesitos_variaveis} quesitos variáveis d
 - Isso torna a correção objetiva e verificável.
 
 **OBSERVAÇÃO GERAL:**
-A apelação também pode ensejar pedido de efeito suspensivo, mas a peculiaridade é que, por conta do art. 1.012 do cpc, a apelação ja tem efeito suspensivo como regra. Pedir efeito suspensivo necessiatq eu a situação se enquadre no art. 1012, § 1º, que diz as hipóteses em que a apelação nao terá efeito suspensivo + demonstração de fumus boni iuris e priculum in mora
+A apelação também pode ensejar pedido de efeito suspensivo, mas a peculiaridade é que, por conta do art. 1.012 do CPC, a apelação já tem efeito suspensivo como regra. Pedir efeito suspensivo exige que a situação se enquadre no art. 1.012, § 1º, que prevê as hipóteses em que a apelação não terá efeito suspensivo, além da demonstração de fumus boni iuris e periculum in mora.
 
 **FORMATO DE RESPOSTA OBRIGATÓRIO (JSON):**
 Exemplo:
@@ -258,7 +258,7 @@ Exemplo:
 **IMPORTANTE:** 
 - Retorne SOMENTE um JSON válido 
 - NÃO adicione texto, comentários ou formatação markdown
-- Use exatamente {numero_quesitos_variaveis} quesitos para avaliação de apelacao
+- Use exatamente {numero_quesitos_variaveis} quesitos para avaliação de apelação
 - INCLUA O GABARITO LEGAL/JURISPRUDENCIAL NOS CRITÉRIOS DE PONTUAÇÃO MÁXIMA."""
 )
 
