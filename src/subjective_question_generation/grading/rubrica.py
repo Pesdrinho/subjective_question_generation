@@ -47,7 +47,7 @@ PESO_PADRAO = 1.0
 # Termos (já normalizados) que marcam um quesito FIXO como não avaliável em
 # texto digitado. Comparados por TOKEN do nome normalizado, não por substring.
 #
-# Vale só para os fixos: eles vêm do YAML e "Respeito Margens" é, de fato, sobre
+# Vale só para os fixos: eles vêm do YAML e "Respeito às Margens" é, de fato, sobre
 # a folha. Um específico nasce do conteúdo jurídico — "Margem de Preferência na
 # Licitação" (Lei 14.133/2021) é tese, e marcá-lo como não avaliável tiraria
 # conteúdo da nota.

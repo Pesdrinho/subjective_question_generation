@@ -7,6 +7,7 @@
 
 quesitos_fixos:
   respeito_margens:
+    nome: "Respeito às Margens"
     conceito_0: "Não respeita as margens mínimas exigidas em nenhuma parte da resposta"
     conceito_1: "Respeita parcialmente as margens, mas com múltiplas quebras perceptíveis"
     conceito_2: "Mantém margens adequadas na maior parte do texto, com poucos desvios"
@@ -14,6 +15,7 @@ quesitos_fixos:
     conceito_4: "Respeita integralmente as margens e o espaçamento regulamentar"
 
   paragrafacao:
+    nome: "Paragrafação"
     conceito_0: "Não organiza o texto em parágrafos ou apresenta blocos ilegíveis"
     conceito_1: "Parágrafos muito longos ou curtos, sem coerência estrutural"
     conceito_2: "Estrutura com parágrafos identificáveis, mas com transições frágeis"

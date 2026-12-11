@@ -21,7 +21,8 @@ def extrair_quesitos_fixos_do_yaml(tipo_questao: TipoQuestao, tipo_peca: TipoPec
     
     for nome_quesito, conceitos in quesitos_fixos_dict.items():
         quesito = QuesitoPergunta(
-            nome=nome_quesito.replace('_', ' ').title(),
+            # Nome de exibição vem do YAML; a chave em snake_case é só o fallback
+            nome=conceitos.get('nome') or nome_quesito.replace('_', ' ').title(),
             nao_aplica=conceitos.get('nao_aplica'),  # Captura o campo nao_aplica se existir
             conceito_0=conceitos.get('conceito_0', ''),
             conceito_1=conceitos.get('conceito_1', ''),
@@ -94,7 +95,7 @@ def criar_quesitos_fallback(numero_quesitos: int = 8) -> List[QuesitoPergunta]:
         quesito = QuesitoPergunta(
             nome=nome,
             conceito_0="Demonstra falhas grotescas ou ausência total do conhecimento esperado",
-            conceito_1="Apresenta conhecimento básico mas com falhas significativas de estrutura",
+            conceito_1="Apresenta conhecimento básico, mas com falhas significativas de estrutura",
             conceito_2="Demonstra conhecimento médio com algumas lacunas técnicas",
             conceito_3="Apresenta conhecimento sólido e domínio técnico adequado",
             conceito_4="Demonstra excelência técnica e conhecimento exemplar"
