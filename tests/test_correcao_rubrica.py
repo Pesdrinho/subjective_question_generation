@@ -390,6 +390,16 @@ class TestCasosLimite:
         assert len(fixos) == len(q.quesitos_fixos)
         assert all(r.binario for r in fixos)
 
+    def test_nomes_acentuados_do_yaml_mantem_pesos_e_margem(self):
+        """Os nomes de exibição vêm acentuados do YAML; override e margem casam igual."""
+        padrao = montar_rubrica(_questao_sintetica(TipoQuestao.PADRAO))
+        assert [r.nome for r in padrao[:2]] == ["Respeito às Margens", "Paragrafação"]
+        assert padrao[0].avaliavel_em_texto is False
+
+        parecer = {r.nome: r for r in montar_rubrica(_questao_sintetica(TipoQuestao.PARECER))}
+        assert parecer["Fundamentação Jurídica"].peso == 1.0
+        assert parecer["Cabeçalho"].peso == 0.5
+
     def test_questao_sem_quesitos_devolve_lista_vazia(self):
         q = _questao_sintetica(TipoQuestao.PADRAO, especificos=[], fixos=[])
         assert montar_rubrica(q) == []

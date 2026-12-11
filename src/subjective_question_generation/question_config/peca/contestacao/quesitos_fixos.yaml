@@ -15,36 +15,44 @@ subtipo: "peca"
 # Baseados na estrutura formal obrigatória das contestações
 quesitos_fixos:
   enderecamento_cabecalho:
+    nome: "Endereçamento e Cabeçalho"
     conceito_0: "Não apresenta endereçamento ou apresenta cabeçalho incompatível"
     conceito_1: "Apresenta endereçamento e cabeçalho adequados"
 
   qualificacao:
+    nome: "Qualificação"
     conceito_0: "Não apresenta qualificação adequada das partes"
     conceito_1: "Apresenta qualificação completa das partes"
 
   identificacao_peca:
+    nome: "Identificação da Peça"
     conceito_0: "Não identifica a peça como contestação"
     conceito_1: "Identifica corretamente a peça como contestação"
 
   fatos:
+    nome: "Fatos"
     conceito_0: "Não expõe os fatos relevantes ou o faz de forma equivocada"
     conceito_1: "Relata os fatos relevantes de maneira coerente"
 
   tempestividade:
+    nome: "Tempestividade"
     nao_aplica: "Não se aplica"
     conceito_0: "Não demonstra a tempestividade ou o faz de forma incorreta"
     conceito_1: "Demonstra corretamente a tempestividade"
 
   do_direito:
+    nome: "Do Direito"
     nao_aplica: "Não se aplica"
     conceito_0: "Não apresenta fundamentação jurídica ou ela é inadequada"
     conceito_1: "Apresenta fundamentação jurídica pertinente"
 
   pedidos:
+    nome: "Pedidos"
     conceito_0: "Não apresenta pedidos ou o faz de forma inadequada"
     conceito_1: "Formula pedidos alinhados ao caso"
 
   fechamento:
+    nome: "Fechamento"
     conceito_0: "Não apresenta fechamento adequado (local, data e assinatura)"
     conceito_1: "Finaliza a peça com fechamento adequado"
 

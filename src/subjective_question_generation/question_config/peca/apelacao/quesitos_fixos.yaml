@@ -10,64 +10,79 @@ subtipo: "peca"
 # Quesitos formais (fixos) - 15 quesitos com conceitos dúbios (0 ou 100)
 quesitos_fixos:
   peticao_interposicao:
+    nome: "Petição de Interposição"
     conceito_0: "Não apresenta petição de interposição"
     conceito_1: "Apresenta petição de interposição adequada"
     
   enderecamento_cabecalho_interposicao:
+    nome: "Endereçamento e Cabeçalho da Interposição"
     conceito_0: "Não endereça corretamente ou omite cabeçalho na interposição"
     conceito_1: "Endereça corretamente e apresenta cabeçalho completo na interposição"
     
   qualificacao:
+    nome: "Qualificação"
     conceito_0: "Não apresenta qualificação adequada das partes"
     conceito_1: "Apresenta qualificação completa das partes"
     
   identificacao_peca:
+    nome: "Identificação da Peça"
     conceito_0: "Não identifica a peça como apelação"
     conceito_1: "Identifica claramente a peça como apelação"
     
   retratacao:
+    nome: "Retratação"
     nao_aplica: "Não se aplica"
     conceito_0: "Não solicita retratação quando cabível"
     conceito_1: "Solicita retratação quando cabível"
     
   intimacao_contrarrazoes:
+    nome: "Intimação para Contrarrazões"
     conceito_0: "Não solicita intimação do apelado para contrarrazões"
     conceito_1: "Solicita intimação do apelado para contrarrazões"
     
   remessa_autos:
+    nome: "Remessa dos Autos"
     conceito_0: "Não requer remessa dos autos ao tribunal"
     conceito_1: "Requer remessa dos autos ao tribunal"
     
   fechamento_interposicao:
+    nome: "Fechamento da Interposição"
     conceito_0: "Não apresenta fechamento adequado da petição de interposição"
     conceito_1: "Apresenta fechamento correto da petição de interposição"
     
   razoes_recursais:
+    nome: "Razões Recursais"
     conceito_0: "Não apresenta razões recursais específicas"
     conceito_1: "Apresenta razões recursais adequadas"
     
   enderecamento_cabecalho_razoes:
+    nome: "Endereçamento e Cabeçalho das Razões"
     conceito_0: "Não endereça corretamente ou omite cabeçalho nas razões recursais"
     conceito_1: "Endereça corretamente e apresenta cabeçalho completo nas razões recursais"
     
   fatos:
+    nome: "Fatos"
     conceito_0: "Não apresenta relato adequado dos fatos"
     conceito_1: "Apresenta relato claro e coerente dos fatos"
     
   cabimento_tempestividade_preparo:
+    nome: "Cabimento, Tempestividade e Preparo"
     conceito_0: "Não demonstra ou demonstra incorretamente os requisitos de admissibilidade"
     conceito_1: "Demonstra cabimento, tempestividade e preparo adequados"
     
   do_direito:
+    nome: "Do Direito"
     nao_aplica: "Não se aplica"
     conceito_0: "Não desenvolve a fundamentação jurídica ou o faz de forma inadequada"
     conceito_1: "Desenvolve fundamentação jurídica pertinente"
     
   pedidos:
-    conceito_0: "Não apresenta pedidos ou apresenta de forma inadequada"
+    nome: "Pedidos"
+    conceito_0: "Não apresenta pedidos ou os apresenta de forma inadequada"
     conceito_1: "Apresenta pedidos claros e compatíveis com a pretensão"
     
   fechamento_razoes:
+    nome: "Fechamento das Razões"
     conceito_0: "Não apresenta fechamento adequado das razões recursais"
     conceito_1: "Apresenta fechamento correto das razões recursais"
 

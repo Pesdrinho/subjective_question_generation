@@ -7,26 +7,32 @@
 
 quesitos_fixos:
   cabecalho:
+    nome: "Cabeçalho"
     conceito_0: "Não apresenta cabeçalho ou apresenta dados incompatíveis"
     conceito_1: "Apresenta cabeçalho completo com identificação do parecer"
 
   ementa:
+    nome: "Ementa"
     conceito_0: "Não apresenta ementa ou apresenta síntese inadequada"
     conceito_1: "Apresenta ementa clara e alinhada ao conteúdo do parecer"
 
   relatorio:
+    nome: "Relatório"
     conceito_0: "Não apresenta relatório ou descreve os fatos de forma incoerente"
     conceito_1: "Apresenta relatório objetivo com os fatos relevantes"
 
   fundamentacao_juridica:
+    nome: "Fundamentação Jurídica"
     conceito_0: "Não apresenta fundamentação jurídica ou o faz de forma inadequada"
     conceito_1: "Desenvolve fundamentação jurídica consistente"
 
   conclusao:
+    nome: "Conclusão"
     conceito_0: "Não apresenta conclusão ou ela é desconectada da análise"
     conceito_1: "Apresenta conclusão compatível com a fundamentação"
 
   fechamento:
+    nome: "Fechamento"
     conceito_0: "Não apresenta fechamento adequado (local, data e assinatura)"
     conceito_1: "Finaliza o parecer com fechamento adequado"
 
