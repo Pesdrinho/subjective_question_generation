@@ -29,6 +29,11 @@ services:
       SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET:-}
       # Troca de modelo sem editar código. Vazio = padrão do código.
       LLM_MODEL_GERACAO: ${LLM_MODEL_GERACAO:-}
+      # Explicação do espelho (só peça e parecer). `false` tira a etapa do fluxo
+      # sem redeploy de código; os tetos limitam o laço de ferramentas.
+      EXPLICACAO_ESPELHO_HABILITADA: ${EXPLICACAO_ESPELHO_HABILITADA:-true}
+      EXPLICACAO_MAX_RODADAS: ${EXPLICACAO_MAX_RODADAS:-4}
+      EXPLICACAO_MAX_CONSULTAS: ${EXPLICACAO_MAX_CONSULTAS:-8}
       # Correção de respostas (POST /corrigir-questao). Todas opcionais.
       LLM_MODEL_CORRECAO: ${LLM_MODEL_CORRECAO:-}
       CORRECAO_CONCORRENCIA: ${CORRECAO_CONCORRENCIA:-4}

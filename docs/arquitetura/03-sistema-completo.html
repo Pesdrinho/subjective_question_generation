@@ -16,7 +16,7 @@
 </nav>
 
 <h1>Sistema completo: infraestrutura, serviços e interfaces</h1>
-<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>. A caixa da geração foi atualizada no commit <code>59cc8bb</code>, em 13/12/2026 (etapa de explicação do espelho).</p>
+<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>. A caixa da geração e as variáveis da explicação do espelho foram atualizadas em 13/12/2026 (commit <code>59cc8bb</code> e seguinte).</p>
 
 <p>Um único container atende duas funções, geração e correção, atrás do Traefik. O estado durável fica em volumes Docker, e tudo o que é modelo, busca ou fonte jurídica é chamada HTTPS de saída.</p>
 
@@ -351,6 +351,7 @@
 <tr><td class="n"><code>EXORDIAL_API_KEY</code>, <code>EXORDIAL_HABILITADA</code>, <code>EXORDIAL_MAX_CHAMADAS</code>, <code>EXORDIAL_TRIBUNAIS</code></td><td>não</td><td>Exordial: desligada por padrão; uma busca por tribunal (padrão <code>stj,stf</code>), sem chamada de detalhe, teto de 3 chamadas por geração</td></tr>
 <tr><td class="n"><code>MAX_PALAVRAS_MATERIAL</code></td><td>não</td><td>teto do material no prompt (padrão 4000); acima dele só os textos longos são reduzidos, por partes do acórdão</td></tr>
 <tr><td class="n"><code>LLM_MODEL_GERACAO</code>, <code>LLM_MAX_TOKENS_GERACAO</code></td><td>não</td><td>troca o modelo e o teto de saída da geração</td></tr>
+<tr><td class="n"><code>EXPLICACAO_ESPELHO_HABILITADA</code>, <code>EXPLICACAO_MAX_RODADAS</code>, <code>EXPLICACAO_MAX_CONSULTAS</code></td><td>não</td><td>interruptor da explicação do espelho (peça e parecer; padrão <code>true</code>) e tetos do laço de ferramentas (4 rodadas, 8 consultas)</td></tr>
 <tr><td class="n"><code>LLM_MODEL_CORRECAO</code>, <code>CORRECAO_CONCORRENCIA</code>, <code>CORRECAO_VERIFICAR_VIGENCIA</code></td><td>não</td><td>modelo, paralelismo e vigência da correção</td></tr>
 <tr><td class="n"><code>RESEARCH_CACHE_DIR</code>, <code>QUESTOES_DIR</code>, <code>CORRECOES_DIR</code></td><td>não</td><td>caminhos; em produção, precisam apontar para dentro dos volumes</td></tr>
 <tr><td class="n"><code>EMBEDDING_DIMENSIONS</code>, <code>SUPABASE_RPC_FUNCTION</code>, <code>METADATA_DISCIPLINE_KEY</code></td><td>não</td><td>contrato com a base vetorial; mudar quebra a busca</td></tr>
