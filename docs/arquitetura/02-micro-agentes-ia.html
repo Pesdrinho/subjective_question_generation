@@ -16,13 +16,13 @@
 </nav>
 
 <h1>Fluxo de geração: os agentes de IA</h1>
-<p class="snapshot">Mapeado a partir do código no commit <code>92c4152</code>, em 09/12/2026. Todas as chamadas de modelo passam por <code>invocar_com_medicao</code> (<code>utils/uso_tokens.py:127</code>).</p>
+<p class="snapshot">Mapeado a partir do código no commit <code>59cc8bb</code>, em 13/12/2026. Todas as chamadas de modelo passam por <code>invocar_com_medicao</code> (<code>utils/uso_tokens.py:152</code>) ou pela versão assíncrona <code>ainvocar_com_medicao</code> (<code>:168</code>).</p>
 
-<p>Cinco pontos da geração chamam o modelo. O fluxo não é agêntico: nenhum agente escolhe ferramenta nem decide o próximo passo. Cada um é um prompt montado pelo código, com entrada e saída fixas. As etapas sem LLM aparecem em cinza só onde entregam material a um agente.</p>
+<p>Seis pontos da geração chamam o modelo. Os cinco primeiros não são agênticos: cada um é um prompt montado pelo código, com entrada e saída fixas. O sexto, a explicação do espelho, só roda em peça e parecer e é o único com ferramentas: o modelo decide se consulta legislação oficial ou a base vetorial, dentro de um teto fixo de rodadas e consultas. As etapas sem LLM aparecem em cinza só onde entregam material a um agente.</p>
 
 <figure>
 <div class="rolagem">
-<svg class="diagrama" style="min-width:900px" viewBox="0 0 1120 950" role="img" aria-label="Os cinco agentes de IA da geração, em ordem: formular a consulta, texto de apoio, perguntas, padrão de resposta e nomes dos quesitos. À esquerda, o material de prompt congelado que chega a cada um, com redação diferente por etapa. À direita, o tratamento da saída de cada um. A legislação verificada entra depois do último agente que a leria.">
+<svg class="diagrama" style="min-width:900px" viewBox="0 0 1120 1110" role="img" aria-label="Os seis agentes de IA da geração, em ordem: formular a consulta, texto de apoio, perguntas, padrão de resposta, nomes dos quesitos e, só para peça e parecer, a explicação do espelho com ferramentas. À esquerda, o material de prompt congelado que chega a cada um, com redação diferente por etapa. À direita, o tratamento da saída de cada um. A legislação verificada entra depois do último agente que a leria.">
   <defs>
     <marker id="m2-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
     <marker id="m2-w" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk w"/></marker>
@@ -30,7 +30,7 @@
 
   <!-- modelo compartilhado -->
   <rect class="box code" x="340" y="16" width="764" height="56" rx="8"/>
-  <text class="t b" x="356" y="38">Um modelo para os cinco agentes: gemini_flash → google/gemini-3-flash-preview, via OpenRouter</text>
+  <text class="t b" x="356" y="38">Um modelo para os seis agentes: gemini_flash → google/gemini-3-flash-preview, via OpenRouter</text>
   <text class="t s" x="356" y="58">temperatura 0,5 · max_tokens 16 384 · timeout 120 s · troca por LLM_MODEL_GERACAO · tokens contados em invocar_com_medicao</text>
 
   <!-- entrada -->
@@ -90,15 +90,15 @@
   <!-- achado 1: legislação entra abaixo do último consumidor -->
   <path class="ln warn" d="M340,773 H66" marker-end="url(#m2-w)"/>
   <text class="t s w" x="72" y="751">contexto_legislacao entra aqui,</text>
-  <text class="t s w" x="72" y="765">depois do último consumidor (achado 1)</text>
+  <text class="t s w" x="72" y="765">tarde para a etapa 4 (achado 1)</text>
 
   <circle class="dot" cx="60" cy="380" r="3.5"/>
   <circle class="dot" cx="60" cy="515" r="3.5"/>
   <circle class="dot" cx="60" cy="655" r="3.5"/>
   <circle class="dot oco" cx="60" cy="773" r="4"/>
 
-  <text class="t s" x="16" y="878">sem tap: gerar_quesitos não recebe</text>
-  <text class="t s" x="16" y="892">contexto de pesquisa nem material</text>
+  <text class="t s" x="72" y="878">sem tap: gerar_quesitos não recebe</text>
+  <text class="t s" x="72" y="892">contexto de pesquisa nem material</text>
 
   <!-- 2 texto de apoio -->
   <line class="ln" x1="520" y1="290" x2="520" y2="328" marker-end="url(#m2-s)"/>
@@ -162,8 +162,8 @@
   <rect class="box det" x="340" y="746" width="360" height="54" rx="8"/>
   <text class="t b" x="356" y="768">verificar_legislacao_citada (sem LLM)</text>
   <text class="t s fg" x="356" y="786">Senado + Planalto · até 12 normas do texto gerado</text>
-  <text class="t s" x="776" y="768">nada daqui volta a um prompt:</text>
-  <text class="t s" x="776" y="784">vai para avaliar_gates e para a auditoria</text>
+  <text class="t s" x="776" y="768">volta a um prompt só na etapa 6 (peça e</text>
+  <text class="t s" x="776" y="784">parecer); também vai a avaliar_gates e à auditoria</text>
 
   <!-- 5 quesitos -->
   <line class="ln" x1="520" y1="800" x2="520" y2="838" marker-end="url(#m2-s)"/>
@@ -180,15 +180,42 @@
   <text class="t s fg" x="776" y="882">lê JSON {nomes_quesitos}; corta ou completa até N</text>
   <text class="t s fg" x="776" y="899">JSON inválido → lista fixa de nomes genéricos</text>
   <text class="t s fg" x="776" y="916">cada nome recebe CONCEITOS_PADRAO (0 a 4)</text>
+
+  <!-- 6 explicação do espelho (só peça e parecer) -->
+  <line class="ln async" x1="520" y1="930" x2="520" y2="968" marker-end="url(#m2-s)"/>
+  <text class="t s" x="530" y="954">depois de avaliar_gates · só peça e parecer</text>
+  <path class="ln" d="M60,773 V1018 H338" marker-end="url(#m2-s)"/>
+  <circle class="dot" cx="60" cy="1018" r="3.5"/>
+  <text class="t s fg" x="72" y="996">material + legislação verificada</text>
+  <text class="t s" x="72" y="1010">+ regras de citação (bloco do espelho)</text>
+  <rect class="box ai" x="340" y="970" width="360" height="124" rx="8"/>
+  <text class="t b" x="356" y="994">6 · gerar_explicacao_espelho</text>
+  <text class="t s ac" x="356" y="1012">POLITICA_GERACAO 3× · laço com ferramentas</text>
+  <text class="t s fg" x="356" y="1030">prompt: question_config/explicacao_espelho.py</text>
+  <text class="t s fg" x="356" y="1047">lê: texto_apoio, perguntas, padrao_resposta, bloco</text>
+  <text class="t s fg" x="356" y="1064">até 4 rodadas e 8 consultas; depois, fechamento</text>
+  <text class="t s fg" x="356" y="1081">com tool_choice="none"</text>
+  <line class="ln" x1="700" y1="1000" x2="758" y2="1000" marker-end="url(#m2-s)"/>
+  <text class="t s" x="729" y="994" text-anchor="middle">chama</text>
+  <line class="ln" x1="760" y1="1060" x2="702" y2="1060" marker-end="url(#m2-s)"/>
+  <text class="t s" x="731" y="1074" text-anchor="middle">retorno</text>
+  <rect class="box det" x="760" y="970" width="344" height="124" rx="8"/>
+  <text class="t b" x="776" y="994">ferramentas (sem LLM)</text>
+  <text class="t s fg" x="776" y="1012">consultar_legislacao_oficial: Senado + Planalto</text>
+  <text class="t s fg" x="776" y="1029">aceita apelido (CPC, CC…) e até 4 artigos</text>
+  <text class="t s fg" x="776" y="1046">buscar_base_juridica: Supabase, por disciplina</text>
+  <text class="t s fg" x="776" y="1063">falha vira texto; saída: Markdown em 4 seções,</text>
+  <text class="t s fg" x="776" y="1080">preâmbulo descartado → explicacao_espelho</text>
 </svg>
 </div>
-<figcaption>Os cinco agentes usam o mesmo modelo e a mesma configuração. O material pesquisado (todas as fontes, mesmo peso) chega às etapas 2 a 4 pela linha da esquerda, com redação diferente por etapa: escondida no que o candidato lê e explícita no espelho. A etapa 5 não recebe contexto nenhum. A legislação verificada entra na linha só depois do último agente que a leria (achado 1).</figcaption>
+<figcaption>Os seis agentes usam o mesmo modelo e a mesma configuração. O material pesquisado (todas as fontes, mesmo peso) chega às etapas 2 a 4 e 6 pela linha da esquerda, com redação diferente por etapa: escondida no que o candidato lê e explícita no espelho e na explicação. A etapa 5 não recebe contexto nenhum. A legislação verificada entra na linha depois da etapa 4 (achado 1) e só é lida pela etapa 6, que roda apenas para peça e parecer.</figcaption>
 </figure>
 <ul class="legenda">
   <li><span class="amostra ai"></span>agente de IA (chamada ao modelo)</li>
   <li><span class="amostra"></span>código sem LLM</li>
   <li><span class="amostra code"></span>material de prompt congelado</li>
   <li><span class="amostra linha warn"></span>achado</li>
+  <li><span class="amostra linha"></span>tracejado: etapa condicional (só peça e parecer)</li>
 </ul>
 
 <h2>Agente a agente</h2>
@@ -245,6 +272,17 @@
       <dt>Repetição e falha</dt><dd><code>POLITICA_GERACAO</code> para erro de provedor; depois derruba.</dd>
     </dl>
   </div>
+  <div class="cartao ai">
+    <h3>6 · gerar_explicacao_espelho (só peça e parecer)</h3>
+    <dl>
+      <dt>Onde</dt><dd><code>flow/etapas/gerar_explicacao_espelho.py:288</code>; laço em <code>:226</code>, ferramentas em <code>:164</code>. Roda depois de <code>avaliar_gates</code>, pela aresta condicional <code>rota_apos_gates</code>.</dd>
+      <dt>Entra no prompt</dt><dd><code>montar_prompt_explicacao</code> (<code>question_config/explicacao_espelho.py:206</code>), montado por concatenação: texto de apoio, comandos numerados, o espelho, <code>bloco_evidencia("padrao_resposta")</code> (material, legislação verificada e regras de citação), regras de uso das ferramentas, roteiro estrutural da modalidade (parecer ou cada um dos seis subtipos de peça) e o formato de saída.</dd>
+      <dt>Ferramentas</dt><dd><code>consultar_legislacao_oficial(referencia, artigo)</code>: <code>consultar_legislacao</code> + <code>formatar_norma</code>, a mesma composição Senado + Planalto da verificação; traduz apelidos de códigos e separa até 4 artigos por chamada. <code>buscar_base_juridica(consulta)</code>: <code>SupabaseVectorTool</code> com filtro por disciplina, 4 resultados. Jurisprudência não tem ferramenta: só entra se estiver no material.</dd>
+      <dt>Sai</dt><dd><code>explicacao_espelho</code>, em Markdown: visão geral, explicação ponto a ponto (um tópico por parte do espelho), correspondência com o enunciado e fontes utilizadas. Projetada em <code>QuestaoJuridica.explicacao_espelho</code>.</dd>
+      <dt>Tratamento</dt><dd>Descarta preâmbulo antes da primeira seção <code>## </code>. Retorno de ferramenta truncado em 9.000 caracteres. Argumento inválido ou falha de fonte volta ao modelo como texto.</dd>
+      <dt>Repetição e falha</dt><dd>Até 4 rodadas com ferramentas e 8 consultas (<code>EXPLICACAO_MAX_RODADAS</code>, <code>EXPLICACAO_MAX_CONSULTAS</code>); esgotado o teto, uma chamada de fechamento com <code>tool_choice="none"</code>. <code>POLITICA_GERACAO</code> no nó; resposta vazia é tratada como transitória; depois derruba. <code>EXPLICACAO_ESPELHO_HABILITADA=false</code> tira a etapa do caminho.</dd>
+    </dl>
+  </div>
 </div>
 
 <h2>O que o bloco de evidência muda por etapa</h2>
@@ -257,19 +295,20 @@
 <tr><td class="n">perguntas</td><td>“base de conhecimento da questão”</td><td>sim, a mesma</td><td>não</td><td>não</td></tr>
 <tr><td class="n">padrao_resposta</td><td>“fundamente a partir daqui”</td><td>não</td><td>sim</td><td>só se <code>contexto_legislacao</code> estiver preenchido, o que nunca acontece (achado 1)</td></tr>
 <tr><td class="n">quesitos</td><td colspan="4">o bloco não é montado</td></tr>
+<tr><td class="n">explicacao_espelho</td><td>o mesmo bloco de <code>padrao_resposta</code></td><td>não</td><td>sim</td><td>sim: aqui <code>contexto_legislacao</code> já está preenchido</td></tr>
 </tbody>
 </table>
 </div>
 <p>Sem material, <code>_sem_material</code> devolve uma instrução explícita para não citar acórdão, súmula nem número, nunca uma string vazia.</p>
 
 <h2>Repetição e classificação de erro</h2>
-<p><code>POLITICA_GERACAO</code> (<code>flow/resiliencia.py:111</code>) vale para os nós 2 a 5: até 3 tentativas, espera inicial de 2 s, dobrando até 30 s, com jitter. <code>erro_transitorio</code> (<code>:68</code>) decide se a repetição vale a pena:</p>
+<p><code>POLITICA_GERACAO</code> (<code>flow/resiliencia.py:109</code>) vale para os nós 2 a 6: até 3 tentativas, espera inicial de 2 s, dobrando até 30 s, com jitter. <code>erro_transitorio</code> (<code>:66</code>) decide se a repetição vale a pena:</p>
 <ul class="lista">
   <li><strong>Repete:</strong> HTTP 429 e 5xx, e mensagens de limite de taxa, timeout, sobrecarga ou resposta vazia.</li>
   <li><strong>Não repete:</strong> HTTP 4xx, bad request, modelo inexistente, autenticação e cota.</li>
   <li><strong>Demais casos:</strong> segue <code>default_retry_on</code> do LangGraph, que trata <code>ValueError</code> e <code>RuntimeError</code> como definitivos.</li>
 </ul>
-<p>No caminho feliz são 5 chamadas por questão (consulta, texto, perguntas, resposta e quesitos), ou 6 com o reforço da resposta.</p>
+<p>No caminho feliz são 5 chamadas por questão padrão (consulta, texto, perguntas, resposta e quesitos), ou 6 com o reforço da resposta. Peça e parecer somam a explicação: de 1 a 5 chamadas (até 4 rodadas com ferramentas e o fechamento). Nas gerações medidas em 13/12/2026 foram 2 chamadas, com 12 a 30 mil tokens e 12 a 35 s a mais por questão.</p>
 <p>A correção de respostas também chama o modelo, mas não faz parte da geração. Ela está no <a href="03-sistema-completo.html#correcao">diagrama do sistema</a>.</p>
 </main>
 </body>
