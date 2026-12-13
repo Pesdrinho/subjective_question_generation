@@ -122,20 +122,8 @@ def _extrair_uso(resposta: Any) -> tuple[int, int]:
     return int(entrada or 0), int(saida or 0)
 
 
-def invocar_com_medicao(llm: Any, prompt: Any, etapa: str) -> Any:
-    """
-    Invoca o modelo e contabiliza o consumo.
-
-    Devolve a resposta intacta: quem chama continua lendo `.content`. A medição
-    nunca pode derrubar a geração — se a contagem falhar, a resposta passa e o
-    problema fica no log.
-    """
-    import time
-
-    inicio = time.time()
-    resposta = llm.invoke(prompt)
-    duracao = time.time() - inicio
-
+def _registrar_uso(llm: Any, resposta: Any, etapa: str, duracao: float, modelo: str | None) -> None:
+    """Contabiliza uma resposta no medidor da execução. Nunca levanta."""
     try:
         entrada, saida = _extrair_uso(resposta)
         medidor = medidor_atual()
@@ -143,7 +131,9 @@ def invocar_com_medicao(llm: Any, prompt: Any, etapa: str) -> Any:
             medidor.registrar(
                 ChamadaLLM(
                     etapa=etapa,
-                    modelo=getattr(llm, "model_name", None) or str(getattr(llm, "model", "desconhecido")),
+                    modelo=modelo
+                    or getattr(llm, "model_name", None)
+                    or str(getattr(llm, "model", "desconhecido")),
                     tokens_entrada=entrada,
                     tokens_saida=saida,
                     duracao_segundos=duracao,
@@ -158,4 +148,35 @@ def invocar_com_medicao(llm: Any, prompt: Any, etapa: str) -> Any:
     except Exception as e:
         logger.warning(f"⚠️ Falha ao contabilizar tokens em {etapa}: {e}")
 
+
+def invocar_com_medicao(llm: Any, prompt: Any, etapa: str) -> Any:
+    """
+    Invoca o modelo e contabiliza o consumo.
+
+    Devolve a resposta intacta: quem chama continua lendo `.content`. A medição
+    nunca pode derrubar a geração — se a contagem falhar, a resposta passa e o
+    problema fica no log.
+    """
+    import time
+
+    inicio = time.time()
+    resposta = llm.invoke(prompt)
+    _registrar_uso(llm, resposta, etapa, time.time() - inicio, None)
+    return resposta
+
+
+async def ainvocar_com_medicao(
+    llm: Any, entrada: Any, etapa: str, *, modelo: str | None = None
+) -> Any:
+    """
+    Versão assíncrona de `invocar_com_medicao`.
+
+    `modelo` existe porque um modelo com ferramentas acopladas (`bind_tools`)
+    é um `RunnableBinding`, que nem sempre expõe o nome do modelo subjacente.
+    """
+    import time
+
+    inicio = time.time()
+    resposta = await llm.ainvoke(entrada)
+    _registrar_uso(llm, resposta, etapa, time.time() - inicio, modelo)
     return resposta

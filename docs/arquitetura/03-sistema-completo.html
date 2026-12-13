@@ -16,7 +16,7 @@
 </nav>
 
 <h1>Sistema completo: infraestrutura, serviços e interfaces</h1>
-<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>.</p>
+<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>. A caixa da geração foi atualizada no commit <code>59cc8bb</code>, em 13/12/2026 (etapa de explicação do espelho).</p>
 
 <p>Um único container atende duas funções, geração e correção, atrás do Traefik. O estado durável fica em volumes Docker, e tudo o que é modelo, busca ou fonte jurídica é chamada HTTPS de saída.</p>
 
@@ -89,8 +89,8 @@
   <rect class="box ai" x="446" y="258" width="195" height="76" rx="8"/>
   <text class="t b" x="458" y="279">geração</text>
   <text class="t s fg" x="458" y="297">flow_executor → LangGraph</text>
-  <text class="t s fg" x="458" y="313">11 nós em sequência</text>
-  <text class="t s fg" x="458" y="328">5–6 chamadas de LLM</text>
+  <text class="t s fg" x="458" y="313">12 nós, 1 desvio condicional</text>
+  <text class="t s fg" x="458" y="328">5–11 chamadas de LLM</text>
   <rect class="box ai" x="651" y="258" width="195" height="76" rx="8"/>
   <text class="t b" x="663" y="279">correção</text>
   <text class="t s fg" x="663" y="297">grading.corrigir_resposta</text>

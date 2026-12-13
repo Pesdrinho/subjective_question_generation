@@ -16,13 +16,13 @@
 </nav>
 
 <h1>Fluxo de geração: visão macro</h1>
-<p class="snapshot">Mapeado a partir do código no commit <code>92c4152</code>, em 09/12/2026. A ordem dos nós vem de <code>flow/questao_flow.py:449</code> (<code>get_questao_graph</code>).</p>
+<p class="snapshot">Mapeado a partir do código no commit <code>59cc8bb</code>, em 13/12/2026. A ordem dos nós vem de <code>flow/questao_flow.py:477</code> (<code>get_questao_graph</code>).</p>
 
-<p>Todos os pontos de entrada chegam ao mesmo grafo LangGraph de onze nós, que roda em linha reta, sem aresta condicional nem laço. Para cada nó, o diagrama mostra o que ele grava no estado, o que ele chama fora do processo e o que acontece quando ele falha.</p>
+<p>Todos os pontos de entrada chegam ao mesmo grafo LangGraph de doze nós. Ele roda em linha reta até <code>avaliar_gates</code>, onde há a única aresta condicional (<code>rota_apos_gates</code>, <code>flow/questao_flow.py:468</code>): peça e parecer passam por <code>gerar_explicacao_espelho</code>, e a questão padrão vai direto a <code>formatar_questao</code>. Para cada nó, o diagrama mostra o que ele grava no estado, o que ele chama fora do processo e o que acontece quando ele falha.</p>
 
 <figure>
 <div class="rolagem">
-<svg class="diagrama" style="min-width:900px" viewBox="0 0 1160 1112" role="img" aria-label="Sequência dos onze nós do grafo de geração, de carregar_inputs a formatar_questao. Uma linha de congelamento separa a pesquisa da geração depois de preparar_contexto_geracao. O bundle passa por disco até avaliar_gates. O contexto de legislação é produzido por verificar_legislacao_citada, depois de gerar_resposta, que deveria lê-lo.">
+<svg class="diagrama" style="min-width:900px" viewBox="0 0 1160 1190" role="img" aria-label="Sequência dos doze nós do grafo de geração, de carregar_inputs a formatar_questao. Depois de avaliar_gates, peça e parecer passam por gerar_explicacao_espelho; a questão padrão segue direto para formatar_questao. Uma linha de congelamento separa a pesquisa da geração depois de preparar_contexto_geracao. O bundle passa por disco até avaliar_gates. O contexto de legislação é produzido por verificar_legislacao_citada, depois de gerar_resposta, que deveria lê-lo.">
   <defs>
     <marker id="m1-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
     <marker id="m1-w" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk w"/></marker>
@@ -80,7 +80,14 @@
   <line class="ln" x1="360" y1="776" x2="360" y2="800" marker-end="url(#m1-s)"/>
   <line class="ln" x1="360" y1="854" x2="360" y2="878" marker-end="url(#m1-s)"/>
   <line class="ln" x1="360" y1="932" x2="360" y2="956" marker-end="url(#m1-s)"/>
-  <line class="ln" x1="360" y1="1010" x2="360" y2="1038" marker-end="url(#m1-s)"/>
+  <text class="t s ac" x="370" y="949">peça · parecer</text>
+  <line class="ln" x1="360" y1="1010" x2="360" y2="1034" marker-end="url(#m1-s)"/>
+  <line class="ln" x1="360" y1="1088" x2="360" y2="1116" marker-end="url(#m1-s)"/>
+
+  <!-- desvio condicional: questão padrão pula a explicação -->
+  <path class="ln async" d="M200,920 H186 V1062 H198" marker-end="url(#m1-s)"/>
+  <text class="t s" x="180" y="986" text-anchor="end">padrão</text>
+  <text class="t s" x="180" y="1000" text-anchor="end">vai direto</text>
 
   <!-- 1 carregar_inputs -->
   <rect class="box det" x="200" y="178" width="320" height="52" rx="8"/>
@@ -176,25 +183,36 @@
   <text class="t s" x="548" y="920">4 gates em modo observação</text>
   <text class="t r" x="850" y="902">degrada: o erro vai para a auditoria</text>
 
-  <!-- 11 formatar_questao -->
-  <rect class="box det" x="200" y="958" width="320" height="52" rx="8"/>
-  <text class="t b" x="214" y="980">formatar_questao</text>
-  <text class="t s" x="506" y="980" text-anchor="end">sem LLM</text>
-  <text class="t s" x="214" y="998">grava: questao_final</text>
-  <text class="t r" x="548" y="980">—</text>
-  <text class="t s" x="548" y="998">formatador determinístico</text>
-  <text class="t r w" x="850" y="980">derruba se faltar texto, perguntas</text>
-  <text class="t s w" x="850" y="998">ou padrão de resposta</text>
+  <!-- 11 gerar_explicacao_espelho (só peça e parecer) -->
+  <rect class="box ai" x="200" y="958" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="980">gerar_explicacao_espelho</text>
+  <text class="t s ac" x="506" y="980" text-anchor="end">LLM · tools</text>
+  <text class="t s" x="214" y="998">grava: explicacao_espelho</text>
+  <text class="t s ac" x="506" y="998" text-anchor="end">retry 3×</text>
+  <text class="t r" x="548" y="980">OpenRouter: até 4 rodadas + fechamento</text>
+  <text class="t s" x="548" y="998">ferramentas: Senado + Planalto · Supabase RPC</text>
+  <text class="t r" x="850" y="980">repete (POLITICA_GERACAO); falha de</text>
+  <text class="t s" x="850" y="998">ferramenta volta ao modelo como texto</text>
+
+  <!-- 12 formatar_questao -->
+  <rect class="box det" x="200" y="1036" width="320" height="52" rx="8"/>
+  <text class="t b" x="214" y="1058">formatar_questao</text>
+  <text class="t s" x="506" y="1058" text-anchor="end">sem LLM</text>
+  <text class="t s" x="214" y="1076">grava: questao_final</text>
+  <text class="t r" x="548" y="1058">—</text>
+  <text class="t s" x="548" y="1076">formatador determinístico</text>
+  <text class="t r w" x="850" y="1058">derruba se faltar texto, perguntas</text>
+  <text class="t s w" x="850" y="1076">ou padrão de resposta</text>
 
   <!-- saída -->
-  <rect class="box" x="200" y="1040" width="640" height="56" rx="8"/>
-  <text class="t b" x="214" y="1062">depois do grafo · questao_flow.arun_flow</text>
-  <text class="t s" x="214" y="1080">grava outputs/questao_output_&lt;ts&gt;.json · indexa outputs/questoes/&lt;id&gt;.json · devolve FlowResult com uso_tokens</text>
-  <text class="t r w" x="850" y="1062">nó que levanta → FlowResult status=error</text>
-  <text class="t s" x="850" y="1080">falha ao indexar só gera aviso</text>
+  <rect class="box" x="200" y="1118" width="640" height="56" rx="8"/>
+  <text class="t b" x="214" y="1140">depois do grafo · questao_flow.arun_flow</text>
+  <text class="t s" x="214" y="1158">grava outputs/questao_output_&lt;ts&gt;.json · indexa outputs/questoes/&lt;id&gt;.json · devolve FlowResult com uso_tokens</text>
+  <text class="t r w" x="850" y="1140">nó que levanta → FlowResult status=error</text>
+  <text class="t s" x="850" y="1158">falha ao indexar só gera aviso</text>
 </svg>
 </div>
-<figcaption>Os onze nós rodam em sequência. Toda a pesquisa fica acima da linha de congelamento, e abaixo dela a geração lê o snapshot, com duas exceções: <code>verificar_legislacao_citada</code> vai à rede só para auditar, e <code>gerar_resposta</code> pode ir ao Serper (achado 2). Quando um nó levanta exceção, a geração inteira termina com <code>status=error</code>, e o que já foi pago se perde.</figcaption>
+<figcaption>Os nós rodam em sequência, com um único desvio: depois de <code>avaliar_gates</code>, só peça e parecer passam por <code>gerar_explicacao_espelho</code>. Toda a pesquisa fica acima da linha de congelamento, e abaixo dela a geração lê o snapshot, com três exceções: <code>verificar_legislacao_citada</code> vai à rede para auditar, <code>gerar_resposta</code> pode ir ao Serper (achado 2) e <code>gerar_explicacao_espelho</code> consulta legislação oficial e a base vetorial por ferramenta, sem reescrever o material congelado. Quando um nó levanta exceção, a geração inteira termina com <code>status=error</code>, e o que já foi pago se perde.</figcaption>
 </figure>
 <ul class="legenda">
   <li><span class="amostra ai"></span>nó que chama LLM</li>
@@ -202,6 +220,7 @@
   <li><span class="amostra linha"></span>congelamento do contexto</li>
   <li><span class="amostra code"></span>canal por disco, fora do estado</li>
   <li><span class="amostra linha warn"></span>achado: dado que chega tarde</li>
+  <li><span class="amostra linha"></span>tracejado entre nós: desvio condicional</li>
 </ul>
 
 <h2>Como o estado passa de um nó para o outro</h2>
@@ -230,7 +249,8 @@
 <tr><td class="n">verificar_legislacao_citada<br><code>etapas/verificar_legislacao.py:85</code></td><td>texto_apoio, perguntas, padrao_resposta</td><td>legislacao_consultada, contexto_legislacao, fontes_com_falha</td><td>Senado (vigência) + Planalto (texto), até 12 normas</td><td>degrada</td></tr>
 <tr class="ia"><td class="n">gerar_quesitos<br><code>etapas/gerar_quesitos.py:64</code></td><td>padrao_resposta (só os 3.000 primeiros caracteres), numero_quesitos_variaveis</td><td>quesitos_variaveis</td><td>OpenRouter</td><td>repete; JSON inválido vira nomes genéricos</td></tr>
 <tr><td class="n">avaliar_gates<br><code>etapas/avaliar_gates.py:218</code></td><td>tudo o que foi gerado, legislacao_consultada, resumo_evidencia</td><td>auditoria_validacao</td><td>relê <code>contextos/&lt;hash&gt;.json</code></td><td>degrada; <code>MODO_OBSERVACAO = True</code> (<code>validation/gates.py:46</code>): nenhum gate bloqueia</td></tr>
-<tr><td class="n">formatar_questao<br><code>etapas/formatar_questao.py:88</code></td><td>todos os campos acima</td><td>questao_final</td><td><code>utils/formatador_deterministico.py:16</code></td><td>derruba se faltar disciplina, texto_apoio, perguntas ou padrao_resposta</td></tr>
+<tr class="ia"><td class="n">gerar_explicacao_espelho<br><code>etapas/gerar_explicacao_espelho.py:288</code><br>só peça e parecer</td><td>tipo_questao, tipo_peca, disciplina, texto_apoio, perguntas, padrao_resposta, material_pesquisado, contexto_legislacao (agora preenchido)</td><td>explicacao_espelho</td><td>OpenRouter em laço com ferramentas (<code>bind_tools</code>), até 4 rodadas e 8 consultas, mais uma chamada de fechamento sem ferramentas; <code>consultar_legislacao_oficial</code> (Senado + Planalto) e <code>buscar_base_juridica</code> (Supabase RPC, filtro por disciplina)</td><td>repete; resposta vazia é transitória; falha de ferramenta vira texto para o modelo. <code>EXPLICACAO_ESPELHO_HABILITADA=false</code> desliga o desvio</td></tr>
+<tr><td class="n">formatar_questao<br><code>etapas/formatar_questao.py:84</code></td><td>todos os campos acima</td><td>questao_final (inclui explicacao_espelho)</td><td><code>utils/formatador_deterministico.py:16</code></td><td>derruba se faltar disciplina, texto_apoio, perguntas ou padrao_resposta</td></tr>
 </tbody>
 </table>
 </div>

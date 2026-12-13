@@ -8,6 +8,7 @@ realiza uma operação específica e retorna os dados modificados.
 from .avaliar_gates import avaliar_gates
 from .carregar_inputs import carregar_inputs
 from .formatar_questao import formatar_questao
+from .gerar_explicacao_espelho import gerar_explicacao_espelho
 from .gerar_perguntas import gerar_perguntas
 from .gerar_quesitos import gerar_quesitos
 from .gerar_resposta import gerar_resposta
@@ -21,6 +22,7 @@ __all__ = [
     "avaliar_gates",
     "carregar_inputs",
     "formatar_questao",
+    "gerar_explicacao_espelho",
     "gerar_perguntas",
     "gerar_quesitos",
     "gerar_resposta",

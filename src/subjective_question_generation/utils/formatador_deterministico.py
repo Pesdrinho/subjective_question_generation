@@ -25,6 +25,7 @@ def formatar_questao_juridica_deterministicamente(
     tempo_geracao: float,
     referencias_rag: List[Dict[str, Any]] | None = None,
     evidencias_auditoria: Dict[str, Any] | None = None,
+    explicacao_espelho: str | None = None,
 ) -> QuestaoJuridica:
     """
     Formata uma questão jurídica de forma determinística.
@@ -67,6 +68,7 @@ def formatar_questao_juridica_deterministicamente(
             tipo_texto_apoio="caso_juridico",
             perguntas=perguntas,
             padrao_resposta=padrao_resposta,
+            explicacao_espelho=explicacao_espelho,
             topicos_avaliacao=topicos_avaliacao,
             quesitos_fixos=quesitos_fixos,
             quesitos_especificos=quesitos_especificos,
