@@ -141,6 +141,7 @@ def formatar_questao(state: FlowState, log_results: bool = True) -> None:
             tempo_geracao=tempo_geracao,
             referencias_rag=referencias_rag,
             evidencias_auditoria=_montar_auditoria(state),
+            explicacao_espelho=getattr(state, "explicacao_espelho", None),
         )
         
         # Salvar questão final no estado

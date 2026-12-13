@@ -168,6 +168,10 @@ class FlowState(BaseModel):
     padrao_resposta: Optional[str] = None
     quesitos_variaveis: Optional[List[dict]] = None
 
+    # Explicação didática do espelho, ponto a ponto. Só peça e parecer; `None`
+    # nas demais modalidades e quando a etapa está desligada.
+    explicacao_espelho: Optional[str] = None
+
     # Resultado final
     questao_final: Optional["QuestaoJuridica"] = None
 
@@ -219,6 +223,13 @@ class QuestaoJuridica(BaseModel):
     tipo_texto_apoio: str = Field(description="Tipo do texto de apoio")
     perguntas: List[str] = Field(description="Lista de perguntas")
     padrao_resposta: str = Field(description="Padrão de resposta esperado")
+    explicacao_espelho: Optional[str] = Field(
+        default=None,
+        description=(
+            "Explicação ponto a ponto do espelho (Markdown), com fundamento legal "
+            "verificado. Só para peça e parecer."
+        ),
+    )
 
     # Avaliação
     topicos_avaliacao: List[str] = Field(description="Tópicos de avaliação")

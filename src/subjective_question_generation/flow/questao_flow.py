@@ -40,6 +40,7 @@ from .etapas import (
     avaliar_gates,
     carregar_inputs,
     formatar_questao,
+    gerar_explicacao_espelho,
     gerar_perguntas,
     gerar_quesitos,
     gerar_resposta,
@@ -49,6 +50,7 @@ from .etapas import (
     selecionar_prompts,
     verificar_legislacao_citada,
 )
+from .etapas.gerar_explicacao_espelho import precisa_de_explicacao
 from .resiliencia import POLITICA_GERACAO
 
 load_dotenv()
@@ -442,6 +444,32 @@ async def run_verificar_legislacao_citada(state: FlowState):
     return create_state_update(state, updates, step_name)
 
 
+async def run_gerar_explicacao_espelho(state: FlowState):
+    step_name = "gerar_explicacao_espelho"
+
+    if isinstance(state, dict):
+        state = FlowState(**state)
+
+    requirements = get_step_requirements()[step_name]
+    validate_required_fields(state, requirements["entrada"], step_name)
+
+    await gerar_explicacao_espelho(state=state)
+
+    updates = {
+        "explicacao_espelho": state.explicacao_espelho,
+    }
+
+    log_state_transition(step_name, state, requirements["saida"])
+    track_state(step_name, state, "Explicação ponto a ponto do espelho (peça e parecer)")
+
+    return create_state_update(state, updates, step_name)
+
+
+def rota_apos_gates(state: FlowState) -> str:
+    """Peça e parecer passam pela explicação do espelho; as demais vão direto à formatação."""
+    return "gerar_explicacao_espelho" if precisa_de_explicacao(state) else "formatar_questao"
+
+
 # ===============================================
 # CONSTRUÇÃO E EXECUÇÃO DO GRAFO
 # ===============================================
@@ -474,6 +502,13 @@ def get_questao_graph():
     workflow.add_node("gerar_perguntas", run_gerar_perguntas, retry_policy=POLITICA_GERACAO)
     workflow.add_node("gerar_resposta", run_gerar_resposta, retry_policy=POLITICA_GERACAO)
     workflow.add_node("gerar_quesitos", run_gerar_quesitos, retry_policy=POLITICA_GERACAO)
+    # Só peça e parecer chegam aqui (aresta condicional abaixo). Laço curto de
+    # ferramentas com teto fixo; ver flow/etapas/gerar_explicacao_espelho.py.
+    workflow.add_node(
+        "gerar_explicacao_espelho",
+        run_gerar_explicacao_espelho,
+        retry_policy=POLITICA_GERACAO,
+    )
 
     # Definir as arestas (a sequência de execução)
     workflow.set_entry_point("carregar_inputs")
@@ -490,7 +525,18 @@ def get_questao_graph():
     # Depois dos quesitos porque o validador de escopo os varre também; antes da
     # formatação porque é lá que o bloco de auditoria é projetado na saída.
     workflow.add_edge("gerar_quesitos", "avaliar_gates")
-    workflow.add_edge("avaliar_gates", "formatar_questao")
+    # Depois dos gates, que seguem observando só o enunciado e o espelho; antes
+    # da formatação, que projeta a explicação na saída. A explicação precisa da
+    # legislação já verificada, por isso vem depois de `verificar_legislacao_citada`.
+    workflow.add_conditional_edges(
+        "avaliar_gates",
+        rota_apos_gates,
+        {
+            "gerar_explicacao_espelho": "gerar_explicacao_espelho",
+            "formatar_questao": "formatar_questao",
+        },
+    )
+    workflow.add_edge("gerar_explicacao_espelho", "formatar_questao")
     
     # A formatação é o último passo
     workflow.add_edge("formatar_questao", END)
