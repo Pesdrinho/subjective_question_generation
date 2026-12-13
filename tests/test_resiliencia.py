@@ -118,6 +118,7 @@ class TestPoliticaAplicadaAoGrafo:
             "gerar_perguntas",
             "gerar_resposta",
             "gerar_quesitos",
+            "gerar_explicacao_espelho",
         }
 
 

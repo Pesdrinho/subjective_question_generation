@@ -159,11 +159,27 @@ class TextoNorma:
         versões sucessivas; um grupo distante é outro artigo homônimo (ADCT).
         """
         alvo = str(numero).strip().lstrip("0") or str(numero)
+        # Artigo a partir de 1.000: o Planalto escreve "Art. 1.009." (CPC, CC),
+        # e a citação pode vir como "1009" ou "1.009". O ponto de milhar vira
+        # opcional no padrão, para casar as duas grafias.
+        digitos = re.match(r"\d[\d.]*\d|\d", alvo)
+        if digitos:
+            numero_puro = digitos.group().replace(".", "")
+            sufixo = alvo[digitos.end():]
+            if len(numero_puro) > 3:
+                padrao_numero = (
+                    re.escape(numero_puro[:-3]) + r"\.?" + re.escape(numero_puro[-3:])
+                )
+            else:
+                padrao_numero = re.escape(numero_puro)
+            padrao_numero += re.escape(sufixo)
+        else:
+            padrao_numero = re.escape(alvo)
         # O lookahead delimita o número do artigo. Precisa recusar três coisas:
         # outro dígito ('Art. 5' vs 'Art. 55'), letra, e sobretudo o hífen —
         # 'Art. 121-B' (feminicídio) é dispositivo autônomo, não o art. 121.
         # 'º', 'o' e '°' entram porque o Planalto usa as três formas de ordinal.
-        cabecalho = re.compile(rf"^\s*Art\.?\s*0*{re.escape(alvo)}(?=[\s.,:;ºo°]|$)", re.M)
+        cabecalho = re.compile(rf"^\s*Art\.?\s*0*{padrao_numero}(?=[\s.,:;ºo°]|$)", re.M)
 
         ocorrencias = [m for m in cabecalho.finditer(self.texto)]
         if not ocorrencias:

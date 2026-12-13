@@ -194,6 +194,10 @@ def get_step_requirements() -> Dict[str, Dict[str, List[str]]]:
             "entrada": ["texto_apoio", "perguntas", "padrao_resposta"],
             "saida": ["legislacao_consultada", "contexto_legislacao", "fontes_com_falha"]
         },
+        "gerar_explicacao_espelho": {
+            "entrada": ["disciplina", "tipo_questao", "texto_apoio", "perguntas", "padrao_resposta"],
+            "saida": ["explicacao_espelho"]
+        },
         "gerar_quesitos": {
             "entrada": ["disciplina", "prompts", "quesitos_fixos_config"],
             "saida": ["quesitos_variaveis"]
