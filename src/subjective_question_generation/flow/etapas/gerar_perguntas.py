@@ -4,7 +4,8 @@ Etapa: Gerar Perguntas
 Gera perguntas estruturadas baseadas no texto de apoio já gerado.
 """
 
-from typing import List
+import re
+from typing import Any, List
 
 from loguru import logger
 
@@ -13,6 +14,45 @@ from ...question_config.blocos_evidencia import bloco_para_prompt
 from ...utils.llms import gemini_flash
 from ...utils.prompt_templates import formatar_prompt_com_validacao
 from ...utils.uso_tokens import invocar_com_medicao
+
+MODALIDADES_COMANDO_UNICO = {"peca", "parecer"}
+
+# Conectores que abrem o direcionamento depois do "em favor de quem":
+# "..., abordando toda a matéria de defesa, inclusive no que tange a...".
+_CONECTOR_DE_PISTA = re.compile(
+    r"\s*(?:,|;|:|—|–|\s-\s)?\s+(?:abordando|alegando|arguindo|demonstrando|fundamentando|"
+    r"requerendo|pleiteando|pugnando|formulando|sustentando|impugnando|apresentando|"
+    r"enfrentando|analisando|observando|considerando|discorrendo|manifestando-se|"
+    r"inclusive|especialmente|notadamente|sobretudo|bem como|no que tange|no tocante|"
+    r"de modo a|de forma a|a fim de|com o objetivo de|com vistas a)\b",
+    re.IGNORECASE,
+)
+# Fim da primeira frase: ponto seguido de espaço e letra maiúscula. Não corta
+# abreviações como "art. 5º" ou "n. 123", que seguem com minúscula ou dígito.
+_FIM_DA_FRASE = re.compile(r"(?<!\bart)(?<!\bn)(?<!\bnº)\.\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])")
+
+
+def _modalidade(tipo_questao: Any) -> str:
+    return str(getattr(tipo_questao, "value", tipo_questao) or "")
+
+
+def aparar_comando(comando: str) -> str:
+    """
+    Reduz o comando de peça ou parecer à primeira frase, sem direcionamento.
+
+    Mantém posição, ordem e "em favor de quem"; corta a partir do primeiro
+    conector que abre roteiro ("abordando", "inclusive", "bem como"...) e
+    descarta frases seguintes ("Em sua peça...", "No mérito...").
+    """
+    texto = " ".join((comando or "").split())
+    fim = _FIM_DA_FRASE.search(texto)
+    if fim:
+        texto = texto[: fim.start()]
+    pista = _CONECTOR_DE_PISTA.search(texto)
+    if pista:
+        texto = texto[: pista.start()]
+    texto = texto.rstrip(" ,;:—–-.")
+    return f"{texto}." if texto else (comando or "").strip()
 
 
 def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
@@ -77,6 +117,16 @@ def gerar_perguntas(state: FlowState, log_results: bool = True) -> None:
         
         # Processar perguntas (assumindo formato de lista numerada)
         perguntas = _processar_perguntas(perguntas_raw)
+
+        # Peça e parecer têm um único comando, que para no "em favor de quem".
+        # Se o modelo ainda listar o que tratar, a trava corta o direcionamento.
+        if _modalidade(state.tipo_questao) in MODALIDADES_COMANDO_UNICO and perguntas:
+            comando = aparar_comando(perguntas[0])
+            if comando != perguntas[0] or len(perguntas) > 1:
+                logger.warning(
+                    f"✂️ Comando aparado para não dar pistas: '{perguntas[0][:160]}' → '{comando}'"
+                )
+            perguntas = [comando]
         
         if log_results:
             logger.info(f"✅ {len(perguntas)} perguntas geradas com sucesso")
