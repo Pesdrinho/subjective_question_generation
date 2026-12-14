@@ -226,7 +226,7 @@ class QuestaoJuridica(BaseModel):
     explicacao_espelho: Optional[str] = Field(
         default=None,
         description=(
-            "Explicação ponto a ponto do espelho (Markdown), com fundamento legal "
+            "Explicação ponto a ponto do espelho (texto puro), com fundamento legal "
             "verificado. Só para peça e parecer."
         ),
     )

@@ -1,9 +1,9 @@
 """
 Explicação do espelho: etapa só de peça e parecer.
 
-Trava quatro coisas: o roteamento (padrão não passa pela etapa), o laço de
-ferramentas com teto, a degradação quando a ferramenta falha e o encanamento
-do campo até a `QuestaoJuridica`.
+Trava cinco coisas: o roteamento (padrão não passa pela etapa), o laço de
+ferramentas com teto, a degradação quando a ferramenta falha, o encanamento
+do campo até a `QuestaoJuridica` e a saída em texto puro (sem Markdown).
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from subjective_question_generation.models.schemas import (
     TipoQuestao,
 )
 from subjective_question_generation.question_config.explicacao_espelho import (
+    INSTRUCAO_FECHAMENTO,
     NOME_FERRAMENTA_LEI,
     montar_prompt_explicacao,
 )
@@ -33,7 +34,10 @@ etapa = importlib.import_module(
     "subjective_question_generation.flow.etapas.gerar_explicacao_espelho"
 )
 
-EXPLICACAO = "## Visão geral\nTexto.\n\n## Explicação ponto a ponto\n### Cabimento\n..."
+EXPLICACAO = (
+    "VISÃO GERAL\n\nTexto.\n\n"
+    "EXPLICAÇÃO PONTO A PONTO\n\n1. Cabimento\n\nO que o espelho diz: ...\n\nPor que: ..."
+)
 
 
 def _estado(**over: Any) -> FlowState:
@@ -130,6 +134,36 @@ class TestPrompt:
         )
         for trecho in ("caso {x}", "item {y}", "espelho {z}", "bloco {w}", "PARECER"):
             assert trecho in prompt
+
+    def test_pede_texto_puro_com_as_secoes_na_ordem(self):
+        prompt = montar_prompt_explicacao(
+            tipo_questao=TipoQuestao.PECA,
+            tipo_peca=TipoPeca.APELACAO,
+            disciplina="Direito Civil",
+            texto_apoio="caso",
+            perguntas=["Redija a peça."],
+            padrao_resposta="espelho",
+            bloco_evidencia="bloco",
+        )
+        assert "TEXTO PURO" in prompt
+        assert "## " not in prompt
+        posicoes = [prompt.index(t) for t in etapa.TITULOS_SECOES]
+        assert posicoes == sorted(posicoes)
+        for rotulo in (
+            "O que o espelho diz:",
+            "Por que:",
+            "Fundamento legal:",
+            "Jurisprudência:",
+            "Erros comuns:",
+        ):
+            assert rotulo in prompt
+        assert "1.500 palavras" in prompt
+        assert 'começando pela linha "VISÃO GERAL"' in prompt
+
+    def test_fechamento_pede_texto_puro(self):
+        assert "TEXTO PURO" in INSTRUCAO_FECHAMENTO
+        assert '"VISÃO GERAL"' in INSTRUCAO_FECHAMENTO
+        assert "## " not in INSTRUCAO_FECHAMENTO
 
 
 class TestEtapa:
@@ -289,10 +323,6 @@ class TestArgumentosDaFerramenta:
 
 
 class TestRobustez:
-    def test_limpeza_nao_corta_subsecao(self):
-        assert etapa._limpar_explicacao("### Cabimento\ntexto") == "### Cabimento\ntexto"
-        assert etapa._limpar_explicacao("Claro!\n## Visão geral\nx") == "## Visão geral\nx"
-
     async def test_argumento_invalido_volta_ao_modelo(self, monkeypatch, sem_rede):
         llm = _LLMFalso(
             [
@@ -307,3 +337,71 @@ class TestRobustez:
 
         assert "Erro ao chamar" in llm.recebido[1][-1].content
         assert state.explicacao_espelho == EXPLICACAO
+
+
+class TestLimpezaTextoPuro:
+    def test_preambulo_descartado(self):
+        assert etapa._limpar_explicacao("Claro! Segue:\n\nVISÃO GERAL\n\nx") == "VISÃO GERAL\n\nx"
+
+    def test_titulo_no_meio_da_frase_nao_e_secao(self):
+        texto = "Esta visão geral do caso.\n\nVISÃO GERAL\n\nx"
+        assert etapa._limpar_explicacao(texto) == "VISÃO GERAL\n\nx"
+        sem_secao = "Texto que cita a VISÃO GERAL no meio."
+        assert etapa._limpar_explicacao(sem_secao) == sem_secao
+
+    def test_texto_puro_inalterado(self):
+        assert etapa._limpar_explicacao(EXPLICACAO) == EXPLICACAO
+
+    def test_markdown_vira_texto_puro(self):
+        entrada = (
+            "Claro, aqui está:\n\n"
+            "## Visão geral\n"
+            "A **apelação** é cabível, nos termos do `art. 1.009` do CPC.\n\n"
+            "## Explicação ponto a ponto\n"
+            "### 1. Endereçamento\n"
+            "- **O que o espelho diz:** dirigida ao __juízo a quo__.\n"
+            "* **Por que:** ver [Planalto](https://www.planalto.gov.br/l13105).\n"
+            "> **Erros comuns:** endereçar ao tribunal.\n\n"
+            "---\n\n"
+            "## Fontes utilizadas\n"
+            "| Norma | Origem |\n"
+            "|---|---|\n"
+            "| Lei 13.105/2015, art. 1.009 | [legislação verificada] |\n"
+        )
+        esperado = (
+            "VISÃO GERAL\n"
+            "A apelação é cabível, nos termos do art. 1.009 do CPC.\n\n"
+            "EXPLICAÇÃO PONTO A PONTO\n"
+            "1. Endereçamento\n"
+            "O que o espelho diz: dirigida ao juízo a quo.\n"
+            "Por que: ver Planalto (https://www.planalto.gov.br/l13105).\n"
+            "Erros comuns: endereçar ao tribunal.\n\n"
+            "FONTES UTILIZADAS\n"
+            "Norma; Origem\n"
+            "Lei 13.105/2015, art. 1.009; [legislação verificada]"
+        )
+        saida = etapa._limpar_explicacao(entrada)
+        assert saida == esperado
+        for marca in ("#", "**", "__", "`", "](", "|"):
+            assert marca not in saida
+
+    def test_titulo_em_outra_caixa_volta_a_forma_canonica(self):
+        assert etapa._limpar_explicacao("**Visão geral:**\nx") == "VISÃO GERAL\nx"
+
+    @pytest.mark.parametrize(
+        "entrada, esperado",
+        [
+            ("art. 5º, *caput*, da CF", "art. 5º, caput, da CF"),
+            ("art. 37, _caput_, da CF", "art. 37, caput, da CF"),
+            ("multa de R$ 1.000* por dia", "multa de R$ 1.000* por dia"),
+            ("2 * 3 = 6", "2 * 3 = 6"),
+            ("campo ____ a preencher", "campo ____ a preencher"),
+            ("consultar_legislacao_oficial", "consultar_legislacao_oficial"),
+            ("1. Endereçamento", "1. Endereçamento"),
+            ("Lei 8.429/1992 [material pesquisado]", "Lei 8.429/1992 [material pesquisado]"),
+            ("(a) prazo em dobro", "(a) prazo em dobro"),
+            ("2. Tempestividade - prazo de 15 dias", "2. Tempestividade - prazo de 15 dias"),
+        ],
+    )
+    def test_conteudo_juridico_preservado(self, entrada, esperado):
+        assert etapa._limpar_explicacao(entrada) == esperado
