@@ -16,7 +16,7 @@
 </nav>
 
 <h1>Sistema completo: infraestrutura, serviços e interfaces</h1>
-<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>. A caixa da geração e as variáveis da explicação do espelho foram atualizadas em 13/12/2026 (commit <code>59cc8bb</code> e seguinte).</p>
+<p class="snapshot">Mapeado a partir do código e da configuração no commit <code>92c4152</code>, em 09/12/2026. Fontes: <code>api.py</code>, <code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>.github/workflows/create_release.yml</code>, <code>deploy/README.md</code>. A caixa da geração e as variáveis da explicação do espelho foram atualizadas em 13/12/2026 (commit <code>59cc8bb</code> e seguinte). A caixa do STJ Dados Abertos foi atualizada em 14/12/2026 (commit <code>232d8ab</code>): a busca lê os dumps das duas Turmas competentes para a disciplina (Corte Especial só para o que não mapeia), conta termos por palavra inteira e descarta acórdão de classe penal quando a disciplina não é penal.</p>
 
 <p>Um único container atende duas funções, geração e correção, atrás do Traefik. O estado durável fica em volumes Docker, e tudo o que é modelo, busca ou fonte jurídica é chamada HTTPS de saída.</p>
 
@@ -147,7 +147,7 @@
 
   <rect class="box" x="926" y="300" width="238" height="44" rx="8"/>
   <text class="t b" x="940" y="318">STJ Dados Abertos</text>
-  <text class="t s" x="940" y="334">CKAN · inteiro teor oficial</text>
+  <text class="t s" x="940" y="334">Turmas pela matéria · sem ação penal</text>
 
   <rect class="box" x="926" y="354" width="238" height="54" rx="8"/>
   <text class="t b" x="940" y="374">jurisprudencias.ai · Exordial</text>
