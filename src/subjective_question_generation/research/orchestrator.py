@@ -47,7 +47,7 @@ from .sources.exordial import ExordialClient
 from .sources.jurisprudencias_ai import JurisprudenciasAIClient
 from .sources.planalto import PlanaltoClient
 from .sources.senado_legis import SenadoLegisClient
-from .sources.stj_open_data import STJOpenDataClient
+from .sources.stj_open_data import STJOpenDataClient, orgaos_stj_para_disciplina
 
 
 @dataclass
@@ -136,7 +136,7 @@ class ResearchOrchestrator:
         discipline: str,
         chunks_corpus: list[dict[str, Any]] | None = None,
         consulta_jurisprudencia: str = "",
-        orgao_stj: str = "CORTE ESPECIAL",
+        orgao_stj: str | None = None,
         limite_por_fonte: int = 3,
     ) -> RelatorioPesquisa:
         """
@@ -146,6 +146,9 @@ class ResearchOrchestrator:
         busca de jurisprudência cai para `consulta`. A distinção existe porque
         o agente sabe o recorte temático pedido e produz query melhor que o
         nome cru da disciplina.
+
+        Sem `orgao_stj`, o órgão do STJ sai da disciplina: Turmas de direito
+        privado, penal ou público, e Corte Especial para o que não mapeia.
         """
         with self.log.bloco("PESQUISA", f"{discipline} · '{consulta[:48]}'") as bloco:
             return await self._pesquisar_no_bloco(
@@ -166,7 +169,7 @@ class ResearchOrchestrator:
         discipline: str,
         chunks_corpus: list[dict[str, Any]] | None = None,
         consulta_jurisprudencia: str = "",
-        orgao_stj: str = "CORTE ESPECIAL",
+        orgao_stj: str | None = None,
         limite_por_fonte: int = 3,
     ) -> RelatorioPesquisa:
         """
@@ -189,13 +192,14 @@ class ResearchOrchestrator:
         # bases de jurisprudência. No filtro local do STJ, palavras genéricas
         # como "direito" e "processo" casam com qualquer acórdão longo.
         consulta_juris = consulta_jurisprudencia.strip() or consulta
+        orgaos = (orgao_stj,) if orgao_stj else orgaos_stj_para_disciplina(discipline)
         await self._consultar(
             relatorio,
             bloco,
             "STJ Dados Abertos",
             consulta_juris,
             self.stj.buscar_acordaos(
-                consulta_juris, orgao=orgao_stj, limite=limite_por_fonte, discipline=discipline
+                consulta_juris, orgao=orgaos, limite=limite_por_fonte, discipline=discipline
             ),
             cliente=self.stj,
             unidade="acórdãos",
@@ -354,7 +358,7 @@ class ResearchOrchestrator:
         discipline: str,
         chunks_corpus: list[dict[str, Any]] | None = None,
         consulta_jurisprudencia: str = "",
-        orgao_stj: str = "CORTE ESPECIAL",
+        orgao_stj: str | None = None,
         research_model: str = "",
     ) -> tuple[EvidenceBundle, RelatorioPesquisa]:
         """

@@ -2,7 +2,9 @@
 Etapa: Gerar a explicação do espelho (só peça e parecer).
 
 Lê o padrão de resposta já gerado e escreve, para o candidato, a explicação
-ponto a ponto de cada parte da peça ou do parecer.
+ponto a ponto de cada parte da peça ou do parecer, em texto puro: a plataforma
+exibe o campo como está, então qualquer marcação Markdown que o modelo ainda
+escreva é removida por `_limpar_explicacao`.
 
 ## Grounding em duas camadas
 
@@ -30,6 +32,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import re
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from langchain_core.tools import StructuredTool
@@ -109,8 +112,6 @@ def _normalizar_referencia(referencia: str) -> str:
 
 def _separar_artigos(artigo: str) -> list[str]:
     """'1009, 1010 e 1012' -> ['1009', '1010', '1012']; vazio -> ['']."""
-    import re
-
     partes = [p.strip() for p in re.split(r"[,;/]|\se\s", artigo or "") if p.strip()]
     return partes[:MAX_ARTIGOS_POR_CHAMADA] or [""]
 
@@ -145,14 +146,91 @@ def _texto_da_resposta(mensagem: BaseMessage) -> str:
     return "".join(partes)
 
 
-def _limpar_explicacao(texto: str) -> str:
-    """Descarta preâmbulo antes da primeira seção, se o modelo o escreveu."""
-    import re
+# Títulos das seções da explicação, na forma em que devem sair (texto puro).
+TITULOS_SECOES = (
+    "VISÃO GERAL",
+    "EXPLICAÇÃO PONTO A PONTO",
+    "CORRESPONDÊNCIA COM O ENUNCIADO",
+    "FONTES UTILIZADAS",
+)
+_TITULO_POR_CHAVE = {t.casefold(): t for t in TITULOS_SECOES}
 
-    texto = (texto or "").strip()
-    # Só "## " em início de linha: `find` acharia também o miolo de "### ".
-    secao = re.search(r"(?m)^## ", texto)
-    return texto[secao.start():].strip() if secao and secao.start() > 0 else texto
+# Resquícios de Markdown, do mais estrutural (linha inteira) ao mais local.
+# Todos exigem a marcação completa: asterisco solto ("R$ 1.000*"), sublinhado
+# de campo a preencher ("____") e numeração "1." no início da linha passam.
+_RE_CERCA_CODIGO = re.compile(r"^\s*(```|~~~)")
+_RE_REGUA = re.compile(r"^\s*(?:(?:-\s*){3,}|(?:\*\s*){3,}|(?:_\s*){3,})$")
+_RE_SEPARADOR_TABELA = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
+_RE_LINHA_TABELA = re.compile(r"^\s*\|(.*\|.*)\|\s*$")
+_RE_CABECALHO = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)(?:\s+#+)?\s*$")
+_RE_CITACAO = re.compile(r"^\s*(?:>\s?)+")
+_RE_MARCADOR = re.compile(r"^\s*[-*]\s+")
+_RE_LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
+_RE_NEGRITO_AST = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
+_RE_NEGRITO_SUB = re.compile(r"(?<!_)__(?=[^\s_])(.+?)(?<=[^\s_])__(?!_)")
+_RE_ITALICO_AST = re.compile(r"(?<![\w*])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![\w*])")
+_RE_ITALICO_SUB = re.compile(r"(?<![\w_])_(?=[^\s_])([^_\n]+?)(?<=[^\s_])_(?![\w_])")
+_RE_CODIGO = re.compile(r"`+([^`\n]*)`+")
+
+
+def _link_para_texto(m: re.Match) -> str:
+    rotulo, url = m.group(1).strip(), m.group(2)
+    return url if rotulo == url else f"{rotulo} ({url})"
+
+
+def _limpar_linha(linha: str) -> str | None:
+    """Tira a marcação de uma linha; `None` descarta a linha inteira."""
+    if _RE_CERCA_CODIGO.match(linha) or _RE_REGUA.match(linha):
+        return None
+    if _RE_SEPARADOR_TABELA.match(linha) and "|" in linha:
+        return None
+    tabela = _RE_LINHA_TABELA.match(linha)
+    if tabela:
+        celulas = [c.strip() for c in tabela.group(1).split("|")]
+        linha = "; ".join(c for c in celulas if c)
+
+    cabecalho = _RE_CABECALHO.match(linha)
+    if cabecalho:
+        linha = cabecalho.group(1)
+    linha = _RE_CITACAO.sub("", linha)
+    linha = _RE_MARCADOR.sub("", linha)
+
+    linha = _RE_LINK.sub(_link_para_texto, linha)
+    linha = _RE_NEGRITO_AST.sub(r"\1", linha)
+    linha = _RE_NEGRITO_SUB.sub(r"\1", linha)
+    linha = _RE_ITALICO_AST.sub(r"\1", linha)
+    linha = _RE_ITALICO_SUB.sub(r"\1", linha)
+    linha = _RE_CODIGO.sub(r"\1", linha)
+    # Negrito sem par: "**" não tem uso em texto jurídico.
+    linha = re.sub(r"\*{2,}", "", linha).rstrip()
+
+    # Título de seção escrito em outra caixa ("## Visão geral", "**Visão geral:**")
+    # volta à forma canônica, em maiúsculas.
+    chave = linha.strip().rstrip(":").strip().casefold()
+    return _TITULO_POR_CHAVE.get(chave, linha)
+
+
+def _remover_markdown(texto: str) -> str:
+    """
+    Remove resquícios de Markdown que o modelo escreva apesar do prompt.
+
+    Conservadora: só tira marcação completa e reconhecível, sem mexer no texto
+    que ela envolve. A plataforma exibe a explicação como está.
+    """
+    linhas = [_limpar_linha(linha) for linha in texto.splitlines()]
+    texto = "\n".join(linha for linha in linhas if linha is not None)
+    # Linhas descartadas podem deixar vãos: no máximo uma linha em branco.
+    return re.sub(r"\n{3,}", "\n\n", texto).strip()
+
+
+def _limpar_explicacao(texto: str) -> str:
+    """Remove resquícios de Markdown e descarta preâmbulo antes da primeira seção."""
+    texto = _remover_markdown(texto or "")
+    # O título precisa ser a linha inteira: "visão geral" no meio de uma frase
+    # não é seção.
+    padrao = "|".join(re.escape(t) for t in TITULOS_SECOES)
+    secao = re.search(rf"(?m)^(?:{padrao})$", texto)
+    return texto[secao.start() :].strip() if secao and secao.start() > 0 else texto
 
 
 def _truncar(texto: str) -> str:
