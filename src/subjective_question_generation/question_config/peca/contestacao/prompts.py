@@ -7,6 +7,8 @@ de questões sobre contestação.
 
 from langchain_core.prompts import PromptTemplate
 
+from ...regras_comando import REGRAS_COMANDO_PECA
+
 # Configurações
 NUMERO_PERGUNTAS = 1
 NUMERO_QUESITOS_VARIAVEIS = 8
@@ -95,19 +97,14 @@ Com base na situação fática apresentada no texto de apoio, elabore um comando
 {texto_apoio}
 
 **INSTRUÇÕES PARA O COMANDO:**
-- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
-- Deve solicitar explicitamente a defesa dos interesses do ente público.
-- Deve orientar para que sejam alegadas toda a matéria de defesa possível (preliminares e mérito).
-- Não peça JSON. Retorne apenas o texto da pergunta/comando.
+- A posição do candidato e a parte representada saem do texto de apoio.
+- Não peça JSON. Retorne apenas o texto do comando.
+""" + REGRAS_COMANDO_PECA + """
 
 **MODELO DE COMANDO:**
-"Na qualidade de Procurador do Município, redija a peça processual cabível para defesa dos interesses do ente público, alegando toda a matéria de defesa pertinente, processual e de mérito."
+"Na qualidade de Procurador do Município, redija a peça processual cabível para a defesa dos interesses do ente público."
 
-MECANISMO DE COERÊNCIA TEMPORAL (Chain of Thought Implícito): Antes de gerar o texto do caso, realize a seguinte validação lógica interna:
-
-Retorne o comando da questão.
-
-**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
+**IMPORTANTE:** Retorne APENAS o texto do comando, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta

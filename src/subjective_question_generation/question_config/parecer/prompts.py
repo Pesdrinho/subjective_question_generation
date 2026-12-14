@@ -7,6 +7,8 @@ de questões jurídicas do tipo PARECER.
 
 from langchain_core.prompts import PromptTemplate
 
+from ..regras_comando import REGRAS_COMANDO_PARECER
+
 # Configurações
 NUMERO_PERGUNTAS = 1
 NUMERO_QUESITOS_VARIAVEIS = 8
@@ -77,33 +79,12 @@ Você é um especialista em elaboração de questões para concursos públicos j
 **TEXTO DE APOIO:**
 {texto_apoio}
 
-Com base no TEXTO DE APOIO acima, elabore EXATAMENTE {numero_perguntas} perguntas estruturadas para um PARECER JURÍDICO na disciplina: {disciplina}.
+Com base no TEXTO DE APOIO acima, elabore EXATAMENTE {numero_perguntas} comando(s) para um PARECER JURÍDICO na disciplina: {disciplina}.
 
-**INSTRUÇÕES ESPECÍFICAS:**
+A posição do candidato (procurador, advogado público, consultor) sai do texto de apoio.
+""" + REGRAS_COMANDO_PARECER + """
 
-1. Cada pergunta deve exigir análise jurídica aprofundada
-2. Formule questões que demandem fundamentação técnica
-3. Explore diferentes aspectos jurídicos do caso
-4. Varie entre questões de análise, interpretação e orientação prática
-5. Use linguagem técnica apropriada para pareceres
-6. Cada pergunta deve permitir resposta estruturada e fundamentada
-
-**ESTRUTURA DE CADA PERGUNTA PARA PARECER:**
-- Solicitação de análise jurídica específica
-- Pedido de fundamentação legal, jurisprudencial e doutrinária
-- Orientação sobre procedimentos ou consequências
-- Conclusão técnica sobre viabilidade ou legalidade
-
-**FOCO PARA QUESTÕES DE PARECER:**
-- Análise de legalidade de atos
-- Interpretação de normas complexas
-- Orientação para tomada de decisões
-- Fundamentação técnica especializada
-- Análise de riscos jurídicos
-
-Retorne as {numero_perguntas} perguntas em formato de lista numerada, estruturadas como solicitações típicas de parecer.
-
-**IMPORTANTE:** Retorne APENAS as perguntas solicitadas, sem informações ou textos adicionais."""
+**IMPORTANTE:** Retorne APENAS o texto do comando, sem numeração, informações ou textos adicionais."""
 )
 
 # PromptTemplate para geração de padrão de resposta

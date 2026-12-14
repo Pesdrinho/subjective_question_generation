@@ -8,6 +8,8 @@ de questões sobre agravo de instrumento.
 
 from langchain_core.prompts import PromptTemplate
 
+from ...regras_comando import REGRAS_COMANDO_PECA
+
 # Configurações
 NUMERO_PERGUNTAS = 1
 NUMERO_QUESITOS_VARIAVEIS = 8
@@ -94,17 +96,14 @@ Com base na situação fática apresentada no texto de apoio, elabore um comando
 {texto_apoio}
 
 **INSTRUÇÕES PARA O COMANDO:**
-- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
-- Deve solicitar explicitamente a interposição de recurso contra a decisão interlocutória.
-- Deve orientar para demonstrar a necessidade de reforma da decisão e, se cabível, efeito suspensivo.
-- Não peça JSON. Retorne apenas o texto da pergunta/comando.
+- A posição do candidato e a parte representada saem do texto de apoio.
+- Não peça JSON. Retorne apenas o texto do comando.
+""" + REGRAS_COMANDO_PECA + """
 
 **MODELO DE COMANDO:**
-"Na qualidade de Procurador do Estado, interponha o recurso cabível contra a decisão interlocutória proferida, requerendo a atribuição de efeito suspensivo e a reforma da decisão."
+"Na qualidade de Procurador do Estado, interponha o recurso cabível para a defesa dos interesses do ente público."
 
-Retorne o comando da questão.
-
-**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
+**IMPORTANTE:** Retorne APENAS o texto do comando, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta
