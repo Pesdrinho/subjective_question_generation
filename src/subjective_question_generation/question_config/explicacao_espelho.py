@@ -23,6 +23,11 @@ legislação verificada e a ferramenta oficial); a jurisprudência não tem. Nú
 de processo, súmula, tema ou informativo que não esteja no material é a origem
 clássica da citação inventada — por isso a ferramenta de busca serve para
 aprofundar conceito, nunca para "achar um precedente" a citar.
+
+**4. Texto puro, sem Markdown.** A plataforma exibe o campo como está, então a
+organização vem só do texto: títulos de seção em maiúsculas numa linha própria,
+partes numeradas, rótulos com dois-pontos e parágrafos separados por linha em
+branco. O que o modelo ainda escrever de marcação é removido na etapa.
 """
 
 from __future__ import annotations
@@ -159,29 +164,73 @@ Proibições:
 - Quando já tiver o necessário, pare de chamar ferramentas e escreva a explicação."""
 
 _FORMATO_SAIDA = """\
-=== FORMATO OBRIGATÓRIO DA EXPLICAÇÃO (Markdown, português do Brasil) ===
+=== FORMATO OBRIGATÓRIO DA EXPLICAÇÃO (texto puro, português do Brasil) ===
+A explicação será exibida exatamente como você a escrever, sem interpretação de nenhuma
+marcação. Escreva em TEXTO PURO: NÃO use Markdown nem qualquer outra marcação — nada de #
+para títulos, nada de **, __, * ou _ para ênfase, nada de crases, de ">" no início da
+linha, de links no formato [texto](url), de tabelas com "|" nem de listas com "- " ou "* ".
+Organize apenas pelo próprio texto:
+- cada título de seção numa linha própria, em MAIÚSCULAS, sem pontuação;
+- cada parte do espelho numa linha própria, numerada ("1. Endereçamento");
+- rótulos simples seguidos de dois-pontos ("Por que: ...");
+- parágrafos separados por uma linha em branco.
 
-## Visão geral
+Use exatamente estas quatro seções, nesta ordem:
+
+VISÃO GERAL
 A controvérsia do caso, a solução adotada pelo espelho e por que ela é a correta.
 
-## Explicação ponto a ponto
-Siga a ORDEM do espelho. Um `###` para cada parte ou tópico do espelho. Em cada um, use
-estes rótulos em negrito, nesta ordem:
-- **O que o espelho diz:** síntese fiel do trecho.
-- **Por que:** o raciocínio jurídico e a função daquela parte na peça ou no parecer.
-- **Fundamento legal:** dispositivo identificado e, quando disponível no bloco de
-  legislação verificada ou no retorno da ferramenta, o trecho da redação entre aspas.
-- **Jurisprudência:** só julgados, súmulas ou temas que estejam no material pesquisado.
-  Se não houver, OMITA este rótulo.
-- **Erros comuns:** onde os candidatos costumam perder pontos naquele tópico.
+EXPLICAÇÃO PONTO A PONTO
+Siga a ORDEM do espelho. Cada parte ou tópico do espelho começa numa linha própria,
+numerada na ordem ("1. Endereçamento", "2. Cabimento", ...). Em cada um, use estes
+rótulos, nesta ordem, cada um abrindo um parágrafo:
+O que o espelho diz: síntese fiel do trecho.
+Por que: o raciocínio jurídico e a função daquela parte na peça ou no parecer.
+Fundamento legal: dispositivo identificado e, quando disponível no bloco de legislação
+verificada ou no retorno da ferramenta, o trecho da redação entre aspas.
+Jurisprudência: só julgados, súmulas ou temas que estejam no material pesquisado. Se não
+houver, OMITA este rótulo.
+Erros comuns: onde os candidatos costumam perder pontos naquele tópico.
 
-## Correspondência com o enunciado
-Para cada comando ou item do enunciado — (a), (b), (c)... ou cada pergunta numerada —
-indique em que parte do espelho ele é respondido e o que o examinador espera ver.
+CORRESPONDÊNCIA COM O ENUNCIADO
+Para cada comando ou item do enunciado — (a), (b), (c)... ou cada pergunta numerada —,
+um parágrafo iniciado pela identificação do comando, indicando em que parte do espelho
+ele é respondido e o que o examinador espera ver.
 
-## Fontes utilizadas
-Liste as normas e os itens do material efetivamente usados, marcando a origem de cada um:
-[legislação verificada], [consulta à ferramenta] ou [material pesquisado]."""
+FONTES UTILIZADAS
+As normas e os itens do material efetivamente usados, um por linha e sem marcador,
+cada um seguido da origem entre colchetes: [legislação verificada], [consulta à
+ferramenta] ou [material pesquisado].
+
+Esqueleto (só a forma; o conteúdo e a quantidade de partes vêm do espelho):
+
+VISÃO GERAL
+
+Parágrafos da visão geral.
+
+EXPLICAÇÃO PONTO A PONTO
+
+1. Endereçamento
+
+O que o espelho diz: ...
+
+Por que: ...
+
+Fundamento legal: ...
+
+Erros comuns: ...
+
+2. Cabimento
+
+O que o espelho diz: ...
+
+CORRESPONDÊNCIA COM O ENUNCIADO
+
+(a) ...
+
+FONTES UTILIZADAS
+
+Lei 13.105/2015, art. 1.009 [legislação verificada]"""
 
 _DIRETRIZES = f"""\
 === DIRETRIZES ===
@@ -199,8 +248,8 @@ _DIRETRIZES = f"""\
    norma marcada como REVOGADA ou NÃO LOCALIZADA no bloco verificado —, aponte-o numa
    nota "⚠️ Atenção:" no tópico correspondente, em vez de corrigi-lo em silêncio.
 5. Não acrescente fatos que não estejam no texto de apoio.
-6. Entregue SOMENTE a explicação em Markdown, começando por "## Visão geral". Nada de
-   preâmbulos ("Claro, aqui está...", "Segue a explicação..."), nem comentários finais."""
+6. Entregue SOMENTE a explicação em texto puro, começando pela linha "VISÃO GERAL". Nada
+   de preâmbulos ("Claro, aqui está...", "Segue a explicação..."), nem comentários finais."""
 
 
 def montar_prompt_explicacao(
@@ -259,10 +308,13 @@ def montar_prompt_explicacao(
 
 INSTRUCAO_FECHAMENTO = (
     "O limite de consultas às ferramentas foi atingido. NÃO chame mais ferramentas.\n"
-    "Escreva agora a explicação final com o que você já tem, em Markdown, começando por "
-    '"## Visão geral" e seguindo as seções "## Explicação ponto a ponto" (um ### por parte '
-    'do espelho, na ordem dele), "## Correspondência com o enunciado" e '
-    '"## Fontes utilizadas".\n'
+    "Escreva agora a explicação final com o que você já tem, em TEXTO PURO, sem nenhuma "
+    "marcação Markdown (sem #, **, __, *, crases, >, links, tabelas nem listas com - ou *). "
+    'Comece pela linha "VISÃO GERAL" e siga as seções "EXPLICAÇÃO PONTO A PONTO" (cada '
+    'parte do espelho numa linha numerada, na ordem dele, com os rótulos "O que o espelho '
+    'diz:", "Por que:", "Fundamento legal:", "Jurisprudência:" e "Erros comuns:"), '
+    '"CORRESPONDÊNCIA COM O ENUNCIADO" e "FONTES UTILIZADAS" — cada título numa linha '
+    "própria, em maiúsculas, e parágrafos separados por linha em branco.\n"
     "Lembre: texto de lei só do bloco verificado ou do retorno das ferramentas; "
     "jurisprudência só do material pesquisado; nenhum número inventado; sem preâmbulo."
 )
