@@ -123,17 +123,27 @@ class TestNaEtapa:
 class TestPrompts:
     @pytest.mark.parametrize("tipo_peca", list(TipoPeca))
     def test_prompt_de_peca_proibe_pistas(self, tipo_peca):
-        template = get_prompts_for_question(TipoQuestao.PECA, tipo_peca)["templates"]["gerar_perguntas"]
+        template = get_prompts_for_question(TipoQuestao.PECA, tipo_peca)["templates"][
+            "gerar_perguntas"
+        ]
         texto = template.template
         assert "REGRAS DO COMANDO" in texto
         assert "dizer o nome da peça" in texto
         # Os modelos antigos ensinavam a pista ("arguindo as nulidades...").
         modelo = texto.split("**MODELO DE COMANDO:**")[1]
-        for pista in ("arguindo", "abordando", "requerendo", "efeito suspensivo", "admissibilidade"):
+        for pista in (
+            "arguindo",
+            "abordando",
+            "requerendo",
+            "efeito suspensivo",
+            "admissibilidade",
+        ):
             assert pista not in modelo.split("**IMPORTANTE")[0]
 
     def test_prompt_de_parecer_e_padrao_proibem_roteiro(self):
-        parecer = get_prompts_for_question(TipoQuestao.PARECER, None)["templates"]["gerar_perguntas"]
+        parecer = get_prompts_for_question(TipoQuestao.PARECER, None)["templates"][
+            "gerar_perguntas"
+        ]
         padrao = get_prompts_for_question(TipoQuestao.PADRAO, None)["templates"]["gerar_perguntas"]
         assert "REGRAS DO COMANDO" in parecer.template
         assert "REGRAS DAS PERGUNTAS" in padrao.template
