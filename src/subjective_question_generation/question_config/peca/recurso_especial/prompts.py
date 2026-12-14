@@ -7,6 +7,8 @@ de questões sobre recurso especial.
 
 from langchain_core.prompts import PromptTemplate
 
+from ...regras_comando import REGRAS_COMANDO_PECA
+
 # Configurações
 NUMERO_PERGUNTAS = 1
 NUMERO_QUESITOS_VARIAVEIS = 8
@@ -93,22 +95,14 @@ Com base na situação fática apresentada no texto de apoio, elabore um comando
 {texto_apoio}
 
 **INSTRUÇÕES PARA O COMANDO:**
-- O comando deve colocar o candidato na posição de Procurador/Advogado Público.
-- Deve solicitar explicitamente a interposição da medida judicial cabível para impugnar o acórdão.
-- Deve orientar para que sejam alegadas toda a matéria de defesa possível.
-- Não peça JSON. Retorne apenas o texto da pergunta/comando.
-
-**GUARDRAIL DE PERGUNTA:**
-A pergunta DEVE pedir a interposição da peça cabível (Recurso Especial) focando na violação à LEI FEDERAL.
-NÃO PEÇA para abordar violação direta à Constituição, pois isso não cabe em REsp.
-Se a disciplina for Direito Constitucional, foque nos reflexos infraconstitucionais da matéria.
+- A posição do candidato e a parte representada saem do texto de apoio.
+- Não peça JSON. Retorne apenas o texto do comando.
+""" + REGRAS_COMANDO_PECA + """
 
 **MODELO DE COMANDO:**
-"Na qualidade de Procurador do Estado, interponha a medida judicial cabível para impugnar o acórdão proferido pelo Tribunal de Justiça, abordando a violação à legislação federal pertinente e os requisitos de admissibilidade."
+"Na qualidade de Procurador do Estado, interponha o recurso cabível para a defesa dos interesses do ente público."
 
-Retorne o comando da questão.
-
-**IMPORTANTE:** Retorne APENAS o texto da pergunta, sem formatação JSON."""
+**IMPORTANTE:** Retorne APENAS o texto do comando, sem formatação JSON."""
 )
 
 # PromptTemplate para geração de padrão de resposta

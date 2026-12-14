@@ -7,6 +7,8 @@ de questões jurídicas do tipo PADRÃO.
 
 from langchain_core.prompts import PromptTemplate
 
+from ..regras_comando import REGRAS_PERGUNTA_PADRAO
+
 # Configurações
 NUMERO_PERGUNTAS = 2
 NUMERO_QUESITOS_VARIAVEIS = 2
@@ -87,21 +89,10 @@ Com base no TEXTO DE APOIO acima, elabore EXATAMENTE {numero_perguntas} pergunta
 
 1. Cada pergunta deve ser clara, objetiva e tecnicamente precisa
 2. Explore diferentes aspectos do caso apresentado no texto de apoio
-3. Varie os níveis de complexidade (básico, intermediário, avançado)
-4. Foque em aplicação prática dos conceitos jurídicos
-5. Use linguagem técnica apropriada para concurso público
-6. Cada pergunta deve permitir resposta discursiva aprofundada
-
-**ESTRUTURA DE CADA PERGUNTA:**
-- Enunciado claro referenciando o caso
-- Comando específico sobre o que deve ser analisado
-- Foco em aspectos técnicos da disciplina
-
-**FOCO PARA QUESTÕES PADRÃO:**
-- Domínio de conceitos fundamentais
-- Aplicação prática da legislação
-- Análise de jurisprudência relevante
-- Resolução de problemas jurídicos concretos
+3. Foque em aplicação prática dos conceitos jurídicos ao caso
+4. Use linguagem técnica apropriada para concurso público
+5. Cada pergunta deve permitir resposta discursiva aprofundada
+""" + REGRAS_PERGUNTA_PADRAO + """
 
 Retorne as {numero_perguntas} perguntas em formato de lista numerada.
 
